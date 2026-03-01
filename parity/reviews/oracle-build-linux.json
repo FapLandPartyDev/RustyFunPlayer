@@ -1,0 +1,31 @@
+{
+  "scope": "Original-oracle build helper and differential caller consolidation",
+  "verdict": "PASS_SCOPED_FINAL",
+  "product": "FAIL",
+  "initial_prepared_cache": "FAIL",
+  "intermediate_incremental_build": "FAIL",
+  "final": "non-incremental actual Release build with implicit locked restore; absolute resolved executable reused",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "actual_platform": "Linux x86_64 GNU/glibc",
+  "actual_sdk": "9.0.100",
+  "actual_runtime": "9.0.0",
+  "final_source_sha256": "bdf9c9263255d9bcd268b97ed1c9ec7019a24e96392303304879fb00cc369ef8",
+  "windows": "source review only",
+  "hosted_ci": "not run",
+  "full_original_corpus": "not rerun by reviewer",
+  "final_results": {
+    "initial": "original",
+    "changed_env": "changed",
+    "cleared_env": "original",
+    "added_resource": "original\nUpstreamOracle.New.resources",
+    "removed_resource": "original",
+    "deleted_resource_rebuilt_correctly": true,
+    "relative_launcher_output": "original",
+    "relative_launcher_executions": [
+      "resolved-root"
+    ],
+    "changed_package_lock_build_exit": 1,
+    "lock_unchanged": true
+  }
+}

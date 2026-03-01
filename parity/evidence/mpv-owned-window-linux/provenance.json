@@ -1,0 +1,28 @@
+{
+  "sourceBase": "50f7b2eab1942dff548efba4270725fe5c583562",
+  "sourceManifest": "source.sha256",
+  "applicationSha256": "da9c5a5b3153b92d91a53d036eb9a240a20a0726729ed7fa6790974a68966efa",
+  "runtimeLauncherSha256": "60a419c023aae1ffce26318ddaf3c3752edc7d3dc76d512273ac31163c31239b",
+  "nativeHost": "x86_64 Debian 12 with pinned Nix toolchain and libraries",
+  "uid": 1000,
+  "display": "Xvfb at 96 DPI and Openbox",
+  "serial": "Linux kernel PTY",
+  "externalMpv": "0.42.0",
+  "negativeControl": {
+    "applicationSha256": "0a090d9aaed162b1a4f93be1729b545d23d7a75e25ff4742f7f9b38f7ef60069",
+    "earlierSourceBase": "c14a21718b6ce8873d1e4881ee7ecf7bf3eca1e7",
+    "earlierCheckpoint": "fb111dbbd40400ab335012983852139cd6851b03",
+    "appRsSha256MatchingSourceBase": "a9512aa0b10d591cdbe23818c0b93d90a97819ec9a94a32dcd695fa450f17290",
+    "additionalExactBaseBuild": "Cancelled before compilation and no ELF was produced."
+  },
+  "maintainedNativeCases": [
+    "MPV Auto-connect and Arguments shortcut",
+    "Internal playlist and Serial shortcuts"
+  ],
+  "outstanding": [
+    "Installed NixOS",
+    "Physical Serial hardware",
+    "Matched Windows visuals",
+    "Other source connection callback overlap tests"
+  ]
+}

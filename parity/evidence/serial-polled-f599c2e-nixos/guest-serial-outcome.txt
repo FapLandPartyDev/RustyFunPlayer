@@ -1,0 +1,12 @@
+vm-test-run-multifunplayer-native> [665.23s] (finished: subtest: Native GPUI Auto-skip and AB loop with real mpv, in 317.70 seconds)
+vm-test-run-multifunplayer-native> [665.23s] subtest: Native GPUI Serial PolledUpdate with real mpv
+vm-test-run-multifunplayer-native> machine # [  403.699045] runuser[1188]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  573.921165] runuser[1188]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native polled serial with exact six-axis targets, scaled timing, and restart
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [836.33s] machine: must succeed: mkdir -p /tmp/shared/native-serial-polled
+vm-test-run-multifunplayer-native> [836.58s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-serial-polled, in 0.25 seconds)
+vm-test-run-multifunplayer-native> [836.58s] machine: must succeed: cp -r /tmp/mfp-serial-polled-smoke /tmp/shared/native-serial-polled/mfp-serial-polled-smoke
+vm-test-run-multifunplayer-native> [836.85s] machine: (finished: must succeed: cp -r /tmp/mfp-serial-polled-smoke /tmp/shared/native-serial-polled/mfp-serial-polled-smoke, in 0.27 seconds)
+vm-test-run-multifunplayer-native> [836.92s] (finished: subtest: Native GPUI Serial PolledUpdate with real mpv, in 171.70 seconds)
+vm-test-run-multifunplayer-native> [836.93s] cleanup

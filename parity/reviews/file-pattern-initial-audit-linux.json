@@ -1,0 +1,19 @@
+{
+  "Verdict": "FAIL historical initial source",
+  "SourceSHA256": "2523ef02f786a28849c7c57e49bb158842d7fa76859545270c4e708082801874",
+  "Defect": "Per-unit NFA literal folding incorrectly used OrdinalIgnoreCase uppercase; original char.ToUpperInvariant maps long-s U+017F to S. Leading-star literal shortcut must retain OrdinalIgnoreCase exception.",
+  "Inputs": "minimal.jsonl",
+  "Native": "minimal-native.jsonl",
+  "RustDebug": "minimal-debug.jsonl",
+  "Minimal": {
+    "Pattern": [
+      383
+    ],
+    "Name": [
+      83
+    ],
+    "NativeInsensitive": true,
+    "RustInsensitive": false
+  },
+  "Status": "Parent reports targeted fix, pending independent recheck; historical evidence preserved."
+}

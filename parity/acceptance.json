@@ -1,0 +1,457 @@
+{
+  "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "requirements": [
+    {
+      "id": "baseline.884cfc1f569f",
+      "description": "Match the authenticated release dependency versions and DLL hashes in the behavioral oracles, and revalidate dependency-sensitive behavior and fixtures against those actual release pins.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.298126f6e26a",
+      "description": "`DeoVRMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.4462ff284c4e",
+      "description": "`EmbyMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.9ec26c0f829a",
+      "description": "`HereSphereMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.5e510bf13720",
+      "description": "`InternalMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.915373ea941d",
+      "description": "`JellyfinMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.dfdafff9de3a",
+      "description": "`MpcMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.1fa8a0634b7e",
+      "description": "`MpvMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.f5719a5ad815",
+      "description": "`OfsMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.4ac7f8287a73",
+      "description": "`PlexMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.320565378eb4",
+      "description": "`PotPlayerMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.d772f388b6f9",
+      "description": "`VlcMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.2b9eaf88cfcd",
+      "description": "`WhirligigMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.f8432680a291",
+      "description": "`ButtplugOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.922aba324e22",
+      "description": "`FileOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.5c91276808f5",
+      "description": "`PipeOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.a64c0b7a3039",
+      "description": "`SerialOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.ee51ffe587e3",
+      "description": "`TcpOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.ec0232b892d9",
+      "description": "`TheHandyOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.8543723d9af1",
+      "description": "`UdpOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.5c0407eaa92b",
+      "description": "`WebSocketOutputTarget` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.32e93d062549",
+      "description": "`CustomCurveMotionProvider` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.f70ad4da9c60",
+      "description": "`LoopingScriptMotionProvider` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.3e37d11a82b3",
+      "description": "`PatternMotionProvider` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.618219354ef2",
+      "description": "`RandomMotionProvider` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.4e0371d8e2af",
+      "description": "`LocalScriptRepository` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.539a22ca13ce",
+      "description": "`StashScriptRepository` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.909176b74943",
+      "description": "`XBVRScriptRepository` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.e0e9bd39c112",
+      "description": "Funscript reader/writer, malformed scripts, deterministic ordering and duplicate timestamps.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.28f8e7f84546",
+      "description": "Axis naming, aliases, device presets, custom devices and protocol precision.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.894236373868",
+      "description": "Linear, step, PCHIP and Makima interpolation.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.019ec8057fc8",
+      "description": "Per-axis and global offset, inversion, scaling and output range.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.a0528b85dfa6",
+      "description": "Axis linking and priority, no circular links, bypass all/none.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.8f2e82f98245",
+      "description": "Random, pattern, custom curve and script provider blending and gap fill.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.e11b36ede596",
+      "description": "Per-axis speed limit and smart limit curves.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.2a77b7a1a369",
+      "description": "Auto-home, vibration home defaults and sync/soft start triggers.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.e8475b8e31ec",
+      "description": "FixedUpdate and PolledUpdate, additional elapsed time, cancellation and pacing.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.71d5d36cd208",
+      "description": "Libraries, matching names, path modifiers, script lock and manual load/reload/clear.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.207ca3d79377",
+      "description": "Internal playlist, shuffle, next/previous, pause, seek, speed, AB and chapter looping.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.d865c66b30a4",
+      "description": "Chapters, bookmarks, autoskip and gap skipping.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.367e17902a7b",
+      "description": "Compact 600px vertical layout and horizontal orientation.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.362fcd4f07ef",
+      "description": "Source/output add, remove, order, tabs, toolbars and expandable configuration.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.c3592a6bbace",
+      "description": "Axis tabs, all axis controls and script file drag/drop.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.c6d6afc675da",
+      "description": "Timeline heatmap, range/heat, preview, chapters and bookmarks.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.d67ed53b1d62",
+      "description": "Settings: device editor/import/export, input, shortcuts, general, theme.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.0287fe44f696",
+      "description": "Curve editors and previews, status colors, dialogs, errors and notifications.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.27757440ae6d",
+      "description": "Keyboard/mouse/gamepad capture, press/release/hold/click/toggle and axis gestures.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.e56ba6b0bccb",
+      "description": "Action search, configuration, ordering, async sequences and disabled actions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.4d4fb07ee269",
+      "description": "Dark/light themes, accent, scaling and accessibility.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.e4d32303d7e4",
+      "description": "Plugin manager, compile errors, start/stop and plugin view tabs.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.acde406e4f91",
+      "description": "Source compilation, assembly references, loading/unloading and file watcher changes.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.39b8b2e593f1",
+      "description": "Plugin lifecycle, cancellation, owned threads/tasks and settings persistence.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.a17d0ff3498b",
+      "description": "Action registration, invocation, properties and message subscriptions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.9599307361c0",
+      "description": "Unmodified external EroScripts logic plugins with real messages and effects.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.c5b6fa34414e",
+      "description": "Unmodified external plugin views, synchronous calls, object identity and UI interactions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.d8cb380c80a8",
+      "description": "Explicit compatibility diagnostics for Windows-only plugin dependencies.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.1e0ea9b1e98e",
+      "description": "Local discovery reads adjacent and library ZIP archives and their contained funscripts in the public 1.32.1 baseline.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.02249249f6d5",
+      "description": "Inbound serial and UDP TCode: fragmented/newline-buffered button gestures (`#`), unsigned axes (`@`), signed axes (`$`), deltas, capture/assignment and resulting shortcut actions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.85380bb30a7d",
+      "description": "Import original configurations and reproduce all 44 baseline migrations, registered object types, output/device identities, null settings and migration ordering using original fixtures.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.2d0ff72edce4",
+      "description": "Preserve encrypted-secret behavior: Windows user-scoped DPAPI compatibility and explicit native Linux credential storage/import handling; an unavailable Windows key must not be treated as successfully decrypted data.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.04368b63e860",
+      "description": "Inventory and test every action/property name, generic argument/return type, default, null-axis meaning, synchronous completion, ordering, output instance ID and registration/unregistration behavior.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.066f44d433d3",
+      "description": "File recording includes CSV and funscript formats, separate axis files, change-only samples, elapsed recording time, valid finalization and exclusion from auto-connect.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.f13ddbde01e0",
+      "description": "Plugin view activation includes inherited OnInitialActivate/OnActivate/OnDeactivate callbacks, tab selection, property notifications, binding conversions, resource lookup and toolbar/status content.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.f1d648f5d199",
+      "description": "UI acceptance includes each binding's two-way effects, guards, visibility/state transitions, dynamic styles, focus and lifecycle behavior; structural node coverage alone is insufficient.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.27a4a5c3b48c",
+      "description": "Native Rust/GPUI Linux build with no Wine or WindowsDesktop runtime.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.9bfcf16f61c6",
+      "description": "Native Windows and macOS compile/run validation.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.0081e8780893",
+      "description": "Nix flake with locked inputs and reproducible dependency closure.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.9351298040df",
+      "description": "NixOS runtime smoke test in an actual NixOS environment.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.b5291e05fdce",
+      "description": "Read-only installation with XDG config/data/cache and explicit portable mode.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.50d382584742",
+      "description": "mpv Unix socket IPC, Windows named pipe IPC and executable discovery.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.ce225e3e191c",
+      "description": "Native serial enumeration, /dev/serial/by-id, permissions and reconnect.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.487b092193e3",
+      "description": "Native keyboard/mouse/gamepad input and documented Wayland capabilities.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.dcd9bad42b47",
+      "description": "Single-instance/startup/shutdown, cancellation and persistent configuration.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "baseline.df026be41f98",
+      "description": "AGPL-3.0-or-later port license, corresponding source for distributed builds, and preserved upstream and dependency notices.",
+      "status": "missing",
+      "evidence": []
+    }
+  ],
+  "review": {
+    "verdict": "fail",
+    "reviewer": "/root/installed_workflow_review",
+    "reason": "Scoped packaging, visual and playback checks passed. The installed source scan missed its timing limits, and full retained control and workflow coverage remains unverified.",
+    "evidence": [
+      "parity/evidence/linux-e2546df-readiness/review.json"
+    ]
+  }
+}

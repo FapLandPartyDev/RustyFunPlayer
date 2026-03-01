@@ -1,0 +1,72 @@
+[
+  {
+    "path": "native-compact/mfp-compact-smoke/app.log",
+    "bytes": 71,
+    "sha256": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/idle.png",
+    "bytes": 17587,
+    "sha256": "5ffc45b4d37f09ed7d03da97ff80dae69966734bbaabed1a2f9c2f4c9b04c3b3"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/l0-expanded.png",
+    "bytes": 21846,
+    "sha256": "b59acf8356f412dbeef7ca4d3d8e86d2ff7d0560eedba30439ef44e6732af121"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/l0-recollapsed.png",
+    "bytes": 20418,
+    "sha256": "d16a17eb84807da46ecd84d656b01aa80e72d5056de60406924bac8bc1960f01"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/mpv-collapsed.png",
+    "bytes": 19616,
+    "sha256": "3d9b9bd2ad7cd0d0bab2924367cfadb23bb332efc583a44adb5ba205c425bd0c"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/mpv-expanded.png",
+    "bytes": 22016,
+    "sha256": "065d1f710e3682e8614d517967c824c94b499d20164c8cb388fab4df71bf6304"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/mpv-recollapsed.png",
+    "bytes": 20431,
+    "sha256": "7f40a4ab1edc5afd38b8d1520e4dab5bd763ecf9de4b60d7308c1554ce99d2cb"
+  },
+  {
+    "path": "native-compact/mfp-compact-smoke/wm.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/active-loop.png",
+    "bytes": 25687,
+    "sha256": "974506e693fd7de7573952d1744186bc2945d345854726ca01a250f0af90c6e1"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/app.log",
+    "bytes": 71,
+    "sha256": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/auto-skip.png",
+    "bytes": 28578,
+    "sha256": "2c50c4886dd2c5ab174d4d0cc476f0fc8a4a202a24e810872a5e93e44e71c6cf"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/gui-wire.jsonl",
+    "bytes": 699,
+    "sha256": "279f000f65f1f2ce409bd6a47fc021f73124919120df1efc027b32861185860b"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/mpv.log",
+    "bytes": 2138,
+    "sha256": "f817c0b08fcf9f5f94a31e31e3162d10321dbae28b74d74ba9cc2026de340e50"
+  },
+  {
+    "path": "native-media-navigation/mfp-media-navigation-smoke/openbox.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

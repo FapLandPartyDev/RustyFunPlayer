@@ -1,0 +1,7 @@
+# Random provider shortcuts
+
+The exact Linux executable `5467be8eb95140afbd56f5b6fc333ef1566ce23b4f09acec3e106050224f7171` passed the three targeted Random actions with real mpv and Serial. The native editor preserved integer input, exact provider values and restart. During a lattice-domain failure the wire held the last Random command while an independent script continued to respond to mpv. Changing the settings resumed Random motion without reconnecting. [Independent review](independent-review.md) · [Checksummed evidence](independent.tar.gz) · [Native Octaves editor](octaves-configured.png)
+
+The initial executable retransmitted seven Polled ramps when the selected provider was bypassed. Independent retesting found exactly the six original packets in the corrected build and confirmed that the original target sync still ran where requested. Same-name C# scalar calls retained their exact values. Independent SR6 replay passed 5,808 fixed-rate commands and six Polled moves. The maintained parent probe replayed 2,232 commands. Strict Clippy and 299 workspace tests passed. [Parent native run](native-final.log) · [Parent replay](native-final-sr6.log)
+
+The original Random shortcut accepts an uncapped positive integer. The native editor's 256-octave limit bounds worst-case playback work. The direct Random panel retains its 1–8 edit range. Installed testing for this executable, paired Windows visuals and physical hardware remain open.

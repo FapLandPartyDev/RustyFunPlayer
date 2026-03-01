@@ -1,0 +1,6 @@
+Frames 40776 commands 244656 duration 460.460092501 axis bounds {'L0': (3200, 5000), 'L1': (5000, 5000), 'L2': (5000, 5000), 'R0': (4991, 5015), 'R1': (4984, 5005), 'R2': (4988, 5006)} L03200 frames 759
+raw and JSONL SHA 82736c51708d623246375c897b9e6cf30dd159853ada27c24aeeb5ac6cf59318 ac9df4a864250da823ae2276f84f626216ef4d3c8362658853402ea788a3dbe6
+saved released instance is REBOUND / disabled action / exact 4019000000000000
+gui-wire.jsonl explicit zero seeks 1 SHA d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e
+gui-restarted-wire.jsonl explicit zero seeks 1 SHA d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e
+CRC-valid PNGs 29

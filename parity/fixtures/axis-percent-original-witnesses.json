@@ -1,0 +1,417 @@
+[
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 0
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "0000000000000000",
+      "Rounded": "0000000000000000",
+      "Product": "0000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 9223372036854775808
+    },
+    "Expected": {
+      "Forward": "8000000000000000",
+      "Back": "8000000000000000",
+      "Rounded": "8000000000000000",
+      "Product": "8000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4572414629676717179
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "3f0a36e2eb1c432d",
+      "Rounded": "0000000000000000",
+      "Product": "0000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 13795786666531492987
+    },
+    "Expected": {
+      "Forward": "8000000000000000",
+      "Back": "0000000000000000",
+      "Rounded": "8000000000000000",
+      "Product": "8000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4579800533065604792
+    },
+    "Expected": {
+      "Forward": "4000000000000000",
+      "Back": "3f23a92a30553261",
+      "Rounded": "3f947ae147ae147b",
+      "Product": "4000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4582862980812216730
+    },
+    "Expected": {
+      "Forward": "4000000000000000",
+      "Back": "3f30624dd2f1a9fc",
+      "Rounded": "3f947ae147ae147b",
+      "Product": "4000000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4585204852618449388
+    },
+    "Expected": {
+      "Forward": "4010000000000000",
+      "Back": "3f36f0068db8bac8",
+      "Rounded": "3fa47ae147ae147b",
+      "Product": "4010000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4586646004499207946
+    },
+    "Expected": {
+      "Forward": "4010000000000000",
+      "Back": "3f3d7dbf487fcb92",
+      "Rounded": "3fa47ae147ae147b",
+      "Product": "4010000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4588087156379966505
+    },
+    "Expected": {
+      "Forward": "4018000000000000",
+      "Back": "3f4205bc01a36e2f",
+      "Rounded": "3faeb851eb851eb8",
+      "Product": "4018000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4589348164275630244
+    },
+    "Expected": {
+      "Forward": "4018000000000000",
+      "Back": "3f454c985f06f694",
+      "Rounded": "3faeb851eb851eb8",
+      "Product": "4018000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4590068740216009523
+    },
+    "Expected": {
+      "Forward": "4020000000000000",
+      "Back": "3f489374bc6a7efa",
+      "Rounded": "3fb47ae147ae147b",
+      "Product": "4020000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4590789316156388803
+    },
+    "Expected": {
+      "Forward": "4020000000000000",
+      "Back": "3f4bda5119ce0760",
+      "Rounded": "3fb47ae147ae147b",
+      "Product": "4020000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4591509892096768082
+    },
+    "Expected": {
+      "Forward": "4024000000000000",
+      "Back": "3f4f212d77318fc5",
+      "Rounded": "3fb999999999999a",
+      "Product": "4024000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4594392195858285199
+    },
+    "Expected": {
+      "Forward": "402c000000000001",
+      "Back": "3f57c1bda5119ce0",
+      "Rounded": "3fc1eb851eb851ec",
+      "Product": "402c000000000001",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4598805723493108285
+    },
+    "Expected": {
+      "Forward": "403c000000000001",
+      "Back": "3f6758e219652bd3",
+      "Rounded": "3fd1eb851eb851ec",
+      "Product": "403c000000000001",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4603264287124205076
+    },
+    "Expected": {
+      "Forward": "404c000000000001",
+      "Back": "3f772474538ef34d",
+      "Rounded": "3fe1eb851eb851ec",
+      "Product": "404c000000000001",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4607204936798154260
+    },
+    "Expected": {
+      "Forward": "4059000000000000",
+      "Back": "3f8495182a9930bd",
+      "Rounded": "3ff0000000000000",
+      "Product": "4059000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 13830576973652930068
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "0000000000000000",
+      "Rounded": "bff0000000000000",
+      "Product": "c059000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 4607182418800017408
+    },
+    "Expected": {
+      "Forward": "4059000000000000",
+      "Back": "3f847ae147ae147b",
+      "Rounded": "3ff0000000000000",
+      "Product": "4059000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 13830554455654793216
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "0000000000000000",
+      "Rounded": "bff0000000000000",
+      "Product": "c059000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 9214871658872686752
+    },
+    "Expected": {
+      "Forward": "4059000000000000",
+      "Back": "3ff0000000000000",
+      "Rounded": "7fe1ccf385ebc8a0",
+      "Product": "7ff0000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 18438243695727462560
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "0000000000000000",
+      "Rounded": "ffe1ccf385ebc8a0",
+      "Product": "fff0000000000000",
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 9218868437227405312
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 18442240474082181120
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "named-witness",
+      "Kind": "Double",
+      "Bits": 9221120237041090560
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "non-double",
+      "Kind": "Int32"
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "non-double",
+      "Kind": "Int64"
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "non-double",
+      "Kind": "Single"
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "non-double",
+      "Kind": "String"
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  },
+  {
+    "Input": {
+      "Category": "non-double",
+      "Kind": "Null"
+    },
+    "Expected": {
+      "Forward": "0000000000000000",
+      "Back": "fff8000000000000",
+      "Rounded": null,
+      "Product": null,
+      "ForwardType": "System.Double"
+    }
+  }
+]

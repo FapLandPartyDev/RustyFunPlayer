@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <RollForward>LatestPatch</RollForward>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Optimize>true</Optimize>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The oracle's adapters and its check of the authenticated release dependencies. -->
+    <Compile Include="../../oracle/BoundaryTypes.cs" Link="Oracle/BoundaryTypes.cs"/>
+    <Compile Include="../../oracle/ReferenceDependencies.cs" Link="Oracle/ReferenceDependencies.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Common/DeviceSettings.cs" Link="Upstream/DeviceSettings.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Common/Keyframe.cs" Link="Upstream/Keyframe.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Common/KeyframeCollection.cs" Link="Upstream/KeyframeCollection.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs" Link="Upstream/MathUtils.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Common/DeviceAxis.cs" Link="Upstream/DeviceAxis.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Script/*.cs" Link="Upstream/Script/%(Filename)%(Extension)"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Settings/Converters/DeviceAxisConverter.cs" Link="Upstream/DeviceAxisConverter.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/Settings/GlobalJsonConverterAttribute.cs" Link="Upstream/GlobalJsonConverterAttribute.cs"/>
+    <Compile Include="../../../reference/upstream/Source/MultiFunPlayer/OutputTarget/DeviceAxisSettings.cs" Link="Upstream/OutputTarget/DeviceAxisSettings.cs"/>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8"/>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
+    <PackageReference Include="NLog" Version="5.5.1"/>
+  </ItemGroup>
+</Project>

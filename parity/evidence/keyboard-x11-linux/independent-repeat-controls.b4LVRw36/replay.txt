@@ -1,0 +1,1 @@
+PASS native XKB per-key and global repeat disable, including disabling while held

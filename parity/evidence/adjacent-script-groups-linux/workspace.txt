@@ -1,0 +1,364 @@
+   Compiling mfp-ui v0.1.0 (/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui)
+   Compiling mfp-adapters v0.1.0 (/home/node/.t3/projects/multifunplayer-linux/crates/mfp-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.09s
+     Running unittests src/lib.rs (target/debug/build/mfp-adapters/ff9b90c34edac7d2/out/mfp_adapters-ff9b90c34edac7d2)
+
+running 15 tests
+test ofs::tests::edited_ofs_endpoint_keeps_path_and_port ... ok
+test ofs::tests::messages_preserve_times_and_script_edits ... ok
+test plugin_host::wire::tests::a_truncated_header_is_an_error_not_clean_shutdown ... ok
+test plugin_host::tests::cancelling_a_control_request_closes_the_sequential_connection ... ok
+test plugin_host::wire::tests::rejects_oversized_frames_before_reading_the_body ... ok
+test plugin_host::tests::unrelated_and_partial_peers_cannot_consume_the_startup_attempt ... ok
+test plugin_host::wire::tests::fragmented_frames_preserve_identity_and_ieee_bits ... ok
+test script_directory::tests::suffix_in_media_basename_is_not_an_axis_override ... ok
+test script_directory::tests::a_multi_axis_file_without_the_requested_axis_does_not_hide_alternatives ... ok
+test script_directory::tests::adjacent_catalog_keeps_candidates_and_only_folds_singletons_into_a_conventional_group ... ok
+test script_directory::tests::adjacent_variants_keep_axis_suffixes_and_do_not_mix_groups ... ok
+test storage::tests::settings_replace_atomically_and_invalid_input_remains_visible ... ok
+test ofs::tests::native_ofs_handles_ordered_updates_and_writes_controls ... ok
+test ofs::tests::ofs_can_send_controls_while_events_wait_for_the_consumer ... ok
+test plugin_host::tests::stalled_authentication_slots_expire_before_global_startup_timeout ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/mpv_ipc.rs (target/debug/build/mfp-adapters/2c3fd8559765c6af/out/mpv_ipc-2c3fd8559765c6af)
+
+running 22 tests
+test control_commands_use_original_string_properties ... ok
+test event_backpressure_preserves_every_value_and_does_not_block_controls ... ok
+test dropping_an_idle_event_consumer_closes_its_owner ... ok
+test disconnect_clears_media_and_notifies_a_reset ... ok
+test dropping_control_completion_does_not_retract_the_queued_command ... ok
+test full_event_queue_cannot_block_shutdown_or_hide_the_final_reset ... ok
+test legacy_controls_preserve_raw_path_and_explicit_culture_bytes ... ok
+test ordered_events_retain_initial_values_repeats_and_seek_order ... ok
+test legacy_utf16_failures_preserve_disposal_bytes_and_close_the_connection ... ok
+test partial_events_and_out_of_order_replies_preserve_request_identity ... ok
+test string_properties_preserve_seek_markers_and_ignore_invalid_updates ... ok
+test synchronous_enqueue_preserves_event_order_and_bounds_memory ... ok
+test legacy_bursts_preserve_fifo_without_consuming_query_capacity ... ok
+test consumer_drop_interrupts_a_blocked_write ... ok
+test large_original_lines_and_final_unterminated_lines_are_delivered ... ok
+test connection_waits_for_a_starting_native_peer ... ok
+test socket_eof_preserves_every_buffered_observation ... ok
+test an_already_requested_owner_stop_prevents_queued_control_writes ... ok
+test direct_tick_seeks_use_original_timespan_total_seconds ... ok
+test expired_request_does_not_poison_the_live_connection ... ok
+test a_timed_out_partial_query_cannot_discard_later_legacy_controls ... ok
+test accepted_legacy_controls_survive_a_write_blocked_beyond_query_timeout ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+
+     Running tests/native_fixed_serial.rs (target/debug/build/mfp-adapters/cfbd89f336bcb52e/out/native_fixed_serial-cfbd89f336bcb52e)
+
+running 3 tests
+test one_input_batch_observes_a_conversion_policy_changed_by_its_first_gesture ... ok
+test input_observer_can_change_outgoing_symbols_before_this_frames_ascii_encoding ... ok
+test fixed_body_wire_and_input_phase_match_original_traces ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/native_mpv.rs (target/debug/build/mfp-adapters/9050e157e6d43b53/out/native_mpv-9050e157e6d43b53)
+
+running 4 tests
+test native_mpv_load_pause_seek_rate_disconnect_and_reconnect ... ignored, starts native mpv; CI runs this explicitly after installing mpv
+test native_mpv_ordered_initial_events_controls_seek_and_terminal_reset ... ignored, starts native mpv; CI runs this explicitly after installing mpv
+test native_mpv_preserves_legacy_path_failures_and_utf16_disposal_side_effect ... ignored, starts native mpv; CI runs this explicitly after installing mpv
+test native_source_launches_without_media_and_player_survives_disconnect ... ignored, starts native mpv; CI runs this explicitly after installing mpv
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_ofs.rs (target/debug/build/mfp-adapters/621c6efa637fae65/out/native_ofs-621c6efa637fae65)
+
+running 1 test
+test native_ofs_release_streams_project_commands_and_outputs_tcode ... ignored, requires a running original OFS 3.2 peer with the native test fixture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_plugin_host.rs (target/debug/build/mfp-adapters/5c588e6ad5b8a10b/out/native_plugin_host-5c588e6ad5b8a10b)
+
+running 1 test
+test native_helper_authenticates_describes_its_actual_runtime_and_exits ... ignored, requires the pinned native .NET helper build and runtime
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_serial.rs (target/debug/build/mfp-adapters/f52e0fd3f6148da1/out/native_serial-f52e0fd3f6148da1)
+
+running 9 tests
+test invalid_finite_timeouts_fail_before_touching_a_device ... ok
+test constructor_pin_errors_follow_original_false_and_handshake_exceptions ... ok
+test connection_owned_existing_input_requeries_and_decodes_one_bounded_ascii_batch ... ok
+test blocking_ready_hangup_retains_the_buffered_tail_and_ready_writes ... ok
+test serial_default_ascii_decoding_matches_original_for_every_byte ... ok
+test serial_input_fragments_emit_original_button_and_axis_gestures ... ok
+test interrupted_serial_write_requires_reconnect ... ok
+test a_slow_draining_peer_cannot_renew_the_connection_owned_write_deadline ... ok
+test serial_tcode_all_axes_both_precisions_and_interval_modes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.33s
+
+     Running tests/native_serial_worker.rs (target/debug/build/mfp-adapters/e45e4424cb9626c2/out/native_serial_worker-e45e4424cb9626c2)
+
+running 2 tests
+test unplug_and_invalid_port_publish_failure_and_release_the_worker ... ok
+test actual_worker_sync_input_dirty_silence_and_fresh_reconnect ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/playback_owner.rs (target/debug/build/mfp-adapters/559dbf641f7e7d97/out/playback_owner-559dbf641f7e7d97)
+
+running 10 tests
+test observer_failure_retains_assignment_and_stops_dependent_links_before_the_next_command ... ok
+test output_sync_barrier_preserves_scripts_and_media_and_targets_requested_axes ... ok
+test selecting_repository_groups_respects_locks_and_refreshes_missing_links ... ok
+test admission_order_survives_dropped_completions_and_shutdown_joins_with_live_clients ... ok
+test rapid_invert_clicks_resolve_on_the_owner_and_invalid_axes_do_not_stop_it ... ok
+test callbacks_get_direct_engine_reentry_and_cannot_queue_a_same_owner_deadlock ... ok
+test terminal_failure_reaches_supervision_and_keeps_the_typed_shutdown_cause ... ok
+test real_thread_advances_media_and_samples_the_assigned_script_without_ui_polling ... ok
+test retaining_a_delivered_snapshot_does_not_hold_the_worker_publication_lock ... ok
+test over_budget_callbacks_cannot_starve_an_admitted_correction ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/script_files.rs (target/debug/build/mfp-adapters/7e0fc243bb667808/out/script_files-7e0fc243bb667808)
+
+running 2 tests
+test early_return_still_finalizes_the_funscript_like_using ... ok
+test native_files_preserve_original_recording_bytes_and_refuse_overwrite ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/upstream_mpv.rs (target/debug/build/mfp-adapters/a77483c9799bcc33/out/upstream_mpv-a77483c9799bcc33)
+
+running 1 test
+test original_mpv_numeric_messages_match_ticks_and_seek_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/build/mfp-core/699d6ebbe7416d05/out/mfp_core-699d6ebbe7416d05)
+
+running 10 tests
+test playback::engine::value_tests::independent_axis_commits_publish_before_the_remaining_axes ... ok
+test playback::engine::value_tests::host_value_assignment_is_immediate_and_raw_replay_is_closed_after_attachment ... ok
+test playback::engine::value_tests::output_provider_clamps_before_default_fallback_and_preserves_nan_and_zero_bits ... ok
+test playback::providers::tests::woven_duration_setter_preserves_equal_values_nan_and_signed_zero ... ok
+test output::stats::tests::update_statistics_match_original_boundaries_queue_order_and_special_values ... ok
+test playback::engine::lifecycle_tests::clock_and_script_notifications_match_original_order_and_partial_state ... ok
+test playback::providers::bank_tests::manager_preserves_cached_values_independent_generators_and_sync_failure_state ... ok
+test playback::providers::tests::motion_generators_match_original_state_and_configuration_transitions ... ok
+test math::tests::marked_and_generated_nan_interpolation_matches_original_bits ... ok
+test playback::engine::media_lifecycle_tests::original_media_changes_preserve_identity_order_reentrancy_and_partial_failures ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/configured_model.rs (target/debug/build/mfp-core/a053e976ca80e91d/out/configured_model-a053e976ca80e91d)
+
+running 10 tests
+test equal_records_keep_distinct_ids_and_references_preserve_identity ... ok
+test literal_unpaired_names_survive_configured_resource_construction ... ok
+test a_completed_root_does_not_parse_additional_content ... ok
+test comments_stop_leading_metadata_and_id_values_are_not_recursively_skipped ... ok
+test empty_constructor_in_unknown_metadata_fails_the_shipped_release_reader ... ok
+test valid_duplicates_overwrite_slots_but_an_earlier_null_discards_the_whole_action ... ok
+test values_wrappers_share_lists_and_register_before_populating ... ok
+test resources_rebuild_collections_but_share_metadata_names_and_origin ... ok
+test resources_preserve_axis_order_and_distinguish_empty_maps_from_failures ... ok
+test trace_changes_unknown_references_and_recovery_after_failed_typed_reads ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/json_dates.rs (target/debug/build/mfp-core/ab77610206934b69/out/json_dates-ab77610206934b69)
+
+running 3 tests
+test iso_zone_parser_retains_original_suffix_quirks_and_day_rollover_failure ... ok
+test microsoft_milliseconds_wrap_before_datetime_range_validation ... ok
+test reference_position_changes_microsoft_offset_minute_validation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/json_reader.rs (target/debug/build/mfp-core/58ff062c0c252d52/out/json_reader-58ff062c0c252d52)
+
+running 16 tests
+test date_policy_receives_original_reference_position_and_typed_strings_bypass_it ... ok
+test a_failing_date_boundary_preserves_the_previous_value_after_post_value_transition ... ok
+test comma_eof_retains_the_previous_token_but_post_value_eof_clears_it ... ok
+test long_negative_zero_is_a_big_integer_and_positive_zero_keeps_radix_rules ... ok
+test scan_failure_does_not_publish_or_advance_the_parent_array_index ... ok
+test conversion_failure_publishes_undefined_and_recovery_can_read_the_next_item ... ok
+test comments_keep_the_container_index_and_unmatched_closers_publish_before_failure ... ok
+test constructor_keyword_separators_follow_state_after_a_failed_container_close ... ok
+test failed_typed_acquisition_leaves_trace_writer_at_property_before_recovery ... ok
+test input_errors_remain_io_even_during_quoted_string_scanning ... ok
+test shipped_json_dependency_rejects_empty_constructor_before_publication ... ok
+test trace_mirrors_false_reads_and_can_fail_on_the_second_stale_end_object ... ok
+test typed_comma_failure_captures_location_before_rewinding_for_recovery ... ok
+test typed_finished_whitespace_can_return_null_while_retaining_the_previous_token ... ok
+test typed_keyword_strings_share_constants_but_input_spellings_keep_their_identity ... ok
+test typed_reads_keep_numeric_spelling_and_distinguish_empty_string_from_missing_token ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/script_extensions.rs (target/debug/build/mfp-core/98e9fb5f601f6d25/out/script_extensions-98e9fb5f601f6d25)
+
+running 2 tests
+test cached_values_survive_alias_and_comparer_changes_without_polling ... ok
+test nontransitive_collation_compares_adjacent_sorted_inputs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/upstream_devices.rs (target/debug/build/mfp-core/002d1dfba3781ad9/out/upstream_devices-002d1dfba3781ad9)
+
+running 4 tests
+test device_definitions_and_custom_clones_match_original_models ... ok
+test admitted_names_keep_original_axis_settings_defaults ... ok
+test original_axis_name_grammar_includes_one_terminal_lf ... ok
+test selected_definitions_match_original_order_filtering_and_null_failures ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/upstream_encoding.rs (target/debug/build/mfp-core/0f04a768112bc76a/out/upstream_encoding-0f04a768112bc76a)
+
+running 1 test
+test unicode_decoding_matches_original_stream_reader ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/upstream_engine.rs (target/debug/build/mfp-core/66ba55575a9ed12c/out/upstream_engine-66ba55575a9ed12c)
+
+running 3 tests
+test scaling_accepts_only_per_case_nan_variants_observed_in_original_release ... ok
+test update_kernel_with_native_value_polling_matches_the_same_original_bits ... ok
+test update_kernel_matches_original_for_every_axis_and_tick ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/upstream_equality.rs (target/debug/build/mfp-core/f8df2e8744bb931b/out/upstream_equality-f8df2e8744bb931b)
+
+running 1 test
+test record_and_resource_equality_match_dotnet ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/upstream_input.rs (target/debug/build/mfp-core/dfbe0739bc584fa4/out/upstream_input-dfbe0739bc584fa4)
+
+running 2 tests
+test integer_conversion_observes_changes_from_preceding_synchronous_gestures ... ok
+test inbound_tcode_preserves_fragmentation_matching_deltas_and_observer_failures ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/upstream_keyframes.rs (target/debug/build/mfp-core/c86a6342dbe84de4/out/upstream_keyframes-c86a6342dbe84de4)
+
+running 2 tests
+test construction_keeps_first_duplicate_and_exact_search_excludes_current_frame ... ok
+test keyframes_match_untouched_upstream_vectors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/upstream_media_builder.rs (target/debug/build/mfp-core/09774487d162ebee/out/upstream_media_builder-09774487d162ebee)
+
+running 2 tests
+test current_directory_is_lazy_and_relative_native_failures_propagate ... ok
+test original_builder_retains_modifier_identity_state_and_uri_branch_outcomes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/upstream_media_identity.rs (target/debug/build/mfp-core/6aae23c5b78cde3a/out/upstream_media_identity-6aae23c5b78cde3a)
+
+running 1 test
+test resource_identity_ignores_path_kind_modification_and_context ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/upstream_noise.rs (target/debug/build/mfp-core/7b4a32a8dcf42912/out/upstream_noise-7b4a32a8dcf42912)
+
+running 1 test
+test seeded_noise_matches_original_values_and_index_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/upstream_output.rs (target/debug/build/mfp-core/24a3946897d61d6d/out/upstream_output-24a3946897d61d6d)
+
+running 1 test
+test output_mapping_filtering_and_write_commit_match_original ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/upstream_playback.rs (target/debug/build/mfp-core/d25db6cac6ca0ac6/out/upstream_playback-d25db6cac6ca0ac6)
+
+running 2 tests
+test loop_setter_order_and_invalid_values_match_original ... ok
+test transitions_match_original_state_and_values ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/upstream_readers.rs (target/debug/build/mfp-core/d6f9143fc9a8006a/out/upstream_readers-d6f9143fc9a8006a)
+
+running 1 test
+test readers_match_untouched_upstream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/upstream_tcode.rs (target/debug/build/mfp-core/505b02cf901b7e87/out/upstream_tcode-505b02cf901b7e87)
+
+running 2 tests
+test frame_order_spacing_and_empty_output_match_upstream ... ok
+test tcode_matches_upstream_for_every_precision ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/upstream_tcode_symbols.rs (target/debug/build/mfp-core/b7446ea17a116392/out/upstream_tcode_symbols-b7446ea17a116392)
+
+running 1 test
+test current_numeric_symbols_and_default_ascii_match_original ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/upstream_time.rs (target/debug/build/mfp-core/538b591464e4aec9/out/upstream_time-538b591464e4aec9)
+
+running 1 test
+test media_time_matches_original_runtime_bits_and_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/upstream_writers.rs (target/debug/build/mfp-core/12ba4dc493135ac4/out/upstream_writers-12ba4dc493135ac4)
+
+running 1 test
+test streaming_script_bytes_match_original_invariant_formatting ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/uri_cursors.rs (target/debug/build/mfp-core/2722e03ef172690d/out/uri_cursors-2722e03ef172690d)
+
+running 2 tests
+test constructor_gate_is_separate_from_text_transformation ... ok
+test owned_non_clone_cursors_keep_original_text_and_bounded_reads ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/build/mfp-ui/9c384af3f4740740/out/multifunplayer-9c384af3f4740740)
+
+running 7 tests
+test app::playback::tests::seed_rejects_dotnet_exclusive_bound_and_preserves_native_entropy_errors ... ok
+test app::settings::tests::invalid_output_ranges_cannot_reach_the_worker ... ok
+test app::settings::tests::one_percent_ranges_remain_valid_across_the_entire_slider ... ok
+test app::values::tests::original_percentage_witnesses_preserve_rounding_stages_and_signed_zero ... ok
+test app::playback::tests::source_admission_context_cannot_be_retagged_by_a_later_connection ... ok
+test app::playback::tests::seeks_and_play_pause_share_admission_order_without_changing_observed_playback ... ok
+test app::playback::shutdown_tests::close_drains_accepted_settings_and_saves_the_final_owner_state ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mfp_adapters
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mfp_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

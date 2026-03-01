@@ -1,0 +1,1 @@
+PASS unchanged EroScripts AutoConfigureL1, real mpv, native Serial and exact script parameters

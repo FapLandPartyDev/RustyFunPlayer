@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "elfSha256": "fa2a808104ff741d819a98f6e9fda9420d18d60978d7b2a5b3d53206e682792f",
+  "commands": 3372,
+  "cases": {
+    "selected_only": {
+      "frames": 190,
+      "commands": 1140,
+      "captureSeconds": 2.520212315954268,
+      "jsonlSha256": "205bda89a4cb93e48940d8b748cee3412304b6a841a02c86c27eef2e87d3d183",
+      "rawSha256": "65d0931e15928885a7a773f6514de705d283ab072bb3ed177d633eccf676ba19",
+      "rawBytesMatch": true,
+      "timedReplay": "PASS independent SR6 emulator: 1140 serial commands; six axes reached exact targets"
+    },
+    "all_use_first": {
+      "frames": 184,
+      "commands": 1104,
+      "captureSeconds": 2.4077950689243153,
+      "jsonlSha256": "69366330bfcf09d833c6d74fa880f8d36c0a123d3a4fc2bd6fa60e396195f598",
+      "rawSha256": "a8b2872604798d4220f25e3234159bd8ba983a864244a117d41e1c0658649e24",
+      "rawBytesMatch": true,
+      "timedReplay": "PASS independent SR6 emulator: 1104 serial commands; six axes reached exact targets"
+    },
+    "current_file": {
+      "frames": 188,
+      "commands": 1128,
+      "captureSeconds": 2.4033149019815028,
+      "jsonlSha256": "b5e38b83359434b0cab648ce3c90e73808ad61e6b508ef112ce9049bf3ccb761",
+      "rawSha256": "a6d9efa0c0c4eeec2a7e78b41ff1332394443a38e0ae167e4992271ff370299a",
+      "rawBytesMatch": true,
+      "timedReplay": "PASS independent SR6 emulator: 1128 serial commands; six axes reached exact targets"
+    }
+  }
+}

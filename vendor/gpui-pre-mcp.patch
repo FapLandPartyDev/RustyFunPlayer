@@ -1,0 +1,394 @@
+diff --git a/src/app.rs b/src/app.rs
+index 75da2eb..93165db 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -878,6 +878,11 @@ enum PlatformOwnedDragState {
+     RestoredInSourceWindow,
+ }
+ 
++enum PathPromptSelection {
++    Pending(Vec<PathBuf>),
++    Answered(Result<(), String>),
++}
++
+ /// Contains the state of the full application, and passed as a reference to a variety of callbacks.
+ /// Other [Context] derefs to this type.
+ /// You need a reference to an `App` to access the state of a [Entity].
+@@ -888,6 +893,8 @@ pub struct App {
+ 
+     pub(crate) actions: Rc<ActionRegistry>,
+     pub(crate) active_drag: Option<AnyDrag>,
++    path_prompt_selection: RefCell<Option<PathPromptSelection>>,
++    clipboard_override: RefCell<Option<Option<ClipboardItem>>>,
+     platform_owned_drag: Option<PlatformOwnedDrag>,
+     pub(crate) background_executor: BackgroundExecutor,
+     pub(crate) foreground_executor: ForegroundExecutor,
+@@ -1028,6 +1035,8 @@ impl App {
+                 actions: Rc::new(ActionRegistry::default()),
+                 pending_updates: 0,
+                 active_drag: None,
++                path_prompt_selection: RefCell::new(None),
++                clipboard_override: RefCell::new(None),
+                 platform_owned_drag: None,
+                 background_executor,
+                 foreground_executor,
+@@ -1830,8 +1839,23 @@ impl App {
+         self.platform.button_layout()
+     }
+ 
+-    /// Reads data from the platform clipboard.
++    /// Use an isolated clipboard for input dispatched by `action`.
++    pub fn with_clipboard<T>(
++        &mut self,
++        clipboard: &mut Option<ClipboardItem>,
++        action: impl FnOnce(&mut App) -> T,
++    ) -> T {
++        let previous = self.clipboard_override.get_mut().replace(clipboard.take());
++        let result = action(self);
++        *clipboard = std::mem::replace(self.clipboard_override.get_mut(), previous).flatten();
++        result
++    }
++
++    /// Reads data from the clipboard.
+     pub fn read_from_clipboard(&self) -> Option<ClipboardItem> {
++        if let Some(clipboard) = self.clipboard_override.borrow().as_ref() {
++            return clipboard.clone();
++        }
+         self.platform.read_from_clipboard()
+     }
+ 
+@@ -1845,6 +1869,9 @@ impl App {
+     pub fn read_from_clipboard_async(
+         &self,
+     ) -> Task<Result<Option<ClipboardItem>, ClipboardReadError>> {
++        if let Some(clipboard) = self.clipboard_override.borrow().as_ref() {
++            return Task::ready(Ok(clipboard.clone()));
++        }
+         self.platform.read_from_clipboard_async()
+     }
+ 
+@@ -1864,8 +1891,12 @@ impl App {
+         self.power_mode
+     }
+ 
+-    /// Writes data to the platform clipboard.
++    /// Writes data to the clipboard.
+     pub fn write_to_clipboard(&self, item: ClipboardItem) {
++        if let Some(clipboard) = self.clipboard_override.borrow_mut().as_mut() {
++            *clipboard = Some(item);
++            return;
++        }
+         self.platform.write_to_clipboard(item)
+     }
+ 
+@@ -2033,9 +2064,56 @@ impl App {
+         &self,
+         options: PathPromptOptions,
+     ) -> oneshot::Receiver<Result<Option<Vec<PathBuf>>>> {
++        let mut selection = self.path_prompt_selection.borrow_mut();
++        if let Some(PathPromptSelection::Pending(_)) = selection.as_ref()
++            && let Some(PathPromptSelection::Pending(paths)) = selection.take()
++        {
++            let result = if !options.multiple && paths.len() > 1 {
++                Err("This picker accepts a single path")
++            } else if paths.iter().any(|path| {
++                !path.is_absolute()
++                    || !(options.files && path.is_file() || options.directories && path.is_dir())
++            }) {
++                Err(
++                    "Supply absolute paths to existing files or directories accepted by this picker",
++                )
++            } else {
++                Ok(())
++            };
++            *selection = Some(PathPromptSelection::Answered(result.map_err(str::to_owned)));
++            let (send, receiver) = oneshot::channel();
++            let _ = send.send(
++                result
++                    .map(|()| (!paths.is_empty()).then_some(paths))
++                    .map_err(anyhow::Error::msg),
++            );
++            return receiver;
++        }
++        drop(selection);
+         self.platform.prompt_for_paths(options)
+     }
+ 
++    /// Supply a path selection to the first file picker requested during an input action.
++    /// An empty selection cancels the picker.
++    pub fn with_path_prompt_selection<T>(
++        &mut self,
++        paths: Vec<PathBuf>,
++        action: impl FnOnce(&mut App) -> Result<T, String>,
++    ) -> Result<T, String> {
++        if self.path_prompt_selection.get_mut().is_some() {
++            return Err("A path selection is already in progress".into());
++        }
++        *self.path_prompt_selection.get_mut() = Some(PathPromptSelection::Pending(paths));
++        let result = action(self);
++        let selection = self.path_prompt_selection.get_mut().take();
++        let result = result?;
++        match selection {
++            Some(PathPromptSelection::Answered(Ok(()))) => Ok(result),
++            Some(PathPromptSelection::Answered(Err(error))) => Err(error),
++            _ => Err("This action did not open a path picker".into()),
++        }
++    }
++
+     /// Displays a platform modal for selecting a new path where a file can be saved.
+     ///
+     /// The provided directory will be used to set the initial location.
+diff --git a/src/platform.rs b/src/platform.rs
+index b84bcc5..45b8eef 100644
+--- a/src/platform.rs
++++ b/src/platform.rs
+@@ -51,7 +51,6 @@ use anyhow::{Context as _, Result};
+ use async_task::Runnable;
+ use collections::FxHashMap;
+ use futures::channel::oneshot;
+-#[cfg(any(test, feature = "test-support", feature = "bench-support"))]
+ use image::RgbaImage;
+ use image::codecs::{gif::GifDecoder, webp::WebPDecoder};
+ use image::{DynamicImage, Frame, Rgba};
+@@ -1454,7 +1453,6 @@ pub trait PlatformWindow: HasWindowHandle + HasDisplayHandle {
+     /// Renders the given scene to a texture and returns the pixel data as an RGBA image.
+     /// This does not present the frame to screen - useful for visual testing where we want
+     /// to capture what would be rendered without displaying it or requiring the window to be visible.
+-    #[cfg(any(test, feature = "test-support"))]
+     fn render_to_image(&self, _scene: &Scene) -> Result<RgbaImage> {
+         anyhow::bail!("render_to_image not implemented for this platform")
+     }
+diff --git a/src/window.rs b/src/window.rs
+index 4e2e1a7..bc6abf2 100644
+--- a/src/window.rs
++++ b/src/window.rs
+@@ -1216,11 +1216,14 @@ enum InputModality {
+     Touch,
+ }
+ 
++type WindowCloseCallback = dyn Fn(&mut Window, &mut App) -> bool;
++
+ /// Holds the state for a specific window.
+ pub struct Window {
+     pub(crate) handle: AnyWindowHandle,
+     pub(crate) invalidator: WindowInvalidator,
+     pub(crate) removed: bool,
++    should_close: RefCell<Option<Rc<WindowCloseCallback>>>,
+     pub(crate) platform_window: Box<dyn PlatformWindow>,
+     pub(crate) display_id: Option<DisplayId>,
+     pub(crate) display_observers: SingleSubscriberSet<AnyObserver>,
+@@ -2352,6 +2355,7 @@ impl Window {
+             handle,
+             invalidator,
+             removed: false,
++            should_close: RefCell::new(None),
+             platform_window,
+             display_id,
+             display_observers: SingleSubscriberSet::new(),
+@@ -3091,7 +3095,6 @@ impl Window {
+     /// Renders the current frame's scene to a texture and returns the pixel data as an RGBA image.
+     /// This does not present the frame to screen - useful for visual testing where we want
+     /// to capture what would be rendered without displaying it or requiring the window to be visible.
+-    #[cfg(any(test, feature = "test-support"))]
+     pub fn render_to_image(&self) -> anyhow::Result<image::RgbaImage> {
+         self.platform_window
+             .render_to_image(&self.rendered_frame.scene)
+@@ -4009,7 +4012,9 @@ impl Window {
+         self.a11y.sync_active_flag();
+         let a11y_active_end_of_frame = self.a11y.is_active();
+ 
+-        let should_send_a11y_update = a11y_active_start_of_frame && a11y_active_end_of_frame;
++        let should_send_a11y_update = a11y_active_start_of_frame
++            && a11y_active_end_of_frame
++            && self.a11y.platform_is_active();
+ 
+         if a11y_active_start_of_frame {
+             // Harvest frame metadata for the debug dump while the live window
+@@ -7165,11 +7170,23 @@ impl Window {
+         f: impl Fn(&mut Window, &mut App) -> bool + 'static,
+     ) {
+         let mut cx = self.to_async(cx);
++        let f = Rc::new(f);
++        self.should_close.replace(Some(f.clone()));
+         self.platform_window.on_should_close(Box::new(move || {
+             cx.update(|window, cx| f(window, cx)).unwrap_or(true)
+         }))
+     }
+ 
++    /// Request closure while respecting the same callback as a native close request.
++    pub fn request_close(&mut self, cx: &mut App) -> bool {
++        let callback = self.should_close.borrow().clone();
++        if callback.is_some_and(|callback| !callback(self, cx)) {
++            return false;
++        }
++        self.remove_window();
++        true
++    }
++
+     /// Register an action listener on this node for the next frame. The type of action
+     /// is determined by the first parameter of the given listener. When the next frame is rendered
+     /// the listener will be cleared.
+@@ -7226,10 +7243,14 @@ impl Window {
+             .titlebar_double_click(self.is_resizable, self.is_minimizable);
+     }
+ 
+-    /// Gets the window's title at the platform level.
+-    /// This is macOS specific.
++    /// Gets the window title, falling back to the title supplied to the accessibility tree.
+     pub fn window_title(&self) -> String {
+-        self.platform_window.get_title()
++        let title = self.platform_window.get_title();
++        if title.is_empty() {
++            self.a11y.window_title().unwrap_or_default().to_owned()
++        } else {
++            title
++        }
+     }
+ 
+     /// Returns a list of all tabbed windows and their titles.
+@@ -7299,6 +7320,45 @@ impl Window {
+         self.a11y.is_active()
+     }
+ 
++    /// Draw an up-to-date scene for window inspection, optionally collecting its accessibility tree.
++    pub fn draw_for_inspection(&mut self, accessibility: bool, cx: &mut App) {
++        self.a11y.inspect_next_frame = accessibility;
++        self.refresh();
++        self.draw(cx).clear(cx);
++        self.a11y.inspect_next_frame = false;
++        self.a11y.sync_active_flag();
++    }
++
++    /// Request an action on a node from the most recently inspected frame.
++    #[cfg(not(target_family = "wasm"))]
++    pub fn perform_accessible_action(
++        &mut self,
++        request: accesskit::ActionRequest,
++        cx: &mut App,
++    ) -> bool {
++        if !self
++            .a11y
++            .supports_action(request.target_node, request.action)
++        {
++            return false;
++        }
++        self.handle_a11y_action(request, cx);
++        true
++    }
++
++    /// Insert text using the focused element's text input handler.
++    pub fn insert_input_text(&mut self, text: &str, cx: &mut App) -> bool {
++        let Some(mut handler) = self.platform_window.take_input_handler() else {
++            return false;
++        };
++        let accepts = handler.accepts_text_input(self, cx);
++        if accepts {
++            handler.dispatch_input(text, self, cx);
++        }
++        self.platform_window.set_input_handler(handler);
++        accepts
++    }
++
+     /// Debug representation of the last frame's accessibility information.
+     pub fn debug_a11y_tree_json(&self) -> Option<String> {
+         self.a11y.debug_tree_json()
+diff --git a/src/window/a11y.rs b/src/window/a11y.rs
+index 5b63821..9d063c3 100644
+--- a/src/window/a11y.rs
++++ b/src/window/a11y.rs
+@@ -128,6 +128,7 @@ pub(crate) struct A11y {
+     ///
+     /// [forcibly disabled]: crate::Application::new_inaccessible
+     force_disabled: bool,
++    pub(crate) inspect_next_frame: bool,
+     /// Whether a11y features have been requested by the system.
+     ///
+     /// Updated by AccessKit using callbacks provided to the adapter. Can change
+@@ -171,6 +172,7 @@ impl A11y {
+     ) -> Self {
+         Self {
+             force_disabled,
++            inspect_next_frame: false,
+             active_flag,
+             active_this_frame: false,
+             nodes: A11yNodeBuilder::new(),
+@@ -205,12 +207,21 @@ impl A11y {
+         self.window_title = Some(title.into());
+     }
+ 
++    pub(crate) fn window_title(&self) -> Option<&str> {
++        self.window_title.as_deref()
++    }
++
+     /// Ensures that [`Self::is_active`] returns up to date information.
+     ///
+     /// See the docs for [`Self::active_flag`] and [`Self::active_this_frame`]
+     /// for more commentary.
+     pub(crate) fn sync_active_flag(&mut self) {
+-        self.active_this_frame = self.is_enabled() && self.active_flag.load(Ordering::SeqCst);
++        self.active_this_frame =
++            self.is_enabled() && (self.inspect_next_frame || self.platform_is_active());
++    }
++
++    pub(crate) fn platform_is_active(&self) -> bool {
++        self.active_flag.load(Ordering::SeqCst)
+     }
+ 
+     pub(crate) fn is_enabled(&self) -> bool {
+@@ -294,6 +305,10 @@ impl A11y {
+         update
+     }
+ 
++    pub(crate) fn supports_action(&self, id: NodeId, action: Action) -> bool {
++        self.debug.supports_action(id, action)
++    }
++
+     pub(crate) fn debug_tree_json(&self) -> Option<String> {
+         self.debug.to_json()
+     }
+diff --git a/src/window/a11y/debug.rs b/src/window/a11y/debug.rs
+index 306da86..b6d5098 100644
+--- a/src/window/a11y/debug.rs
++++ b/src/window/a11y/debug.rs
+@@ -99,6 +99,17 @@ impl A11yDebug {
+         self.last_node_info = node_info.clone();
+     }
+ 
++    pub(crate) fn supports_action(&self, id: NodeId, action: Action) -> bool {
++        self.last_tree_update.as_ref().is_some_and(|tree| {
++            tree.nodes.iter().any(|(node_id, node)| {
++                *node_id == id
++                    && !node.is_disabled()
++                    && !node.is_hidden()
++                    && node.supports_action(action)
++            })
++        })
++    }
++
+     /// Serialize the last tree update to a readable JSON string. Node ids are
+     /// replaced with short ephemeral ids (`a`, `b`, ..., `z`, `aa`, ...).
+     pub(crate) fn to_json(&self) -> Option<String> {
+@@ -261,7 +272,23 @@ fn node_to_json(
+         aria.insert("role_description".into(), json!(v));
+     }
+ 
++    if let Some(bounds) = node.bounds() {
++        aria.insert(
++            "bounds".into(),
++            json!({
++                "x": bounds.x0, "y": bounds.y0,
++                "width": bounds.x1 - bounds.x0, "height": bounds.y1 - bounds.y0,
++            }),
++        );
++    }
++
+     // Boolean / enum states.
++    if node.is_disabled() {
++        aria.insert("disabled".into(), json!(true));
++    }
++    if node.is_hidden() {
++        aria.insert("hidden".into(), json!(true));
++    }
+     if let Some(v) = node.is_selected() {
+         aria.insert("selected".into(), json!(v));
+     }

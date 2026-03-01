@@ -1,0 +1,1 @@
+PASS twice: actual overlapping details replace in 600x408 and one Escape dismisses

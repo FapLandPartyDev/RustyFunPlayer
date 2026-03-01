@@ -1,0 +1,39 @@
+{"time": 118.430288182, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 118.430288182, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 118.430288182, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 118.430288182, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 118.430288182, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 118.432987967, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 118.436518583, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 118.440828349, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 118.44284313, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000000"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-intiface-4ig1d2q0/Intiface test.wav"}}
+{"time": 118.451728896, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}
+{"time": 350.432506594, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 350.432506594, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.000000"}}
+{"time": 350.449132171, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 350.539745084, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 350.539745084, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000000"}}
+{"time": 350.548484183, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 399.958787722, "direction": "to_mpv", "data": {"command": ["set_property", "time-pos", "19.9827"]}}
+{"time": 400.002983842, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 400.017098485, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 400.021128327, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982700"}}
+{"time": 400.04248132, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 400.049016229, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982625"}}
+{"time": 415.228763094, "direction": "to_mpv", "data": {"command": ["set_property", "time-pos", "20.3460"]}}
+{"time": 415.232811095, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 415.236002562, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 415.243706614, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.346000"}}
+{"time": 415.248903643, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 415.284640587, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.345875"}}
+{"time": 421.877037106, "direction": "to_mpv", "data": {"command": ["set_property", "time-pos", "19.9827"]}}
+{"time": 421.87800762, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 421.882709894, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 421.882709894, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982700"}}
+{"time": 421.888052193, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 421.93107023, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982625"}}

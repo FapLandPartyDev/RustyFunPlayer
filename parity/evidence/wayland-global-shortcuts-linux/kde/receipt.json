@@ -1,0 +1,42 @@
+{
+  "asserted_signal_counts": {
+    "org.freedesktop.impl.portal.GlobalShortcuts": {
+      "Activated": 1,
+      "Deactivated": 1
+    },
+    "org.freedesktop.portal.GlobalShortcuts": {
+      "Activated": 1,
+      "Deactivated": 1
+    }
+  },
+  "candidate_sha256": "3932b170aa0d608d1cf8f92aac850bf86f4dbd0156f3e7896f91d948c9f101e1",
+  "display": ":546",
+  "evidence_sha256": {
+    "app.log": "bae9836cfa035934825d686fcc751f651db8d3c477f5abb0753ffbb7c0880650",
+    "candidate.png": "4730d89e64e8b362edef5e1c6d9fbe7041daa672ed9ac77941b13c91eb22c073",
+    "dbus.log": "89f81397a1c2674f40cfcfbd3bd9c039a989ac93ab7fa3a9309c5fb0fd17280c",
+    "focus-peer.log": "b032cd61ca4cde62e8380c2b1bd2d99980fba9bbd5b0cd26a917bb76e90a0d83",
+    "focus-peer.png": "e4fb98c3543df7500971fb8f5865c2f3aef7c58610887c86b166c846da827a57",
+    "kde-portal.log": "538934975d681e8cfbc794dd0b698fc4b266c387379694849d8c3ff29d92208c",
+    "kwin.log": "ef588917959cab08a547d84b7abb16300f946313f8acceee30abc67b7201c616",
+    "mpv.log": "a0b45cc8c0d5e699c4e328fcb74e50a419c057740f377662c388e8ed17ef523d",
+    "portal.log": "0ebfd4c8368b67e09f22f1ca7cb6c6eab557b436b6cb536ebab5551459ede8ed",
+    "real-kde.py": "52ba8ce08987023e9aa0fecd1f96c4d8511e263d218b539691177c05f0d7c65c",
+    "real-run.log": "3a2db8659e4d38002db4d3f535352a24cb7f27a655b256a880bd821d456cf64e",
+    "session/config/multifunplayer/settings.json": "c88ddf45f0d7711aa8db929679970deaec7cd770289730e85c2be6decc23d050"
+  },
+  "input": "XTEST on private Xvfb, forwarded through nested KWin X11 input; X11 repeat disabled",
+  "offset": 11,
+  "packages": {
+    "kwin-wayland": "4:6.3.6-1",
+    "xdg-desktop-portal": "1.20.3+ds-1",
+    "xdg-desktop-portal-kde": "6.3.5-1"
+  },
+  "paused_position": 0.294706,
+  "position_before_release": 0.256456,
+  "public_portal_version": 1,
+  "status": "pass",
+  "trigger": "Ctrl+F9",
+  "unfocused": true,
+  "worktree_head": "5c3e62d258df87d8f539629b2f82ab9d4b6be297"
+}

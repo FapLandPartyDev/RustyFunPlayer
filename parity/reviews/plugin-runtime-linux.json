@@ -1,0 +1,134 @@
+{
+  "scope": "Native .NET9 runtime-control startup/authentication/framing/process ownership only",
+  "verdict": "SCOPED PASS for reviewed Linux runtime-control startup/framing/ownership; no plugin or cross-platform runtime acceptance",
+  "production_implementation_edits": false,
+  "subject_sha256": {
+    "native/plugin-host/Program.cs": "bd59c1cee66a0d6820b3c005370b674adebf5eb829c56f7be8e2fa45cce6128c",
+    "native/plugin-host/RuntimeControl.cs": "9289a72368e4e53e7370bb013a6df40b31ba69ee5928216a8d96d9730861e58f",
+    "native/plugin-host/Wire.cs": "ae051cf530274fe8a395befd6949041a3e9b7cf17b3353d9f2c645ca1eb59361",
+    "native/plugin-host/Mfp.PluginHost.csproj": "7d0d635ba1eecad882e0c7c7c872c302ac69a379a6b05c487ea2dc5a76c062b5",
+    "crates/rfp-adapters/src/plugin_host.rs": "6e705eecfb2d920d2777eec526d27aa3aeadf207232b64bc0104a93bf7f4a95f",
+    "crates/rfp-adapters/src/plugin_host/wire.rs": "3f4a890e918e938ef950ba84dbf73611f411280d67da9cac83a404bbcc0fd579",
+    "tools/plugin_host/check.py": "dc907d143988c76e41c42e9b864a57913b49a3c35225482ee52507bd6c73bb6b",
+    "crates/rfp-adapters/tests/native_plugin_host.rs": "0f9259f2bea75b0a973fba5b12920d1116c75f307af0d03f8652dfc75b1a299b",
+    "crates/rfp-adapters/src/plugin_host/tests.rs": "899d2d284dedb8cdc0380b61f4a80a3f4f608de67d375dd341c8ecb2fa63f91e"
+  },
+  "helper_release_assembly_sha256": "0862569e1c9cdb28cce55f5e01040894e8b78fa53483a9b0e3ddf8fee421d1db",
+  "resolved_findings": [
+    {
+      "id": "R1",
+      "status": "closed",
+      "fix": "Bounded1024byte private bootstrap read on background Task; WaitAsync enforces global startup deadline even while stdin remains open",
+      "verification": {
+        "exited": true,
+        "code": 1,
+        "elapsed": 30.063044507987797,
+        "stderr": "System.Threading.Tasks.TaskCanceledException: A task was canceled.\n   at Mfp.PluginHost.RuntimeControl.RunAsync() in /home/node/.t3/projects/multifunplayer-linux/native/plugin-host/RuntimeControl.cs:line 19\n   at Program.<Main>$(String[] args) in /home/node/.t3/projects/multifunplayer-linux/native/plugin-host/Program.cs:line 5\n"
+      }
+    },
+    {
+      "id": "R2",
+      "status": "closed",
+      "fix": "Concurrent bounded16authentication candidates; invalidpeers discarded;2second per-candidate read timeout within30second startup budget",
+      "verification": {
+        "mode": "sixteen-first",
+        "elapsed": 2.021940078935586,
+        "output": "started:RuntimeInfo { protocol: 1, upstream: \"36c08fbb99ac9398a63ff1cca1bbf68cd2228a94\", framework_version: \"9.0.0\", architecture: \"X64\", operating_system: \"linux\", capabilities: [\"runtime-control\"] }\nshutdown:Ok(())\n",
+        "returncode": 0,
+        "source_sha256": "6e705eecfb2d920d2777eec526d27aa3aeadf207232b64bc0104a93bf7f4a95f"
+      },
+      "prior_failure": {
+        "mode": "sixteen-first",
+        "elapsed": 30.004487931961194,
+        "output": "start_error:Timeout(\"connection\"); elapsed:30.001825204s\n",
+        "returncode": 0,
+        "source_sha256": "7e4b796656f611a963f176a823f1834f93716db67d82663fb9da0c52e0b01e4d"
+      }
+    },
+    {
+      "id": "R3",
+      "status": "closed",
+      "fix": "Shutdown requires exact booleantrue before cleanchildexit is accepted",
+      "verification": "External authenticated helper returningfalse now produces Protocol(invalid shutdown acknowledgement); child absent after ownerexit"
+    }
+  ],
+  "checks": {
+    "native_peer_suite": "PASS against rebuilt native.NET9Release helper: fragmentUTF8/u64max/cleanEOF/explicitshutdown/5malformedframes",
+    "rust_owner_to_native": "PASS actual productionPluginHost start/describe/shutdown through external harness",
+    "owner_failure_drop_cancel": [
+      {
+        "mode": "normal",
+        "operation": "normal",
+        "returncode": 0,
+        "output": "started:RuntimeInfo { protocol: 1, upstream: \"36c08fbb99ac9398a63ff1cca1bbf68cd2228a94\", framework_version: \"9.0.0\", architecture: \"X64\", operating_system: \"linux\", capabilities: [\"runtime-control\"] }\nshutdown:Ok(())\n",
+        "after_parent_exit": "not present"
+      },
+      {
+        "mode": "wrong-first",
+        "operation": "normal",
+        "returncode": 0,
+        "output": "started:RuntimeInfo { protocol: 1, upstream: \"36c08fbb99ac9398a63ff1cca1bbf68cd2228a94\", framework_version: \"9.0.0\", architecture: \"X64\", operating_system: \"linux\", capabilities: [\"runtime-control\"] }\nshutdown:Ok(())\n",
+        "after_parent_exit": "not present"
+      },
+      {
+        "mode": "false-shutdown",
+        "operation": "normal",
+        "returncode": 0,
+        "output": "started:RuntimeInfo { protocol: 1, upstream: \"36c08fbb99ac9398a63ff1cca1bbf68cd2228a94\", framework_version: \"9.0.0\", architecture: \"X64\", operating_system: \"linux\", capabilities: [\"runtime-control\"] }\nshutdown:Err(Protocol(\"invalid shutdown acknowledgement\"))\n",
+        "after_parent_exit": "not present"
+      },
+      {
+        "mode": "normal",
+        "operation": "drop",
+        "returncode": 0,
+        "output": "started:RuntimeInfo { protocol: 1, upstream: \"36c08fbb99ac9398a63ff1cca1bbf68cd2228a94\", framework_version: \"9.0.0\", architecture: \"X64\", operating_system: \"linux\", capabilities: [\"runtime-control\"] }\ndropped\n",
+        "after_parent_exit": "not present"
+      },
+      {
+        "mode": "no-connect",
+        "operation": "cancel",
+        "returncode": 0,
+        "output": "cancelled:true\n",
+        "after_parent_exit": "not present"
+      }
+    ],
+    "new_crossplatform_unit_regressions": "Source inspected:wrong+partial peers before legitimatepeer with socketclosure;16partialtokens before genuinepeer with5second completion bound. Parent reports Clippy+5transporttests pass; thisreview additionally reproduced saturation using productionowner code.",
+    "auth": "OSrandom32bytes;secretbootstrap via private stdin;IPv4loopback authentication before framing;bad/partial/stalledpeers cannot consume the entire attempt in reproduced cases",
+    "stdout": "Protocoluses dedicatedTCP stream;stdout/stderr remain inherited/log channels and cannot be parsed asframes",
+    "framing": "Lengthprefix1..16MiB validated before bodyallocation;partialheader/body errors distinct from cleanEOF;u64identity/Unicode preserved",
+    "helper_bootstrap": "Bytebound enforced;UTF8strict;startup deadline independent of blockingReadByte;no task keeps process alive after Main exits",
+    "sequentiality": "Runtime-control methods only, no exposed plugin invocationcallbacks, managedobject bridges or reentrant dispatch"
+  },
+  "remaining_limits": [
+    {
+      "topic": "JSON discriminator order",
+      "observation": "C# polymorphic parser requires kind metadata before ordinary properties by default. An otherwise equivalent framed JSON request with kind last closes the peer; Rust sender currently emits kind first, so currentpairedtransport works.",
+      "recommendation": "Document kind-first as part of the protocol, or enable out-of-order metadata support and add an independentpeer test."
+    },
+    {
+      "topic": "Test coverage",
+      "observation": "tools/plugin_host/check.py launches the actual helper but owns/kills it through Python; it does not exercise Rust error/cancel/drop ownership. The Rust native integration test is ignored by default and covers only happy startup/shutdown.",
+      "recommendation": "Add explicit Rust ownership failure/cancellation/drop tests and ensure the native integration is invoked in the appropriate acceptance job."
+    },
+    {
+      "topic": "Cross-platform",
+      "observation": "No Windows/macOS executable run occurred. Current process/TCP/framing APIs are portable in principle; this Linux review cannot certify those platform runtimes.",
+      "recommendation": "Run matching native tests onWindows/macOS before claiming cross-platform runtime acceptance."
+    },
+    {
+      "topic": "Drop reaping",
+      "source": "Local pinned tokio1.54.1 process/mod.rs:640-663",
+      "observation": "kill_on_drop issues a kill but cannot await reaping in Drop. Linux probes cleaned up successfully. Stronger deterministic cleanup,if required,needs an owned asyncprocess supervisor/reaper rather than a documentation claim that Drop awaits."
+    }
+  ],
+  "environment": {
+    "os": "Linux",
+    "runtime": ".NET9.0.0 via /tmp/mfp-dotnet/dotnet --fx-version9.0.0 --roll-forwardDisable",
+    "globalization": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 for local missingICU; no Wine",
+    "external_harness": "/tmp/mfp-host-review/harness",
+    "external_fake_helper": "/tmp/mfp-host-review/fake-dotnet.py",
+    "build": "External Cargo workspace depends on the real production mfp-adapters path; no production sources patched"
+  },
+  "historical_report": "/tmp/mfp-host-review/report.json records original failures; it remains historical rather than being rewritten as a pass",
+  "broader_status": "No PluginBase,sourcecompilation,managedobjectidentity,dispatcherbridge,WPFcontrols,views or pluginexecution is implemented/accepted by this runtime-only review. Overall baseline parity and firstcommit gate remainFAIL."
+}

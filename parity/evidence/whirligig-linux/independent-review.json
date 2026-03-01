@@ -1,0 +1,143 @@
+{
+  "schema": "mfp-independent-retained-source-review-v1",
+  "scope": "Retained native Whirligig TCP source card, ordinary/BOM UTF-8 local peers, local-library scripts, serial output, lifecycle and shared valid five-digit endpoint display",
+  "verdict": {
+    "scoped_native_workflow": "PASS",
+    "reported_BOM_and_endpoint_bugs": "CLOSED for tested cases on exact final ELF",
+    "actual_Whirligig_runtime_and_matched_visual": "NOT VERIFIED",
+    "full_platform_or_release_parity": "NOT APPROVED"
+  },
+  "subject": {
+    "elf_sha256": "cc10cf5ad2ef4a32aabed6f121972c35b77f56246c8882762fba4bdecb9ccc82",
+    "original_elf": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/whirligig-endpoint-app",
+    "launcher_sha256": "081bb0579cdb6d5d82918a38575341662559d489bc50041bb6bda18d5d9fc335",
+    "initial_evidence": "/tmp/mfp-whirligig-independent-review-_q76empr",
+    "bom_evidence": "/tmp/mfp-whirligig-bom-review-f2relm6j",
+    "private_ELF_rehashed_after_tests": true,
+    "source_binding_limit": "Relevant source snapshots and exact ELF preserved; independent reproducible source-to-binary rebuild was not performed."
+  },
+  "final_results": {
+    "ordinary-complete": {
+      "sessions": 4,
+      "closed_sessions": 4,
+      "bytes_sent_from_app": 0,
+      "endpoint": "127.0.0.1:40721",
+      "serial_frames": 1314,
+      "serial_commands": 7884,
+      "trace_seconds": 13.231596556957811,
+      "raw_reconstruction_exact": true,
+      "C_to_first_home5000_seconds": 8.00225143902935,
+      "C_to_restored_path_seconds": 8.115330095984973,
+      "sr6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-endpoint-review-lvk5s8xk/ordinary-complete/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 7884 serial commands; six axes reached exact targets\n"
+    },
+    "bom-complete": {
+      "sessions": 4,
+      "closed_sessions": 4,
+      "bytes_sent_from_app": 0,
+      "endpoint": "127.0.0.1:41295",
+      "serial_frames": 1296,
+      "serial_commands": 7776,
+      "trace_seconds": 13.042589362943545,
+      "raw_reconstruction_exact": true,
+      "C_to_first_home5000_seconds": 7.993271562969312,
+      "C_to_restored_path_seconds": 8.117126505007036,
+      "sr6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-endpoint-review-lvk5s8xk/bom-complete/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 7776 serial commands; six axes reached exact targets\n"
+    }
+  },
+  "geometry": {
+    "player": "whirligig",
+    "expanded": [
+      600,
+      510
+    ],
+    "collapsed": [
+      600,
+      444
+    ],
+    "reexpanded": [
+      600,
+      510
+    ],
+    "source_body_delta": 66,
+    "exit": 0,
+    "manual_resize": false
+  },
+  "procedure": {
+    "commands": [
+      "Owned X196/X197 via private run.sh; ordinary-complete and REVIEW_BOM=1 bom-complete, --timeout65",
+      "Private layout_probe.py in owned X197, no manual resizing",
+      "npm run verify -- {private capture}/serial-wire.jsonl --live, twice through pinned external SR6",
+      "Private audit.py: byte reconstruction, timeline monotonicity, source transcript, six-axis frames, endpoint persistence, reset/home and session assertions"
+    ],
+    "desktop": "1280x1024,96DPI,Xvfb/Openbox,Mesa26.3 llvmpipe",
+    "isolation": "Fresh private profiles and kernel TCP/PTY peers; no production edits, root builds, VM, real ports, hardware or external messages. All owned app/X11/peer processes completed normally.",
+    "read_only_proof": "Each final run clicked native play and timeline controls; peer accumulated exactly zero received bytes across four sessions."
+  },
+  "exercised_behavior": [
+    "Five-digit endpoint edited from default2000 through native UI and saved exactly; Whirligig connects to the known local peer.",
+    "Quoted Windows drive path containing spaces,+ and caf\u00e9 matches a native local-library funscript and loads its chapter markers.",
+    "duration=30,0 and P0,250/P20,250 produce Playing state and exact L03200/L06799 targets; S pauses the UI. Unsupported dometype line is ignored.",
+    "Bare empty C clears the loaded script. Held reset completes default auto-home to L05000 at approximately8seconds; restoring the same path reloads the script.",
+    "Manual disconnect reaches peer EOF. Enabling auto-connect establishes a second session and reloads script. Forced remote EOF automatically reconnects a third session and reloads script.",
+    "Normal shutdown exits0 and yields explicit Serial PTY EOF. Restart restores endpoint/auto-connect, establishes a fourth session, waits for script loading, then exits0 with all four TCP sessions closed.",
+    "BOM variant prefixes only the first header on each connection, not later paths within the stream; every session loads the script.",
+    "Final byte-exact reconstructed captures replay through unmodified pinned EroScripts SR6 with original captured wall-clock gaps:7,884 and7,776commands, all six axes settle exactly.",
+    "No manual resize: the retained Whirligig card naturally fits600\u00d7510, collapses to600\u00d7444 and re-expands600\u00d7510."
+  ],
+  "findings": [
+    {
+      "id": "WHIRLIGIG-BOM-001",
+      "status": "FIXED",
+      "failure_ELF": "09e4500784a36fe4706139b29373fe304d7d6465a02e838fba49319dd8e6cb8e",
+      "evidence": "/tmp/mfp-whirligig-independent-review-_q76empr/bom",
+      "detail": "Initial UTF-8 BOM caused LinesCodec string to begin U+FEFF rather than C; initial Windows path was ignored and native script-load gate timed out. Original StreamReader detects initial BOM. Intermediate c7b3a70 and final cc10cf5a ordinary/BOM probes pass. Only initial UTF-8 preamble behavior is claimed, not all StreamReader encodings."
+    },
+    {
+      "id": "ENDPOINT-CLIP-001",
+      "status": "FIXED for tested valid five-digit endpoints",
+      "failure_evidence": "/tmp/mfp-whirligig-independent-review-_q76empr/ordinary/connected-endpoint.png",
+      "detail": "Initial edited port35629 lost most of leading3 while connected, although restart showed full35629. Width increase alone did not reset caret scroll. Final disabled value renderer shows full40721 and41295 immediately after editing/connecting; saved endpoints match actual peer addresses. Proof is Whirligig through the shared EndpointFields renderer; no independent current Zoom/VLC run is implied."
+    },
+    {
+      "id": "WHIRLIGIG-FIXTURE-001",
+      "status": "HISTORICAL harness failures retained",
+      "detail": "Parent initial input-focus timeout and later pause-pixel timeout are preserved under parent-historical-fixture. Parent attributed them to click location and heatmap-tooltip overlap; maintained driver clicks field center and moves away before pause observation. Reviewer used those corrected observations and actual wire/peer checks; no product failure is inferred solely from these older driver timeouts."
+    },
+    {
+      "id": "WHIRLIGIG-CAPTURE-001",
+      "status": "Historical first-pass test limitation closed by stronger final runs",
+      "detail": "Earlier first-pass scripts closed sessions2and4 immediately after connection, before a first peer header could be sent. A private metadata audit overrequired all4headers. Final complete runs now require script loading in all4sessions, and raw transcripts contain the expected headers. Prior captures and private harness note remain; not a product failure."
+    }
+  ],
+  "source_and_visual_comparison": {
+    "basis": "Untouched original MIT1.32.1 WhirligigMediaSource.cs/XAML and EndPointBox.xaml, copied and hash-bound. No authenticated matched Whirligig runtime capture was available.",
+    "matched_structure": "Endpoint-only compact body,20px side inset,36px connection toolbar, Connect/Stop19px and Auto-connect20px, default loopback:2000,13px endpoint text. Native66px body is measured; original content-driven final pixel height is not asserted without runtime evidence.",
+    "remaining_deviations": [
+      "Native port permits up to52px width versus original40px; this accommodates the native text/padding and keeps the full valid port visible.",
+      "Disabled endpoint underline is dim solid rather than original dashed adorner; hover/focus animation and complete accessibility behavior are not certified.",
+      "Native OS title/decorations and other global UI differences remain outside this slice."
+    ],
+    "visual_verdict": "Source-guided compact structure confirmed; no full matched visual pass."
+  },
+  "primary_protocol_reference": {
+    "url": "https://whirligigvr.squarespace.com/blog/2016/1/24/timecodeserver-re-emerges",
+    "publisher": "Whirligig Media Player / Philip Day",
+    "date": "2016-01-24",
+    "supported_claim": "Published historical TCP TimeCodeServer example uses default2000 or custom port, quoted Windows C path, dometype and repeated S status lines. Duration/decimal parsing here is additionally grounded in original MFP source.",
+    "license": "Upstream MFP source is MIT. No proprietary player/server code was copied or executed."
+  },
+  "limits": [
+    "Actual Whirligig application/headset was unavailable; local TCP protocol fixture is not a player-runtime certification.",
+    "No native installed NixOS, Windows or macOS test was run in this review.",
+    "Only emitted UTF-8, initial BOM, common decimal-dot/comma values and selected status/reset records were exercised. Full CLR NumberStyles.Any, UTF16/UTF32 BOM detection, malformed-byte replacement, CR-only framing, extreme overflow and exception ordering remain outside this proof.",
+    "Manual connect5s timeout, auto connect500ms and128KiB line bound differ from the unbounded original reader; long-frame and adversarial full-queue tests not run here.",
+    "Original localhost process-name gate is omitted to permit ordinary native peers; known functional extension.",
+    "Whirligig is read-only: playback commands were intentionally not written. New source-specific plugin properties/actions, simultaneous source switching, all host/port normalization and screen-reader behavior were not approved.",
+    "No full product/feature/visual or release approval is implied."
+  ],
+  "historical_evidence": {
+    "initial": "/tmp/mfp-whirligig-independent-review-_q76empr",
+    "BOM_corrected": "/tmp/mfp-whirligig-bom-review-f2relm6j",
+    "final": "/tmp/mfp-whirligig-endpoint-review-lvk5s8xk"
+  }
+}

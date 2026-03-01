@@ -1,0 +1,251 @@
+{
+  "schema": "mfp-independent-installed-intiface-polled-pass-review-v1",
+  "scope": "Successful focused installed Polled workflow on the unchanged34d6a23 application: native UI enable/disable, fresh mpv events, Intiface translation and restart",
+  "verdict": {
+    "observed_installed_Polled_workflow": "SCOPED PASS",
+    "arbitrary_settings_races_and_all_Intiface_features": "NOT APPROVED",
+    "physical_stop_visual_other_platform_release": "NOT APPROVED"
+  },
+  "binding": {
+    "commit": "34d6a23ad2b8f358f3a20c04b386bf2131c0849a",
+    "application_package": "/nix/store/q57bpjyab7w6dwal3jhnxqb49q6ibk5d-multifunplayer-0.1.0",
+    "ELF_SHA256": "16915151cf8c44d72f8643c118f23fbf96cffe9f75a654730978c6daf536cca0",
+    "unchanged_packaged_inputs": 974,
+    "GUI_source": "/nix/store/04n8rzwqbdbzb5lhqqds353xji16a03p-source",
+    "GUI_files": 28,
+    "registered_result": "/nix/store/5518airl080ny4ksxrswz4v6ajdc0w4g-vm-test-run-multifunplayer-native",
+    "result_deriver": "/nix/store/60yq6jxd3k8azvvxkmk71i3y9gjr9lix-vm-test-run-multifunplayer-native.drv",
+    "VM": "/nix/store/0qmjpizjm4pjnc8a0f6prdfayd2i60dw-run-nixos-vm",
+    "UID": 1000,
+    "platform": "Booted native x86_64 NixOS/X11, real mpv, genuine Intiface Engine5.0.4 and controlled websocketTCode hardware peer",
+    "detail": "binding.json"
+  },
+  "guest_result": {
+    "subtest": "PASS179.83s",
+    "test_script_seconds": 249.17,
+    "cleanup": "completed249.47s; successful immutable result registered",
+    "log": "freeze/build-and-guest.log",
+    "source_changes": "Fixture-only re-enable activation replaces required hover-color change with observed native pointer coordinates and200ms button hold. It still uses actual app button and positive enabled paint; it does not directly edit live application settings."
+  },
+  "ordered_wire_sequence": [
+    [
+      319,
+      10000
+    ],
+    [
+      679,
+      15000
+    ],
+    [
+      679,
+      5000
+    ],
+    [
+      679,
+      15000
+    ]
+  ],
+  "disable_and_silence": {
+    "request": {
+      "time": 187.504536921,
+      "direction": "client",
+      "kind": "StopDeviceCmd",
+      "value": {
+        "Id": 21,
+        "DeviceIndex": 0
+      }
+    },
+    "ack": {
+      "time": 187.510289608,
+      "direction": "server",
+      "kind": "Ok",
+      "value": {
+        "Id": 21
+      }
+    },
+    "fresh_source3": {
+      "time": 187.703898292,
+      "direction": "from_mpv",
+      "data": {
+        "event": "property-change",
+        "id": 3,
+        "name": "time-pos",
+        "data": "3.000000"
+      }
+    },
+    "proof": "Real StopDevice/Ok precedes fresh3s observation. No newLinearCmd is admitted between disableACK and later fresh12s, covering disabled phase and re-enable quiet phase."
+  },
+  "reenable_and_no_stale": {
+    "actual_press": {
+      "time": 189.021761876,
+      "wall": 1795112940.7098842,
+      "action": "stroke-toggle-press",
+      "expected": true,
+      "x": 40,
+      "y": 563
+    },
+    "enabled_paint": {
+      "time": 199.428672809,
+      "wall": 1795112951.1167943,
+      "action": "stroke-toggle-painted",
+      "enabled": true,
+      "mpv": 3.0
+    },
+    "quiet_until_fresh_source_seconds_from_press": 11.178906815000005,
+    "quiet_until_fresh_source_seconds_from_enabled_paint": 0.7719958819999988,
+    "new_motion_commands_before_fresh12": 0,
+    "proof": "An actual expected=true press is now recorded, enabled screenshot is blue again, and no retained319/I10000 or other LinearCmd appears. This closes the previous fixture failure before the re-enable click for this observed run."
+  },
+  "fresh12": {
+    "source": {
+      "time": 200.200668691,
+      "direction": "from_mpv",
+      "data": {
+        "event": "property-change",
+        "id": 3,
+        "name": "time-pos",
+        "data": "12.000000"
+      }
+    },
+    "app_to_Intiface": {
+      "time": 200.210945416,
+      "direction": "client",
+      "kind": "LinearCmd",
+      "value": {
+        "Id": 24,
+        "DeviceIndex": 0,
+        "Vectors": [
+          {
+            "Index": 0,
+            "Duration": 5000,
+            "Position": 0.6800000000000002
+          }
+        ]
+      }
+    },
+    "hardware": {
+      "time": 200.238465114,
+      "wire": "L0679I5000\n"
+    },
+    "proof": "Fresh12s observation produces exact679/I5000. Transcript is stronger than a native packet count alone: it also excludes hidden duplicate high-level motion before the new observation."
+  },
+  "restart": {
+    "saved_settings_valid": true,
+    "first_normal_stop": {
+      "time": 204.30986106,
+      "direction": "client",
+      "kind": "StopDeviceCmd",
+      "value": {
+        "Id": 26,
+        "DeviceIndex": 0
+      }
+    },
+    "first_stop_ack": {
+      "time": 204.313867155,
+      "direction": "server",
+      "kind": "Ok",
+      "value": {
+        "Id": 26
+      }
+    },
+    "second_handshake": {
+      "time": 228.035576755,
+      "direction": "client",
+      "kind": "RequestServerInfo",
+      "value": {
+        "Id": 1,
+        "ClientName": "MultiFunPlayer",
+        "MessageVersion": 3
+      }
+    },
+    "no_retained_move_seconds": 10.23395515300001,
+    "fresh_source21": {
+      "time": 238.269531908,
+      "direction": "from_mpv",
+      "data": {
+        "event": "property-change",
+        "id": 3,
+        "name": "time-pos",
+        "data": "21.000000"
+      }
+    },
+    "fresh_motion": {
+      "time": 238.282955401,
+      "direction": "client",
+      "kind": "LinearCmd",
+      "value": {
+        "Id": 7,
+        "DeviceIndex": 0,
+        "Vectors": [
+          {
+            "Index": 0,
+            "Duration": 15000,
+            "Position": 0.6800000000000002
+          }
+        ]
+      }
+    },
+    "hardware": {
+      "time": 238.309618567,
+      "wire": "L0679I15000\n"
+    },
+    "final_stop": {
+      "time": 243.672704936,
+      "direction": "client",
+      "kind": "StopDeviceCmd",
+      "value": {
+        "Id": 9,
+        "DeviceIndex": 0
+      }
+    },
+    "final_stop_ack": {
+      "time": 243.679599108,
+      "direction": "server",
+      "kind": "Ok",
+      "value": {
+        "Id": 9
+      }
+    },
+    "proof": "Exact savedPolled/L0/Linear0/device0 mapping and enabled range.2..8 survive restart. No retained12s move is sent on reconnection; fresh21s gives exact679/I15000. Both app exits0 are asserted by the bound fixture; both nativeAPI StopDevice requests receive Ok."
+  },
+  "independent_TCode_replay": {
+    "source": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "source_provenance": "Integrity-verified upstream archive and byte hashes retained in emulator/. Unmodified runtime implementation; private replay.mjs only adapts the actual singleL0 capture.",
+    "runtime": "Nix nodejs-slim24.22.2 plus pinnedtsx loader via owned hostproot; no guest action",
+    "timing": "All original relative packet gaps plus final15000ms interpolation were retained.",
+    "exit": 0,
+    "result": {
+      "result": "PASS",
+      "commands": 4,
+      "original_relative_timing": true,
+      "trace_seconds": 102.474494652,
+      "axis": "L0",
+      "final_target": 0.679,
+      "observed": 0.679
+    },
+    "interrupted_first_attempt": "replay-interrupted-1.json/log preserve SIGTERM143 before anyresult. The continuously polled retry completed; interruption is not credited as a pass."
+  },
+  "cleanup_limit": "StopDevice acknowledgment is API cleanup evidence, not proof that a physical timed move immediately stops. Native TCode capture contains no firmware cancellation opcode; the final15000ms packet starts about5.36s before finalStop. The independent emulator therefore completes that captured interpolation. Physical cancellation remains outside this acceptance.",
+  "history": {
+    "prior_disable_only": "prior-disable-only-report.json remains a passing suppression subphase but failed whole workflow before re-enable click.",
+    "prior_mapping_and_Polled": "prior-mapping-and-polled-report.json preserves earlier mappingPASS/PolledFAIL. All older failure evidence remains as originally recorded; no extra319 was normalized away.",
+    "latest_native_sequence": "Exactly four captured hardware packets, validated as319/10000\u2192679/15000\u2192679/5000\u2192679/15000."
+  },
+  "evidence": {
+    "raw_hardware": "guest/native-intiface-polled/mfp-intiface-polled/hardware.jsonl",
+    "Intiface_transcript": "guest/native-intiface-polled/mfp-intiface-polled/buttplug-wire.jsonl",
+    "mpv_transcripts": "guest/native-intiface-polled/mfp-intiface-polled/{app,reopened}-mpv-wire.jsonl",
+    "actions": "guest/native-intiface-polled/mfp-intiface-polled/gui-actions.jsonl",
+    "screenshots": "guest/native-intiface-polled/mfp-intiface-polled/{confirmed-disable,stroke-enabled-True,buttplug-reopened}.png",
+    "saved_settings": "guest/native-intiface-polled/mfp-intiface-polled/saved-buttplug.json",
+    "phase_checks": "checks.json"
+  },
+  "limits": [
+    "This certifies the observed focused native workflow, not every settings/event interleaving or all library/hardware combinations. Earlier source-derived generation/race concerns are not universally disproved by one successful schedule.",
+    "Decoded observer/proxy transcripts retain payload values and order, not exact frame bytes or a formal EOF-completeness gate.",
+    "No actual haptic hardware, immediate physical-stop guarantee, matched Windows UI, other-platform or full release acceptance.",
+    "Store executable/source/VM binding verified; no separate runningELF hash was emitted by guest.",
+    "Reviewer copied immutable outputs and ran private checks/external emulator only. No production edits, builds, native UI or guest actions."
+  ],
+  "reviewed_at_UTC": "2026-11-19T18:38:23.228906+00:00"
+}

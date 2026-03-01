@@ -1,0 +1,10 @@
+Complete raw/monotonic Serial witness 3161 18966 commands 33.56444380100001 seconds
+SHA256 raw-and-JSONL 2b20087871c612883ed0082d2b07c829dafa66b5ee95652791a8cb921fe4c67f ef48fc3815a8aaf1a2f4d5fb2932573085301f00ee7dc34ed44a21e96ceeb25a
+Wire first and final L04940I0 L15000I0 L25000I0 R05000I0 R15000I0 R25000I0 L06799I11 L15000I11 L25000I11 R05016I11 R14983I11 R24990I11
+mpv IPC { "command": ["observe_property_string", 1, "pause"] }
+{ "command": ["observe_property_string", 2, "duration"] }
+{ "command": ["observe_property_string", 3, "time-pos"] }
+{ "command": ["observe_property_string", 4, "path"] }
+{ "command": ["observe_property_string", 5, "speed"] }
+{ "command": ["set_property", "time-pos", "5.0000"] }
+{ "command": ["set_property", "time-pos", "15.0000"] }

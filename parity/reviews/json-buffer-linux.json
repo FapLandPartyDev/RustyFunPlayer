@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS_SCOPED_CORRECTED_DEFAULT_JSON_BUFFER",
+  "full_product": "FAIL",
+  "source": {
+    "crates/rfp-core/src/script/json_buffer.rs": {
+      "frozen": "80102ce2fa28f3e3038a16d05e9489b3ac1198f6e0bfc12855e9fa9a8a188d71",
+      "current": "80102ce2fa28f3e3038a16d05e9489b3ac1198f6e0bfc12855e9fa9a8a188d71"
+    },
+    "crates/rfp-core/src/script/text_reader.rs": {
+      "frozen": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+      "current": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e"
+    },
+    "crates/rfp-core/src/script/text_reader/decoder.rs": {
+      "frozen": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c",
+      "current": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+    }
+  },
+  "cases_per_profile": 8702,
+  "operations_per_profile": 282576,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "differences": 0,
+  "initial_source": "FAIL_LINE_ORIGIN_AND_GROWTH_LIMIT",
+  "initial_line_witness": {
+    "initial": -2147484570,
+    "fixed": 2147482726,
+    "native": 2147482726
+  },
+  "native": "actual .NET9.0.0 / JSON.NET13.0.3 private methods",
+  "production_edits": false,
+  "original_root_builds": false,
+  "exclusions": [
+    "tokenizer, string/number scanner, application recovery",
+    "ReadLine, line-number count API",
+    "huge allocation/OOM/custom pools",
+    "artificial extreme private-reflection ABI",
+    "async/disposal/full application/product"
+  ]
+}

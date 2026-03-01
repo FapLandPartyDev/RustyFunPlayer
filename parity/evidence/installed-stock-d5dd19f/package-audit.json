@@ -1,0 +1,15 @@
+{
+  "package": {
+    "path": "/nix/store/kilpjgy1r9w62f8s59ybp67bmq6dx9kv-multifunplayer-0.1.0",
+    "bytes": 82576720,
+    "sha256": "16175a9ec60359c5e79589d8cfc07e1da9043eb685154588d8b37dd9c12c8b2e",
+    "deriver": "/nix/store/193wps7rlkapygrh0cq1m3ssqmisxxsz-multifunplayer-0.1.0.drv"
+  },
+  "elfSha256": "08a4b8f81061290a1a5237438067f53fbf903a50fb6fce58782c10ca95c31184",
+  "reportedTestResults": 28,
+  "checkTotals": [
+    195,
+    0,
+    0
+  ]
+}

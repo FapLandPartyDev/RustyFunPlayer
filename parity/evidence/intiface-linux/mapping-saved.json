@@ -1,0 +1,54 @@
+{
+  "visible": true,
+  "expanded": true,
+  "map_expanded": true,
+  "auto_connect": false,
+  "endpoint": "ws://127.0.0.1:37813",
+  "interval_ms": 50,
+  "axes": {
+    "L0": {
+      "enabled": true,
+      "minimum": 0.2,
+      "maximum": 0.8
+    },
+    "L1": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "L2": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "R0": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "R1": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "R2": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "mappings": [
+    {
+      "destination": {
+        "device_index": 0,
+        "actuator": {
+          "index": 0,
+          "kind": "linear"
+        }
+      },
+      "device_name": "TCode v0.3 (Single Linear Axis)",
+      "axis": "L0",
+      "mode": "fixed"
+    }
+  ]
+}

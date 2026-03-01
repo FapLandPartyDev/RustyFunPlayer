@@ -1,0 +1,1 @@
+{"mode": "expiry", "frames_released_after_pressure": ["L03800I2000\n"], "all_frames": ["D1\n", "L03800I2000\n"], "passed": true, "release_seconds": 0.09594805701635778, "axis_settings": {"enabled": true, "minimum": 0.3, "maximum": 0.7}}

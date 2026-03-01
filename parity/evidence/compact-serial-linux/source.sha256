@@ -1,0 +1,16 @@
+8e34454fd817bed84b87a4f4c414b0ee02a00e5642667355a6e1fc04f1c7110c  crates/mfp-adapters/Cargo.toml
+5ac584eca846f591a45af4d0d2c770456812e756bd60f3b5d36cbeb431c85c21  crates/mfp-adapters/src/serial.rs
+f6beea1c904d7ed3a9a37ff1be16776397d209ccf43acff5beee7000a2ed301c  crates/mfp-adapters/src/serial/blocking.rs
+e317c244a48b072ab3f63267d48ad6cf406f18031d9be5f92f55ade9de6f5ecd  crates/mfp-adapters/src/serial/fixed.rs
+24d3ce8722f605f6b873a044c90e8e451933ef5240b4029351f13a07e69d5d83  crates/mfp-adapters/src/tcode_worker.rs
+1f98ed1656f551228b11045bf3a52550ce3c89ebe47ccf98ae93a5ac7245b92a  crates/mfp-adapters/tests/native_serial.rs
+a01b5fdea1c64cbfc014cadb6a1724c8e0fa5b451d11cad2180d43fa4610cd3f  crates/mfp-ui/src/app.rs
+9793cdd13ac5e2d836335b4c6a1e91e0237867c2300443c56928f33b72b54e05  crates/mfp-ui/src/app/motion/provider.rs
+45379ab75732b83713a5261cfca6cc50fc1dcb5ae83f4c43817992e63312d40f  crates/mfp-ui/src/app/motion/provider/details.rs
+491c0afbe84f1673b7955a20a496c16045de2bfba4ccffa2f64c8b8868eb9952  crates/mfp-ui/src/app/output.rs
+a843e98cb70a752964e2ec7aca9d6b9c55ae54fcdbf47beb2785e47365db2bf5  crates/mfp-ui/src/app/output/network.rs
+6c60ee2566a2b1d808fffadc46921b5be1190b0703c58576dd5cfbcc59bd92d3  crates/mfp-ui/src/app/output/serial_options.rs
+c6bb0e01f564173528c0c93d75a172d159ce2d8db9df9d83da2993ab9fd923ad  crates/mfp-ui/src/app/settings.rs
+c4313eb4a6d9c97e1ee54c9817b16b41ca065c662e5b26c47f1efe78cd48b917  crates/mfp-ui/src/app/settings/serial_line.rs
+417f886a0c2b464dfb99cdd8dad47301824288602c9c05853b58d93c295c9793  crates/mfp-ui/src/app/widgets.rs
+a4f70baf25b9393fb1ce7c861c82336613bc59ae2bb6c889a95030d2c840a0a1  crates/mfp-ui/src/app/widgets/range.rs

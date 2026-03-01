@@ -1,0 +1,151 @@
+{
+  "scope": "Read-only independent evaluated-name matching boundary versus actual unchanged public1.32.1 DeviceAxisUtils. Full native enumeration of direct/generic/name-only/media/bool query forms and default-All wrappers; stable input values and preordered cached extensions.",
+  "scoped_verdict": "PASS for frozen matching45f3f85a and ordinal dependencies on native Linux/.NET9/ICU72; no remaining observed query/value/order/identity/exception mismatch after resolved compile and empty-suffix identity fixes.",
+  "overall_product_verdict": "FAIL; complete LocalRepository/filesystem enumeration/first multiwinner and native plugin/UI/platform compatibility remain unapproved; no first-commit approval.",
+  "production_hashes": {
+    "script/matching.rs": "45f3f85a5d35399eb5c1ff1d9a5ad2e55fdaea85fdbfdb388a1443c968e85f8f",
+    "text/ordinal.rs": "e0a6e7a7fec73ad750bd71c47c52d26135b405fa3b7bda5b8d2fff4fec7677c2",
+    "text/ordinal_data.rs": "406df11033941c6cfe440df4d653c1b83a5dcca00313b19f9ec3d67a4a8dc5f6",
+    "text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc",
+    "media/path.rs": "669fd46a963b8ce4893535e17b16a2b9ac44d82d8228f85bf8c1834a0e3c6094",
+    "axis.rs": "14eccdbb9f4352f9980d67b84fc3e770dae76ed1d7ee310789cd7471da1351b5"
+  },
+  "upstream_hashes": {
+    "DeviceAxisUtils.cs": "00a689ddaf204b23a43193dfa4c55fb65ce12839cebdfffc4506daac7002f0da",
+    "DeviceAxis.cs": "c3d8f2193e68871e54b7889415dad681f01c9bbcbc947eabd8cccccaab3d4537",
+    "DeviceSettings.cs": "c21d300fc1e3b8828fb31afd62a271b89d2c16512685ec039ebf26ced4a53431",
+    "DeviceAxisConverter.cs": "c8856d2f89871908619d486ed8f4060b7a241ad5cd732e37d566f9e4f3c6b6c2",
+    "GlobalJsonConverterAttribute.cs": "1c4359f37c45d0eb31ba06951573c2748bf0b0172f2ff8e73c99a9be6b331996"
+  },
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "e2b0bd19efdd0277f6bd5adc5514401f2ad8343512b8ea6aca0146e0c9afda34",
+    "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 public1.32.1",
+    "native_methods": "External .NET9 project links byte-identical actual DeviceAxisUtils.cs plus DeviceAxis.cs/DeviceSettings.cs/converters. Actual public methods execute; no reimplemented matching oracle.",
+    "cached_set": "Actual private _funscriptExtensions populated with ImmutableSortedSet<string> using ranking comparer that preserves supplied extension order. Constructor/cache collection and culture sorting are not claimed.",
+    "axes": "Actual private DeviceAxis constructor receives actual DeviceAxisSettings; actual All property set to controlled immutable array for default wrappers. Registry initialization/liveness are not claimed.",
+    "boundary_stubs": "Only Stylet.PropertyChangedBase and ObservableConcurrentCollection notification/concurrency plumbing replaced with empty base/ObservableCollection for standalone original value-class compilation. Queried matching methods, path/casing methods and DeviceAxis properties remain original.",
+    "index_and_identity": "Tracked original names enumerable exposes current source index at each actual yield and verifies ReferenceEquals(yielded,names[index]); equal values, repeated references and null entries therefore retain traversal indices. Generic query returns original Item instances and records their indices.",
+    "generic_scope": "Actual generic overload runs ToDictionary with selected Item.Name values and full enumeration. Rust starts after successful selector evaluation; selector callbacks/null-item/delegate/partial-yield interop remain excluded.",
+    "raw_units": "Raw nullable numeric UTF16 arrays; distinct empty name constructed via actual FastAllocateString(0). Rust exact ClrString identities/global empty compared.",
+    "rust": "Frozen entire mfp-core source snapshot compiled by independent harness; actual NameMatcher methods called in debug and thin-LTO release.",
+    "runtime": "Actual dotnet --fx-version9.0.0 --roll-forward Disable, globalization invariant=false, InvariantCulture, Linux x86_64 with ICU72.1. Native Path flavor matches Unix; Windows-looking strings tested as native Unix path values.",
+    "prior_ordinal_report": "/tmp/mfp-ordinal-research/report.json SHA256=ef37198dfcfbf3a37ff1b5e8da45b0f1f32a89b0be356fd282eb824af450a41b"
+  },
+  "results": {
+    "Cases": 104261,
+    "Differences": 0,
+    "MatchedCounts": {
+      "BaseSameInput": 28829,
+      "NamesMatches": 199675,
+      "AxesOnlyMatches": 174094,
+      "AxesMediaMatches": 137443,
+      "DefaultAxesOnlyMatches": 174094,
+      "DefaultAxesMediaMatches": 137443,
+      "AxesKindMatches": 132568,
+      "DefaultAxesKindMatches": 132568,
+      "GenericMatches": 1019
+    },
+    "ErrorCounts": {
+      "Generic:ArgumentNullException": 3560,
+      "AxesKind:NullReferenceException": 698,
+      "DefaultAxesKind:NullReferenceException": 698,
+      "Names:NullReferenceException": 18652,
+      "Generic:ArgumentException": 90767,
+      "Base:NullReferenceException": 1380,
+      "AxesOnly:NullReferenceException": 1380,
+      "AxesMedia:NullReferenceException": 1380,
+      "DefaultAxesOnly:NullReferenceException": 1380,
+      "DefaultAxesMedia:NullReferenceException": 1380
+    },
+    "OperationsPerCase": 9,
+    "Profiles": [
+      "debug",
+      "thinLTO release"
+    ]
+  },
+  "families": {
+    "structured": 18720,
+    "all_raw_units": 65536,
+    "identity_controls": 117,
+    "generic_keys_and_references": 1872,
+    "random_raw": 18000,
+    "long_names": 16
+  },
+  "operations": [
+    "GetBaseNameWithExtension: raw output plus same-input/global-empty identity.",
+    "FindNamesMatchingAxis direct strings: source indices preserving alias/name duplicates and original string references.",
+    "FindNamesMatchingAxis<T>: selected-name dictionary validation/error precedence and original item indices.",
+    "FindAxesMatchingName explicit axes/scriptName only: cached suffix classification before bool matcher.",
+    "FindAxesMatchingName explicit axes/scriptName/mediaName.",
+    "FindAxesMatchingName explicit axes/scriptName/isUnnamedScript.",
+    "Three actual default-All wrappers for name-only/media/bool forms."
+  ],
+  "adversarial_coverage": [
+    "All65536 raw units embedded as extension/alias/name content, including raw unpaired surrogate units and native Unix path separators.",
+    "Nullable names/media; empty aliases, null aliases, exact wildcard*, non-wildcard star-containing aliases, duplicate aliases and equal-but-distinct/repeated-reference names.",
+    "Cached empty set versus supplied empty member, overlapping extensions in both orders, duplicate cache values, case/Greek/supplementary/decomposed extensions and synthetic raw-low-surrogate suffixes.",
+    "Full paths, relative paths, Windows-looking drive/backslash names under native Unix flavor, leading/trailing/multiple dots, NUL/control text and long names up to65536-prefix units.",
+    "Generic duplicate keys before null keys and null keys before duplicates; case-distinct keys allowed; validation still runs when axis aliases empty.",
+    "Distinct-empty name identity, unchanged input identity, reconstructed fresh equal values and global-empty results.",
+    "Raw original suffix windows may split valid surrogate pairs before alias removal; reconstruction preserves resulting unpaired units.",
+    "Name-only classification differs from media-aware filtering; explicit bool mode bypasses classification but retains per-axis traversal."
+  ],
+  "exception_boundary": {
+    "NativeClasses": [
+      "NullReferenceException",
+      "ArgumentNullException",
+      "ArgumentException"
+    ],
+    "RustMapping": "NullScriptName\u2192NullReferenceException; NameLookupError.NullKey\u2192ArgumentNullException; DuplicateKey\u2192ArgumentException; Matching\u2192NullReferenceException.",
+    "acceptance": "Typed error-category equivalence only. Managed exception object construction/messages/stack/parameter details and timing across partial enumerator use remain native interoperability work."
+  },
+  "findings": [
+    "Current helper preserves first matching cached suffix; it does not replace original order with longest-suffix selection.",
+    "Empty and null alias entries both form literal dot suffixes; wildcard recognition is exact* and duplicate traversal is retained.",
+    "Name-only/media/bool overloads now have dedicated boundaries; generic selected-name keys validate with ordinal case-sensitive equality before matching.",
+    "Old empty cached suffix lost whole-input identity for basename x; corrected source retains it while preserving fresh reconstruction for x.foo and global-empty behavior.",
+    "Input-index return model faithfully preserves selected original names/items for stable full enumeration in this scope."
+  ],
+  "resolved_findings": [
+    {
+      "Status": "Resolved; previous source fails supplied empty cached extension basename identity.",
+      "Case": {
+        "Extensions": [
+          []
+        ],
+        "Name": [
+          120
+        ]
+      },
+      "Native": {
+        "Text": [
+          120
+        ],
+        "SameInput": true,
+        "IsEmpty": false
+      },
+      "OldRust": {
+        "Text": [
+          120
+        ],
+        "SameInput": false,
+        "IsEmpty": false
+      },
+      "OldSourceSha256": "f0049b5b0a82b78d13cbaffcb3976be4bdbd59317ba3f63ee62a2b7aa9790453",
+      "Scope": "Empty cache member is not produced by normal dot-prefix cache initialization, but is a valid nonnull supplied extension value and was accepted into the evaluated-set scope.",
+      "Fix": "Retain input for empty cached suffix and whole nonempty extensionless stem; do not collapse all equal-valued reconstructions to input identity.",
+      "InitialCompileIssue": "E0277 from passing iterator to ClrString::from_utf16 Into<Arc<[u16]>> corrected to collect Vec. Log retained; old source was not hash-frozen for that first compile failure."
+    }
+  ],
+  "production_defects_found": [],
+  "limits": [
+    "No activated registry, one-time initialization, cached set construction/refresh or CurrentCulture sorting acceptance follows from ranked-set injection.",
+    "CLR IEnumerable/deferred/partial-yield, selector delegate side effects/errors and nullable source/axis/alias collections remain outside typed stable-value API.",
+    "Core eager query must not be credited as original FirstOrDefault/Take behavior when later enumeration would throw; complete LocalRepository/file enumeration/first multiwinner remains open.",
+    "Only native Linux Path behavior executed. Windows-looking path strings were tested with Unix flavor; native Windows/macOS require separate runtime execution.",
+    "Original name/item identities are represented by indices; live DeviceAxis object identity/aliases and managed view/runtime ownership remain separate interoperability work.",
+    "Unicode casing target remains .NET9/ICU72; other ICU/NLS modes and complete application feature/visual parity remain unapproved."
+  ],
+  "repository_files_modified_by_reviewer": []
+}

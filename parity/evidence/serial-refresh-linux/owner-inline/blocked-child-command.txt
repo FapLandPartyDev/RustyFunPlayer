@@ -1,0 +1,1 @@
+/home/node/.t3/projects/multifunplayer-linux/.artifacts/serial-discovery-owner-app --internal-list-serial-ports

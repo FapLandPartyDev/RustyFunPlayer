@@ -1,0 +1,4 @@
+PASS native C# media path → mpv → TCode L2=6799
+PASS native X11 GPUI smoke: rendering, connect, play, pause, heatmap, file drop, grouped scripts and marker seeks
+PASS independent SR6 emulator: 38947 serial commands; six axes reached exact targets
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s

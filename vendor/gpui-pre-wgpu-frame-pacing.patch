@@ -1,0 +1,372 @@
+diff --git a/src/shaders.wgsl b/src/shaders.wgsl
+index 9be210b..552aa1e 100644
+--- a/src/shaders.wgsl
++++ b/src/shaders.wgsl
+@@ -1113,6 +1113,8 @@ fn fs_path_rasterization(input: PathRasterizationVarying) -> @location(0) vec4<f
+ 
+ struct PathSprite {
+     bounds: Bounds,
++    // RustyFunPlayer maintenance: the frame area the intermediate texture covers.
++    texture: Bounds,
+ }
+ 
+ 
+@@ -1127,9 +1129,9 @@ fn vs_path(@builtin(vertex_index) vertex_id: u32, @builtin(instance_index) insta
+     let sprite = load_path_sprite(instance_id);
+     // Don't apply content mask because it was already accounted for when rasterizing the path.
+     let device_position = to_device_position(unit_vertex, sprite.bounds);
+-    // For screen-space intermediate texture, convert screen position to texture coordinates
++    // The intermediate texture covers `sprite.texture` of the frame.
+     let screen_position = sprite.bounds.origin + unit_vertex * sprite.bounds.size;
+-    let texture_coords = screen_position / globals.viewport_size;
++    let texture_coords = (screen_position - sprite.texture.origin) / sprite.texture.size;
+ 
+     var out = PathVarying();
+     out.position = device_position;
+diff --git a/src/shaders_webgl.wgsl b/src/shaders_webgl.wgsl
+index e28a565..1ddeb73 100644
+--- a/src/shaders_webgl.wgsl
++++ b/src/shaders_webgl.wgsl
+@@ -217,8 +217,9 @@ fn load_path_vertex(vertex_id: u32) -> PathRasterizationVertex {
+ }
+ 
+ fn load_path_sprite(instance_id: u32) -> PathSprite {
+-    var cursor = instance_cursor(instance_id * 4u);
+-    return PathSprite(read_bounds(&cursor));
++    var cursor = instance_cursor(instance_id * 8u);
++    let bounds = read_bounds(&cursor);
++    return PathSprite(bounds, read_bounds(&cursor));
+ }
+ 
+ fn load_underline(instance_id: u32) -> Underline {
+diff --git a/src/wgpu_renderer.rs b/src/wgpu_renderer.rs
+index 278202e..a808f87 100644
+--- a/src/wgpu_renderer.rs
++++ b/src/wgpu_renderer.rs
+@@ -102,6 +102,9 @@ struct GammaParams {
+ #[repr(C)]
+ struct PathSprite {
+     bounds: Bounds<ScaledPixels>,
++    // RustyFunPlayer maintenance: the frame area the intermediate texture
++    // covers, so a batch can be rasterized into a texture of its own size.
++    texture: Bounds<ScaledPixels>,
+ }
+ 
+ #[derive(Clone, Debug)]
+@@ -198,9 +201,24 @@ struct WgpuResources {
+     path_layers: [Option<PathLayer>; 4],
+     path_msaa_texture: Option<wgpu::Texture>,
+     path_msaa_view: Option<wgpu::TextureView>,
++    // RustyFunPlayer maintenance: intermediate textures for path batches that
++    // cover only part of the frame, by size and use within a frame.
++    path_tiles: FxHashMap<(u32, u32, usize), PathTile>,
+     software_frame: Option<SoftwareFrame>,
+ }
+ 
++/// An intermediate texture for path batches smaller than the frame.
++struct PathTile {
++    view: wgpu::TextureView,
++    msaa_view: Option<wgpu::TextureView>,
++}
++
++/// The textures a path batch is rasterized into.
++struct PathTarget {
++    view: wgpu::TextureView,
++    msaa_view: Option<wgpu::TextureView>,
++}
++
+ struct SoftwareFrame {
+     retained: wgpu::Texture,
+     retained_view: wgpu::TextureView,
+@@ -352,6 +370,7 @@ impl WgpuResources {
+         self.path_layers = Default::default();
+         self.path_msaa_texture = None;
+         self.path_msaa_view = None;
++        self.path_tiles.clear();
+         self.software_frame = None;
+     }
+ }
+@@ -1703,6 +1722,7 @@ impl WgpuRendererCore {
+                 path_layers: Default::default(),
+                 path_msaa_texture: None,
+                 path_msaa_view: None,
++                path_tiles: FxHashMap::default(),
+                 software_frame: None,
+             },
+             atlas,
+@@ -1966,6 +1986,34 @@ impl WgpuRendererCore {
+                     label: Some("main_encoder"),
+                 });
+ 
++        // RustyFunPlayer maintenance: rasterize the path batches that fit a
++        // tile before the main pass. Drawing them then samples the tile without
++        // ending the pass, which would store and load the whole frame again.
++        let mut tiles = Vec::new();
++        if self.adapter_info.device_type != wgpu::DeviceType::Cpu {
++            let mut tile_sizes = FxHashMap::default();
++            for batch in scene.batches() {
++                let PrimitiveBatch::Paths(range) = batch else {
++                    continue;
++                };
++                let paths = &scene.paths[range];
++                let tile = match self.path_tile(paths, &mut tile_sizes) {
++                    Some((target, area)) => {
++                        let rasterized = self.draw_paths_to_intermediate(
++                            &mut encoder,
++                            paths,
++                            &target,
++                            area,
++                            &mut instance_offset,
++                        )?;
++                        Some((target.view, area, rasterized))
++                    }
++                    None => None,
++                };
++                tiles.push(tile);
++            }
++        }
++
+         {
+             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                 label: Some("main_pass"),
+@@ -1986,6 +2034,7 @@ impl WgpuRendererCore {
+             }
+ 
+             let mut path_layer_index = 0;
++            let mut path_batch_index = 0;
+             for batch in scene.batches() {
+                 match batch {
+                     PrimitiveBatch::Quads(range) => self.draw_instances(
+@@ -2002,9 +2051,23 @@ impl WgpuRendererCore {
+                     ),
+                     PrimitiveBatch::Paths(range) => {
+                         let paths = &scene.paths[range];
++                        let tile = tiles.get(path_batch_index).cloned().flatten();
++                        path_batch_index += 1;
+                         if paths.is_empty() {
+                             continue;
+                         }
++                        if let Some((view, area, rasterized)) = tile {
++                            if rasterized {
++                                self.draw_paths_from_intermediate(
++                                    paths,
++                                    &view,
++                                    area,
++                                    &mut instance_offset,
++                                    &mut pass,
++                                )?;
++                            }
++                            continue;
++                        }
+ 
+                         let (layer, view) = self.path_layer(path_layer_index);
+                         path_layer_index += 1;
+@@ -2013,6 +2076,12 @@ impl WgpuRendererCore {
+                                 .as_ref()
+                                 .is_some_and(|cached| paths == cached.paths)
+                         });
++                        let target = PathTarget {
++                            view,
++                            msaa_view: self.resources.path_msaa_view.clone(),
++                        };
++                        let area = self.frame_path_area();
++                        let view = target.view.clone();
+                         let rasterized = if reusable {
+                             true
+                         } else {
+@@ -2020,7 +2089,8 @@ impl WgpuRendererCore {
+                             let rasterized = self.draw_paths_to_intermediate(
+                                 &mut encoder,
+                                 paths,
+-                                &view,
++                                &target,
++                                area,
+                                 &mut instance_offset,
+                             )?;
+                             if rasterized
+@@ -2054,6 +2124,7 @@ impl WgpuRendererCore {
+                             self.draw_paths_from_intermediate(
+                                 paths,
+                                 &view,
++                                area,
+                                 &mut instance_offset,
+                                 &mut pass,
+                             )?;
+@@ -2303,10 +2374,91 @@ impl WgpuRendererCore {
+         )
+     }
+ 
++    /// The frame area a full-size path intermediate texture covers.
++    fn frame_path_area(&self) -> Bounds<ScaledPixels> {
++        let texture = self.resources.path_intermediate_texture.as_ref().unwrap();
++        Bounds {
++            origin: Point::default(),
++            size: Size {
++                width: ScaledPixels(texture.width() as f32),
++                height: ScaledPixels(texture.height() as f32),
++            },
++        }
++    }
++
++    // RustyFunPlayer maintenance: rasterizing a batch clears and resolves its
++    // whole multisampled target. A batch much smaller than the frame, such as
++    // a few animated glyphs, uses a texture of about its own size instead.
++    // Gradients are placed in frame coordinates, so their batches keep the
++    // full-size texture.
++    // Batches rasterized for the same frame need tiles of their own;
++    // `in_use` counts the tiles of each size this frame has taken.
++    fn path_tile(
++        &mut self,
++        paths: &[Path<ScaledPixels>],
++        in_use: &mut FxHashMap<(u32, u32), usize>,
++    ) -> Option<(PathTarget, Bounds<ScaledPixels>)> {
++        const TILE_STEP: u32 = 128;
++        if paths.iter().any(|path| path.color.as_solid().is_none()) {
++            return None;
++        }
++        let frame = self.frame_path_area().size;
++        let (frame_width, frame_height) = (frame.width.0 as u32, frame.height.0 as u32);
++        let bounds = paths
++            .iter()
++            .map(|path| path.clipped_bounds())
++            .reduce(|bounds, next| bounds.union(&next))?;
++        let left = bounds.origin.x.0.floor().max(0.0) as u32;
++        let top = bounds.origin.y.0.floor().max(0.0) as u32;
++        let right = ((bounds.origin.x.0 + bounds.size.width.0).ceil().max(0.0) as u32).min(frame_width);
++        let bottom =
++            ((bounds.origin.y.0 + bounds.size.height.0).ceil().max(0.0) as u32).min(frame_height);
++        if right <= left || bottom <= top {
++            return None;
++        }
++        let width = (right - left).next_multiple_of(TILE_STEP).min(frame_width);
++        let height = (bottom - top).next_multiple_of(TILE_STEP).min(frame_height);
++        // A tile close to the frame's size saves nothing.
++        if u64::from(width) * u64::from(height) * 2 > u64::from(frame_width) * u64::from(frame_height) {
++            return None;
++        }
++        let format = self.target_format;
++        let sample_count = self.rendering_params.path_sample_count;
++        let resources = &mut self.resources;
++        let slot = in_use.entry((width, height)).or_default();
++        let key = (width, height, *slot);
++        *slot += 1;
++        let tile = resources.path_tiles.entry(key).or_insert_with(|| {
++            let (_, view) = Self::create_path_intermediate(&resources.device, format, width, height);
++            let msaa_view =
++                Self::create_msaa_if_needed(&resources.device, format, width, height, sample_count)
++                    .map(|(_, view)| view);
++            PathTile { view, msaa_view }
++        });
++        let area = Bounds {
++            origin: Point {
++                x: ScaledPixels(left as f32),
++                y: ScaledPixels(top as f32),
++            },
++            size: Size {
++                width: ScaledPixels(width as f32),
++                height: ScaledPixels(height as f32),
++            },
++        };
++        Some((
++            PathTarget {
++                view: tile.view.clone(),
++                msaa_view: tile.msaa_view.clone(),
++            },
++            area,
++        ))
++    }
++
+     fn draw_paths_from_intermediate(
+         &mut self,
+         paths: &[Path<ScaledPixels>],
+         view: &wgpu::TextureView,
++        area: Bounds<ScaledPixels>,
+         instance_offset: &mut u64,
+         pass: &mut wgpu::RenderPass<'_>,
+     ) -> Result<()> {
+@@ -2317,6 +2469,7 @@ impl WgpuRendererCore {
+                 .iter()
+                 .map(|p| PathSprite {
+                     bounds: p.clipped_bounds(),
++                    texture: area,
+                 })
+                 .collect()
+         } else {
+@@ -2324,7 +2477,10 @@ impl WgpuRendererCore {
+             for path in paths.iter().skip(1) {
+                 bounds = bounds.union(&path.clipped_bounds());
+             }
+-            vec![PathSprite { bounds }]
++            vec![PathSprite {
++                bounds,
++                texture: area,
++            }]
+         };
+ 
+         let instances =
+@@ -2342,18 +2498,40 @@ impl WgpuRendererCore {
+         Ok(())
+     }
+ 
++    /// Rasterizes `paths` into `target`, which covers `area` of the frame.
+     fn draw_paths_to_intermediate(
+         &mut self,
+         encoder: &mut wgpu::CommandEncoder,
+         paths: &[Path<ScaledPixels>],
+-        path_intermediate_view: &wgpu::TextureView,
++        target: &PathTarget,
++        area: Bounds<ScaledPixels>,
+         instance_offset: &mut u64,
+     ) -> Result<bool> {
++        // The rasterization shader maps frame positions through the frame's
++        // viewport size. Moving and scaling the vertices by the area places
++        // them in a texture that covers only that area; the clip bounds move
++        // with them, and only their sign is used.
++        let frame = self.frame_path_area().size;
++        let scale = (
++            frame.width.0 / area.size.width.0,
++            frame.height.0 / area.size.height.0,
++        );
++        let place = |position: Point<ScaledPixels>| Point {
++            x: ScaledPixels((position.x.0 - area.origin.x.0) * scale.0),
++            y: ScaledPixels((position.y.0 - area.origin.y.0) * scale.1),
++        };
+         let mut vertices = Vec::new();
+         for path in paths {
+             let bounds = path.clipped_bounds();
++            let bounds = Bounds {
++                origin: place(bounds.origin),
++                size: Size {
++                    width: ScaledPixels(bounds.size.width.0 * scale.0),
++                    height: ScaledPixels(bounds.size.height.0 * scale.1),
++                },
++            };
+             vertices.extend(path.vertices.iter().map(|v| PathRasterizationVertex {
+-                xy_position: v.xy_position,
++                xy_position: place(v.xy_position),
+                 st_position: v.st_position,
+                 color: path.color,
+                 bounds,
+@@ -2372,10 +2550,10 @@ impl WgpuRendererCore {
+ 
+         let resources = self.resources();
+ 
+-        let (target_view, resolve_target) = if let Some(ref msaa_view) = resources.path_msaa_view {
+-            (msaa_view, Some(path_intermediate_view))
++        let (target_view, resolve_target) = if let Some(ref msaa_view) = target.msaa_view {
++            (msaa_view, Some(&target.view))
+         } else {
+-            (path_intermediate_view, None)
++            (&target.view, None)
+         };
+ 
+         {
+@@ -3272,7 +3450,7 @@ mod tests {
+         assert_eq!(std::mem::size_of::<Quad>(), 40 * 4);
+         assert_eq!(std::mem::size_of::<Shadow>(), 28 * 4);
+         assert_eq!(std::mem::size_of::<PathRasterizationVertex>(), 26 * 4);
+-        assert_eq!(std::mem::size_of::<PathSprite>(), 4 * 4);
++        assert_eq!(std::mem::size_of::<PathSprite>(), 8 * 4);
+         assert_eq!(std::mem::size_of::<Underline>(), 16 * 4);
+         assert_eq!(std::mem::size_of::<MonochromeSprite>(), 28 * 4);
+         assert_eq!(std::mem::size_of::<SubpixelSprite>(), 28 * 4);

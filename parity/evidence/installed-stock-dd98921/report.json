@@ -1,0 +1,294 @@
+{
+  "scope": "Independent installed x86_64 NixOS shortcut milestone audit: native clipboard/settings persistence and script-load action chains through real mpv and Serial",
+  "verdict": {
+    "stock_release_package_and_installed_provenance": "PASS scoped",
+    "clipboard_roundtrip_and_persistence": "PASS scoped",
+    "script_load_chain_errors_locks_linked_empty_axis_and_restart_motion": "PASS scoped",
+    "post_load_script_name_heatmap_and_action_count_screenshot_paint": "HOLD: captures are early; no settled visual proof",
+    "full_release_and_all_shortcut_UI_or_original_clipboard_interop": "HOLD"
+  },
+  "package": {
+    "registration": {
+      "id": 27975,
+      "path": "/nix/store/0icaaaj1d7rwyhz5sad0dgr3ifgjvwsy-multifunplayer-0.1.0",
+      "hash": "sha256:de43dde6378e1cbffc3cbe33c72fb7800dfcdc484c7af85926bba012841a0d4d",
+      "registrationTime": 1795158156,
+      "deriver": "/nix/store/bik3h40cpahb69b9jqdy8wmxpiqbw56y-multifunplayer-0.1.0.drv",
+      "narSize": 81509408,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "build_type": "release",
+    "build_flags": "--package mfp-ui --bin multifunplayer",
+    "ELF_sha256": "391bf3b3d3d73a56b806a3cdd99f5fb88145bf7e9fa556e5bd1d4e83d1f2d2e2",
+    "ELF_bytes": 81032448,
+    "wrapper_sha256": "49646910e043032d06fc3255541128985873f198cc498fd9bd7c0e902b4f3710",
+    "NAR": {
+      "bytes": 81509408,
+      "sha256": "de43dde6378e1cbffc3cbe33c72fb7800dfcdc484c7af85926bba012841a0d4d"
+    },
+    "NAR_matches_registration": true,
+    "source": {
+      "commit": "dd98921858329b0e438b9a53af7d0b4bdbc63c76",
+      "files": 1019,
+      "git_differences": [],
+      "frozen_differences": []
+    },
+    "source_note": "All1019packaged files matchdd98921858329b0e438b9a53af7d0b4bdbc63c76 and frozen source in content/Gitblob/executablemode. ActualCargo release derivation, not diagnostic ELF transplantation.",
+    "build_check": "doCheck=1; native-runtime.log records stockcheckPhase completed5m4s with zero failedtestresults. SelectedCore/Adapter/MPVIPC/ScriptFiles checks are encoded in savedpackageenv."
+  },
+  "guest": {
+    "result": {
+      "id": 27991,
+      "path": "/nix/store/srqr7wkqszfgq36xnk7adw7d6vsdp4s4-vm-test-run-multifunplayer-native",
+      "hash": "sha256:6b51b29ba3024a7c863b25d6087b5b502e0682cdc4e052d648cf120df0a4c2ee",
+      "registrationTime": 1795158635,
+      "deriver": "/nix/store/nlidcgpkhhh5nfympq7as4z2pzhzzg0s-vm-test-run-multifunplayer-native.drv",
+      "narSize": 2924744,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "NAR_bytes": 2924744,
+    "NAR_sha256": "6b51b29ba3024a7c863b25d6087b5b502e0682cdc4e052d648cf120df0a4c2ee",
+    "NAR_matches_registration": true,
+    "binding": {
+      "system": "/home/node/.nix-portable/nix/store/8sz5aycz45gwrpc2p0rfa8w7fim4h0y6-nixos-system-machine-test",
+      "app": "/home/node/.nix-portable/nix/store/0icaaaj1d7rwyhz5sad0dgr3ifgjvwsy-multifunplayer-0.1.0/bin/multifunplayer",
+      "fixture": "/home/node/.nix-portable/nix/store/jf5sjjfhj8jdxrq819gw6z02kd3f4s8j-source",
+      "fixture_count": 41,
+      "frozen_differences": [],
+      "git_differences": []
+    },
+    "driver": "/nix/store/1kplvmm6k2v286mbzha874f8jrshs60w-nixos-test-driver-multifunplayer-native",
+    "configuration": "/nix/store/58k17xyrw90mv94fvjlm6rwfvp7aidm0-driverConfiguration.json",
+    "fixture_hashes": {
+      "tools/gui/smoke_script_shortcut_x11.py": "d637b737c9638592f5e48156f0fef2290f5001b987ef66b78f52fd8816bb0f5f",
+      "tools/gui/smoke_shortcut_clipboard_x11.py": "792281357dbea1a6a0f04c56062c9155ed7711ee19ea14fc6b2f85ccbe4d145c",
+      "tools/gui/serial_probe.py": "659fbb99ad698c8c1ef82219a266106eac4f83b0367836abe19a813290b1b184",
+      "nix/integration-test.nix": "e67ecb484c830031b2e87f45002122809d0f37ae4cf44f842e55cb692c11885e"
+    },
+    "fixture_note": "41actual transferredGUI files byte-match frozen source AND Gitdd989218; onlynix/integration-test.nix selectedtwo tests, recordedfocused-selection.diff. Actualsystemswwrapper selects0ica release package.",
+    "UID": 1000,
+    "clipboard_subtest_seconds": 78.64,
+    "script_subtest_seconds": 279.28,
+    "elapsed_with_cleanup_seconds": 443.33,
+    "cleanup_PID": 3084720,
+    "cleanup_PID_gone": true,
+    "owned_build_directory_gone": true,
+    "both_subtests_terminal": "PASS, registered wholefocusedresult"
+  },
+  "clipboard": {
+    "verdict": "PASS scoped",
+    "actions": "Actual GPUI shortcut copy/paste, rejection of shortcut payload asactionlist, actionlistcopy/paste and settings restart",
+    "persisted_observations": [
+      "TwoCLIPBOARD bindings namedPortable shortcut, bothdisabled and nonrepeating",
+      "Originalactionsremain2; pastedbindingactionsbecome4 inoriginalorder",
+      "MediaPercentSet0.75 staysenabled",
+      "UnregisteredPortable::DelayedRegistration remainsdisabled",
+      "Bothcopiednegativezero values havebits8000000000000000",
+      "Normalexit0 andequivalentsettings aftersecondlaunch asserted"
+    ],
+    "saved_file": "native-shortcut-clipboard/mfp-shortcut-clipboard/saved-shortcuts.json",
+    "limits": "App-native clipboard roundtrip and settings persistence only. No nativeWindows/MFPclipboardpayload interoperability, foreignapplication MIME, clipboardcontent persistence afterapp exit, liveexecution ofdisabled/unknownaction orlaterregistration approval."
+  },
+  "script_load": {
+    "verdict": "PASS scoped motion andactioncompletion",
+    "actual_environment": "Realmpvpausedaudiofixture, nativeGPUI actionassignment, kernelPTYSerial; no fakeoutputapp",
+    "configuration": "LOAD action path configured throughGUI to presetwithspaces.funscript; persisted aftereachof4 normalapplication sessions. DisabledlegacyLOAD(-0.0) retained, not executed.",
+    "sessions": {
+      "0": [
+        "Missingpath, unsupportedV0-only script andemptynegative-timeL0script eachreportfailure",
+        "For eachfailure outputstaysL03200/L15000 foratleast8frames, scriptlabelunchanged andfollowinguniqueseekneveremitted",
+        "ValidLOAD80%\u2192L06799; followingCHAIN35%\u2192L04100 andthenmpvseek6.2500"
+      ],
+      "1": [
+        "Restart restoresGUIconfiguredpath; validLOAD/CHAIN repeats6799\u21924100 andseek6.2500"
+      ],
+      "2": [
+        "PreloadedL0locked; batchlistsvalidL1beforelockedL0; rejectedaswhole withassertedL15000 andL03200 unchanged",
+        "Following23.2500seek absent"
+      ],
+      "3": [
+        "Adjacentmedia scriptremoved; emptylockedL1 linkedtoL0",
+        "Explicitlinkedbundle fillsL1to6799 andL0to3200 beforefollowing9.5000seek"
+      ]
+    },
+    "exact_capture_seeks": {
+      "0": [
+        "5.0000",
+        "6.2500"
+      ],
+      "1": [
+        "6.2500"
+      ],
+      "2": [],
+      "3": [
+        "9.5000"
+      ]
+    },
+    "rejected_followup_seeks_absent": [
+      "22.5000",
+      "22.7500",
+      "23.0000",
+      "23.2500"
+    ],
+    "actual_failure_messages": {
+      "0": "[ERROR gpui_linux::linux::x11::client] Found no xinput mouse pointers.\n[ERROR multifunplayer::app::manual_scripts] Cannot load script /tmp/mfp-script-shortcut-bj7tjvra/missing preset.funscript: No such file or directory (os error 2)\nShortcut action Axis::Script::Load failed: Cannot load script /tmp/mfp-script-shortcut-bj7tjvra/missing preset.funscript: No such file or directory (os error 2)\nShortcut action Axis::Script::Load failed: The file contains no keyframes for one or more target axes\nShortcut action Axis::Script::Load failed: The file contains no keyframes for one or more target axes\n",
+      "2": "[ERROR gpui_linux::linux::x11::client] Found no xinput mouse pointers.\nShortcut action Axis::Script::Load failed: cannot load a shortcut script while axis L0 has a locked script\n"
+    },
+    "scope_of_atomicity": "ObservedL1stays5000 inlockedbatchtest; sourcefixture verifies8posterror samples. Not everypossible concurrentload/link/resourcecallback ordering.",
+    "normal_shutdown": "All4 app sessions exit0; aftereach fixture waitsforSerialclosed_sessioncount=index+1. Fullaggregate wire contains completeframes."
+  },
+  "serial_independent_checks": {
+    "frames": 16255,
+    "commands": 97530,
+    "bytes": 975276,
+    "sha256": "b9f4ca906b8ebc174028a2eca583276209d720af3a8ac04a404e1bf7c83c3978",
+    "span_seconds": 248.39833495500002,
+    "bounds": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        6799
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        5000,
+        5000
+      ],
+      "R1": [
+        5000,
+        5000
+      ],
+      "R2": [
+        5000,
+        5000
+      ]
+    },
+    "duration_ms": [
+      0,
+      26
+    ],
+    "raw_equal": true,
+    "complete_six_axis_frames": true,
+    "stable_L0_target_runs": [
+      {
+        "value": 5000,
+        "count": 529,
+        "start_index": 0,
+        "start_seconds": 0.0
+      },
+      {
+        "value": 3200,
+        "count": 9695,
+        "start_index": 720,
+        "start_seconds": 7.748045630000007
+      },
+      {
+        "value": 6799,
+        "count": 414,
+        "start_index": 10614,
+        "start_seconds": 113.565977506
+      },
+      {
+        "value": 4100,
+        "count": 388,
+        "start_index": 11224,
+        "start_seconds": 119.99645987099998
+      },
+      {
+        "value": 3200,
+        "count": 914,
+        "start_index": 11813,
+        "start_seconds": 167.19443726199998
+      },
+      {
+        "value": 6799,
+        "count": 125,
+        "start_index": 12920,
+        "start_seconds": 179.10348715400002
+      },
+      {
+        "value": 4100,
+        "count": 675,
+        "start_index": 13243,
+        "start_seconds": 182.52105083900003
+      },
+      {
+        "value": 3200,
+        "count": 1304,
+        "start_index": 13918,
+        "start_seconds": 207.47100508999998
+      },
+      {
+        "value": 5000,
+        "count": 744,
+        "start_index": 15222,
+        "start_seconds": 237.534476002
+      },
+      {
+        "value": 3200,
+        "count": 94,
+        "start_index": 16161,
+        "start_seconds": 247.44829046600003
+      }
+    ],
+    "seeks": {
+      "0": [
+        "5.0000",
+        "6.2500"
+      ],
+      "1": [
+        "6.2500"
+      ],
+      "2": [],
+      "3": [
+        "9.5000"
+      ]
+    },
+    "clipboard_actions": [
+      2,
+      4
+    ],
+    "clipboard_negative_zero_bits": [
+      "8000000000000000",
+      "8000000000000000"
+    ]
+  },
+  "emulator": {
+    "command": "npm run verify -- /tmp/mfp-installed-script-review-769fzbhz/native-script-shortcut/mfp-script-shortcut/serial-wire.jsonl --live",
+    "exit": 0,
+    "result": "PASS independent SR6 emulator: 97530 serial commands; six axes reached exact targets",
+    "revision": "Eroscripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "timing": "Original248.398334955second monotonic gaps retained, includingapplication restartgaps; no timecompression",
+    "scope": "I-mode only; noG, physicalserialdevice, allfirmwaremodes ormotorsafety claim"
+  },
+  "findings": [
+    {
+      "id": "SCRIPTNX001",
+      "severity": "visual evidence HOLD",
+      "description": "loaded-0.png andloaded-1.png stillshow originalscript shortcut fixture.funscript label/heatmap despiteobserved6799motion fromreplacement. linked-loaded.pngshowsinitialemptyheatmap/noScriptlabel despitecorrectexplicitL0/L1output. These are consistentwithcapturebeforeUIpaint; sourceapply_playback updatesAxisresource. Capturesdo not prove asettledpostloadstate and are not sufficient toassertaperpetualproductbug.",
+      "next": "Requireexpectedscriptnameandheatmappaint beforecapturing, thenretakeexactcandidate. Keepfullvisualapprovalopen."
+    },
+    {
+      "id": "SCRIPTNX002",
+      "severity": "capture scope limit",
+      "description": "clipboard-actions-pasted.png stillpaintsActions2 evenwhile finalpersistedJSON correctlyhas4. It proveslayoutpresence, notsettledcountrow; savedJSON andnativeappassertionsprovemodel/persistence."
+    }
+  ],
+  "limits": [
+    "No failed selectedsubtest inthisrun. Expectednegativeactions are partofpassedtest and retained inapp0/app2logs. Historicalunrelatedfails remainseparate, notretagged.",
+    "Capturetimestamps are Serialoutputonly; perinputgesture/phase timestamps were not retained, so phaseassertions rely on exactfrozenfixture plus observedtargetsequence/individualMPVwire/errorlogs.",
+    "No claim onalloriginal44migrations, fullshortcutfunctional/visualparity, rapidmediacancellation, unmodifiedC#plugincompatibility oractualhardware.",
+    "Fullrelease, advisory/qualitygate clearance and otherplatform/ARM64 acceptance remainopen.",
+    "Read-onlytrackedsource; no duplicateVM, builds, guestinteraction orprocesschanges. Reviewer copiedartifacts, inspectedsource/hashes, ranprivate captureverifier and unchanged externalSR6replay."
+  ]
+}

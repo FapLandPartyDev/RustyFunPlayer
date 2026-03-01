@@ -1,0 +1,14 @@
+{
+  "first": [
+    "[MouseAxis:MouseWheel:3FE199999999999A:0000000000000000:True]",
+    "[MouseAxis:MouseHorizontalWheel:3FD999999999999A:0000000000000000:True]",
+    "[MouseAxis:X:3FD0000000000000:0000000000000000:False]",
+    "[MouseAxis:Y:BFD0000000000000:0000000000000000:False]"
+  ],
+  "restarted": [
+    "[MouseAxis:MouseWheel:3FE4000000000000:0000000000000000:True]",
+    "[MouseAxis:MouseHorizontalWheel:3FD999999999999A:0000000000000000:True]",
+    "[MouseAxis:X:3FD0000000000000:0000000000000000:False]",
+    "[MouseAxis:Y:BFD0000000000000:0000000000000000:False]"
+  ]
+}

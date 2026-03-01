@@ -1,0 +1,52 @@
+{
+  "scope": "Original frozen Button Click milestone review and independent native control/persistence checks",
+  "verdict": "HOLD for per-transport generation hole; GUI controls/persistence scopedPASS on original frozen ELF",
+  "binding": {
+    "tcode-click-app": {
+      "sha256": "b6bf5036f9d2c0d95477a44cdb3f20d6fb7d6acd24f493406242423996e77bd2",
+      "bytes": 113611048
+    },
+    "tcode-click-launcher": {
+      "sha256": "b0952364ebe09152df821f95dafa8d01523cf4faa216514ab9109746e32864ee",
+      "bytes": 4747
+    }
+  },
+  "production_edits": false,
+  "independent_native_GUI": "Owned X172/Openbox/Xvfb; preseeded single click binding with noactions, then actual mouse/keyboard edits, direct Settings close and3normal app exits. UI-only phase uses no input transport/helper; not an end-to-end action assertion.",
+  "exact_saved_values": {
+    "3": {
+      "kind": "button_click",
+      "count": 3,
+      "maximum_interval_ms": 317
+    },
+    "4": {
+      "kind": "button_click",
+      "count": 17,
+      "maximum_interval_ms": 2000000001
+    },
+    "5": {
+      "kind": "button_click",
+      "count": 18,
+      "maximum_interval_ms": 2000000002
+    }
+  },
+  "controls": "Both original labels, count80px, interval150px andms suffix present. Valid ordinary and large integers persist exactly; +1 steppers use stored integer2000000001\u21922000000002. Source original minimum1 enforced within positivei32 domain; invalid/culture/coercion cases not exhaustively tested.",
+  "normal_click_comparison": "Pinned ButtonClickShortcut counts alternating press/release, cancels pending timer on next press and invokes only exact ClickCount after final-release quiet interval. Native ClickSequence matches these normal finite-count cases; duplicate edges ignored and extra click suppressesexact match. No full original System.Threading.Timer scheduling/race differential claim.",
+  "findings": [
+    {
+      "id": "CLICK-GEN-001",
+      "severity": "BLOCKING for old milestone",
+      "issue": "Only last transport tracked for generation reset, so an intervening other transport hides a generation change.",
+      "witness": "Serial1 completedclick; UDP1 press; Serial2 press/release can retain previous released count when policy requires reset onSerial generationchange. Descriptor remains shared byname, matching originalTCode descriptor.",
+      "status": "Parent confirmed and fixed in separate bea6448908 successor; no credit applied to this oldELF."
+    }
+  ],
+  "editor_lifetime": "Native settings open/close clears pending clicks and increments input epoch, preventing queuedgestures crossing editing boundary. This is an intentional safety decision; original ShortcutSettingsViewModel only disables new manager gesturehandling and original pending Timer callbacks can survive, so native extra cancellation is not exact oldtimerlifetimeparity.",
+  "producer_input_receipts": "Original native Serial andUDP --click receipts pass one/three extra-count rejection, exactdoubleclick, editor suppression and restart via C# marker probe; inspected/copied, not independently rerun onoldELF.",
+  "source_provenance": "Full shortcuts.rs copied after generationfix was already present; explicitly named post-fix-generation-not-bound-to-old-ELF.rs. Old reset method described from earlier direct tool observation; UIeditor and pureclick source retained. Runtime oldELF binding remains exact.",
+  "limits": [
+    "Not a fullShortcut/visual/plugin/platform/release approval.",
+    "GUI helper began from collapsed detailstab; early screenshots were transitional, then visible Settings fields were explicitly selected.",
+    "No original NumericUpDown parser/invalidinput or original concurrenttimeroracle acceptance."
+  ]
+}

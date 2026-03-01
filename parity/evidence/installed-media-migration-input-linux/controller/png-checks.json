@@ -1,0 +1,110 @@
+[
+  {
+    "path": "native-media-shortcuts/mfp-media-shortcuts/media-shortcuts.png",
+    "size": [
+      600,
+      480
+    ],
+    "crc_valid": true,
+    "sha256": "3e887dba21fd0e9c62b6e98b3d2dc33bb9941c65d298d0a095a5c24093ab2920"
+  },
+  {
+    "path": "native-media-shortcuts/mfp-media-shortcuts/media-shortcut-actions.png",
+    "size": [
+      590,
+      496
+    ],
+    "crc_valid": true,
+    "sha256": "e77dc9f3293fd314f9cf5cd56727420c60b9e3e3b320e0202baedab61e770859"
+  },
+  {
+    "path": "native-media-shortcuts/mfp-media-shortcuts/percent-binding-selected.png",
+    "size": [
+      590,
+      496
+    ],
+    "crc_valid": true,
+    "sha256": "a510d67cf14db5f5f8517c9758d3e7d18db33f428f232f1cea59b7ad304cf711"
+  },
+  {
+    "path": "native-media-shortcuts/mfp-media-shortcuts/media-percent-configured.png",
+    "size": [
+      590,
+      496
+    ],
+    "crc_valid": true,
+    "sha256": "4f0dde0bae057670824e4176dbf81317f5049d75a8fc89f626a4e501a86336ec"
+  },
+  {
+    "path": "native-media-shortcuts/mfp-media-shortcuts/media-percent-assigned.png",
+    "size": [
+      590,
+      496
+    ],
+    "crc_valid": true,
+    "sha256": "9e8eba6426ea64e547451b25a88858afb222a3deeb1fd359178a8ef463835c39"
+  },
+  {
+    "path": "retry-gamepad/gamepad-general-restart.png",
+    "size": [
+      500,
+      275
+    ],
+    "crc_valid": true,
+    "sha256": "0afe2687c323f5515395b8bf9ad1afa7d324b665ab453c6f78b835d985494090"
+  },
+  {
+    "path": "retry-gamepad/gamepad-input-restart.png",
+    "size": [
+      500,
+      280
+    ],
+    "crc_valid": true,
+    "sha256": "488fe1d3af731bea8f986f2a9b0bd2497d4c8ca5325bd2dcb2b7407f1144923d"
+  },
+  {
+    "path": "retry-gamepad/gamepad-dead-zone-edit.png",
+    "size": [
+      500,
+      228
+    ],
+    "crc_valid": true,
+    "sha256": "1caf3e6438b958a395b7cc945223d621d1b0484cd47de0d9d0ce2870cd6c79eb"
+  },
+  {
+    "path": "retry-gamepad/gamepad-general-first.png",
+    "size": [
+      500,
+      275
+    ],
+    "crc_valid": true,
+    "sha256": "0afe2687c323f5515395b8bf9ad1afa7d324b665ab453c6f78b835d985494090"
+  },
+  {
+    "path": "retry-gamepad/gamepad-first.png",
+    "size": [
+      500,
+      228
+    ],
+    "crc_valid": true,
+    "sha256": "515906b48ec8633791c4e9595cfc29fa3662adc71ce0b6e97543cf685a31c9c9"
+  },
+  {
+    "path": "retry-gamepad/gamepad-input-first.png",
+    "size": [
+      500,
+      280
+    ],
+    "crc_valid": true,
+    "sha256": "488fe1d3af731bea8f986f2a9b0bd2497d4c8ca5325bd2dcb2b7407f1144923d"
+  },
+  {
+    "path": "retry-gamepad/gamepad-restart.png",
+    "size": [
+      500,
+      228
+    ],
+    "crc_valid": true,
+    "sha256": "515906b48ec8633791c4e9595cfc29fa3662adc71ce0b6e97543cf685a31c9c9"
+  }
+]

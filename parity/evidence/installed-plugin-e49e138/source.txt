@@ -1,0 +1,32 @@
+baseline commit e49e1387f9dbe07de338298bfc9e5f5b0c168e38
+private focused source input tools/gui/smoke_tcode_gestures_x11.py 920675f189529d36392f9228edcf5b61017b176414700f706ec7d8952a52671b
+private focused source input nix/integration-test.nix e8af61421d349b6efa811c82c017ce2aceabe8075200829b01b162a931226afb
+guest 0m30d562sb79yw29ppfsvx44sydh39gv-nixos-system-machine-test
+system path aziw0nbzy813sbkq5v3nma3abngzqq3i-system-path
+package ri69q32f20yhzki011mydv00688rkm13-multifunplayer-0.1.0
+helper 1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0
+GUI source rszchaac74lwznbbcsjyvj5vma1li1fz-source
+Nix driver 0b22kqis2g98aas7fpabmjpi5qfg1zj4-nixos-test-driver-multifunplayer-native
+expected result 7848n55bh584qh6r9vgv1yqikjwd8x84-vm-test-run-multifunplayer-native
+wrapper multifunplayer 5271 SHA256 9c1511e1c318d5037193b4f5af324da6ba5cfe55f0561a976f860539c58802f2
+ELF .multifunplayer-wrapped 78770192 SHA256 ee7a05030b0eee97ec63cd6badf4ae1fd0077b94e666e96cfb811c5c439676c7
+helper DLL Mfp.PluginHost.dll 255488 SHA256 e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716
+test script 4av69ysmyd0025i048qj5ygz5as3ajgw-test-script 2737 SHA256 25d1f77d4b2755bc692a4efab9676de717ec03187548db10455ccdb180ec0673
+unchanged author C# 4n9dy2jdfv5b3r9z2jib5539li34fv96-SimplePlugin.cs 982 SHA256 7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45
+xaphlkqjavr8jyrbdq53rygj906xgza2-source 1005 paths, commit differences [] archive differences []
+9pm2wh6hh6qvif62ww6wwasjxp8jsl3w-source 37 paths, commit differences [] archive differences []
+rszchaac74lwznbbcsjyvj5vma1li1fz-source 32 paths, commit differences ['tools/gui/smoke_tcode_gestures_x11.py'] archive differences []
+Nix driver workflow conditions:
+machine.wait_for_console_text("Reached target.*Multi-User System", timeout=1200)
+assert machine.succeed("systemctl show -p Result --value register-nix-paths.service").strip() == "success"
+machine.succeed('nix-store --check-validity "$(dirname "$(dirname "$(readlink -f /run/current-system/sw/bin/multifunplayer)")")"')
+machine.succeed("test -x /run/current-system/sw/bin/multifunplayer")
+"/nix/store/8x4c8zah3fbnyckaic4sskjbw7d2y98n-util-linux-2.42.4-bin/bin/runuser -u mfp-test -- env LP_NUM_THREADS=2 "
+def exercise(name: str, script: str, args: str, output: str, artifact: str, session: str = "") -> None:
+user + session + desktop + f"/nix/store/rszchaac74lwznbbcsjyvj5vma1li1fz-source/{script} --binary /run/current-system/sw/bin/multifunplayer "
+f"{args} --output {output}", timeout=timedelta(minutes=30)
+exercise("Native GPUI C# shortcut editor through serial, mpv and TCode", "smoke_shortcut_x11.py",
+f"--timeout 180 --replace --resize-actions --fixture /nix/store/4n9dy2jdfv5b3r9z2jib5539li34fv96-SimplePlugin.cs {capture_budget}",
+exercise(f"Installed {transport} TCode shortcuts", "smoke_tcode_gestures_x11.py",
+f"--timeout 160 --click --hold --drive --offset --transport {transport}", f"/tmp/mfp-tcode-{transport}",
+exercise("Native GPUI live C# shortcut action catalog", "smoke_action_catalog_x11.py",

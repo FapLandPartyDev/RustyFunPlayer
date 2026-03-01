@@ -1,0 +1,36 @@
+2026-11-19T20:45:44,854597297+00:00
+lr-x------ 1 mfp-test users 64 Nov 19 20:45 /proc/self/fd/3 -> pipe:[11462]
+l-wx------ 1 mfp-test users 64 Nov 19 20:45 /proc/self/fd/4 -> pipe:[11463]
+15502
+ls: cannot access '/run/wrappers/bin/__chromium-suid-sandbox': No such file or directory
+[1062:1092:1119/204552.413624:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1092:1119/204557.016478:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1092:1119/204557.288645:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1097:1119/204557.826074:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1097:1119/204557.826996:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1097:1119/204557.838706:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1092:1119/204558.701595:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1104:1104:1119/204559.456697:ERROR:ui/gl/angle_platform_impl.cc:34] Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+ERR: Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+[1104:1104:1119/204559.475806:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: GLX is not present.
+[1104:1104:1119/204559.479661:ERROR:ui/gl/gl_display.cc:613] eglInitialize OpenGL failed with error EGL_NOT_INITIALIZED, trying next display type
+[1104:1104:1119/204559.487029:ERROR:ui/gl/angle_platform_impl.cc:34] Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+ERR: Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+[1104:1104:1119/204559.488537:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: GLX is not present.
+[1104:1104:1119/204559.490908:ERROR:ui/gl/gl_display.cc:613] eglInitialize OpenGLES failed with error EGL_NOT_INITIALIZED
+[1104:1104:1119/204559.491858:ERROR:ui/gl/gl_display.cc:648] Initialization of all (2) EGL display types failed.
+[1104:1104:1119/204559.495554:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[1104:1104:1119/204559.500565:ERROR:ui/gl/angle_platform_impl.cc:34] Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+ERR: Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+[1104:1104:1119/204559.501637:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: GLX is not present.
+[1104:1104:1119/204559.504858:ERROR:ui/gl/gl_display.cc:613] eglInitialize OpenGL failed with error EGL_NOT_INITIALIZED, trying next display type
+[1104:1104:1119/204559.508527:ERROR:ui/gl/angle_platform_impl.cc:34] Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+ERR: Display.cpp:1506 (initialize): ANGLE Display::initialize error 12289: GLX is not present.
+[1104:1104:1119/204559.509697:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: GLX is not present.
+[1104:1104:1119/204559.512714:ERROR:ui/gl/gl_display.cc:613] eglInitialize OpenGLES failed with error EGL_NOT_INITIALIZED
+[1104:1104:1119/204559.513772:ERROR:ui/gl/gl_display.cc:648] Initialization of all (2) EGL display types failed.
+[1104:1104:1119/204559.515948:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[1104:1104:1119/204559.716867:ERROR:components/viz/service/main/viz_main_impl.cc:192] Exiting GPU process due to errors during initialization
+[1062:1092:1119/204602.378969:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1092:1119/204608.396402:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1062:1092:1119/204608.398683:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")

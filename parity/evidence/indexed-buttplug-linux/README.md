@@ -1,0 +1,10 @@
+# Independently indexed Buttplug.io targets
+
+Scoped native Linux acceptance for the five production files in `source.sha256`. The frozen GPUI ELF is `d057bb0f91ac5bc82b040ea5839438414c7c49cc67ddfef14037a1046547de44`. The archive records the base, patch, launcher, hashes and the 306 passing Rust tests. Another 16 tests require opt-in fixtures. Workspace Clippy, Rust formatting and the maintained Python fixture's Ruff checks passed.
+
+- Real paused mpv played the test timeline through two separate published Intiface Engine 5.0.4 processes, each with its own loopback emulated TCode actuator. The engine executable SHA-256 is `9e07a0b34fe8390afe23a5e1188b64177726d2603e3cc66fe5df2c37b546d8df`. [Intiface Engine release](https://github.com/buttplugio/buttplug/releases/tag/intiface-engine-5.0.4)
+- The first peer emitted `319` and reached `677` during the seek to nominal `679`. The other emitted `349` and `649` and continued emitting the correct values after removal of the first and after restart. The native fixture checks every emitted command against that peer's configured range and duration. The original fixed-update threshold can suppress a final change below 0.005 of actuator travel.
+- The retained mapping test created the mapping from the native controls, emitted exact `319` and `679`, and restored the mapping after normal shutdown. It used the same application and Intiface executable as the two-peer run.
+- The independent reviewer canceled a real withheld WebSocket handshake in 126 ms with the other engine remaining connected. A fresh index zero completed negotiation independently. Normal close drained both connections and preserved separate profile data. [Independent report](independent.md)
+
+The archives contain the successful captures and exploratory failures, including observer timing and the incorrectly passed single-mapping argument. The production ELF was unchanged during those reruns. Paired Windows visuals, installed NixOS for this revision, physical equipment and original per-output connection shortcuts remain open.

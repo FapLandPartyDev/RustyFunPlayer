@@ -1,0 +1,29 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 5d5a934..981c17f 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -85,23 +85,12 @@ package = "gpui-pre"
+ version = "=0.3.12"
+ package = "gpui-pre-util"
+ 
++# RustyFunPlayer maintenance: decode only the PNG, GIF and WebP formats GPUI uses.
+ [dependencies.image]
+ version = "0.25.1"
+ features = [
+-    "bmp",
+-    "dds",
+-    "exr",
+-    "ff",
+     "gif",
+-    "hdr",
+-    "ico",
+-    "jpeg",
+     "png",
+-    "pnm",
+-    "qoi",
+-    "rayon",
+-    "tga",
+-    "tiff",
+     "webp",
+ ]
+ optional = true

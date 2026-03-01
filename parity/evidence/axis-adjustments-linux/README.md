@@ -1,0 +1,7 @@
+# Axis file details, offset and scale on Linux
+
+The native GPUI panel displays the current script name and source, the offset field and the scale slider. Its expander, signed offset, pointer and keyboard input, and per-axis settings use the shared playback owner and keep the configured output limits. The file selection and group controls remain open.
+
+The unchanged OFS peer streamed the Step fixture and the app wrote TCode to a local kernel PTY. At the same media position, changing the offset to 10 seconds produced stroke code 3200. Setting scale to 50% produced 4100. Double-click returned to 100% and code 3200. Each assertion required five consecutive exact frames. The application saved the 10-second offset, 50% scale and expanded panel. The independent SR6 emulator accepted all 8,652 commands. The existing mpv desktop regression passed on that binary, including 9,816 commands accepted by the emulator.
+
+The independent reviewer compared the default panel to the retained WPF capture. The 20-pixel scale thumb and its default center matched after correcting the track insets. The reviewer verified offset sign and wheel handling, both slider endpoints, keyboard stepping, double-click reset and per-axis settings. Platform typography, small position shifts and the offset underline height were judged minor for this panel. The earlier mpv regression exposed a change in uppercase drop handling. The final build preserves the original case-sensitive drag-and-drop behavior. [Independent review](../../reviews/axis-adjustments-linux.md)

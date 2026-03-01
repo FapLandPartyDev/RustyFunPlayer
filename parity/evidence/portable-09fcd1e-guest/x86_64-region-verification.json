@@ -1,0 +1,16 @@
+{
+  "verdict": "fail",
+  "strictTiming": {
+    "firstFallbackSeconds": 5.4593975065175755,
+    "rescanAfterDisconnectSeconds": 10.801375713645399,
+    "violations": [
+      "fallback waited 5.459s after MPV failed",
+      "rescan began 10.801s after Internal disconnected"
+    ]
+  },
+  "rawMatches": true,
+  "frames": 3695,
+  "commands": 22170,
+  "firstExactMotionAfterMpvFailureSeconds": 14.099520146517591,
+  "guestResultsSha256": "68dc5aa30c3a80dee52a4a4c5cd45b843927e12977b51d3b98bc42a164f1c5e1"
+}

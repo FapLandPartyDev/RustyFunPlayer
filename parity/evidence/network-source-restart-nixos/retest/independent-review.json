@@ -1,0 +1,139 @@
+{
+  "schema": "mfp-independent-installed-focused-retest-review-v1",
+  "scope": "Booted installed ff3259e VLC credential/endpoint and Whirligig source workflows; test-only focused retest",
+  "verdict": "SCOPED PASS for both selected installed workflows and independent captured motion; no full release or visual approval",
+  "origin": {
+    "frozen_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/whirligig-vlc-retest-nixos.zyveUU",
+    "result_root": "/home/node/.nix-portable/nix/store/if1gzw2hlzfaw4ajzmmpn4l4pigch4dy-vm-test-run-multifunplayer-native",
+    "historical_failed_report": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/report.json",
+    "historical_failed_report_sha256": "65cf0222418bb01dfe73ecfdaf42801f957545e3dca709b618595e43766253c2"
+  },
+  "binding": {
+    "result_path": "/home/node/.nix-portable/nix/store/if1gzw2hlzfaw4ajzmmpn4l4pigch4dy-vm-test-run-multifunplayer-native",
+    "derivation_outputs": {
+      "6qdvff01v14niliw8axlb78awy78ilsn-vm-test-run-multifunplayer-native": "/nix/store/if1gzw2hlzfaw4ajzmmpn4l4pigch4dy-vm-test-run-multifunplayer-native",
+      "avh3c39g7x9miknk72vrkw0md82419z1-test-script": "/nix/store/v2icm67hh0jn06djdfng7fhc7l39588x-test-script",
+      "fb0dfc46n2yr0mwkpnxchxvswlvmrcrm-nixos-test-driver-multifunplayer-native": "/nix/store/pqjap0vmzaa3v77lizf9larbm7c30k4j-nixos-test-driver-multifunplayer-native"
+    },
+    "application_reused": "/nix/store/fgfa263al2lv5k9xjmg0p0sc8i94k4l4-multifunplayer-0.1.0",
+    "elf_sha256": "0bb60c4e9eaa36866d1b02793369bc7c55e9176fc9c883a3bfacb52c3923eac4",
+    "full_source_manifest_files": 2994,
+    "source_hash_bad": [],
+    "package_files": 951,
+    "package_bad": [],
+    "fixture_files": 25,
+    "changed_frozen_files_from_failed_run": [
+      "./nix/integration-test.nix",
+      "./tools/gui/smoke_vlc_x11.py",
+      "./tools/gui/smoke_whirligig_x11.py",
+      "./tools/gui/smoke_x11.py"
+    ],
+    "inherited_package_provenance": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/binding.json"
+  },
+  "package_identity": {
+    "path": "/nix/store/fgfa263al2lv5k9xjmg0p0sc8i94k4l4-multifunplayer-0.1.0",
+    "ELF_SHA256": "0bb60c4e9eaa36866d1b02793369bc7c55e9176fc9c883a3bfacb52c3923eac4",
+    "application_code_changes_between_failed_and_retest": 0,
+    "proof": "All951 package input files match the previously attested package and ff3259e; all2,994 frozen source hashes and25 installed fixture files validate. Only3Python driver/helper files and native test selection differ."
+  },
+  "execution_chain": "Driver wrapper config30x5m \u2192 start_script a1jph symlink \u2192 hca8 VM script with init307gql \u2192 system sw9i8lda \u2192 packagefgfa263 wrapper \u2192 ELF0bb60c4e, same as failed run. Scripts invoke /run/current-system/sw/bin/multifunplayer.",
+  "guest": {
+    "user": "mfp-test",
+    "UID": 1000,
+    "selected_tests": 2,
+    "selected": [
+      "VLC real native runtime with isolated GNOME Keyring",
+      "Whirligig ordinary local read-only TCP peer"
+    ],
+    "script_seconds": 655.85,
+    "cleanup_finished_seconds": 656.59,
+    "result": "/nix/store/if1gzw2hlzfaw4ajzmmpn4l4pigch4dy-vm-test-run-multifunplayer-native",
+    "result_registered": true,
+    "database": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/catalog-nix-db.5mDY8P/db.sqlite",
+    "reviewer_guest_actions": "None; no launch, rerun, interaction or termination by reviewer."
+  },
+  "VLC": {
+    "status": "PASS",
+    "observed": [
+      "Real native VLC loaded local-script media and produced exact low/high serial targets via GPUI play/seek/pause.",
+      "Normal first app exit0 and Serial EOF; secret excluded from settings, saved credential and endpoint/auto-connect persisted.",
+      "Restart auto-connected using restored native credential.",
+      "Auto-connect off state explicitly observed before disconnect; endpointB clears original credential, ownBcredential entered, returningA restores original masked glyphs, and realVLC reauthenticates with its own credential.",
+      "Final restart exit0 and saved_password retention asserted."
+    ],
+    "screenshots": [
+      "vlc-auto-connect-disabled.png",
+      "vlc-endpoint-round-trip.png"
+    ],
+    "limits": [
+      "B uses an unavailable port to test isolation, not a second authenticated server.",
+      "Final reauthentication checks Connected/authentication, not completion of a second script reload."
+    ]
+  },
+  "Whirligig": {
+    "status": "PASS",
+    "observed": [
+      "Quoted Windows path resolved local-library script; decimal-comma time positions produced exact low/high serial codes; pause, emptyC clear and same-path restore passed.",
+      "Manual disconnect produced TCP EOF; auto-connect enabled visibly; normal first exit0 and Serial EOF; endpoint/auto-connect persisted.",
+      "All previous sockets closed before counter baseline; fresh restarted connection and final normal exit/all sockets closed asserted.",
+      "Read-only peer observed zero outbound application bytes."
+    ],
+    "restart_diagnostic": {
+      "endpoint": "127.0.0.1:35731",
+      "auto_connect": true,
+      "accepted_before_restart": 2,
+      "accepted": 3,
+      "closed": 2,
+      "outbound_bytes": 0
+    },
+    "race_interpretation": "This successful run accepted two sessions before restart and a third after. It demonstrates a valid execution that the old absolute==2 guard rejects. It does not reveal the old failure\u2019s missing counter values, so old receipt remains failed.",
+    "limits": [
+      "Actual Whirligig runtime unavailable; ordinary TCP peer only.",
+      "Installed run is ordinaryUTF8; BOM behavior was covered by separate exact-source local proof, not this guest.",
+      "Restart guard checks a fresh Connected session, not restarted script-load completion; emptyC checks UI script clearing rather than holding for complete auto-home here."
+    ]
+  },
+  "motion": {
+    "vlc": {
+      "frames": 3898,
+      "commands": 23388,
+      "trace_seconds": 43.26233054299999,
+      "raw_bytes": 233880,
+      "raw_JSONL_exact": true,
+      "expected_low_high_present": true,
+      "SR6": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-vlc-installed-retest-elfarjxf/guest/native-vlc/mfp-vlc-smoke/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 23388 serial commands; six axes reached exact targets\n"
+    },
+    "whirligig": {
+      "frames": 5583,
+      "commands": 33498,
+      "trace_seconds": 59.089648818,
+      "raw_bytes": 334974,
+      "raw_JSONL_exact": true,
+      "expected_low_high_present": true,
+      "SR6": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-vlc-installed-retest-elfarjxf/guest/native-whirligig/mfp-whirligig-smoke/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 33498 serial commands; six axes reached exact targets\n"
+    }
+  },
+  "independent_emulator": {
+    "source": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "timing": "Original captured wall-clock gaps retained",
+    "commands": 56886,
+    "result": "Both traces pass; six axes settle exactly; raw binaries reconstruct byte-for-byte from JSONL."
+  },
+  "fixture_review": [
+    "VLC active/inactive witness samples the glyph after pointer moves away, preventing hover paint from masquerading as disabled state.",
+    "Whirligig waits old sockets closed and measures sessions relative to the restart baseline; retains an exact one-new-session guard.",
+    "Whirligig failure screenshot and peer counters are now captured in finally; prior run lacked these diagnostics."
+  ],
+  "historical_failure": {
+    "report": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/report.json",
+    "SHA256": "65cf0222418bb01dfe73ecfdaf42801f957545e3dca709b618595e43766253c2",
+    "status": "Remains aggregateFAIL; not modified or regraded. Old Zoom selected subtest separately passed17,394-command replay. New retest does not rerun Zoom."
+  },
+  "limits": [
+    "Native X11/headless GPU environment only; no full visual match, other platforms, physical serial hardware, actualWhirligig or full feature/plugin/release approval.",
+    "Application binary identity is derived from registered package, boot/system symlinks and fixed script invocation; in-guest binary hash was not separately emitted.",
+    "Exact outer Nix CLI argv was not archived; effective catalog database bind and actual derivations are preserved.",
+    "Known no-XInput and root-profile DBus inotify warnings remained nonfatal; functional gates passed.",
+    "No production changes, root builds or additional localGUI runs by reviewer; only source/artifact/database analysis and independent external emulator replay."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "scope": "Independent read-only complete ResourceBuilder builtin URI/native-filesystem integration against actual untouched public1.32.1 MediaResourceInfoBuilder, including modifier allocation/state and25 cross-field string aliases.",
+  "scoped_verdict": "PASS for frozen post-bounds-fix complete builtin builder/URI/native-filesystem integration on Linux/.NET9/ICU72. All historical665 URI-normalization panics now follow upstream raw-path fallback. This is scoped; product remains FAIL.",
+  "overall_product_verdict": "FAIL; native application/plugin/UI/full cross-platform acceptance remains unapproved; no first-commit approval.",
+  "runtime": {
+    "Clr": "9.0.0",
+    "GlobalizationInvariant": false,
+    "ICU": "72.1",
+    "Culture": "InvariantCulture clone; optional custom NumberFormat.NegativeSign per case",
+    "Rust": "1.100.0",
+    "OS": "Linux x86_64",
+    "Launch": "dotnet --fx-version9.0.0 --roll-forward Disable",
+    "RustProfiles": [
+      "debug with bounds/overflow checks",
+      "release with lto=thin and debug=1"
+    ]
+  },
+  "reviewed_production_hashes": {
+    "builder.rs": "d27df17502e9122cd6eb1439e04e2bd62ebad208f08f273fe1176fcba93ff8b3",
+    "resource.rs": "a8c8496f02a6e0e0eeb413ab86a44c465f24662064849670e9d2beffc8179009",
+    "components.rs": "6fd7b4c34a26fd5e5a993123c48a66ba73c652ca97a0a8ae5788d1d724e239bd"
+  },
+  "upstream_hashes": {
+    "MediaResourceInfoBuilder.cs": "bea1a8ef4d25fddf96c554f40a64d2df77fced59029cc29cf7351b0450c464e4",
+    "MediaResourceInfo.cs": "443b2feac2b58e66eaa61dc54c3ef01606711b2348635b58fc82e84eab7c12bd",
+    "IMediaPathModifier.cs": "aeb36ff29841a09cadc25e195c629b650666f90607c510f790b154a9509c0c0c"
+  },
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "87ef281f2abb77e5e8f0be6d2b8756740c3600e5763b0373ffe21c3c7c81c483",
+    "original": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 public1.32.1",
+    "actual_builder": "External .NET project directly links byte-identical untouched MediaResourceInfoBuilder.cs, MediaResourceInfo.cs and IMediaPathModifier.cs. It executes actual System.Uri/Path/File.Exists/Environment.CurrentDirectory; no extracted/fake builder or precomputed property replacement.",
+    "rust": "External project compiles a complete frozen mfp-core source snapshot, directly calls production ResourceBuilder::build (not build_with_uri_resolver), and supplies production native adapter file_exists through a frozen source snapshot.",
+    "data": "Raw nullable arrays of UTF16 units; invalid surrogates remain units. Distinct empty strings are constructed via native FastAllocateString(0) vs separately allocated Arc on Rust side.",
+    "controlled_modifiers": "Actual upstream IMediaPathModifier implementations delegate controlled identity/clone/distinctclone/original/replace/null/throw behavior; Rust supplies corresponding closures. This validates aggregation/state/identity contracts, not production regex/decode modifiers.",
+    "filesystem": "Actual file/directory/symlink/dangling/link-loop/FIFO/Unix-socket/inaccessible-directory entries created under fs. Native-byte CWD launch uses Python subprocess cwd bytes; both frameworks obtain CWD themselves. Fixtures and observed kinds/modes/targets bound in filesystem-state.json.",
+    "prior_reviews_preserved": "/tmp/mfp-uri-unescape-lookahead-review/report.json SHA256=d995d6909a1ccf4eea61a75ea3d0fa105bcf45c7842fc577d041c33fa0bb04b6",
+    "live_snapshot_check": {
+      "differences": [
+        "playback/mod.rs",
+        "playback/engine.rs"
+      ],
+      "interpretation": "Only unrelated playback sources changed concurrently; every media/URI/path/text dependency used by builder matches tested snapshot."
+    },
+    "final_dependencies": "Core snapshot refreshed with components.rs typed bounds fix before rebuilding debug and thin-LTO release. Fresh complete native transcript rerun over all combined cases against final fixture state."
+  },
+  "results": {
+    "TotalInputs": 163184,
+    "TotalSnapshotsPerProfile": 169167,
+    "ModifierCallsPerProfile": 8459,
+    "IntentionalModifierErrorsPerProfile": 1060,
+    "Combined": {
+      "Cases": 163179,
+      "Differences": 0,
+      "Stats": {
+        "Snapshots": 169147,
+        "ModifierCalls": 8444,
+        "ModifierErrors": 1060,
+        "FileResults": 89327,
+        "UrlResults": 71556,
+        "NullResults": 8264
+      },
+      "Compared": [
+        "combined-cases.jsonl",
+        "combined-native.jsonl",
+        "combined-debug.jsonl",
+        "combined-release.jsonl"
+      ]
+    },
+    "RawInvalidByteCwd": {
+      "Inputs": 5,
+      "Snapshots": 20,
+      "Differences": 0
+    },
+    "Differences": 0,
+    "RustPanics": 0,
+    "NativeBuildExceptions": 0,
+    "HarnessFailures": 0,
+    "Comparisons": "Every snapshot: modifier calls/inputs/outputs/reference flags/errors plus returned record fields, path-type enum, context ID/reference, and every one of25 pairwise references among OriginalPath/ModifiedPath/Source/Name/Path."
+  },
+  "main_families": {
+    "raw_unit": 65536,
+    "uri_raw_unit": 65536,
+    "structured_uri": 1428,
+    "host_cases": 540,
+    "random_uri": 12000,
+    "modifier_state": 29,
+    "distinct_empty_modifier": 1,
+    "random_modifiers": 1024,
+    "negative_sign": 20,
+    "length_boundaries": 18,
+    "real_files": 38
+  },
+  "adversarial_coverage": [
+    "Every raw u16 as standalone original path and inside HTTP filename; nullable/empty/unpaired/whitespace/control/NUL paths.",
+    "Structured builtin and unknown-default schemes, Unicode/normalized/loopback/numeric/IPv6 scope hosts, invalid ports, encoded separators, malformed UTF8/percent, dot compression, query/fragment/trailing whitespace and implicit DOS/UNC/Unix paths.",
+    "Original UTF16 length boundaries65518/65519/65520/65521/65535/65536 with native fallback and URL/file prefixes.",
+    "Complete repeated modifier aggregation sequences with identity, clone, separately allocated empty clone, original reference, replacement, null propagation, throw-before-commit and no modifiers.",
+    "Explicit normal-empty vs distinct-empty inputs followed by replacement/clone/identity/original/null sequences. These distinguish stale modifier state and OriginalPath/Source global-empty aliases.",
+    "Real existing/missing relative files, directories, file and directory symlinks, dangling links, symlink loops/chains, lexical dot normalization across links/permissions, FIFO/socket and inaccessible directory.",
+    "Existing literal DOS/UNC-style filenames on Linux reached through implicit Windows/file-URI LocalPath, exercising real File.Exists with native Unix filename semantics.",
+    "Process CWD containing invalid native UTF8 bytes; working directory lossily decoded independently by CLR and Rust adapter caller; values and allocations still match.",
+    "Custom empty/Unicode/unpaired/NUL negative-sign strings affect source formatting of default negative URI ports.",
+    "Context updates preserve exact passed object/Arc; null original prevents modifier enumeration and build; partial modifier failure leaves prior stored state intact.",
+    "14953 targeted host-only bidi/userinfo/removal/delimiter/DOS slash cases plus2016 nested-userinfo/case-variant cases, including replacements that reach those URIs after builder modifier aggregation."
+  ],
+  "findings": [
+    "No production mismatch found. Current builtin URI resolution composes correctly with filename/source extraction, string allocation rules, modifier state and actual native filesystem lookup on the tested Linux baseline.",
+    "A URL with blank filename claims its input and suppresses native fallback. File URI LocalPath failure instead permits original-text native fallback; both branches and returned aliases match.",
+    "Cloning a normal empty input can equal global String.Empty and preserve an older modification, whereas cloning a distinct empty can replace stored state. The Rust identity model matches these observable cases.",
+    "Name can retain original/modifier string identity while relative existing-file lookup changes only source to an absolute directory. Native CWD and File.Exists remain actual boundary inputs, not assumed from the URI oracle.",
+    "Previously passed URI-property probes alone were not credited as complete-builder evidence; this review invokes the actual original builder end-to-end.",
+    "The live-dependency audit caught a parser dependency change after the initial146215-input pass. This review rejected that stale acceptance, preserved the failure, and rebuilt/retested the full subject with final components SHA6fd7b4c3."
+  ],
+  "production_defects_found": [],
+  "limits": [
+    "Native Windows/macOS execution and their URI/File.Exists/Path behavior remain unexecuted; this is Linux acceptance for current builtin catalog.",
+    "User-registered UriParser callbacks/registry state and external helper interop policy remain outside current builtin resolver. build_with_uri_resolver is a separate controlled boundary.",
+    "Production modifier implementations, plugin execution/views, engine event ordering and application persistence/UI remain separate required work.",
+    "All tested cultural formatting uses InvariantCulture sorting and custom negative signs; global UI/runtime culture wiring is not accepted here.",
+    "Filesystem fixtures are native temporary test entries; physical output devices and cross-platform deployment are not covered.",
+    "No full public System.Uri API or application acceptance follows from matching fields consumed by this builder."
+  ],
+  "repository_files_modified_by_reviewer": [],
+  "history": {
+    "old_scoped_pass_superseded": true,
+    "failure": {
+      "Status": "FAIL: old scoped pass superseded by665 new full-builder URI-normalization panic cases.",
+      "ReportedCounterexampleOrigin": "Parent relayed independent components-review finding; independently reproduced against actual complete upstream builder here.",
+      "MinimalInputUnits": [
+        102,
+        105,
+        108,
+        101,
+        58,
+        47,
+        47,
+        8206
+      ],
+      "NativeBuilderBehavior": "Returns File, Source=file:, Name=U+200E; URI error falls back to raw path.",
+      "OldRustBehavior": "Panic before builder fallback.",
+      "OldComponentsHash": "ed9ee84dd72df81905a37e6bbf545f848b315078d43c7264e070847063b453a0",
+      "OldReportHash": "4a6f7baa494ff904883f78f075f99e9af02a51be8026ac25ef67b2e55ab0e335",
+      "CorpusInputs": 14953,
+      "OldDifferences": 665,
+      "OldPanics": 665
+    },
+    "resolved": "Old Components direct string indexing could panic after bidi host normalization removed all host units. Current checked indexing returns typed ComponentError::IndexOutOfRange; builtin resolve declines and complete builder performs original raw-path fallback.",
+    "new_regression_results": "All665 prior panic cases and complete expanded corpus now match native values/aliases in both profiles.",
+    "retention": "Old report, manifest, component source, binaries and failing native/Rust traces preserved under pre-components-fix; old pass is not credited to current acceptance."
+  },
+  "resolved_defects": [
+    {
+      "Origin": "Independent components reviewer, relayed by parent and independently reproduced here.",
+      "MinimalInput": "file:// followed by U+200E",
+      "Units": [
+        102,
+        105,
+        108,
+        101,
+        58,
+        47,
+        47,
+        8206
+      ],
+      "OldBehavior": "Rust panic.",
+      "OriginalBuilder": "File result: Source=file:, Name=U+200E; original path/reference fields retained.",
+      "FixedBehavior": "Exact native fallback, values and25 aliases."
+    }
+  ]
+}

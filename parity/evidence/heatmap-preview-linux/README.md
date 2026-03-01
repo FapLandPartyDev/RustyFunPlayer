@@ -1,0 +1,9 @@
+# Native per-axis script preview and media reset
+
+The native popup shows the hovered axis and millisecond time. Its 200 × 50 chart is centered on twelve seconds and has an independent live scrubber. The compact split menu shows `Split axes`, `Hide empty`, `Show range`, `Enable preview`, and `Invert`. Turning off preview retains the time-only tooltip, and the selected settings survive restart. [Original release menu](https://www.patreon.com/yoooi/posts/multifunplayer-6-152637601)
+
+The preview includes visible keyframes between interpolation samples so short movements remain visible. Unit tests verify a 12–30 ms peak through Step, Linear, PCHIP and Makima. Dense columns retain the first, last and extreme keyframes with a bounded rendered point count. The sampler still scans the visible part of a dense script when the pointer changes. [Original preview fixes](https://www.patreon.com/yoooi/posts/multifunplayer-122740969)
+
+The X11 run used actual input against real mpv. L0 and R0 displayed distinct curves at `00:00:06.206`. The live position updated the R0 scrubber and clicking the lower lane emitted one exact `7.5000` seek. Real `stop` removed the stationary preview and all active script markers while leaving mpv connected. The peer's live property notification omitted `data` when the path became unavailable. The port treats that transition from known media as a reset and retains the original offline property oracle. The raw mpv IPC trace SHA-256 is `bf674e775b237a8f569ec0f6b4fa1fabb02f4492a6a6b108b796eb4918d41a0e`.
+
+Independent review passed the scoped preview, menu and mpv reset behavior. The 22 ordered IPC tests and original property oracle pass. The separate quoted-path harness failed on the untouched baseline in this rootless environment and is outside this receipt. Matched Windows visual coverage and installed NixOS preview validation remain open.

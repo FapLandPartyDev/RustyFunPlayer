@@ -1,0 +1,10 @@
+{
+  "base_commit": "21b7ce4",
+  "native_binary_sha256": "eb113c6911b4f2b137fe21b556fb592cac848e79a6c8aab8415d1afbaab0c4c5",
+  "initial_binary_sha256": "2b6fb634cc2c2ea0ad11166b16d60b6ae3aaa22d209f697daf8e89b78ca8b6de",
+  "platform": "Linux X11 with Nix userspace",
+  "workspace_tests_passed": 185,
+  "optimized_core_tests_passed": 72,
+  "native_serial_commands_verified_by_sr6": 7692,
+  "mpv_serial_regression_commands_verified_by_sr6": 38061
+}

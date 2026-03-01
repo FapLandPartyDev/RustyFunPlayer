@@ -1,0 +1,614 @@
+{
+  "ToolkitCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "SourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "OriginalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "ArtworkLicense": "Apache-2.0",
+  "ToolkitLicense": "MIT",
+  "AuthorMetadataSnapshot": "190e9e00f50f98b02fd8bc5fbb78847dd5408bef",
+  "AuthorSnapshotIsNotClaimedAsGeneratorSource": true,
+  "Icons": [
+    {
+      "File": "play.svg",
+      "Requested": "Play",
+      "Canonical": "Play",
+      "EnumValue": 5142,
+      "PathSHA256": "f74cf74304f2898aa7404f1c6818ed85eb1b197e7dfaafea08d0157c433545ea",
+      "SHA256": "e8677e6ad6d13d255f0649fc35213f75f56205d30fef1215808b13c9a2b6dd9b",
+      "Author": "Google"
+    },
+    {
+      "File": "pause.svg",
+      "Requested": "Pause",
+      "Canonical": "Pause",
+      "EnumValue": 4985,
+      "PathSHA256": "67ededb471f5183767fa6e37f35e7004fc8f547e2cc151e13f2f45bc973d440d",
+      "SHA256": "68a05e627efe776270777c8c7e860a8c9795f3bb836303104dd2db80fec36eb5",
+      "Author": "Google"
+    },
+    {
+      "File": "stop.svg",
+      "Requested": "Stop",
+      "Canonical": "Stop",
+      "EnumValue": 6214,
+      "PathSHA256": "47798cee3fb923bad736f4eb65d2eb5c1f32fe144c90fe1f6dc9e09afe9a1438",
+      "SHA256": "448332e20f6b3cb84245b3c4d01f2a58e70f7cd81827a74260feccd76eaccefd",
+      "Author": "Google"
+    },
+    {
+      "File": "cog.svg",
+      "Requested": "Cog",
+      "Canonical": "Cog",
+      "EnumValue": 1960,
+      "PathSHA256": "648d853f197dc8326fa5beef414aa40f1af4cfd34aee9ec53869da9ed32019ba",
+      "SHA256": "d1d1182d467ee51ca81ee5ae901b4ac179ae6a64a444396aa352919e1e9ab67e",
+      "Author": "Google"
+    },
+    {
+      "File": "chevron-down.svg",
+      "Requested": "ChevronDown",
+      "Canonical": "ChevronDown",
+      "EnumValue": 1681,
+      "PathSHA256": "31a3c6800cff222aea61633e4468510f247ae77b2112e8c75abc7964491ab188",
+      "SHA256": "6587f78601c757c6abd75d5376ae6cf153e6c634fd38ea475e36858dc20f845f",
+      "Author": "Google"
+    },
+    {
+      "File": "file-download.svg",
+      "Requested": "FileDownload",
+      "Canonical": "FileDownload",
+      "EnumValue": 2805,
+      "PathSHA256": "8fa274f7536c68d716e802182e5d37c435a405be2fadf07b718f1b402cb608d3",
+      "SHA256": "764ebbccb0aa952ef8e19517a23420373a1d024a97fe3ff6fe5b76ec66f19356",
+      "Author": "Michael Irigoyen"
+    },
+    {
+      "File": "folder-open.svg",
+      "Requested": "FolderOpen",
+      "Canonical": "FolderOpen",
+      "EnumValue": 3124,
+      "PathSHA256": "07c26d289640bd059ced6937ddbecaf2849fd0d4c4f6b9feb20dc76afd426751",
+      "SHA256": "253153946ed0cf8fb563ac6c1d33667704e231ecc20e80f42f545fd9aa5c5d1d",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "file.svg",
+      "Requested": "File",
+      "Canonical": "File",
+      "EnumValue": 2754,
+      "PathSHA256": "bafdbceb42eebc4bce7bd31cdd887f2a2797c43bc6a95ae84b682b6156a90975",
+      "SHA256": "67cb61200a3a406117d1cd63ecd0d86c41ff403b8fc916267f075ef088ec179c",
+      "Author": "Google"
+    },
+    {
+      "File": "close.svg",
+      "Requested": "Close",
+      "Canonical": "Close",
+      "EnumValue": 1853,
+      "PathSHA256": "791ca9dd07f35877ab666c9f7384aab504f227a30d7b7cad2d5cbf6bc7cda26b",
+      "SHA256": "e8abc71ce21fe573f3cdd07b6314f1922d168711dc0e0500c94d9e36abffe3e3",
+      "Author": "Google"
+    },
+    {
+      "File": "plus.svg",
+      "Requested": "Plus",
+      "Canonical": "Plus",
+      "EnumValue": 5171,
+      "PathSHA256": "43cc874a5393e4bf7b47ff21c6c0f1e289c17a63d21897853d1766a108eb0a71",
+      "SHA256": "7f95270d5535495f9c49f7a746ad17494f9245f343f8d5ece684d00e7bcf86bd",
+      "Author": "Google"
+    },
+    {
+      "File": "circle.svg",
+      "Requested": "Circle",
+      "Canonical": "Circle",
+      "EnumValue": 1720,
+      "PathSHA256": "8f6c3b95a144a5514bbdce4d03cf967b734ddba15ac265dae0276fb7a8aa049a",
+      "SHA256": "56b8f43d30a37803a064334adba2ea55a80dc932fe6e6ce52b56a5745c86e367",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "flip-vertical.svg",
+      "Requested": "FlipVertical",
+      "Canonical": "FlipVertical",
+      "EnumValue": 3034,
+      "PathSHA256": "1ffd2e4833c14b85407e41d3ba64ca2efe88091090152dac86f822d2d0b7c907",
+      "SHA256": "13e4267c065ad7e290ad115798670ab398c6e69b2a6d56bbf0a058dfc73236fc",
+      "Author": "Google"
+    },
+    {
+      "Requested": "CarSpeedLimiter",
+      "Canonical": "CarSpeedLimiter",
+      "EnumValue": 1484,
+      "PathSHA256": "da4f798c2486a12aafd55cddc0b8da2932aed3b3ff4c202b3c95b1c8757ad912",
+      "File": "car-speed-limiter.svg",
+      "SHA256": "8908b0a41c7801b6565780dd5badee0a9e9762a4111f19a8b60bc196b40b547f",
+      "Author": "Michael Irigoyen"
+    },
+    {
+      "Requested": "Home",
+      "Canonical": "Home",
+      "EnumValue": 3697,
+      "PathSHA256": "8f7f1862566906fe430ed4ade3f4662d3cccdf4d527b97507a87c9ac4d5bceb2",
+      "File": "home.svg",
+      "SHA256": "272f11f5b6a0eddd780734a147e9d2fa0c231319e5449db124df32d29760a02a",
+      "Author": "Google"
+    },
+    {
+      "File": "help.svg",
+      "Requested": "Help",
+      "Canonical": "Help",
+      "EnumValue": 3665,
+      "PathSHA256": "c2791d6d6d44045cf856c21dd6509fd9d1e836723588cecd55c222627e32165c",
+      "SHA256": "15201a951792d6b7c17187b05c967fdbc12f6e9506628b368b2ba790616f5cef",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "chart-sankey-variant.svg",
+      "Requested": "ChartSnakeyVariant",
+      "Canonical": "ChartSankeyVariant",
+      "EnumValue": 1598,
+      "PathSHA256": "549bc719a221636ccea94d0e6ae9f0efeeeb19f8867bac18a88c46d307e393c3",
+      "SHA256": "d747a73a4bb1372bf2a8ba3bc3f14fb6a47eee3680e55c4f91af6d3243e489cd",
+      "Author": "Michael Richins"
+    },
+    {
+      "File": "chart-bell-curve.svg",
+      "Requested": "ChartBellCurve",
+      "Canonical": "ChartBellCurve",
+      "EnumValue": 1579,
+      "PathSHA256": "adbf7a32c8cec399a2281b8c7da550a4ac8cd0a0fada9aafb4e1cdd8a4a0e2c8",
+      "SHA256": "0dfa0bfa040ee3266db2a25194b2a77bf25f61d4e1e7c88e827eef465c8487b1",
+      "Author": "Michael Irigoyen"
+    },
+    {
+      "File": "motion-play-outline.svg",
+      "Requested": "MotionPlayOutline",
+      "Canonical": "MotionPlayOutline",
+      "EnumValue": 4529,
+      "PathSHA256": "abbb7f8ac888981a5fed6efcaf07f7f2e260cd574122ca6c534227c4d05a669f",
+      "SHA256": "7df2e410844b0c5194730f62056c9ea0cc725cd125b122de1ac09567e60f3b7f",
+      "Author": "Google"
+    },
+    {
+      "File": "reload.svg",
+      "Requested": "Reload",
+      "Canonical": "Reload",
+      "EnumValue": 5493,
+      "PathSHA256": "4da2cc255315aa5c688cd0d17ea3db99cb2bd9f6aee81d5f1133165006445a58",
+      "SHA256": "26d2a30bc9d4796a061f1e8703f59ec00d6de4f04c656c7b736cef847debe0a7",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "lock.svg",
+      "Requested": "Lock",
+      "Canonical": "Lock",
+      "EnumValue": 4178,
+      "PathSHA256": "772cc50bf5e67103358734b60a744b2a4b7c92b8d0fe74164a0f1b1b0bf21783",
+      "SHA256": "0d19e22baa8d655799dabe1d3043cb5a7f91ab0c2c3f8cb2f4450c28739d5e17",
+      "Author": "Google"
+    },
+    {
+      "File": "lock-open-variant-outline.svg",
+      "Requested": "LockOpenVariantOutline",
+      "Canonical": "LockOpenVariantOutline",
+      "EnumValue": 4203,
+      "PathSHA256": "4d8d9fb523192ea0fe04bfe65a7282add6436fe1630a1f311e947858f17f361b",
+      "SHA256": "8d791a7cde6560dcf27007e8bf611652171be12f3e9eec1e1bef074d90cb9788",
+      "Author": "GreenTurtwig"
+    },
+    {
+      "File": "database-search.svg",
+      "Requested": "DatabaseSearch",
+      "Canonical": "DatabaseSearch",
+      "EnumValue": 2302,
+      "PathSHA256": "57429001f73d7eced7d967b7f765e1c9aa26fc9596bb6c59edd3af8866178682",
+      "SHA256": "ba92a9ff68d89d1c4fd3daa6b68e5dd5ddc100957d26a28034f7ea97e7f2c4d0",
+      "Author": "GreenTurtwig"
+    },
+    {
+      "File": "power-plug.svg",
+      "Requested": "PowerPlug",
+      "Canonical": "PowerPlug",
+      "EnumValue": 5225,
+      "PathSHA256": "39c4bcdd9b4c4fad0a79b54603ba59739be92d2c021eb125868472e535382798",
+      "SHA256": "76783f32acf15073b3e02482a154c9a4cc76497c18f9554b48e756d43c9b1cdf",
+      "Author": "Google"
+    },
+    {
+      "File": "wrench.svg",
+      "Requested": "Wrench",
+      "EnumValue": 7203,
+      "Canonical": "Wrench",
+      "PathSHA256": "b72a5d0bab405db5651aedef08d6e5d0f634a27a618612e99092f97c9a441500",
+      "SHA256": "6e8eeadbf4f9dc6f2ee37a0ce23e79a80a0dd3a9ac1ea0501dde6498441308f7",
+      "Author": "Google"
+    },
+    {
+      "File": "exclamation-thick.svg",
+      "Requested": "ExclamationBold",
+      "EnumValue": 2658,
+      "Canonical": "ExclamationThick",
+      "PathSHA256": "6684129a2a39cfaf60612ef9e18c6f3499fed3dba639068d9b99c7f72f9f9c5c",
+      "SHA256": "f89a3cbb011a8939a53a81edaf3659083c3c91ca57cc008d6a1d689b646642f8",
+      "Author": "frankgrinaert"
+    },
+    {
+      "File": "replay.svg",
+      "Requested": "Replay",
+      "EnumValue": 5511,
+      "Canonical": "Replay",
+      "PathSHA256": "88bfa6d976a10e43e6ed3f1c7da6f1b43811a9d590e221a6d9e959c4f9fdc1a3",
+      "SHA256": "99ac3fe7babd1fc8bea96be1a87bca1ac51e1ed9a1ee271d549cc1e92f340a90",
+      "Author": "Google"
+    },
+    {
+      "File": "input.svg",
+      "Requested": "Input",
+      "Canonical": "Import",
+      "EnumValue": 3879,
+      "PathSHA256": "8c68edb5ecaf2dd9a931c81cb421630e3602be2fb52d6ba8359f8b09d0f40728",
+      "SHA256": "50507d1769040b92cbf34889a24aacab4f2042b717475fc80fc0fe3996dca078",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "delete.svg",
+      "Requested": "Delete",
+      "Canonical": "Delete",
+      "EnumValue": 2329,
+      "PathSHA256": "40294d6c339e9c486c29de712f7fbf445ac37663220ad3ab122567c60f945d3a",
+      "SHA256": "b5df52854b31aa341f121b0450baa8daa659d90d88d8832115ad3462eb9eec08",
+      "Author": "Google"
+    },
+    {
+      "File": "arrow-up.svg",
+      "Requested": "ArrowUp",
+      "Canonical": "ArrowUp",
+      "EnumValue": 598,
+      "PathSHA256": "c33acee9917d1ec430b3ca4b800267a9b11583adbefaaeb867fd51014aab9040",
+      "SHA256": "ce630e931e459622dd36acca669c01f092519512281f5a60ab9285923915f817",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "arrow-down.svg",
+      "Requested": "ArrowDown",
+      "Canonical": "ArrowDown",
+      "EnumValue": 496,
+      "PathSHA256": "7cf6193123665330abac031ea637d1ac37ba0e7ef6e5104a4e38e13fdef90911",
+      "SHA256": "ce9580a32b4fcdecbabd4a24b1eabec494941ae60fb056327b8bb07b5909142f",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "folder.svg",
+      "Requested": "Folder",
+      "Canonical": "Folder",
+      "EnumValue": 3057,
+      "PathSHA256": "6ca876c9b1fd39d72259deaa403ff87ca3f8846a84e8e68852961f7ae4ef2e44",
+      "SHA256": "0fc7a5ec82b91bbf5b401d838bf66de17e49a7b9d70a0bbb13d0b9020f4be732",
+      "Author": "Google"
+    },
+    {
+      "File": "timer-cog-outline.svg",
+      "Requested": "TimerCogOutline",
+      "Canonical": "TimerCogOutline",
+      "EnumValue": 6556,
+      "PathSHA256": "50bfb42859d454c33c6ed88e739647e18389cf236fa8761cfbf0467ac3f29585",
+      "SHA256": "e3ccc0b84a6af23d2e92064407083a3a140a2e633c4bf0f02682994286c109f3",
+      "Author": "Michael Irigoyen"
+    },
+    {
+      "File": "fast-forward.svg",
+      "Requested": "FastForward",
+      "Canonical": "FastForward",
+      "EnumValue": 2734,
+      "PathSHA256": "c4e207c927b87d80bff877a90bdc3c3f0e6cc94fc7a67ff603f42bdcb15d5e5c",
+      "SHA256": "f0b001239cfa8373a432f56c3d656836b73969b28834401475e8ca4112762f93",
+      "Author": "Google"
+    },
+    {
+      "File": "sync-reason-clipboard.svg",
+      "Requested": "ClipboardListOutline",
+      "Canonical": "ClipboardListOutline",
+      "EnumValue": 1774,
+      "PathSHA256": "f7623d80f51d561ef1ced550f091fd4ce502a1618875079aff7bcfe819c15c67",
+      "SHA256": "c81c9818c4775f246b182c698d57cabd186410413a82d113cf4b2237252d26e0",
+      "Author": "kevin-hens"
+    },
+    {
+      "File": "sync-reason-list.svg",
+      "Requested": "FormatListBulletedSquare",
+      "Canonical": "FormatListBulletedSquare",
+      "EnumValue": 3242,
+      "PathSHA256": "e11a0dd9623fed4c485759f4d7e19aff8102048572e8afa9a9678947f932b23f",
+      "SHA256": "a769e53555200a1f18c50b3b8bf4885df421da059e808e02f7e74e36734b3aad",
+      "Author": "Google"
+    },
+    {
+      "File": "skip-forward.svg",
+      "Requested": "SkipForward",
+      "Canonical": "SkipForward",
+      "EnumValue": 5946,
+      "PathSHA256": "f735daa8181942e9174544f49321ed8577e3a5c6a78afa9267ec5fd54f12e218",
+      "SHA256": "c8782c2b00a9581890340844add9ccbf2965c4dda1437aeedbfd06292018ff2b",
+      "Author": "Simran"
+    },
+    {
+      "File": "contain.svg",
+      "Requested": "Contain",
+      "Canonical": "Contain",
+      "EnumValue": 2054,
+      "PathSHA256": "b01197c28cc0e94c2ecb2d49a39b591ca699bb29ce7723fa3e757c824b92b1ae",
+      "SHA256": "b95a4579f88d022003d55994630c1144b036c112eb4b1bdecf227b10716eb900",
+      "Author": "Michael Richins"
+    },
+    {
+      "File": "contain-start.svg",
+      "Requested": "ContainStart",
+      "Canonical": "ContainStart",
+      "EnumValue": 2056,
+      "PathSHA256": "9131b42fe7d9a9b9978ec4d0f89ddb8fd608a91c45950638ebeab1a13b113ed9",
+      "SHA256": "77921929ad079c0e0588cadf8d5449cc8e6cf44025046e211310bdeaa370e3fa",
+      "Author": "Michael Richins"
+    },
+    {
+      "File": "contain-end.svg",
+      "Requested": "ContainEnd",
+      "Canonical": "ContainEnd",
+      "EnumValue": 2055,
+      "PathSHA256": "dd437d786cc78865a38f90e92260c51eba1624afe53bc6bef32544ef9d79523f",
+      "SHA256": "0929cb72ce0aed9fa2bc3b1362e41c4e3ef7388ca35ed437bb70b44a093bd877",
+      "Author": "Michael Richins"
+    },
+    {
+      "File": "file-replace-outline.svg",
+      "Requested": "FileReplaceOutline",
+      "Canonical": "FileReplaceOutline",
+      "EnumValue": 2873,
+      "PathSHA256": "300eb7dc8ba5b8bf30ae5d33b20f123603d8bf174b7a49df1ee48eb22ebcec23",
+      "SHA256": "0b2d6d78105bb57b63bdda607e0443f1d9238ae25907ec97ca245af54634551b",
+      "Author": "Michael Richins"
+    },
+    {
+      "File": "link-plus.svg",
+      "Requested": "LinkPlus",
+      "Canonical": "LinkPlus",
+      "EnumValue": 4160,
+      "PathSHA256": "3b7ab7e754375439fba071ea20fe16f18c804272dd4da1ec2b3d6de725b5cbb2",
+      "SHA256": "405735a6ac24f69e825afd19b4603a24d96bfec1d1e33fb011f8aaab17cd762b",
+      "Author": "Google"
+    },
+    {
+      "Requested": "HelpCircleOutline",
+      "Canonical": "HelpCircleOutline",
+      "EnumValue": 3671,
+      "PathSHA256": "d66562bf3716d8b48067b8ba2a1a6aae02e3eb4f94748b13c0fd17508840838e",
+      "File": "help-circle-outline.svg",
+      "SHA256": "417a81274c337243e50dc0a465fe5197dd856f45feca768366077f842b57a197",
+      "Author": "Google"
+    },
+    {
+      "Requested": "FileDocument",
+      "Canonical": "FileDocument",
+      "EnumValue": 2787,
+      "PathSHA256": "94a2427a48c79bbaf66e58798b52ed5df7e63aaf259037062f47fd45adb8275a",
+      "File": "file-document.svg",
+      "SHA256": "419599f0386b1a5b55f8f1a623aa18156eb03507eece547a7f329d79ed7e7e0d",
+      "Author": "Austin Andrews"
+    },
+    {
+      "Requested": "Patreon",
+      "Canonical": "Patreon",
+      "EnumValue": 4984,
+      "PathSHA256": "c126590e0e2af9044d73c290168740076fa3f4024b983db8b6caa467dae93013",
+      "File": "patreon.svg",
+      "SHA256": "5a8df5ae9b6ba4b09483e45d9ceb0123bc353f59a366c2c7b5b706f13eadfac6",
+      "Author": "Contributors"
+    },
+    {
+      "Requested": "Github",
+      "Canonical": "Github",
+      "EnumValue": 3452,
+      "PathSHA256": "36ed4f0a17aa689e8e9298f009a0b05185b709cb83b044d87c443d80abc9fded",
+      "File": "github.svg",
+      "SHA256": "c8a680429cdb69f7475f3312e873a7444193c79c9961f92de9f572f97c0a49e8",
+      "Author": "Contributors"
+    },
+    {
+      "Requested": "LinkVariant",
+      "EnumValue": 4161,
+      "Canonical": "LinkVariant",
+      "PathSHA256": "b0cb3f13bfa0322ad265d7b2e9edd649729d1338fed8f6503d2d9776dec45c3d",
+      "File": "link-variant.svg",
+      "Author": "Austin Andrews",
+      "SHA256": "95cc99dd8727ae04794901fd0505354bd610ba709a37c70f614b47517d11e32b"
+    },
+    {
+      "File": "database-outline.svg",
+      "Requested": "DatabaseOutline",
+      "Canonical": "DatabaseOutline",
+      "EnumValue": 2295,
+      "PathSHA256": "651bbba70d829ae4e6f8cd4457a1c335b4bfa6043bb3d8be6bc1798c343244f3",
+      "SHA256": "236035b22bf47cb8ef79c14a84f20d7625f5c3dd32d36c521a1f5e837f28c0d7",
+      "Author": "Colton Wiscombe"
+    },
+    {
+      "File": "shuffle-variant.svg",
+      "Requested": "ShuffleVariant",
+      "Canonical": "ShuffleVariant",
+      "EnumValue": 5875,
+      "PathSHA256": "70d127e0acd30c833ad42f0fdacfedd1ad4f6cc4179665849086848fc5f063bf",
+      "SHA256": "6f76e05bd4e6ddc3772725e6a05f10982800bd438bc74e9f737272c95fd9ebc1",
+      "Author": "Simran"
+    },
+    {
+      "File": "inbox-arrow-down.svg",
+      "Requested": "InboxArrowDown",
+      "Canonical": "InboxArrowDown",
+      "EnumValue": 3881,
+      "PathSHA256": "b4b4624bb24f8b76780db199a0f47e7dd0cb9773a97db03f6e170fad61fa674d",
+      "SHA256": "d138ce9675a16a4cdf2c2cab0e0cc2eb9afd3287acaaf1c4df2ee60337bcf0ba",
+      "Author": "Google"
+    },
+    {
+      "File": "skip-next.svg",
+      "Requested": "SkipNext",
+      "Canonical": "SkipNext",
+      "EnumValue": 5948,
+      "PathSHA256": "81bff6d05647560167f565916d325dd20e3de9d193cce0ba4e19e14887e2a7cc",
+      "SHA256": "0b4923a0073af2d94ff4014d581e7e93fe7ee7ae47f9df13d9cedf60da2a7404",
+      "Author": "Google"
+    },
+    {
+      "File": "skip-previous.svg",
+      "Requested": "SkipPrevious",
+      "Canonical": "SkipPrevious",
+      "EnumValue": 5952,
+      "PathSHA256": "29ee8fafdf5e820879f74ebee5ec1a8632c5214ec56230adc7c3edcf629ac3e9",
+      "SHA256": "d7183fe13cb40ac72fa19b9fa4c8e8bbc50d6c36a2cad5c3c5fdb8ab1f2f42fc",
+      "Author": "Google"
+    },
+    {
+      "File": "broom.svg",
+      "Requested": "Broom",
+      "Canonical": "Broom",
+      "EnumValue": 1169,
+      "PathSHA256": "b59c88f1ee832f10ad1316f1d9e572c53ddd3e73ca8ceb941b62479200fac7e5",
+      "SHA256": "677725ca79544800af2b817ec9f4184e7fc6e18171c178e3b644264dde27dd4e",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "trash-can-outline.svg",
+      "Requested": "TrashCanOutline",
+      "Canonical": "TrashCanOutline",
+      "EnumValue": 6715,
+      "PathSHA256": "3aea284409e4ec43b5571d13f72f2debb2b858d77000908d455cef7b43754de3",
+      "SHA256": "f8123b518e4aa96ea5b8cfff1f4ddeb20f42ae7a1a1e70ef9c31cfba5f0c3917",
+      "Author": "GreenTurtwig"
+    },
+    {
+      "File": "refresh.svg",
+      "Requested": "Refresh",
+      "Canonical": "Refresh",
+      "EnumValue": 5450,
+      "PathSHA256": "5ca53023e69dc96149d0996569f2fbbe7017ffa127bcce7e5a54c03d0a0f2d17",
+      "SHA256": "922ab8aad33d7e20b020eb50b837be82c07c666e1e293602e9bbd42847c24d28",
+      "Author": "Google"
+    },
+    {
+      "File": "magnify-scan.svg",
+      "Requested": "MagnifyScan",
+      "Canonical": "MagnifyScan",
+      "EnumValue": 4249,
+      "PathSHA256": "26fce025f0124ac337be2825aff591110bb517d89316499f9adbd763d7f213ce",
+      "SHA256": "9370eb7fc586667bf9f69385c3afc147592282608f13a22566ee77f8fa30ab1f",
+      "Author": "Sascha Wohlgemuth"
+    },
+    {
+      "File": "power-plug-off.svg",
+      "Requested": "PowerPlugOff",
+      "Canonical": "PowerPlugOff",
+      "EnumValue": 5228,
+      "PathSHA256": "59e1409d4454cd97170b77c1d10f9055bcc4d11148caf1e21e7a870b4b511a90",
+      "SHA256": "f3ca54fe0654e9e9bc6f29efe013e69813ccf6421372c12e49dfb53365618384",
+      "Author": "Simran"
+    },
+    {
+      "File": "transfer-right.svg",
+      "Requested": "TransferRight",
+      "Canonical": "TransferRight",
+      "EnumValue": 6697,
+      "PathSHA256": "6351861a42542798740fd9bcebed4f9c0b5e24b8ca219a55145d21202153fce1",
+      "SHA256": "db3de6f8909a6b0d53ebec8004f9ac273ac537a4f1efc617a098826523ca13af",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "motion-pause-outline.svg",
+      "Requested": "MotionPauseOutline",
+      "Canonical": "MotionPauseOutline",
+      "EnumValue": 4527,
+      "PathSHA256": "6dee5b4cf1c408bfee9c2d98492f65c92e40088d62cf289406ada51f1fa95ed4",
+      "SHA256": "7aa72fc65c3253db1c3bdb535148a2d703f608bb69d374431ed3668b2c9d7ddf",
+      "Author": "Google"
+    },
+    {
+      "File": "toggle-switch-off-outline.svg",
+      "Requested": "ToggleSwitchOffOutline",
+      "Canonical": "ToggleSwitchOffOutline",
+      "EnumValue": 6602,
+      "PathSHA256": "881a71235fff75cb31d4db15a9bff31e25d2832360e132da0e3958f9386d6bff",
+      "SHA256": "4f399f40ee004c4fc8296e36f00e3ce345197dfe638e4fe7238248cb1bc059d8",
+      "Author": "Google"
+    },
+    {
+      "File": "motion.svg",
+      "Requested": "Motion",
+      "Canonical": "Motion",
+      "EnumValue": 4524,
+      "PathSHA256": "1d599a03763c04845bae19b42d2a1c1d85bcb71e027f7e81cd333b984665ab24",
+      "SHA256": "e7acf222b674360dbb6cb08e3c070c7a96f3c5c81a012bd94a4e7568ffa18d50",
+      "Author": "Google"
+    },
+    {
+      "File": "file-multiple-outline.svg",
+      "Requested": "FileMultipleOutline",
+      "Canonical": "FileMultipleOutline",
+      "EnumValue": 2849,
+      "PathSHA256": "13b8fe7aad8d61d311c974f9c350029db5c7a6dd8792970381bdc9f7f916f5b2",
+      "Author": "Terren",
+      "SHA256": "1e2eb088ab9b36f9c1895bb2414d734a23123a1f11744a3d3370775a23a6a7b6"
+    },
+    {
+      "File": "auto-start.svg",
+      "Requested": "AutoStart",
+      "Canonical": "RefreshAuto",
+      "EnumValue": 5451,
+      "PathSHA256": "87254ab8bcff934475e12343ca2157d0cf4202760997eb8e176474bc37ac2282",
+      "Author": "Michael Irigoyen",
+      "SHA256": "927a658a7bd64bb61a0c5620786204478ef258dc06abbce4e9e2ee41746282f7"
+    },
+    {
+      "File": "alpha-t-box-outline.svg",
+      "Requested": "AlphaTBoxOutline",
+      "Canonical": "AlphaTBoxOutline",
+      "EnumValue": 325,
+      "PathSHA256": "ef383538afc08da17787cf40205c32a2bb300704fef74c10e7efa2a54aafd3b7",
+      "SHA256": "e615f77142057168353c128743eee2c943a4b348301f9abbbc920bb69a723eb5",
+      "Author": "Contributors"
+    },
+    {
+      "File": "keyboard-outline.svg",
+      "Requested": "KeyboardOutline",
+      "Canonical": "KeyboardOutline",
+      "EnumValue": 3966,
+      "PathSHA256": "f26ff631b8adb406c72edf668c41b5bc2a82f863f0cf28582f43c1a4ac992566",
+      "SHA256": "060c9ede54fd85f545e3c768398e739c7c1725b228b9ac69b3b44c102ff1674c",
+      "Author": "Google"
+    },
+    {
+      "File": "microsoft-xbox-controller.svg",
+      "Requested": "MicrosoftXboxController",
+      "Canonical": "MicrosoftXboxController",
+      "EnumValue": 4443,
+      "PathSHA256": "07fac4a4a89c74461d4bd0f2e6e7727961999b20250b64a0063d93cf3db28d68",
+      "SHA256": "ad6a19c73b54ace50b4c46a3a5ee915282da5290e515832316cfaa64be4e9a05",
+      "Author": "Austin Andrews"
+    },
+    {
+      "File": "mouse.svg",
+      "Requested": "Mouse",
+      "Canonical": "Mouse",
+      "EnumValue": 4535,
+      "PathSHA256": "526eff521f2f192e323d2b4db59a7a69691abcd404924171bd92a84fc2c2b583",
+      "SHA256": "2835222993e0e57d9af2538d4c95267f430580aabc54d87f550083105f001db5",
+      "Author": "Google"
+    },
+    {
+      "File": "mouse-move-vertical.svg",
+      "Requested": "MouseMoveVertical",
+      "Canonical": "MouseMoveVertical",
+      "EnumValue": 4539,
+      "PathSHA256": "53cf1e1833f87ceaf5f528706597ff257128ab5b893d6a3a4d5b4f3a502821c1",
+      "SHA256": "f7e4a491e2967041b37825a576a140ea750a2c17a4ca22de558a3cab7b331403",
+      "Author": "Michael Irigoyen"
+    }
+  ]
+}

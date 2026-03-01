@@ -1,0 +1,23 @@
+{
+  "selected": "CRUD seed",
+  "custom": [
+    {
+      "Name": "CRUD seed",
+      "IsDefault": false,
+      "OutputPrecision": 4,
+      "Axes": [
+        {
+          "Name": "L0",
+          "FriendlyName": "Closed without Enter",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.3333333333333333,
+          "Enabled": true
+        }
+      ]
+    }
+  ],
+  "unavailable": [],
+  "enabled": {}
+}

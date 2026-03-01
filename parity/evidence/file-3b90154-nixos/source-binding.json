@@ -1,0 +1,23 @@
+{
+  "git_reference": "3b9015404497520526f8b4ef352b82ccf8080275",
+  "frozen_source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/file-output/nixos-focused.7dcKlUFm",
+  "tracked_differences": [
+    {
+      "path": "nix/integration-test.nix",
+      "git_blob": "1ddae433a35765c49bd66ef92a959be35bfd4a32",
+      "frozen_blob": "7a61a5b37f85c57fd2bb4bfa294cb1674fb91a15"
+    }
+  ],
+  "application_inputs_compared": 937,
+  "application_input_differences": [],
+  "package_source": "/nix/store/2k2z46x65hbpzcn656k6mfw6467crlgc-source",
+  "package_source_files": 916,
+  "package_source_frozen_differences": [],
+  "package": "/nix/store/p6mp1ahy1rn8viaj86i5fl5y21ijks95-multifunplayer-0.1.0",
+  "package_derivation": "/nix/store/nx4zzr9srmjqkqn80dp70ljckkk8ifia-multifunplayer-0.1.0.drv",
+  "kernel_init_system": "/nix/store/jjvdwna5hdcd2mkci0b8295bjriala1r-nixos-system-machine-test",
+  "system_sw": "/nix/store/igrq3c0p1ciqgaag2c7h6l58k1qi95nc-system-path",
+  "system_app_link": "/nix/store/p6mp1ahy1rn8viaj86i5fl5y21ijks95-multifunplayer-0.1.0/bin/multifunplayer",
+  "app_wrapper_sha256": "9390a5c6177b96cc131228b9c037e7c5a43c6e3c5800b3b3f3f1b3e685fccacb",
+  "app_unwrapped_sha256": "14b66ded4a9934a7baf2845da9faa9a109d3aaaa2dd5fabfb49eca6bc1aefe82"
+}

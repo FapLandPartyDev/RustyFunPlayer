@@ -1,0 +1,22 @@
+{
+  "scale": 2.0,
+  "initial_physical": [
+    680,
+    623
+  ],
+  "saved_physical": [
+    121,
+    175
+  ],
+  "first_settings_logical": {
+    "remember": true,
+    "origin": [
+      60.5,
+      87.5
+    ]
+  },
+  "disabled_settings": {
+    "remember": false,
+    "origin": null
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "scope": "Independent read-only audit of diagnostic Linux thumb-direction uinput milestone; exact frozen ELF fe085739, not release-built production package",
+  "verdict": {
+    "left_up_left_and_right_down_right_press_release_before_after_restart": "PASS scoped",
+    "source_transition_order_and_held_key_retention": "PASS scoped",
+    "retained_analog_two_pad_repeats_and_armed_unplug": "PASS scoped with first-session Hold-phase caveat",
+    "package_NAR_fixture_ELF_binding": "PASS diagnostic scope",
+    "visual_acceptance_full_gamepad_numeric_parity_and_release": "HOLD"
+  },
+  "provenance": {
+    "ELF_sha256": "fe08573927ad1935225901ddb6471df2fca3ed10b6e9cdfbe9f70a5722c54f09",
+    "ELF_bytes": 1284328600,
+    "exact_lab_app_store_input_and_installed_ELF_match": true,
+    "store_ELF_input": "/nix/store/7a7327hrdj82mircjnly0g3fs0ilria5-gamepad-probe-elf",
+    "wrapper_sha256": "9a53b85029953185c610bb4f9df52d2a2ca949995eb15e3031eea297f4486027",
+    "package_registration": {
+      "id": 27831,
+      "path": "/nix/store/jszmmcny70r0c9fsqn1vh35gxbrrym7x-multifunplayer-uinput-probe",
+      "hash": "sha256:c4206e9b27c909916a4917d20e9aff819563cfbddf3d6a71ed17c1713f9e68eb",
+      "registrationTime": 1795151884,
+      "deriver": "/nix/store/gig7i8gc5syr6rgqqdihi7xxdwnkrq2r-multifunplayer-uinput-probe.drv",
+      "narSize": 1284334240,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "package_NAR": {
+      "bytes": 1284334240,
+      "sha256": "c4206e9b27c909916a4917d20e9aff819563cfbddf3d6a71ed17c1713f9e68eb"
+    },
+    "package_NAR_matches_registration": true,
+    "result_registration": {
+      "id": 27847,
+      "path": "/nix/store/baiiynq990kg00ryix91khjxlai5kc03-vm-test-run-multifunplayer-native",
+      "hash": "sha256:b13c4c6243edc4547e1a1c71a60a9e98d8106948eb2e80286725821d8af4426b",
+      "registrationTime": 1795152420,
+      "deriver": "/nix/store/q7n84s6m6a93n75ng1rmgzdjbmzvml3b-vm-test-run-multifunplayer-native.drv",
+      "narSize": 141928,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "result_NAR_bytes": 141928,
+    "result_NAR_sha256": "b13c4c6243edc4547e1a1c71a60a9e98d8106948eb2e80286725821d8af4426b",
+    "result_NAR_matches_registration": true,
+    "fixture": "/nix/store/51zlmhqmp9mmir0qx30467ypsf35payk-source",
+    "fixture_matches_frozen_GUI_files": true,
+    "fixture_sha256": "f0824075ce658dd5b30568281f72a38b4f62790061d8b534e2f1f877d46eb909",
+    "source_gamepad_sha256": "1e8c04ac73679e4933df25f4ed3b3ca58efa31a410c1bcf75fc25122e940e25c",
+    "original_XInput_source_sha256": "5d7ca804f691ebf3784428009c8e761510067310d21066c4ea965197067a8b44",
+    "source_binding_limit": "Nix runCommand installs prebuilt host ELF and wraps dependencies; it does not rebuild Rust. Guest source snapshot differs from reviewed lab source in15 cratefiles. Do not identify it as the prior g3 release-built package or assert whole source equivalence. Lab runtime.sha256/buildlog/source snapshot retained; not a reproducible build attestation."
+  },
+  "native_witness": {
+    "UID": 1000,
+    "kernel_devices": [
+      "input6",
+      "input7",
+      "input8",
+      "input9"
+    ],
+    "left_stimulus": "ABS_X=-24576,ABS_Y=-24576, singleSYN thenboth0; gilrs mapping yieldedLeftThumbUpLeft",
+    "right_stimulus": "ABS_RX=24576,ABS_RY=24576,singleSYN thenboth0; yieldedRightThumbDownRight",
+    "sessions": {
+      "first": {
+        "counts": {
+          "leftDiagonal": 1,
+          "leftNeutral": 1,
+          "rightDiagonal": 1,
+          "rightNeutral": 1,
+          "repeat0": 7,
+          "repeat1": 6,
+          "press": 3,
+          "release": 3,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "direction_order": [
+          "leftDiagonal",
+          "leftNeutral",
+          "rightDiagonal",
+          "rightNeutral"
+        ],
+        "marker_line_numbers": [
+          [
+            65,
+            "ready"
+          ],
+          [
+            66,
+            "readyInput"
+          ],
+          [
+            67,
+            "repeat0"
+          ],
+          [
+            68,
+            "press"
+          ],
+          [
+            69,
+            "arming"
+          ],
+          [
+            70,
+            "retired"
+          ],
+          [
+            71,
+            "release"
+          ],
+          [
+            72,
+            "holdRelease"
+          ],
+          [
+            75,
+            "leftDiagonal"
+          ],
+          [
+            76,
+            "leftNeutral"
+          ],
+          [
+            77,
+            "rightDiagonal"
+          ],
+          [
+            79,
+            "rightNeutral"
+          ],
+          [
+            80,
+            "repeat1"
+          ],
+          [
+            81,
+            "readyInput"
+          ],
+          [
+            82,
+            "repeat0"
+          ],
+          [
+            83,
+            "repeat1"
+          ],
+          [
+            84,
+            "repeat0"
+          ],
+          [
+            85,
+            "repeat0"
+          ],
+          [
+            86,
+            "repeat1"
+          ],
+          [
+            87,
+            "repeat0"
+          ],
+          [
+            88,
+            "repeat1"
+          ],
+          [
+            89,
+            "repeat0"
+          ],
+          [
+            90,
+            "repeat1"
+          ],
+          [
+            91,
+            "repeat0"
+          ],
+          [
+            92,
+            "repeat1"
+          ],
+          [
+            93,
+            "press"
+          ],
+          [
+            94,
+            "arming"
+          ],
+          [
+            95,
+            "release"
+          ],
+          [
+            96,
+            "holdRelease"
+          ],
+          [
+            97,
+            "press"
+          ],
+          [
+            98,
+            "arming"
+          ],
+          [
+            99,
+            "release"
+          ],
+          [
+            100,
+            "holdRelease"
+          ]
+        ],
+        "axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] ",
+          "Info [GamepadAxis:3FEAAAAAAAAAAAAA:True] "
+        ],
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 4.7903599480000025
+        },
+        "missing_asset_errors": 64
+      },
+      "restart": {
+        "counts": {
+          "leftDiagonal": 1,
+          "leftNeutral": 1,
+          "rightDiagonal": 1,
+          "rightNeutral": 1,
+          "repeat0": 7,
+          "repeat1": 5,
+          "press": 3,
+          "release": 3,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "direction_order": [
+          "leftDiagonal",
+          "leftNeutral",
+          "rightDiagonal",
+          "rightNeutral"
+        ],
+        "marker_line_numbers": [
+          [
+            32,
+            "ready"
+          ],
+          [
+            33,
+            "readyInput"
+          ],
+          [
+            34,
+            "repeat0"
+          ],
+          [
+            35,
+            "press"
+          ],
+          [
+            36,
+            "arming"
+          ],
+          [
+            37,
+            "release"
+          ],
+          [
+            38,
+            "holdRelease"
+          ],
+          [
+            41,
+            "leftDiagonal"
+          ],
+          [
+            42,
+            "leftNeutral"
+          ],
+          [
+            43,
+            "rightDiagonal"
+          ],
+          [
+            45,
+            "rightNeutral"
+          ],
+          [
+            46,
+            "repeat1"
+          ],
+          [
+            47,
+            "readyInput"
+          ],
+          [
+            48,
+            "repeat0"
+          ],
+          [
+            49,
+            "repeat1"
+          ],
+          [
+            50,
+            "repeat0"
+          ],
+          [
+            51,
+            "repeat1"
+          ],
+          [
+            52,
+            "repeat0"
+          ],
+          [
+            53,
+            "repeat0"
+          ],
+          [
+            54,
+            "repeat1"
+          ],
+          [
+            55,
+            "repeat0"
+          ],
+          [
+            56,
+            "repeat1"
+          ],
+          [
+            57,
+            "repeat0"
+          ],
+          [
+            58,
+            "press"
+          ],
+          [
+            59,
+            "arming"
+          ],
+          [
+            60,
+            "retired"
+          ],
+          [
+            61,
+            "release"
+          ],
+          [
+            62,
+            "holdRelease"
+          ],
+          [
+            63,
+            "press"
+          ],
+          [
+            64,
+            "arming"
+          ],
+          [
+            65,
+            "release"
+          ],
+          [
+            66,
+            "holdRelease"
+          ]
+        ],
+        "axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] ",
+          "Info [GamepadAxis:3FEAAAAAAAAAAAAA:True] "
+        ],
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 5.05209768200001
+        },
+        "missing_asset_errors": 31
+      }
+    },
+    "retained_initial_exact_analog_bits": [
+      "3FE5555555555555",
+      "3FE0000000000000"
+    ],
+    "right_diagonal_analog_bits": "3FEAAAAAAAAAAAAA",
+    "right_dead_zone_saved": 0.25,
+    "repeating_per_pad": "first7/6,restart7/5 totalcallbacks inclinitialpresses; fixture requiresatleast4 additional perheldpad",
+    "unplug": "armedsecondHold; disconnect4.790359948/5.052097682secondsbefore8seconddeadline;wait8.2seconds;totalretired remains1each",
+    "normal_app_exit0_and_restart_asserted": true,
+    "elapsed_with_cleanup_seconds": 507.39,
+    "cleanup_PID": 2961156,
+    "cleanup_PID_gone": true
+  },
+  "source_review": {
+    "source_methods": "Pad.update_button,update_thumb_buttons,repeat,thumb_button; exactmethods extracted into private std-only harness",
+    "private_results": [
+      {
+        "profile": "debug",
+        "compile_command": [
+          ".artifacts/recovery-tools/proot-current",
+          "-b",
+          "/home/node/.nix-portable/nix:/nix",
+          "/nix/store/8s2pmngdqw0w38ccq6hsxwpazr2nn4v5-rustc-1.100.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--sysroot",
+          "/nix/store/k3ghv5kwsnwnx9f4xkapg4kapr8s6rlr-rust-minimal-1.100.0",
+          "--edition",
+          "2024",
+          "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition_probe.rs",
+          "-o",
+          "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition-debug"
+        ],
+        "exit": 0,
+        "output": "PASS 324 exact-source transition cases plus 18 direction states, strict half-travel boundaries and cross-thumb/physical-button retention\n"
+      },
+      {
+        "profile": "release",
+        "compile_command": [
+          ".artifacts/recovery-tools/proot-current",
+          "-b",
+          "/home/node/.nix-portable/nix:/nix",
+          "/nix/store/8s2pmngdqw0w38ccq6hsxwpazr2nn4v5-rustc-1.100.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--sysroot",
+          "/nix/store/k3ghv5kwsnwnx9f4xkapg4kapr8s6rlr-rust-minimal-1.100.0",
+          "--edition",
+          "2024",
+          "-O",
+          "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition_probe.rs",
+          "-o",
+          "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition-release"
+        ],
+        "exit": 0,
+        "output": "PASS 324 exact-source transition cases plus 18 direction states, strict half-travel boundaries and cross-thumb/physical-button retention\n"
+      }
+    ],
+    "coverage": [
+      "324boththumbtransitioncases includingneutral,8directions,heldphysicalA",
+      "18directdirectionstates",
+      "strict\u00b10.5returnsneutral,nextrepresentableoutsideactivates",
+      "releasepreviousbeforepressnext",
+      "physicalAandotherthumbretainedonone-thumbrest",
+      "noadditionalrepeataftersolethumbneutral",
+      "heldAcontinuesto repeat at33ms scheduling"
+    ],
+    "observations": [
+      "Boththumbsuse canonicalkeyordering;leftthenright updates precede analogsample.",
+      "Directiontransition removesonlypreviousvirtualkey and insertsnewone; unrelatedpressedkeysremain.",
+      "Goingneutral releasespreviouschord once; duplicate direction producesnoevents.",
+      "Disconnect resetswholePad and emitsSourceDisconnected; slotreuse startsdefault.",
+      "Per-pad repeat deadline retained. Returningone direction torest retainsotherkeys andtheirrepeat; no spuriousphysicalrelease."
+    ],
+    "no_new_blocking_source_defect_found": true,
+    "intentional_differences": [
+      "Strict halftravel >0.5/<-0.5 digital threshold independentofanalogdeadzone isdeliberateLinuxdesign, NOT originalXInputnumericparity.",
+      "Original ParseKeystrokeGestures clearsallpressedkeys onanyKeyUp; Linux preservesindependentheldkeys. No claimofexactchord/keystrokequirkparity."
+    ]
+  },
+  "findings": [
+    {
+      "id": "THUMB001",
+      "severity": "evidence limitation",
+      "description": "In first.log retiredoccursduringinitialApressbeforeinitialrelease andbeforethumbdirections. Laterwait(retired==1) returnsusingthatearlieraction; doesnotproveafreshHoldatnominalconnectedHoldphase.",
+      "effect": "OneconnectedHoldstillobserved;secondarmunplugdeadline+noadditionalHoldremainvalid. RestartconnectedHoldoccursintendedlaterphase.",
+      "recommendation": "Forfuturefixture, recordbaseline retiredcountandrequireoneincrementperintendedHold; recordmonotonicphaseevents."
+    },
+    {
+      "id": "THUMB002",
+      "severity": "visual/release HOLD",
+      "description": "DiagnosticELFwrapperdoesnotinstallallassets:64missingasseterrorsfirst,31restart. Priorpaintgatecaveatstillapplies;noGUIvisualapprovalfromthisrun."
+    }
+  ],
+  "limitations": [
+    "Syntheticuinputdevice, notphysicalcontroller. Symmetric-32768..32768 axes, onlyleftup-left/rightdown-right runtime directions; otherdirections coveredpuretransitionprobe, notkernel.",
+    "Simultaneousheldphysicalbutton+directionretention verifiedsource/privateprobe, notactualkernelcombo.",
+    "No timingnumeric parity with Windows XInput, standard32767range, allaxes/triggers/hats orinitialheldstateacceptance.",
+    "No Serial/TCode trace in thisinput-onlyfixture, soSR6replaynotapplicable; prior realrelease-builtmedia/Serialproof separate.",
+    "No newguest, productionbuild, trackededit, guestinteraction orprocessstopbyreviewer."
+  ]
+}

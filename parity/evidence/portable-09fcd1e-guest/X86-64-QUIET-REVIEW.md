@@ -1,0 +1,26 @@
+# Quiet exact-package Ubuntu x86-64 source-scan diagnostic
+
+The original Noble guest timing failure remains preserved. That first run painted Internal 3.354 seconds after its first MPV failure, then logged the next MPV failure 12.499 seconds after the painted disconnect, beyond the unmodified fixture's 9-second limit. Its raw TCode and receipts retain their original hashes. [First timings](first-run-timings.json) · [Original evidence seals](first-run.sha256)
+
+The prepared run stages the same signed release archive `0147d90357240d5b88a04e0eecb859585824587ce838fef94fd351adaeb92968`, ELF `8d5f825964bb551c36699240c06a0ca038c72df64b897a503ef3d154703fc92a`, exact source subject `f4f60bc1b24e4cf8bdfeedcdd9c113acd2bbb3c422739ec62e7e93d08e050688`, and untouched source-scan fixture SHA-256 `534fac7fbdb689f8dd95e4b61419ee5b00ed7e8c0e44edaf865e187431e03647`. The detached signature, signed files, original checkpoint hashes and Noble kernel/initrd passed preflight. [Preflight signature](preflight-signed.log) · [Kernel pin](preflight-kernel.sha256)
+
+The launcher creates one new scratch QCOW2 and reuses the same provisioned backing, kernel, initrd, 4-vCPU TCG and offline Noble environment. The source/profile test runs as UID 1000 with no additional fixture and uses the unchanged 4.2-second fallback bound and 5.75–9.0-second rescan window. A failed uninstrumented case triggers one optional traced retry in the same guest, using the existing libc connect observer for the deliberately missing mpv Unix socket only. The traced result cannot replace the first result. The original 180-second per-transition GUI ceiling remains. Each case also has a 250-second outer timeout and the VM is bounded at 900 seconds. Both successful and failed cases produce separate raw evidence checkpoints. [Guest harness](stage/review-quiet.sh) · [Boot script](boot-quiet) · [Input hashes](launch.sha256)
+
+The launch command is `./boot-quiet --run`. The test must start after the running NixOS OFS job has ended. Before launch, the `run/` directory is absent.
+
+## Result
+
+**FAIL on unchanged Ubuntu timing assertions.** The single quiet diagnostic used the signed release bytes under Ubuntu 24.04.5 x86-64, kernel 6.8.0-147 and glibc 2.39. The guest verified the detached signature, all 1,270 bundle members, all 4,128 corresponding source entries, every linked runtime dependency, the exact native ELF before and after sessions, and the bundled native .NET 10.0.15. The runtime tests ran as UID 1000 with read-only package staging and loopback only. Both cases reached their timing assertions, preserved raw traces, and returned 1. Normal power-off removed the owned guest PID file. [Final console](run/console.log) · [Raw guest evidence](run/evidence/guest-results.tar.gz) · [Independent analysis](quiet-diagnostic.json)
+
+| Observation | Original guest | Quiet uninstrumented | Quiet traced |
+| --- | ---: | ---: | ---: |
+| First MPV failure log to painted Internal Connected | 3.354 s | 5.123 s | 5.261 s |
+| First MPV failure log to exact L06799 on Serial PTY | 3.633 s | 10.465 s | 2.982 s |
+| Painted Internal disconnect to next MPV failure log | 12.499 s | 10.095 s | 7.467 s |
+| Retry failure log to painted Internal Connected | 7.368 s | 2.715 s | 2.940 s |
+
+The quiet uninstrumented case failed both strict deadlines. The traced case failed the same-pass paint deadline and met the rescan log deadline. Its first exact L06799 packet arrived **2.279 seconds before** the green Connected paint and before a full configured six-second scan interval passed. On the traced rescan, the first observed connect call to the missing socket started **4.952 seconds** after the painted disconnect. The 208 calls lasted **0.501 seconds** in aggregate elapsed time and each returned `ENOENT`. The last connect return preceded the desktop MPV failure log by **2.014 seconds**. These observations separate worker I/O from paint and logging delay. The traces do not identify the exact disconnect state transition or establish why the uninstrumented case was slower. [Traced checkpoint](run/evidence/checkpoint-traced.tar.gz) · [Uninstrumented checkpoint](run/evidence/checkpoint-uninstrumented.tar.gz)
+
+Both quiet raw TCode streams exactly match their timestamped records. The uninstrumented trace has **3,208** frames carrying **19,248** commands. The traced retry has **2,791** frames carrying **16,746** commands. Both retained the same ordered six lanes and exact L0 range 5000–6799. The largest raw Serial gaps between the painted disconnect and next MPV failure were 13.6 and 23.9 milliseconds respectively. The first original guest evidence still matches its preflight hashes. [Final hash check](final-raw-verification.log)
+
+A preliminary launch stopped with status 126 because the fresh staging directory and harness were mode 0700 and the unprivileged guest could not read them through 9p. The recovery expanded permissions only on the new read-only scratch stage, and all signed content and timing fixture hashes remained unchanged. The original guest and the preliminary failed boot are preserved separately. [Preliminary console](initial-startup-permission-failure/console.log) · [Recovery checks](recovery-permission-check.log)

@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /home/node/.nix-portable/nix/store/b40sgiixy9yry9xhdg154dqdcswym0qy-vm-test-run-multifunplayer-native/native-websocket/mfp-websocket-smoke/websocket-wire.jsonl --live
+
+PASS independent SR6 emulator: 6162 serial commands; six axes reached exact targets

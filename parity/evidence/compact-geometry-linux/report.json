@@ -1,0 +1,422 @@
+{
+  "scope": "Fresh independent geometry and natural automatic-height fitting recheck of integrated executable only. Read-only production; no gameplay, Serial, AB functional or complete visual approval.",
+  "verdict": "PASS geometry/autofit scope on exact integrated ELF. Overall visual parity remains FAIL.",
+  "subject": {
+    "wrapper": ".artifacts/launch-integrated-compact",
+    "ELF": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/compact-integrated-app",
+    "sha256": "1dcdd00e50985b090dec6d8193550ca1320fe960b1434299464a36c187da3757"
+  },
+  "frozen_private_ELF": "/tmp/mfp-integrated-compact-recheck-2g2w9uz2/app",
+  "profile_and_environment": "Disposable Xvfb/Openbox at96DPI, native Linux GPUI and Mesa lavapipe with Nix store mapping. Fresh empty XDG config/runtime/data directories; no settings file injected; inherited MFP_* variables removed. No manual resize call is present in this run.",
+  "natural_sequence": [
+    {
+      "state": "idle-natural",
+      "width": 600,
+      "height": 408
+    },
+    {
+      "state": "mpv-collapsed-natural",
+      "width": 600,
+      "height": 444
+    },
+    {
+      "state": "mpv-expanded-natural",
+      "width": 600,
+      "height": 581
+    },
+    {
+      "state": "mpv-recollapsed-natural",
+      "width": 600,
+      "height": 444
+    },
+    {
+      "state": "l0-expanded-natural",
+      "width": 600,
+      "height": 538
+    },
+    {
+      "state": "both-expanded-natural",
+      "width": 600,
+      "height": 675
+    },
+    {
+      "state": "l0-only-recovered-natural",
+      "width": 600,
+      "height": 538
+    },
+    {
+      "state": "both-collapsed-natural",
+      "width": 600,
+      "height": 444
+    },
+    {
+      "state": "source-removed-natural",
+      "width": 600,
+      "height": 408
+    }
+  ],
+  "geometry_measurements": {
+    "idle-natural": {
+      "dimensions": [
+        600,
+        408
+      ],
+      "card_rows": {
+        "source": {
+          "y": 43,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "media": {
+          "y": 99,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "axis_block": {
+          "y": 223,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            57,
+            589
+          ]
+        },
+        "AxisValues": {
+          "y": 305,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "output": {
+          "y": 361,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        }
+      },
+      "expected_heatmap_y": 145,
+      "expected_markers_y": 185,
+      "geometry_assertions": "PASS"
+    },
+    "mpv-collapsed-natural": {
+      "dimensions": [
+        600,
+        444
+      ],
+      "card_rows": {
+        "source": {
+          "y": 43,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            106,
+            589
+          ]
+        },
+        "media": {
+          "y": 135,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "axis_block": {
+          "y": 259,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            57,
+            589
+          ]
+        },
+        "AxisValues": {
+          "y": 341,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "output": {
+          "y": 397,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        }
+      },
+      "expected_heatmap_y": 181,
+      "expected_markers_y": 221,
+      "geometry_assertions": "PASS"
+    },
+    "mpv-expanded-natural": {
+      "dimensions": [
+        600,
+        581
+      ],
+      "card_rows": {
+        "source": {
+          "y": 43,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            106,
+            589
+          ]
+        },
+        "media": {
+          "y": 272,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "axis_block": {
+          "y": 396,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            57,
+            589
+          ]
+        },
+        "AxisValues": {
+          "y": 478,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "output": {
+          "y": 534,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        }
+      },
+      "expected_heatmap_y": 318,
+      "expected_markers_y": 358,
+      "geometry_assertions": "PASS"
+    },
+    "l0-expanded-natural": {
+      "dimensions": [
+        600,
+        538
+      ],
+      "card_rows": {
+        "source": {
+          "y": 43,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            106,
+            589
+          ]
+        },
+        "media": {
+          "y": 135,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "axis_block": {
+          "y": 259,
+          "height": 72,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            57,
+            589
+          ]
+        },
+        "AxisValues": {
+          "y": 435,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        },
+        "output": {
+          "y": 491,
+          "height": 36,
+          "center_color": [
+            245,
+            245,
+            245
+          ],
+          "center_flat_span": [
+            11,
+            589
+          ]
+        }
+      },
+      "expected_heatmap_y": 181,
+      "expected_markers_y": 221,
+      "geometry_assertions": "PASS"
+    }
+  },
+  "reference": {
+    "version": "Authenticated native Windows1.32.1.36c08fb .NET/WPF9.0.0 at96DPI; no1.32.0 reference used",
+    "idle_client": [
+      600,
+      408
+    ],
+    "idle_top_y": {
+      "source": 43,
+      "media": 99,
+      "heatmap": 145,
+      "markers": 185,
+      "axis_block": 223,
+      "AxisValues": 305,
+      "output": 361
+    },
+    "flat_card_interior_x": [
+      11,
+      589
+    ],
+    "L0_expanded_client": [
+      600,
+      538
+    ],
+    "L0_expanded_AxisValues_y": 435,
+    "L0_expanded_output_y": 491,
+    "MPV_expanded_original_client": [
+      600,
+      545
+    ],
+    "authentication": "Copied original PNGs/manifest and prior all11transfer-member integrity proof retained.",
+    "collapsed_MPV444_note": "Requested expected state, inferable from original538 minus94px L0 expansion; no separately retained original collapsed-MPV reference image."
+  },
+  "disclosed_source_adjustment": "Native MPV-expanded height581 is36px taller than original545 because the native IPC endpoint row remains. It is expected within this geometry task, not accepted as original source-layout visual parity. Child rows are correspondingly shifted+36px and remain fully visible.",
+  "verified": [
+    "Natural fresh idle600\u00d7408.",
+    "MPV source add/collapse600\u00d7444.",
+    "MPV expansion600\u00d7581 and collapse back444.",
+    "L0 settings expansion600\u00d7538.",
+    "Combined expansion600\u00d7675, reverse source collapse538, axis collapse444 and source removal408.",
+    "Idle child positions and578px card interiors match original geometry; L0 expanded Axis Values435/output491 match.",
+    "Expanded/full-combined screenshots were visually inspected and retain bottom output controls within the client.",
+    "Application normal close exit0."
+  ],
+  "prototype_relation": {
+    "prior_report": "/tmp/mfp-integrated-compact-recheck-2g2w9uz2/prior-prototype-report.json",
+    "sha256": "4a7076198cf918d7c77bd8a9ab6bd57554653eeb5a547b37f557d1d3cc5352f8",
+    "meaning": "This is fresh execution on integrated ELF1dcdd00e\u2026, not retagging the prior6dee2f25prototype evidence.",
+    "manual_override": "Not repeated on this integrated binary; prior prototype-only650px control must not be promoted to an integrated result."
+  },
+  "strict_open_limits": [
+    "Title/version/help/window controls remain unmatched.",
+    "MPV toolbar controls, Auto-start checkbox and endpoint arrangement remain unmatched.",
+    "Card shadows/rounded clipping/typography and other missing controls remain overall visual FAIL.",
+    "Parent playback/Serial/AB regression is separate and not credited here.",
+    "No full output/source/settings/popup geometry matrix, NixOS guest, hardware or release approval.",
+    "Any subsequent build requires its own binding; this result applies only to ELF1dcdd00e50985b090dec6d8193550ca1320fe960b1434299464a36c187da3757."
+  ],
+  "changes_by_reviewer": "Only private /tmp copies, harness, screenshots and report; no production source edits or rebuild."
+}

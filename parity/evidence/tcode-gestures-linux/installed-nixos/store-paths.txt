@@ -1,0 +1,2 @@
+/nix/store/crxc51c04060bfh2s2isnpn7426s1vf2-vm-test-run-multifunplayer-native
+/nix/store/gyrlq1jam91db0ck5903w6s3x8ya8w6v-multifunplayer-0.1.0

@@ -1,0 +1,32 @@
+{
+  "package": "/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe",
+  "files": {
+    "wrapper": {
+      "path": "/home/node/.nix-portable/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/multifunplayer",
+      "sha256": "b55949af22299978b3651aad7249da03276d6fcba23337812b21c3ea15bf000f",
+      "size": 4914
+    },
+    "installed_elf": {
+      "path": "/home/node/.nix-portable/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/.multifunplayer-wrapped",
+      "sha256": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+      "size": 117006176
+    },
+    "source_elf": {
+      "path": "/home/node/.nix-portable/nix/store/7xnshrx0i69k4k4a15ga0z85x4yqp0dr-gamepad-probe-elf",
+      "sha256": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+      "size": 117006176
+    },
+    "fixture": {
+      "path": "/home/node/.nix-portable/nix/store/rxbv4wq0vd6wyfjdp0541xrxdlgp90rm-source/smoke_gamepad_x11.py",
+      "sha256": "73d47ca9c01e75f401856c958c4b5b1ed921b80fa0c39795b0d5f450cab1854b",
+      "size": 11322
+    },
+    "helper": {
+      "path": "/home/node/.nix-portable/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+      "sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+      "size": 255488
+    }
+  },
+  "system_sw": "/nix/store/lhrz3783llray1nyran9ms3fbcrp65fn-system-path",
+  "system_multifunplayer_link": "/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/multifunplayer"
+}

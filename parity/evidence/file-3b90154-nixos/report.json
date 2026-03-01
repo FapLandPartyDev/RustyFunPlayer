@@ -1,0 +1,141 @@
+{
+  "scope": "Independent read-only source/package/booted guest artifact audit of the File output checkpoint at3b90154. No production edits, root oracle builds, VM rerun or independent reproducible build.",
+  "reviewer": "/root/parity_review",
+  "date": "2026-11-19",
+  "verdict": "PASS_SCOPED_BOOTED_NIXOS_FILE_OUTPUT_CHECKPOINT",
+  "git_reference": "3b9015404497520526f8b4ef352b82ccf8080275",
+  "output": "/nix/store/07kqfsbijzdy5860yw8qajgvmyjzyiyk-vm-test-run-multifunplayer-native",
+  "physical_capture": "/home/node/.nix-portable/nix/store/07kqfsbijzdy5860yw8qajgvmyjzyiyk-vm-test-run-multifunplayer-native/native-recording/mfp-recording-smoke",
+  "source_and_package_checks": [
+    {
+      "name": "Exact tracked source identity",
+      "result": "PASS",
+      "detail": "Only tracked difference from3b90154 is nix/integration-test.nix removing other test invocations; no fixture or application changes. All937 application/native/vendor/assets/license/fixture inputs match Git blobs.",
+      "evidence": [
+        "source-binding.json",
+        "application-inputs.json",
+        "test-selection-only.diff"
+      ]
+    },
+    {
+      "name": "Actual Nix package source",
+      "result": "PASS",
+      "detail": "nx4zzr9srmjqkqn80dp70ljckkk8ifia package derivation points to2k2z46x65hbpzcn656k6mfw6467crlgc-source; all916 actual packaged files equal frozen source.",
+      "evidence": "package-source-files.json"
+    },
+    {
+      "name": "Actual stored guest fixtures",
+      "result": "PASS",
+      "detail": "All12 actual fi4dmcnxcv9shrh69vlws564mlq7dsn9-source files equal frozen tools/gui inputs.",
+      "evidence": "stored-fixture-binding.json"
+    },
+    {
+      "name": "Booted guest package chain",
+      "result": "PASS",
+      "detail": "Bootlog init selects jjvdwna5 system; its sw points to igrq3c0p system path; multifunplayer link selects p6mp1ahy package. Native ELF64 x86_64 with direct wrapper exec; actual native MPV0.42.0.",
+      "evidence": [
+        "source-binding.json",
+        "runtime-chain.json",
+        "nixos-focused.log"
+      ]
+    },
+    {
+      "name": "Executable hashes",
+      "result": "PASS",
+      "wrapper_sha256": "9390a5c6177b96cc131228b9c037e7c5a43c6e3c5800b3b3f3f1b3e685fccacb",
+      "unwrapped_sha256": "14b66ded4a9934a7baf2845da9faa9a109d3aaaa2dd5fabfb49eca6bc1aefe82",
+      "package": "/nix/store/p6mp1ahy1rn8viaj86i5fl5y21ijks95-multifunplayer-0.1.0"
+    },
+    {
+      "name": "Ordinary user",
+      "result": "PASS",
+      "detail": "Stored test executes runuser-u mfp-test; PAM records uid1000 session. Test asserts dialout membership for mfp-test and its absence for unrelated user. App, real MPV and kernelPTY fixture remain within that ordinary-user command."
+    }
+  ],
+  "native_workflow_observed": [
+    "Real MPV starts paused with a real WAV and adjacent script. Native GPUI connects MPV and independent kernelPTY serial output.",
+    "File output enables onlyL0 with configured range0.2..0.8. Settled MPV seek at5seconds establishes exact serial3200 before opening Funscript recording.",
+    "With no desktop portal, the test deliberately uses the actual GPUI folder-path fallback dialog, enters output directory and accepts it.",
+    "File tab starts L0 Funscript; real MPV seeks20seconds; serial6799 settles; toolbar disconnect finalizes Funscript.",
+    "User selects CSV through actual format dropdown; CSV starts at settled high value; real MPV seeks back to5seconds and serial3200 settles.",
+    "Application closes while CSV and serial are connected, exits0 and serialEOF is observed. CSV is independently readable after shutdown.",
+    "Fixture verifies timestamped L0 output filename regex, saved selected_output=file, recording.format=csv, same chosen directory and enabledL0 in persisted settings.",
+    "Focused booted NixOS test returns success, with reported393.91second test runtime and completed cleanup."
+  ],
+  "independent_recording_checks": {
+    "result": "PASS",
+    "evidence": [
+      "verify_capture.py",
+      "verify-capture.log",
+      "independent-file-validation.json"
+    ],
+    "details": "Parsed actual guest files independently; finite/ranged values, ordered nonnegative timestamps, exact stable first samples, strict header/trailer and native dirty-threshold residuals. No value normalization or invented tolerance beyond1e-10 normalized writer dirty threshold.",
+    "funscript": {
+      "rows": 156,
+      "first": {
+        "at": 0,
+        "pos": 32.00000000000001
+      },
+      "last": {
+        "at": 16305,
+        "pos": 67.99999999267214
+      },
+      "first_value_exact": true,
+      "last_deviation_percent": 7.327869866458059e-09,
+      "accepted_last_deviation_percent": 1e-08,
+      "min_adjacent_normalized_delta": 1.400167093379423e-10,
+      "closed_json": true,
+      "sha256": "3f9dd1f258dc48b5d0ee86200818022139e4465939c286564ac0debbdb85517f"
+    },
+    "csv": {
+      "rows": 156,
+      "first": [
+        4.75e-06,
+        0.6800000000000002
+      ],
+      "last": [
+        11.785844009999998,
+        0.32000000007269713
+      ],
+      "first_value_exact": true,
+      "last_deviation": 7.269707058554786e-11,
+      "accepted_last_deviation": 1e-10,
+      "min_adjacent_normalized_delta": 1.4122136793304207e-10,
+      "all_adjacent_changes_at_least_dirty_threshold": true,
+      "ends_newline": true,
+      "sha256": "144ab085c6139379ea91822aacac6f94eb823e2c61ab346e9ced5a1f14018785"
+    },
+    "threshold_interpretation": "The native writer suppresses changes smaller than1e-10 normalized. Funscript stores percentage units, so1e-8 percent is the same threshold; CSV retains normalized units. Exact final target values are not required after dirty suppression; first sample remains exact.",
+    "persisted_settings_limit": "Saved-settings assertions execute in the unchanged normal Python fixture and pass. Temporary settings are cleaned and not included as a separate artifact. No restart/restore test is claimed by this checkpoint."
+  },
+  "independent_wire_checks": {
+    "result": "PASS",
+    "evidence": [
+      "wire-integrity.json",
+      "independent-emulator.log"
+    ],
+    "details": "Every JSONL packet concatenates byte-exactly to serial-wire.bin; complete newline frames, monotonic timestamps. Pinned independent EroScripts SR6 emulator replays the original recorded real-time gaps and confirms exact final targets on all six axes.",
+    "capture": {
+      "frames": 11736,
+      "commands": 70416,
+      "raw_bytes": 704226,
+      "raw_matches_jsonl": true,
+      "all_frames_terminated": true,
+      "monotonic_times": true,
+      "duration_seconds": 131.80594543299998,
+      "raw_sha256": "84fc61a0cc84b3375eb820d55687506bdc992ce305404e12386ad196e624c0a8"
+    },
+    "emulator_commands": 70416
+  },
+  "explicit_limits": [
+    "This approves only File output checkpoint3b90154 and focused NixOS test. Sole test-selection patch omits MPV/UDP/plugins/VLC/Zoom/multi-drop regressions; it cannot confer a full integration-suite pass or clear their separate failures.",
+    "MPV remains paused and seeks5\u219220\u21925seconds, creating actual engine synchronization motion. This is not a continuous-playing media or every timing/cadence mode test.",
+    "OnlyL0 records, in default Funscript and CSV formats with selected ranges. Other axes/formats, timing preference editing, failed opens/disk failures/fault shutdown cases are not newly validated inside NixOS here.",
+    "Folder fallback is exercised; a working desktop-portal native chooser is not.",
+    "Persistence is asserted on written settings only; no application restart, reboot or migration approval.",
+    "QEMU uses TCG and software rendering; actual app is native Linux ELF, no Wine. No physical serial hardware/electrical timing approval.",
+    "No new matched visual parity, Windows/macOS, complete plugin/feature parity or full release approval; existing advisory/release blockers remain.",
+    "Evidence is author-executed native VM checkpoint, independently bound/inspected/replayed by reviewer. No independent VM rerun or binary reproducibility claim."
+  ],
+  "production_edits": false
+}

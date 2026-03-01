@@ -1,0 +1,11 @@
+{
+  "mode": "seek",
+  "pass": true,
+  "seconds_to_confirm_and_release": 0.06604652001988143,
+  "frames_before_fresh_move": [
+    "L03200I2050\n"
+  ],
+  "all_frames": [
+    "L03200I2050\n"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS for the exact archived GNU ARM core regression scope; full Linux/product acceptance remains FAIL",
+  "recorded_utc": "2026-11-17T12:05:25.997792+00:00",
+  "production_edits": false,
+  "comparison_relaxations": false,
+  "new_math_dependency": false,
+  "platform": {
+    "target": "aarch64-unknown-linux-gnu",
+    "execution": "Actual ARM64 ELF execution under QEMU user-mode, using Nix ARM GNU dynamic loader; not musl and not a booted full NixOS guest",
+    "compiler_wrapper": "/nix/store/6hv69s5qjlbbsypvf2fqp77ksj3lqfqc-aarch64-unknown-linux-gnu-gcc-wrapper-16.2.0",
+    "glibc": "/nix/store/jdzqzrb4i55sm5f3yizcydn82qzmf0rc-glibc-aarch64-unknown-linux-gnu-2.44-57",
+    "glibc_dev": "/nix/store/c5lp7wrrnvfhg8fmw6hz8iblfh091r2l-glibc-aarch64-unknown-linux-gnu-2.44-57-dev",
+    "qemu": "/nix/store/aag02nvd7725yrvqz5s4shwznj97zxk4-qemu-for-vm-tests-11.1.2",
+    "rust": "rustc1.100.0",
+    "nixpkgs_commit": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+    "nixpkgs_nar_hash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM="
+  },
+  "profiles": {
+    "debug": {
+      "binaries": 14,
+      "passed": 25,
+      "failed": 0,
+      "ignored": 0,
+      "nonzero_exits": 0
+    },
+    "release_thin_lto": {
+      "binaries": 14,
+      "passed": 25,
+      "failed": 0,
+      "ignored": 0,
+      "nonzero_exits": 0
+    }
+  },
+  "new_coverage": {
+    "fixed_f4_raw_inputs": 8219,
+    "fixed_f4_timespan_results": 4289,
+    "time_ticks_seconds_errors": "Exact original ticks, seconds IEEE754 bits, error classification, raw-input F4 and successful-result F4 strings",
+    "device_name_cases": 1838,
+    "device_configurations": 12,
+    "axis_settings_default_snapshots": 546,
+    "device_presets": 2,
+    "clone_mutation_sequences": 2,
+    "clone_error_cases": 4,
+    "terminal_lf": "Valid one-terminal-LF names remain distinct through AxisId bytes, display, JSON and exact TCode wire output"
+  },
+  "source_review": "Read number::display_fixed, device definition defaults/presets/clone traversal, AxisId grammar/serialization, and original source/generators. No immediate discrepancy found within tested scope. Formatting pass is specifically F4; it is not proof for every public precision value.",
+  "snapshot": {
+    "source_manifest_sha256": "9cc4b1f33a69c21f5eafaaf9044f6ddd0a206264077c4b9b654c6e72ed4e35a1",
+    "different_core_or_fixture_files_from_repository_at_report": [],
+    "workspace_adaptation": "Only member selection changes. Lock pruned offline; all retained dependency versions/checksums match copied repository lock.",
+    "repository_lock_sha256": "e24d0b66d58216f534326ec891687ff6e43c6d53b01347d73ee5a21dce0656d5",
+    "tested_lock_sha256": "1a92e3e9307c28d235f9ec023439b940277107f5ed27dfc9ddd2acf7646f8955",
+    "upstream_mpv_fixture_sha256": "a697981597c3867dc06e2f828be625b56eb037927e9c8716e227978ce1f67796",
+    "time_rows_canonical_sha256": "2f9478faedaa40e167103d8b964e2706d2b70c60687ee0d2a9b67fa3acfd6a80",
+    "upstream_devices_fixture_sha256": "ce7ae8b851feaee3e0a9fa4de6804f406484335b2e67c9d251b1eb21c864faac",
+    "device_rows_canonical_sha256": "3898d72541683e772032b8c38406a9be6ad30c1328003cb742fb986215c48898"
+  },
+  "prior_reviews": {
+    "previous_gnu_review": "/tmp/mfp-gnu-arm-core-review/review.json",
+    "previous_gnu_archive": "/tmp/mfp-gnu-arm-core-review/gnu-arm-review.tar.gz",
+    "previous_archive_sha256": "a52a907ddcf4f914d17592fef199c673eda47bfffb886ad9eaa0651af144abb7",
+    "unchanged_math_sources": {
+      "src/math.rs": true,
+      "src/math/nan.rs": true,
+      "src/playback/engine.rs": true,
+      "src/playback/providers/pattern.rs": true
+    },
+    "note": "Prior22-test GNU report/archive are preserved. The intermediate24-test build/logs and original two refreshed files are retained under checkpoint-24. Earlier primitive GNU evidence is referenced, not claimed as rerun in this review."
+  },
+  "test_commands": {
+    "build_debug": "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=/tmp/mfp-finite-portability/aarch64-gnu-linker.sh cargo test --locked --target aarch64-unknown-linux-gnu -p mfp-core --no-run --message-format=json",
+    "build_release": "same command plus --release",
+    "execute": "run-tests.py and run-tests-release.py execute every compiler-reported test artifact through actual qemu-aarch64 with the pinned Nix GNU runtime"
+  },
+  "limits": [
+    "Core behavior only. Device activation/registry lifetime, settings/UI workflows, plugins, adapters, scheduling and full product/NixOS acceptance remain unverified or incomplete.",
+    "The1838 name and546 default snapshots do not claim that all original DeviceAxis.InitializeFromDevice state and failure contracts have been implemented.",
+    "This is actual GNU ARM user-mode emulation with pinned compiler/runtime; it is not a booted NixOS application or certification of static musl, Windows/macOS, every CPU/libc version or every input.",
+    "No new original observations or accepted variant sets were created or changed. Existing exact fixtures and approved original-only NaN policy remain in force."
+  ]
+}

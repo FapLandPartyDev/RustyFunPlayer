@@ -1,0 +1,38 @@
+{
+  "initial": {
+    "session_key": "1",
+    "position_ms": 1000,
+    "duration_ms": 30000,
+    "state": "paused",
+    "machine": "mfp-native-playback-fixture",
+    "player_user_id": 1,
+    "user_id": null,
+    "media_basename": "MFP Playback Fixture.mp4"
+  },
+  "moved": {
+    "session_key": "1",
+    "position_ms": 20000,
+    "duration_ms": 30000,
+    "state": "paused",
+    "machine": "mfp-native-playback-fixture",
+    "player_user_id": 1,
+    "user_id": null,
+    "media_basename": "MFP Playback Fixture.mp4"
+  },
+  "controlled": {
+    "session_key": "1",
+    "position_ms": 7993,
+    "duration_ms": 30000,
+    "state": "paused",
+    "machine": "mfp-native-playback-fixture",
+    "player_user_id": 1,
+    "user_id": null,
+    "media_basename": "MFP Playback Fixture.mp4"
+  },
+  "advertised": {
+    "machineIdentifier": "mfp-native-playback-fixture",
+    "protocol": "plex",
+    "protocolVersion": "1",
+    "protocolCapabilities": "timeline,playback"
+  }
+}

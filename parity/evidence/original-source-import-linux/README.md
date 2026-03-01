@@ -1,0 +1,5 @@
+# Original Internal playlists and mpv launch preferences
+
+Startup imports the original source visibility, supported active source, scan timing, Internal playlist and its playback preferences. It retains native absolute playlist paths, duplicate rows and unavailable native entries. Windows drive and UNC paths remain in the untouched original profile and its private backup. Native mpv launch retains the executable, argument string and Auto-start setting. The inherited mpv Auto-connect preference is a separate workflow.
+
+Both native launches retained one byte-identical backup with mode 0600. Independent tests selected different rows in a Unicode text playlist, verified exact TCP motion, restored a separate loose playlist, and launched real mpv with the original quoted arguments. The pinned SR6 emulator replayed 5,148 independent commands. All 313 workspace tests and strict Clippy passed. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixtures and validation](validation.tar.gz)

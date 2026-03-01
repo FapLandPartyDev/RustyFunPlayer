@@ -1,0 +1,207 @@
+{
+  "policy": {
+    "source": "docs/MILESTONES.md",
+    "sha256": "c308a9fc030f1e162d07971ea48441508e8979d4c3253d9d4debc47498c8b5e0",
+    "target": "Final1.34.6; functional UI, minor fonts/spacing/shadows/animation differences allowed; tested milestone commits before full parity are authorized.",
+    "scope": "Serial owner/storage/GPUI wiring foundation slice, not full mpv\u2192script\u2192serial workflow or release acceptance."
+  },
+  "verdict": {
+    "reviewed_foundation_slice": "PASS after independent recheck of1% validation fix; no other concrete logic blocker found in this scope. Suitable for a tested foundation milestone with applicable current-tree checks and explicit limitations.",
+    "current_full_gui_build": "Reviewed captured binaryaf69b236\u2026 predates validation-only fix; fixed configuration source compiled independently and root reported UI regression tests. Author must complete applicable current-tree build/lint/tests before committing.",
+    "priority_desktop_workflow": "NOT ACCEPTED by this review: actual new desktop NixOS package/guest, speed/motion UI/settings and full workflow review remain separate.",
+    "full_release": "INCOMPLETE/FAIL; milestones do not clear missing features or known dependency/platform work."
+  },
+  "provenance": {
+    "production_edits": false,
+    "root_oracle_builds": false,
+    "subagents": false,
+    "private_probes": true,
+    "frozen_gui_binary": "af69b23698fb4d2b7b177d378ac98d206d73b7ebd2e8bb2670a3006bdd265cae",
+    "private_project": "probe/",
+    "native_env": "Linuxx86_64, rustc1.100.0, real owned kernelPTYs, pinned vendored serialport4.10.1; root Cargo cache reused for private binaries."
+  },
+  "finding": {
+    "id": "SERUI001",
+    "severity": "functional UI configuration defect; fixed",
+    "path": "crates/rfp-ui/src/app/settings.rs:118",
+    "initial": "maximum-minimum<0.01 rejected18/100 integer-percent1%spans, including2\u20133%,5\u20136%,10\u201311%; valid edit/startup configurations failed.",
+    "initial_evidence": {
+      "rejected": [
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 3,
+          "min_percent": 2
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 6,
+          "min_percent": 5
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 8,
+          "min_percent": 7
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 9,
+          "min_percent": 8
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 11,
+          "min_percent": 10
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 12,
+          "min_percent": 11
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 15,
+          "min_percent": 14
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 18,
+          "min_percent": 17
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 21,
+          "min_percent": 20
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 24,
+          "min_percent": 23
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 29,
+          "min_percent": 28
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 35,
+          "min_percent": 34
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 41,
+          "min_percent": 40
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 47,
+          "min_percent": 46
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 57,
+          "min_percent": 56
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 69,
+          "min_percent": 68
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 82,
+          "min_percent": 81
+        },
+        {
+          "error": "output range must span at least 1% within 0\u2013100%",
+          "max_percent": 94,
+          "min_percent": 93
+        }
+      ],
+      "test": "integer_percent_one_percent_ranges",
+      "tested": 100
+    },
+    "fixed": "Boundedf64::EPSILON tolerance only in configuration minimum-span guard. Independent compilation of current actual settings.rs accepts all100 integer-percent spans and rejects subminimum/collapsed/reversed/out-of-bounds/nonfinite cases.",
+    "fixed_source_sha256": "55de6e03091d543da241208c5d7fc97ff31d3c6a6ac7cb84d8c86b00c11ac7fa",
+    "no_engine_numeric_waiver": true,
+    "fixed_evidence": [
+      {
+        "rejected": [],
+        "test": "integer_percent_one_percent_ranges",
+        "tested": 100
+      },
+      {
+        "invalid_accepted": [],
+        "test": "subminimum_invalid_boundaries"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Worker held synchronization + shutdown",
+      "method": "Actual nativePTY; hold synchronize callback; observe no frame; request shutdown on external thread; release barrier; verify joined and no writes.",
+      "result": {
+        "joined_ms": 20.29541,
+        "no_writes_before_or_after_release": true,
+        "test": "shutdown_during_held_sync"
+      },
+      "limit": "Generic provider callbacks must return; shutdown cannot interrupt an indefinitely blocked caller callback. Actual UI callback is the serialized motion-owner completion."
+    },
+    {
+      "name": "Sampling failure, reconnect and silent unplug",
+      "method": "Force state sampling error; awaitFailed and join; reopen samePTY with healthy state; awaitConnected and exact freshL05000 frame; wait>3updates/dirty-silent status, then drop master and awaitFailed/join.",
+      "result": {
+        "fresh_frame": "L05000\n",
+        "passed": true,
+        "silent_unplug_after_dirty_cache": true,
+        "test": "owner_sampling_failure_then_fresh_reconnect"
+      }
+    },
+    {
+      "name": "Storage negative controls",
+      "result": {
+        "passed": true,
+        "test": "storage_serialization_failure_and_corruption_preserve_bytes"
+      },
+      "method": "Actual SettingsFile: failed Serialize leaves previous bytes; corrupt load returnsInvalidData and preserves bytes; valid save/load succeeds after explicit caller save."
+    },
+    {
+      "name": "Corrupt actual application startup",
+      "result": {
+        "exit_code": 1,
+        "stderr": "Cannot read /tmp/mfp-serial-ui-foundation-review-b1wptdj5/invalid-startup/multifunplayer/settings.json: key must be a string at line 1 column 2\n",
+        "bytes_preserved": true
+      },
+      "method": "Frozen actual desktop executable with owned corrupt XDGsettings; exits1 before GPU startup; no default overwrite."
+    },
+    {
+      "name": "Default live desktop wire emulator replay",
+      "result": "PASS376commands/six-axis final target parsing using pinned EroScriptsSR6 emulator.",
+      "log": "live-emulator-replay.log",
+      "method": "Reviewer reran npm verify against parent actual GPUI/MPV/script/kernelPTY capture, not a new independently driven desktop session.",
+      "limit": "--live targets are derived from wire commands; this proves emulator/protocol agreement, not an independent original-source script-motion oracle. Parent serial_probe adds GUI low/high/low mapping checks; component original golden evidence is separately retained."
+    }
+  ],
+  "source_review": {
+    "ownership": "Port/parser/output caches owned by one serial I/O thread. Real sync barrier is awaited before FixedSerialSession sampling. Session errors end ownership; new connection creates fresh parser/dirty caches. Silent-unplug health query executes even when no new output bytes are dirty.",
+    "shutdown": "Stop atomic plus unpark cancels pacing waits; current finite write completes/deadlines; join never detaches. GPUI on_release moves active worker and settings to main; main joins outside App.run then saves. Explicit250ms disconnect delay matches original AbstractOutputTarget ordering; not flagged as a new defect.",
+    "failure_recovery": "Status generations prevent stale callbacks replacing newer connection state; terminal worker is taken and joined on blocking runtime task before UI returns toDisconnected. OutputState rejects sampling when playback owner stops.",
+    "backing": "Port/baud/pins feed actual native settings; interval/precise/offload/dirty/ranges/enabled fields feed real worker state. Input fields apply on blur/Enter and connect/save re-read/validate values. Sync queues actual PlaybackAction::Sync; output samples actual PlaybackClient values, no fake global/device state.",
+    "persistence": "Schema validation precedes application use; unsupported/corrupt settings do not get overwritten. Serialization finishes before old file is touched; sibling create_new temp, file sync, atomic rename and Unix directory sync; Unix file mode0600. XDG absolute path with HOMEfallback/explicit portable mode. No Windows/macOS durability execution in this review.",
+    "compact_ui": "Inspected supplied serial-connected600x640native image and source. Summary keeps tab/status, connect control and stats together; expanded fields are grouped, parent workspace scrolls. Minor typography/spacing issues are not blockers under current policy. No fresh independent interactive UI capture was claimed."
+  },
+  "known_remaining": [
+    "Advanced serial settings, multiple outputs, polled modes, shortcut/action assignments, speed/motion/settings UI and OFS remain unfinished as declared.",
+    "No current new desktop NixOS guest execution credited. Historical730sec/8zcheckpoint and parent newer pre-fix package build are not current desktop workflow approval.",
+    "No physicalUART/electrical/device-firmware acceptance; kernelPTYs/emulator complement but do not replace it.",
+    "No Windows/macOS/native touch/accessibility/full configuration migration or plugin execution/views acceptance.",
+    "Seven existing unmaintained advisories remain recorded by prior foundation review; not rerun or waived here. Applicable release/security/packaging gates remain open.",
+    "No wholeGUI parity or final1.34.6 feature-complete assertion from retained1.32.1 golden fixtures."
+  ],
+  "probe_corrections_preserved": [
+    "First private worker attempt read a reopenedPTY before waitingConnected and hitBrokenPipe; added actualConnected wait. This is harness synchronization, not a product failure.",
+    "Second private worker attempt expected noI while using default offload=false, which legitimately emittedI0. Preserved log; explicit offload=true input matches intended noI fixture. No production or original golden expected values changed."
+  ],
+  "source_comparison": "All frozen reviewed production files remain unchanged except the intended settings.rs validation fix; see current-source-comparison.json.",
+  "hash_manifest_sha256": "cbf9fe4b966d59dd7c37e3077e02be92bfc7227f7d11dc1f3ef824a23f4e2a3c"
+}

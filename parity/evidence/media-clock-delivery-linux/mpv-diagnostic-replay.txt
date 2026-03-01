@@ -1,0 +1,1 @@
+PASS independent SR6 emulator: 45090 serial commands; six axes reached exact targets

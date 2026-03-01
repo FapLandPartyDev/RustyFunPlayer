@@ -1,0 +1,48 @@
+{
+  "scope": "Shortcut gesture badge geometries from the pinned MaterialDesignThemes 4.7.0 source factory",
+  "sourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "sourceEnumSHA256": "a56a327ec684e09d5fa48bc3e75e601395bf6a868bf884d84f66d5962594b88f",
+  "sourceCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "observed": [
+    {
+      "Requested": "AlphaTBoxOutline",
+      "Canonical": "AlphaTBoxOutline",
+      "EnumValue": 325,
+      "PathSHA256": "ef383538afc08da17787cf40205c32a2bb300704fef74c10e7efa2a54aafd3b7",
+      "Path": "M9,7H15V9H13V17H11V9H9V7M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M5,5V19H19V5H5Z",
+      "Author": "Contributors"
+    },
+    {
+      "Requested": "KeyboardOutline",
+      "Canonical": "KeyboardOutline",
+      "EnumValue": 3966,
+      "PathSHA256": "f26ff631b8adb406c72edf668c41b5bc2a82f863f0cf28582f43c1a4ac992566",
+      "Path": "M4,5A2,2 0 0,0 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7A2,2 0 0,0 20,5H4M4,7H20V17H4V7M5,8V10H7V8H5M8,8V10H10V8H8M11,8V10H13V8H11M14,8V10H16V8H14M17,8V10H19V8H17M5,11V13H7V11H5M8,11V13H10V11H8M11,11V13H13V11H11M14,11V13H16V11H14M17,11V13H19V11H17M8,14V16H16V14H8Z",
+      "Author": "Google"
+    },
+    {
+      "Requested": "MicrosoftXboxController",
+      "Canonical": "MicrosoftXboxController",
+      "EnumValue": 4443,
+      "PathSHA256": "07fac4a4a89c74461d4bd0f2e6e7727961999b20250b64a0063d93cf3db28d68",
+      "Path": "M8.75,15.75C6.75,15.75 6,18 4,19C2,19 0.5,16 4.5,7.5H4.75L5.19,6.67C5.19,6.67 8,5 9.33,6.23H14.67C16,5 18.81,6.67 18.81,6.67L19.25,7.5H19.5C23.5,16 22,19 20,19C18,18 17.25,15.75 15.25,15.75H8.75M12,7A1,1 0 0,0 11,8A1,1 0 0,0 12,9A1,1 0 0,0 13,8A1,1 0 0,0 12,7Z",
+      "Author": "Austin Andrews"
+    },
+    {
+      "Requested": "Mouse",
+      "Canonical": "Mouse",
+      "EnumValue": 4535,
+      "PathSHA256": "526eff521f2f192e323d2b4db59a7a69691abcd404924171bd92a84fc2c2b583",
+      "Path": "M11,1.07C7.05,1.56 4,4.92 4,9H11M4,15A8,8 0 0,0 12,23A8,8 0 0,0 20,15V11H4M13,1.07V9H20C20,4.92 16.94,1.56 13,1.07Z",
+      "Author": "Google"
+    },
+    {
+      "Requested": "MouseMoveVertical",
+      "Canonical": "MouseMoveVertical",
+      "EnumValue": 4539,
+      "PathSHA256": "53cf1e1833f87ceaf5f528706597ff257128ab5b893d6a3a4d5b4f3a502821c1",
+      "Path": "M20 6H23L19 2L15 6H18V18H15L19 22L23 18H20V6M9 3.09C11.83 3.57 14 6.04 14 9H9V3.09M14 11V15C14 18.3 11.3 21 8 21S2 18.3 2 15V11H14M7 9H2C2 6.04 4.17 3.57 7 3.09V9Z",
+      "Author": "Michael Irigoyen"
+    }
+  ]
+}

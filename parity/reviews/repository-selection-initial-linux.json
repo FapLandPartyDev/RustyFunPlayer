@@ -1,0 +1,133 @@
+{
+  "scope": "select_scripts only: selection from already-successful, fully read Script candidates; stable resolved axes and aliases, frozen ordered extension cache. No production edits; no subagents.",
+  "scoped_verdict": "PASS within explicitly bounded domain; no remaining selection correctness defect found",
+  "full_repository_search_verdict": "OPEN / NOT ACCEPTED",
+  "full_application_verdict": "FAIL / NOT ACCEPTED",
+  "baseline_commit_approval": "NOT APPROVED",
+  "production_source_sha256": "ef4b1481664767c0595847fb6e43ef608084f154f253c1042071ddc882f73f84",
+  "original_baseline": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 public1.32.1",
+  "oracle": {
+    "selection": "Original LocalScriptRepository.SearchForScripts lines71..104 copied verbatim, including AddToResult local function; extraction.json binds exact fragment. Stable axes/default/count guards retained. IO/candidate gathering explicitly substituted with supplied successful results. Noop logger only.",
+    "actual_classes": "Unchanged ScriptReaderResult class extracted from IScriptReader.cs; unchanged actual DeviceAxis, DeviceAxisUtils, DeviceSettings/converter sources. Resources have identity IDs and plain Name/Source fields; no custom observable getters.",
+    "cache": "Actual private _funscriptExtensions seeded via reflection with fixture-ranked ImmutableSortedSet. Cache sorting/construction/culture behavior explicitly excluded; both sides receive same frozen order.",
+    "axis_identity": "Private actual DeviceAxis constructor receives resolved settings, and actual All property is set to fixture axes. Repeated requested axes reuse the same object; Rust repeats same AxisId/aliases.",
+    "references": "C# result resources checked with ReferenceEquals against original candidate objects. Rust result resources resolved only using std::ptr::eq against original candidate containers; unknown/cloned object panics. IDs compared in dictionary/Vec insertion order.",
+    "runtime": {
+      "Runtime": ".NET 9.0.0",
+      "Version": "9.0.0",
+      "CoreAssembly": "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.Private.CoreLib.dll",
+      "OS": "Debian GNU/Linux 12 (bookworm)",
+      "Architecture": "X64",
+      "IcuMappings": [
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+      ],
+      "TieredCompilation": null
+    },
+    "sdk": "9.0.100",
+    "configuration": "Release, DebugType none, DebugSymbols false; normal default tiering. Invoked dotnet --fx-version9.0.0 --roll-forward Disable. Rust debug and Release with thin LTO; rustc1.100.0 (0ef1bc386), LLVM23.1.5; x86_64-unknown-linux-gnu.",
+    "provenance_correction": "First private dotnet build lacked ICU paths and aborted before tests. Corrected LD_LIBRARY_PATH uses actual ICU72.1; final build/executions successful. No invariant-globalization substitution."
+  },
+  "tests": {
+    "broad": {
+      "Cases": 152420,
+      "Differences": 0,
+      "Outcomes": {
+        "NullReferenceException": 12797,
+        "Success": 139623
+      }
+    },
+    "focused-": {
+      "Cases": 46,
+      "Differences": 0,
+      "Outcomes": {
+        "Success": 32,
+        "NullReferenceException": 14
+      }
+    }
+  },
+  "total_cases_per_profile": 152466,
+  "original_exception_outcomes_per_profile": 12811,
+  "differences_debug": 0,
+  "differences_release": 0,
+  "coverage": [
+    "First nonempty multi-axis winner beats earlier singles and reserves every requested axis, including null absent entries.",
+    "Later multi-axis candidates and singles cannot fill a reserved null.",
+    "Empty Multi is a successful single-null candidate; duplicate same-name first null blocks a later nonnull resource.",
+    "Name groups use ordinal/case-sensitive equality and first discovery order; matching uses actual original cached suffix traversal and case-insensitive ordinal comparison.",
+    "Null names, null/empty aliases, empty media, duplicate aliases, extension order, Unicode/NUL/path-like valid strings.",
+    "Post-reservation NullReferenceException is still evaluated; no early return suppresses matching failures.",
+    "No axes, no candidates, default All, reordered/repeated axes, irrelevant candidate axes.",
+    "Configured11,260 and520 distinct valid IDs, including terminal-LF variants; no assumption of six axes.",
+    "Resource identity and ordered result entries, not merely equal resource data."
+  ],
+  "minimal_evidence": {
+    "inputs": "focused.jsonl",
+    "labels": "focused-labels.json",
+    "actual_original_outputs": "focused-native.jsonl",
+    "rust_outputs": [
+      "focused-debug.jsonl",
+      "focused-release.jsonl"
+    ],
+    "broad_generator": "generate.py",
+    "broad_input": "cases.jsonl",
+    "broad_actual_output": "native.jsonl"
+  },
+  "findings": [
+    {
+      "id": "SELECT-001",
+      "status": "FIXED AND RECHECKED",
+      "severity": "nonblocking efficiency",
+      "source": "crates/rfp-core/src/script/repository.rs:58",
+      "previous": "Existing Arc<str> name converted through &str\u2192ClrString allocated/copied every nonempty candidate name, including duplicate groups.",
+      "current": "Parent changed to clone existing Arc into ClrString. Same152466 cases re-run both profiles; zero differences. Final source bound above."
+    },
+    {
+      "id": "SELECT-002",
+      "status": "OPEN DOMAIN LIMIT, PREDECLARED",
+      "severity": "integration blocker outside narrow boundary",
+      "source": "crates/rfp-core/src/script/mod.rs:53",
+      "detail": "Origin.name/source remain Option<Arc<str>>; CLR strings containing unpaired UTF16 units cannot be represented. Current review does not waive or accept this gap for arbitrary CLR/plugin names or full filesystem/interop compatibility."
+    },
+    {
+      "id": "SELECT-003",
+      "status": "FUTURE SCALING CONSIDERATION",
+      "severity": "nonblocking API observation",
+      "source": [
+        "crates/rfp-core/src/script/repository.rs:71",
+        "crates/rfp-core/src/script/matching.rs:73"
+      ],
+      "detail": "names_for_axis eagerly returns every matching index, including duplicate alias matches, before applying TryAdd semantics. Original enumeration streams matches. Very large alias\u00d7name combinations can therefore add temporary memory proportional to all matches even after the axis is assigned. Errors must still be evaluated; do not short-circuit on assignment. No normal-size correctness failure found; no performance equivalence is claimed for adversarially huge configurations."
+    }
+  ],
+  "boundary_invariants_and_limits": [
+    "Only successful reader output is accepted. Single resource is nonnull; nonempty Multi resources have unique AxisIds and nonnull Resource objects, as produced by current readers. Harness normalizes duplicate raw axis entries by last assignment exactly like reader dictionaries before entering selection. Arbitrary manually constructed Vec duplicates are not a CLR Dictionary equivalent and are not accepted by this review.",
+    "Candidate result Name equals reader-created resource Origin metadata. Public CLR FromSuccess permits arbitrary/custom resource instances, null map values or mismatched names that the bounded Script model does not represent; this review does not approve an arbitrary C# object bridge.",
+    "Same AxisId must describe the same resolved DeviceAxis/aliases in repeated requests. Independent CLR axis objects sharing text IDs and conflicting aliases are not equivalent to a configured unique device axis.",
+    "Frozen stable slices replace repeatable IEnumerable sequences. Stateful/throwing/custom enumeration and logger/property-getter callbacks are outside this selection boundary.",
+    "Filesystem discovery, unsuccessful reads, archive ordering/disposal/errors, culture sorting/cache construction, cancellation, repository priority, reload scheduling and result application are unreviewed here.",
+    "Actual .NET Path behavior here is Linux/Unix, matched with PathFlavor::Unix. Windows-specific name/path matching requires its own native runtime evidence; selector map/order behavior is independently covered.",
+    "No UI, plugins, persistence, Linux desktop behavior, output emulation, Patreon feature delta or full original SearchForScripts acceptance follows from this report."
+  ],
+  "maintainability": "Small linear selection structure is readable; explicit null reservation, first group resource and insertion-order handling match the original. HashSets influence membership only; output order is explicit. Comments explain the unusual original semantics. No unsafe code added.",
+  "environment": {
+    "platform": {
+      "system": "Linux",
+      "node": "aletheia",
+      "release": "6.18.57",
+      "version": "#1-NixOS SMP PREEMPT_DYNAMIC @1792058300",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "LD_LIBRARY_PATH": "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu",
+    "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "0",
+    "native_execution": "/tmp/mfp-dotnet/dotnet --fx-version 9.0.0 --roll-forward Disable dotnet/bin/Release/net9.0/Review.dll",
+    "rust_manifest": "rust/Cargo.toml",
+    "profiles": [
+      "debug",
+      "release thin-LTO"
+    ]
+  },
+  "evidence_integrity": "hashes.json binds source snapshots, actual linked source copies, native and Rust binaries, exact input/output data, generators, build logs and environment metadata. Previous review reports untouched."
+}

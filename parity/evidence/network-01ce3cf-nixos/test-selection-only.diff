@@ -1,0 +1,29 @@
+--- 01ce3cf
++++ frozen
+@@ -140,26 +140,8 @@
+     # Permit 100 six-axis frames per second within globalTimeout. The PTY
+     # verifier checks every command and post-close silence across that budget.
+     capture_budget = "--serial-max-bytes 32000000"
+-    exercise("Native GPUI controls and mpv", "smoke_x11.py",
+-             f"--timeout 180 --serial {capture_budget}", "/tmp/mfp-gui-smoke", "native-gui")
+     exercise("Native GPUI UDP through mpv and TCode", "smoke_udp_x11.py",
+              "--timeout 180", "/tmp/mfp-udp-smoke", "native-udp")
+-    exercise("Native GPUI plugin manager", "smoke_plugin_x11.py",
+-             "--timeout 240", "/tmp/mfp-plugin-smoke", "native-plugins")
+-    exercise("Native GPUI C# shortcut through serial, mpv and TCode", "smoke_shortcut_x11.py",
+-             f"--timeout 180 --fixture ${shortcutFixture} {capture_budget}", "/tmp/mfp-shortcut-smoke", "native-shortcuts")
+-    exercise("Native GPUI C# companion view through mpv and TCode", "smoke_view_x11.py",
+-             f"--timeout 300 --allow-transient-coalescing --fixture ${viewFixture} {capture_budget}",
+-             "/tmp/mfp-view-smoke", "native-plugin-view")
+-    exercise("Native GPUI VLC credentials, playback and serial TCode", "smoke_vlc_x11.py",
+-             "--timeout 180", "/tmp/mfp-vlc-smoke", "native-vlc",
+-             "bash ${smokeSource}/with_secret_service.sh ")
+-    exercise("Native GPUI Zoom Player TCP fixture through serial TCode", "smoke_zoom_x11.py",
+-             "--timeout 180 --windows-path", "/tmp/mfp-zoom-smoke", "native-zoom")
+-    exercise("Native GPUI multi-file Xdnd script assignments", "smoke_script_drop_x11.py",
+-             "--timeout 180", "/tmp/mfp-script-drop-smoke", "native-script-drop")
+-    exercise("Native GPUI File output in Funscript and CSV formats", "smoke_recording_x11.py",
+-             "--timeout 180 --folder-fallback", "/tmp/mfp-recording-smoke", "native-recording")
+     exercise("Native GPUI TCP FixedUpdate and reconnect", "smoke_tcp_x11.py",
+              "--timeout 180", "/tmp/mfp-tcp-smoke", "native-tcp")
+     assert not failures, "\n".join(failures)

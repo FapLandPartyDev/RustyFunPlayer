@@ -1,0 +1,7 @@
+{
+  "frozen_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/source-delivery-installed-nixos.ivA9y0",
+  "result": "/home/node/.nix-portable/nix/store/y27386wjipyxh947j42sb0mfa71c0qrc-vm-test-run-multifunplayer-native",
+  "package": "/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0",
+  "source": "/nix/store/510vd140d8js43x6z9wya8qhajsbdbjd-source",
+  "fixtures": "/nix/store/x751gi0nyhy3nlsz05f1iza33x4xcxh3-source"
+}

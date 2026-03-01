@@ -1,0 +1,7 @@
+# Resume shortcuts when Settings closes
+
+The Settings window ends its capture and resumes shortcut dispatch when its own close begins. Cleanup from an older window compares the window handle before changing the editor. Shortcuts stay suspended during an active editor and an old capture cannot override a new one.
+
+The independently reviewed Linux ELF `7e090d5b24f4d87e946df7ab0ad3e23bbcf8ee4f2a117d64066be0eaaaf96185` used real X11 UnmapNotify followed immediately by a kernel PTY gesture. Both the close button and the window manager route ran the assigned C# action exactly once. Immediate reopening could capture fresh input, and the edited binding persisted after restart. This ELF predates the integration of typed Axis Drive. [Independent review](reviewed/review.md) · [Timing](reviewed/observations.json) · [Restored shortcut](reviewed/persisted-reopened.png)
+
+The unchanged C# sample also reached the exact mpv seek and L0 3200 after an injected timeout in its independent verification query. The fixture retries that read within its existing deadline and gives its explicit mpv setters and process shutdown separate bounds. The gesture fixture allows the correct delayed action to arrive before the test process inspects the barrier. Earlier failures remain preserved without assigning the older restart timeout to the Settings lifecycle. Installed NixOS and Wayland remain open for this revision. [Read-timeout test](native/forced-read-timeout.txt) · [Serial](native/serial.txt) · [UDP](native/udp.txt) · [Earlier restart](initial/earlier-restart.log.gz)

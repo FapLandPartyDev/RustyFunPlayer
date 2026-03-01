@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS_SCOPED_LINUX",
+  "product": "FAIL",
+  "cases_per_profile": 213391,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "differences": 0,
+  "source_sha256": "7c1a5e21b70b2a1bcaaa1647de78925b0ed5f91cdf085b6243bb8d0f36b57ca0",
+  "no_production_edits": true,
+  "no_root_oracle_builds": true,
+  "windows": "source crosscheck only; native runtime untested"
+}

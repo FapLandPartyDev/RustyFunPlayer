@@ -1,0 +1,119 @@
+{
+  "scope": "Read-only original DomainNameHelper alias comparison research plus in-place Uri.Compress path-region review.",
+  "overall_product_verdict": "FAIL; full URI/resource builder/plugin/UI/Linux port remain unapproved; no first-commit approval.",
+  "scoped_verdict": {
+    "aliases": "PASS: ASCII-only equality is equivalent for the two ASCII aliases in the tested original branches; exhaustive native substitutes plus shared source proof. This does not approve future canonical helper implementation.",
+    "compression": "PASS: frozen pure in-place region transform, including complete buffer mutation and returned length, native Linux .NET9 vs Rust debug/release.",
+    "other_platforms": "Native Windows/macOS not executed; pure syntax flag combinations exercised, OS/caller flag/prefix decisions remain outside scope."
+  },
+  "runtime": {
+    "Runtime": "9.0.0",
+    "Invariant": false,
+    "Compare": 30873,
+    "Maps": [
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+    ]
+  },
+  "source_urls": {
+    "Uri.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/Uri.cs",
+    "UriSyntax.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UriSyntax.cs",
+    "DomainNameHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/DomainNameHelper.cs",
+    "Ordinal.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/Ordinal.cs"
+  },
+  "source_license": "dotnet/runtime v9.0.0 MIT; no source/production edits by reviewer.",
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "3605261a468851ba97ede8ce42f441d1b179c3bff8c5c33e53a86c33b047d9f0",
+    "native_methods": "Typed delegates to actual runtime private DomainNameHelper.ParseCanonicalName and Uri.Compress(char[],int,ref int,UriParser). No copied-source helper substitute.",
+    "native_parser_boundary": "Compression harness supplies the real GenericUriParser object with private _flags set by reflection to exhaustively exercise the two used bits; this is private-function testing, not proof of registered-parser or URI dispatch behavior. UriSyntax.InFact/NotAny source directly masks _flags.",
+    "source_identity": "Pristine Uri.cs byte-identical to fresh official pinned v9.0.0 download.",
+    "input_ranges": "All array start/end bounds validated before invoking native Compress; all text represented as numeric raw UTF16 arrays."
+  },
+  "aliases": {
+    "trials_per_mode": 18939904,
+    "modes": [
+      "Default ICU72.1, globalization invariant=false, hardware intrinsics default",
+      "Globalization invariant=true",
+      "Default ICU72.1 with DOTNET_EnableHWIntrinsic=0 (scalar path)"
+    ],
+    "total_trials": 56819712,
+    "matches_per_mode": 34,
+    "non_ascii_matches": 0,
+    "differences_from_ascii_matcher": 0,
+    "coverage": "At each of 9 localhost and8 loopback positions, substitute all codepoints0..10FFFF: every Unicode scalar plus each isolated surrogate unit. Other positions remain uppercase ASCII, preserving the canonicalizer ASCII-uppercase gate.",
+    "checks": "Native loopback bool starts false, native canonical result static localhost identity checked for each positive, independent actual OrdinalIgnoreCase comparison checked against expected ASCII upper/lower alternatives.",
+    "source_proof": "Ordinal.EqualsIgnoreCase vector NON_ASCII and scalar NonAscii32/NonAscii64 branches return false whenever one block is all-ASCII while the other is not, before ICU/NLS fallback. The alias operand is entirely ASCII; nonASCII substitutions cannot match. This argument also covers multiple nonASCII substitutions; native corpus itself uses one substitute.",
+    "constraints": [
+      "No normalization, Kelvin folding, long-s folding or Turkish-I accommodation is allowed in alias matcher.",
+      "Keep alias comparison before lowercasing. LOOPBAC-KELVIN becomes loopback by lowercasing but is not an alias in this direct helper call.",
+      "Preserve false/true incoming loopback semantics separately; this exhaustive matcher test deliberately starts false.",
+      "Full System.Uri can normalize input before canonicalizer and recognize aliases that this direct helper does not; do not conflate stages."
+    ]
+  },
+  "compression": {
+    "summary": {
+      "Cases": 401972,
+      "FlagModes": {
+        "0": 100519,
+        "4194304": 100483,
+        "16777216": 100525,
+        "20971520": 100445
+      },
+      "Differences": 0,
+      "InvariantFailures": 0,
+      "EntireMutatedBufferCompared": true,
+      "DebugAndReleaseCompared": true
+    },
+    "families": {
+      "exhaustive_short": 87380,
+      "all_u16": 262144,
+      "random_segments": 48000,
+      "long_boundaries": 352,
+      "arbitrary_flags_raw": 4096
+    },
+    "coverage": [
+      "All raw u16 values embedded around removable dot segments.",
+      "All paths of length0..7 over dot/slash/backslash/a.",
+      "12000 independent random segment paths, each four relevant bit modes.",
+      "Long slash, dot and parent-segment chains up to4095 repetitions.",
+      "4096 arbitrary raw UTF16 arrays, random valid start/end ranges and full32-bit flags.",
+      "Varied DOS/share-looking/raw-surrogate prefixes and suffix sentinels, including buffers longer than supplied original length.",
+      "Every element of the complete mutated array compared, including stale tail, plus retained prefix/path and new length.",
+      "Rust optimized and unoptimized/debug-overflow-check builds compared to same actual native transcript."
+    ],
+    "source_mapping": [
+      "Original char[] wrapper restricts region to dest.AsSpan(start,destLength-start), then adds start to returned region length. Rust slice API models exactly that region transform.",
+      "ConvertPathSlashes applies to entire initial region before compression, including units that may end up outside returned length; prefix/suffix outside supplied region remain unchanged.",
+      "Backward scan dot/slash counters and memmove-style overlapping span copies match Rust copy_within. No URI escaping, percent decoding or filesystem normalization is performed.",
+      "Removed original skipSegment expression is redundant within the actual mutation gate: mutation already requires slash and dotCount<=2. Source-file vs generic syntax still differs in final leading-segment handling.",
+      "Only ConvertPathSlashes and CanonicalizeAsFilePath influence this helper; CompressPath dispatch check belongs to caller. Flags0 still permits helper dot-segment processing.",
+      "Do not replace this with generic filesystem clean/canonicalize: leading dot runs, repeated slash context and relative-parent behavior are mode-specific.",
+      "Implementation uses supplied mutable slice and in-place copy_within, without heap allocation or changing buffer ownership. Caller retains storage and must use returned logical length."
+    ],
+    "test_harness_review": {
+      "repository_probe": "UriCompressionProbe invokes actual private char[] overload with checked bounds and real default/unknown parser syntax; no fake helper implementation.",
+      "repository_runner": "Current six schemes cover four relevant flag modes on Unix. Inputs include every raw unit, exhaustive short strings and boundaries. It correctly labels secured-prefix and dispatch selection excluded.",
+      "coverage_gap_closed_independently": "Repository probe truncates reported array at final length, so its475188-case PASS alone does not establish full tail/prefix/suffix mutation equality. This independent corpus compares the entire original-sized buffer and closes that scoped evidence gap."
+    }
+  },
+  "production_defects_found": [],
+  "reviewed_production_hashes": {
+    "compression.rs": "09deb2f903cbf839c0a91df04dbd5beb73cb350180edf55ce8ec535d4d37dcfd",
+    "syntax.rs": "5e361a96891aaf94224a792d6ff5d49179cce3f259e7bbdea4da393d9805755a",
+    "UriCompressionProbe.cs": "6a523d50504aeaf42de4f9c1cc2dc145c197f02a4825ac962956ccb3708859a1",
+    "differential_uri_compression.py": "edf45a9b3f55bb8c2ad51023bc1426b3237cd0734149f5c9461369f792716282",
+    "uri_compression_probe.rs": "73bdc58558fdf12907ffbe873f5c109e282174d370289d4bb460105fa576b64d"
+  },
+  "remaining_open": [
+    "Actual URI caller dispatch including CompressPath checks.",
+    "Secured DOS/share prefix selection and base/relative URI combination.",
+    "Percent unescaping before compression, escaping afterward, query/fragment boundaries and exception timing.",
+    "Registered custom UriParser callbacks and custom parsing behavior.",
+    "Native Windows/macOS execution and deployed runtime/ICU closure.",
+    "Canonical DNS production additions and complete URI/resource builder remain separate reviews.",
+    "Full application/plugin/visual/native Linux compatibility remains FAIL."
+  ],
+  "repository_files_modified_by_reviewer": []
+}

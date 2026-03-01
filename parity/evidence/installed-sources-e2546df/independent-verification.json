@@ -1,0 +1,27 @@
+{
+  "verdict": "FAIL official sources-credentials group, only Chromium source case failed",
+  "fixture_commit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "installed_elf_sha256": "00dc1fb28b4c92e40032e73fef1cce0f75514b24e1b90cddba2b4322d1b0ffd2",
+  "counts": {
+    "PASS": 11,
+    "FAIL": 1
+  },
+  "builder_and_supervisor_exit": 1,
+  "after_cleanup_elapsed_seconds": 2701.46,
+  "tested_partial_store_artifact": "/nix/store/0jy6b0hyrga6n92vf964k1m52651jif6-vm-test-run-multifunplayer-native-sources-credentials",
+  "copied_artifacts": 135,
+  "total_frames_in_ten_passing_pty_traces": 136251,
+  "total_commands_in_ten_passing_pty_traces": 817506,
+  "chromium_failure": {
+    "fixture_ordinal": 7,
+    "primary": "Application connected to Chromium, then the browser never reported an initial playable paused state to the local fixture.",
+    "secondary": "The failed fixture raised ENOTEMPTY during TemporaryDirectory cleanup of its private Web profile.",
+    "elapsed_seconds": 233.78,
+    "browser_observations": 0,
+    "serial_frames": 0,
+    "screenshot_sha256": "3ffbcce6d9cde67238d4bab203a87d2a5f33c0876cd1b9cb63ebb9a24540f8b7"
+  },
+  "package_receipt_sha256": "ec58e0ca209e3b788fd193a2c499b30022dee5e451c17f18a9147a6aeb75cff1",
+  "runtime_receipt_sha256": "526275b7cb3c7b13c22b7dbc6a1010b1cdb162b40bcde49c0dce2d506e40003b",
+  "guest_console_sha256": "25f959b7a544d562f2acd44665733ce93c927b794760ff50514c2f25956a1db1"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "file": "idle.png",
+    "size": [
+      600,
+      408
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  },
+  {
+    "file": "l0-expanded.png",
+    "size": [
+      600,
+      538
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  },
+  {
+    "file": "l0-recollapsed.png",
+    "size": [
+      600,
+      444
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  },
+  {
+    "file": "mpv-collapsed.png",
+    "size": [
+      600,
+      444
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  },
+  {
+    "file": "mpv-expanded.png",
+    "size": [
+      600,
+      581
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  },
+  {
+    "file": "mpv-recollapsed.png",
+    "size": [
+      600,
+      444
+    ],
+    "footer": [
+      245,
+      245,
+      245
+    ],
+    "full_black_rows": []
+  }
+]

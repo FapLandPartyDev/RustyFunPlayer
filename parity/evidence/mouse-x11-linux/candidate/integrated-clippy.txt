@@ -1,0 +1,2 @@
+    Checking mfp-ui v0.1.0 (/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.34s

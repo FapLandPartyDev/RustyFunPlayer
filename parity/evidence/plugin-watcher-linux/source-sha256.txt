@@ -1,0 +1,4 @@
+e4cbaa8f8b26b0039267bc76a2a6e7aa07e230cb7ac924c844369a7595bef883  Cargo.lock
+78158b4546349f44aed7a7f61bda2c76742872d9c240d0e8fd3872ad3a187a86  crates/mfp-ui/src/app/plugins.rs
+bdc9f0a33c444623075b10f1ea527ecf2edc26e76b561dc3657fef1b1c2e88f7  crates/mfp-ui/src/app/plugins/catalog.rs
+7c7d2c1a23efa00eeee171d4c2052809e63cefe7529b49b8d749423562ef084b  tools/gui/smoke_plugin_x11.py

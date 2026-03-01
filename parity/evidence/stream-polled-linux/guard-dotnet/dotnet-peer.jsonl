@@ -1,0 +1,12 @@
+{"session":0,"state":".NET 10.0.15","data":null,"time":858164.409800511}
+{"session":1,"state":"listening","data":null,"time":858164.874170014}
+{"session":1,"state":"accepted","data":null,"time":858164.907711014}
+{"session":1,"state":"frame","data":"L06799I2050\n","time":858164.964782956}
+{"session":1,"state":"closed-quiet-peer","data":null,"time":858165.529511317}
+{"session":2,"state":"listening","data":null,"time":858165.533223218}
+{"session":2,"state":"accepted","data":null,"time":858166.960323698}
+{"session":2,"state":"frame","data":"L03200I2050\n","time":858167.465757529}
+{"session":2,"state":"frame","data":"L06799I2050\n","time":858167.515431579}
+{"session":2,"state":"eof","data":null,"time":858167.556129026}
+{"session":3,"state":"listening","data":null,"time":858167.556667649}
+{"session":3,"state":"no-reconnect","data":null,"time":858171.557118039}

@@ -1,0 +1,82 @@
+[
+  {
+    "path": "native-orientation/mfp-orientation-smoke/app.log",
+    "bytes": 71,
+    "sha256": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/horizontal-mpv-and-l0.png",
+    "bytes": 25788,
+    "sha256": "d192d5f070f04f8befc06573d24ced1e012dc49259430ee10311559ef5fdbe37"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/horizontal.png",
+    "bytes": 18179,
+    "sha256": "40c9a6ee78b717c2a14aba84435d4a944e88cbd00b9ff3023191a795a1553dd4"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/app.log",
+    "bytes": 71,
+    "sha256": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/horizontal-playing.png",
+    "bytes": 27826,
+    "sha256": "31288050a529da72a5ea64c747359d1210046107a4f23ce823a35f74083b62d8"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/mpv-wire.jsonl",
+    "bytes": 389,
+    "sha256": "ddf7fe8b683aad54c2db799438cbee554e90f9b88130373de71a5273b23b1cb1"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/mpv.log",
+    "bytes": 243,
+    "sha256": "d25a231f3cd0b423dfbea72881044bc9c198f3a0bdef129fbdd2be24dd4b15c2"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/serial-wire.bin",
+    "bytes": 227214,
+    "sha256": "75d64eb3e2efa341e65be93051fdcfc0fe2243209041146aa09b933f958649d6"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/serial-wire.jsonl",
+    "bytes": 366877,
+    "sha256": "938bdeae6a766ae867e52e8e5e5676fa5c06ba1a214b5e2bddee97f36eec8970"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/vertical-setting.png",
+    "bytes": 8464,
+    "sha256": "e5e8e23ac9e737c5e9af306fb2917e4e1341eaf8ddaa2e57b2f91a7fb64ab2f3"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/playback/wm.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/restart.log",
+    "bytes": 71,
+    "sha256": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/settings-horizontal.png",
+    "bytes": 8564,
+    "sha256": "0b9c98ecae4e7d777f9a0c60343b8e422956ac45fc220068c7f49673add0ec17"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/settings-vertical.png",
+    "bytes": 8464,
+    "sha256": "e5e8e23ac9e737c5e9af306fb2917e4e1341eaf8ddaa2e57b2f91a7fb64ab2f3"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/vertical.png",
+    "bytes": 20476,
+    "sha256": "95177536bfd8b8de714b5556265834cd7952fc47cb09a31272232414f5cc794a"
+  },
+  {
+    "path": "native-orientation/mfp-orientation-smoke/wm.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "scope": "Independent read-only follow-up of the synchronous get_property observation drain boundary; failed prior report remains /tmp/mfp-mpv-ordered-review/report.json.",
+  "verdict": {
+    "previous_serialized_paired_EOF_race": "FIXED in100/100 independent trials",
+    "bounded_published_FIFO_and_ownership_probes": "PASS",
+    "synchronous_query_as_pending_property_fence": "FAIL",
+    "asynchronous_reply_as_pending_property_fence": "UNSAFE / independently reproduced",
+    "whole_MPV_and_product": "FAIL"
+  },
+  "finding": {
+    "priority": "P1 against claims of pending/initial-event retention through command EOF",
+    "cause": "Native mpv does not guarantee query replies follow pending property notifications. Adapter stops at its private query reply and discards native initial Playing/Speed events generated afterwards. This is a distinct limitation from the corrected already-serialized socket-buffer loss.",
+    "native_sync_trials": 20,
+    "native_sync_missing_initial_events": 20,
+    "native_async_trials": 20,
+    "native_async_missing_initial_events": 19,
+    "repro": "Unix proxy forwards5 real observer requests plus query/async marker to native mpv0.35.1; command socket closes while observation stream remains live. Archived native backend response sequences show query/reply marker precedes actual initial pause/speed events. These are real native responses with a controlled forwarding schedule; not an additional synthetic property oracle.",
+    "scope_caveat": "The proxy deliberately delays forwarding initial observer requests until command closure, exposing pending initial notification ordering. It proves the query/async marker is not an observation fence; it does not claim those property events were serialized before command EOF."
+  },
+  "research": {
+    "conclusion": "No supported read-only JSON IPC operation establishing a general pending-property fence was found. Observation EOF or explicit owner stop should own termination; command transport availability must be tracked separately.",
+    "sources": [
+      {
+        "url": "https://github.com/mpv-player/mpv/blob/v0.35.1/player/client.c#L835",
+        "support": "mpv_wait_event returns ordinary queued events/replies before generating property changes; special HOOK priority is separate and tied to playback hooks, not a read-only drain operation."
+      },
+      {
+        "url": "https://github.com/mpv-player/mpv/blob/v0.35.1/libmpv/client.h#L1106",
+        "support": "Public API documents coalescing until queue empties and initial notifications, including unavailable values."
+      },
+      {
+        "url": "https://github.com/mpv-player/mpv/blob/v0.35.1/input/ipc-unix.c#L156",
+        "support": "Synchronous JSON commands write replies while consuming buffered input; later event polling may emit pending notifications."
+      },
+      {
+        "url": "https://github.com/mpv-player/mpv/blob/v0.35.1/input/ipc.c#L318",
+        "support": "General async commands queue command replies rather than executing a property-notification drain."
+      }
+    ],
+    "startup_only_condition": "Receiving the first raw property-change notification for every observer ID1..5 establishes initial notification receipt, including missing-data events. This does not create a generic close/drain fence and must not invent user-visible resets for missing-data path events."
+  },
+  "other_verification": {
+    "independent_ownership_tests": 8,
+    "cases": [
+      "idle and full receiver drop",
+      "cancel-safe recv with repeated values/resets and seek",
+      "observation EOF and TimeSpan conversion failure",
+      "96-value full queue command EOF drain with cooperative reply",
+      "200KB Arc shared into watch across19 position updates",
+      "half-closed command plus partial JSON line across drain request",
+      "SourceStop/Drop during unanswered query and immediate control-request failure"
+    ],
+    "repository": "14IPC and2actual native mpv tests independently pass; those native tests do not exercise an observation reply fence."
+  },
+  "source_sha256": {
+    "crates/rfp-adapters/src/mpv.rs": "26b47f7250ff0d7b8a28464b3757d3f6d7289962bfa8c43b1b2d2172bccd97d8",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "6cbafba8f5527dc38001cb9c02757d9b4d5709aed9bc9f3c6da509229f2253fb",
+    "crates/rfp-adapters/tests/native_mpv.rs": "6c0188cd7b890e210fa5a977240c841f16226c23faf8e208b3e64f863e2ef2de"
+  },
+  "evidence_sha256": {
+    "probes.log": "eabef200ab6b3751811536e16558ea1dfb008049cf2486680c501b00e250fad2",
+    "peer-eof-counts.json": "6b1dc9d54936c468b7cc5563286dc4ffc66cd783b561bce7ef9140e4f6d635ab",
+    "native-barrier.log": "db3f9639a14071ba7659c4d5c3b4ebc0109f0abad569055841ba62b9fc53a574",
+    "native-barrier-results.json": "f01d807b66f35ba7e4d4d8ad1ea667e645229ff6af2622af1bf291236765deb7",
+    "ownership-second.log": "822cadb62e93bfc948e905bc8b7f878dc225e1a8fcd21e0296d2b5f026dab19a",
+    "native-eof-policy-initial.log": "62111128d0b0f386b062f0f99d425ebfc504edc9c76f5b8b3abcde3b36cd0f79",
+    "native-eof-policy-results.json": "f01d807b66f35ba7e4d4d8ad1ea667e645229ff6af2622af1bf291236765deb7",
+    "barrier-source-hashes.json": "e0849af48fc46be3ee2f7a29d72c846dc7ac63ef23ee84682861f4b39fa2368b",
+    "native-async-marker.log": "a680aa54e8b3d78e19e340efa2f614b0b9fadc413d42f69a61787ad382dfb88d",
+    "native-async-marker-results.json": "a430e7ea69eab9afdac7ee8c801e45ee509308332c39ef8f0458dca344189214",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/Cargo.lock": "ead089d983005118a1150a826525ed000d71b68dcb049fb9c8b75ff7a5da77cb",
+    "rust/src/main.rs": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+    "rust/tests/ownership.rs": "7dadc6e9c40977e64fffd4382017ebf6dc5047377694bb1b5e521c8b8e6cf792",
+    "rust/tests/termination_race.rs": "b6b422d5fc77c9996235f72b99052181dafd7aa0d61909f05d686f9c56831998",
+    "rust/tests/native_barrier.rs": "06220dfcbc138a9017ebb405e2fcb4abd3cad1f41c534872317e99795972ec42",
+    "rust/tests/native_eof_policy.rs": "18e0c212df8f078545c718b9dddb45da794c2a736b47ca3f9c0300edf951c653",
+    "rust/tests/native_async_marker.rs": "5d574806ac56c44281ecc6ff48b71ae38a94a6317ca88048819121b5be29eef7",
+    "barrier-source/crates/rfp-adapters/src/mpv.rs": "26b47f7250ff0d7b8a28464b3757d3f6d7289962bfa8c43b1b2d2172bccd97d8",
+    "barrier-source/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "barrier-source/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "barrier-source/crates/rfp-adapters/tests/mpv_ipc.rs": "6cbafba8f5527dc38001cb9c02757d9b4d5709aed9bc9f3c6da509229f2253fb",
+    "barrier-source/crates/rfp-adapters/tests/native_mpv.rs": "6c0188cd7b890e210fa5a977240c841f16226c23faf8e208b3e64f863e2ef2de"
+  },
+  "production_edits": []
+}

@@ -1,0 +1,1 @@
+PASS native X11 GPUI smoke: rendering, connect, play, pause, heatmap, file drop, grouped scripts and marker seeks

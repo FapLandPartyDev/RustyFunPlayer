@@ -1,0 +1,7 @@
+# Native TCode Button Hold shortcuts
+
+Button Hold supports OnRelease and WhileHolding, with the original minimum duration, optional maximum, and invoke selector. OnRelease treats its configured bounds as inclusive. The maximum applies only when it exceeds the minimum. WhileHolding fires once after the minimum and disables maximum editing. [Independent review](reviewed/review.md) · [Restarted panel](reviewed/restored-hold.png)
+
+The initial review reproduced an action from a press after its Serial descriptor had closed. The final ELF cancels an active press when its own transport generation retires. Independent testing closed the descriptor 51.2 ms into a 575 ms hold and observed no action through 975 ms. Fresh presses dispatched after reconnect and restart. Completed click releases retain their post-release delay until a new gesture invalidates their generation. [Initial failure](initial/review.md) · [Reviewed timing](reviewed/observations.json)
+
+The maintained Serial and UDP tests exercised both invocation types, early release, upper-bound rejection, duplicate input, explicit disconnect and restart. The unchanged SR6 emulator replayed all 10,110 commands from the Serial run at their recorded timing. UDP verifies native input and persistence. Installed verification of this revision, matched-original visuals and additional shortcut families remain open. [Serial](native/serial.txt) · [UDP](native/udp.txt) · [Emulator replay](native/sr6-replay.txt) · [Wire](native/serial-wire.jsonl.gz) · [Source hashes](source-files.sha256)

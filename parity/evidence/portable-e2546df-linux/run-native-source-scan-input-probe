@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+scratch=$(dirname -- "$(realpath -- "$0")")
+driver="$scratch/review"
+repo=$(cat "$driver/repo-root")
+graphics=$(cat "$driver/noble-graphics-root")
+display=$1
+primary=$(realpath -- "$2")
+case "$primary" in
+    "$driver"/native-atspi.*) test "$(cat "$primary/live.exit")" = 0;;
+    "$driver"/signed-09-scan-control.*) test -s "$primary/signed-09-verified.log";;
+    *) exit 2;;
+esac
+test ! -e "/tmp/.X$display-lock" && test ! -S "/tmp/.X11-unix/X$display"
+exec 9>"$driver/source-scan.lock"
+flock -n 9
+run=$(mktemp -d "$primary/source-scan.XXXXXXXX")
+name=$(basename -- "$run")
+echo "Source scan evidence at $run"
+sha256sum -c "$primary/inputs.sha256" > "$run/package-inputs-before.log"
+scanner="$primary/multifunplayer-source/tools/gui/smoke_source_scan_order_x11.py"
+cmp -- "$scanner" "$scratch/source/tools/gui/smoke_source_scan_order_x11.py"
+sha256sum -- "$scanner" "$primary/multifunplayer/multifunplayer" "$driver/boot-source-scan-input-probe.py" > "$run/scan-inputs.sha256"
+install -m 600 "$driver/boot-source-scan-input-probe.py" "$run/boot.py"
+
+lease="$run/lease"
+cd "$repo"
+PYTHONDONTWRITEBYTECODE=1 bash "$repo/.artifacts/recovery-tools/gui-x11-run.sh" "$display" \
+    "$driver/hold-display.py" --lease "$lease" > "$run/host.log" 2>&1 &
+holder=$!
+release_x11() {
+    if [[ -d "$lease" ]]; then touch "$lease/release"; fi
+    wait "$holder" || true
+}
+trap release_x11 EXIT
+for attempt in {1..140}; do
+    test ! -s "$lease/ready.json" || break
+    sleep 0.2
+done
+test -s "$lease/ready.json"
+status=0
+python3 "$driver/noble-attached.py" --lease "$lease" --work "$primary" \
+    --source "$primary/multifunplayer-source" --graphics "$graphics" "/review/$name/boot.py" \
+    "/review/$name/result" > "$run/client.log" 2>&1 || status=$?
+release_x11
+trap - EXIT
+
+sha256sum -c "$run/scan-inputs.sha256" > "$run/inputs-after.log"
+test ! -e "/tmp/.X$display-lock" && test ! -S "/tmp/.X11-unix/X$display"
+if (( status == 0 )); then
+    grep -qFx 'PASS same-pass fallback from MPV to Internal and full rescan interval after disconnect' "$run/client.log" || status=1
+fi
+printf '%s\n' "$status" > "$run/live.exit"
+exit "$status"

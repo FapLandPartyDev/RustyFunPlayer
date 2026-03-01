@@ -1,0 +1,11 @@
+# Remember window location on native X11
+
+The General setting restores the main window’s last client position at startup. Disabling it forgets the position and returns to the default centered launch. A position outside the current displays falls back to the centered bounds. The original offers the same choice between manual restoration and centering. [Original General settings](../../../reference/upstream/Source/MultiFunPlayer/UI/Controls/Views/GeneralSettingsView.xaml) · [Original startup behavior](../../../reference/upstream/Source/MultiFunPlayer/RootViewModel.cs#L64-L74)
+
+Independent X11 runs used 1× and 2× displays. Both moved the actual client to 121,175, performed a normal close, restored the exact client position on restart, disabled the option, and verified recentering. The 2× run persisted logical coordinates 60.5,87.5. Openbox discarded the initial GPUI position request before the explicit window-manager placement fix. That failure is preserved. [Independent 1× positions](independent-initial/positions-1x.json) · [Independent 2× positions](independent-initial/positions-2x.json) · [Earlier restore failure](initial-attempts/restore-failure.log)
+
+The first reviewed version had a dark checkmark on a dark fill. Its capture and report remain available. [First review](independent-initial/report.json) · [Low-contrast capture](independent-initial/low-contrast-enabled-2x.png)
+
+The corrected build uses the existing Material checkbox. The test now waits for the selected fill inside the box and then verifies all three normal-launch positions. A previous check matched the focused outline and timed out even though the setting toggled. [Settled enabled state](material/enabled.png) · [Settled disabled state](material/disabled.png) · [Test results](material/positions.json) · [Independent corrected review](material/independent-review.md) · [Authenticated Windows General capture](../../../reference/windows-1.32.1/native-initial/settings-general/client.png)
+
+Wayland placement is controlled by the compositor and this setting is disabled there. Runtime verification of that disabled state, installed NixOS verification at this revision, and matched review of the entire General tab remain open.

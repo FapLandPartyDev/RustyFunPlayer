@@ -1,0 +1,120 @@
+{
+  "base_commit": "67c4200",
+  "initial_binary_sha256": "a283b782ee0cc6d9ccaac254cbede32339d821576d89fb294966fedd057e02b9",
+  "tested_binary_sha256": "7a540f2de7dbc2ae1f823a694bedae51e50ebb2bd3d476c4c127dabe8b926039",
+  "verdict": "PASS for local Linux X11 FixedUpdate",
+  "probes": {
+    "initial-peer-close": {
+      "mode": "peer-close",
+      "uri": "ws://127.0.0.1:51923/probe?test=tcode",
+      "tls_handshake_succeeded": null,
+      "masked_tcode": true,
+      "masked_pong": true,
+      "peer_close_ack": null,
+      "normal_peer_close_error_banner": false,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "initial-tls-ipv6": {
+      "mode": "tls-ipv6",
+      "uri": "wss://[::1]:55135/probe?test=tcode",
+      "server_tls_alert": "[SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1085)",
+      "tls_handshake_succeeded": false,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-peer-close": {
+      "mode": "peer-close",
+      "uri": "ws://127.0.0.1:43829/probe?test=tcode",
+      "tls_handshake_succeeded": null,
+      "masked_tcode": true,
+      "masked_pong": true,
+      "peer_close_ack": [
+        8,
+        "03e864657669636520646f6e65"
+      ],
+      "normal_peer_close_error_banner": false,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-tls-ipv6": {
+      "mode": "tls-ipv6",
+      "uri": "wss://[::1]:52477/probe?test=tcode",
+      "tls_handshake_succeeded": true,
+      "masked_tcode": true,
+      "masked_pong": true,
+      "normal_app_close": true,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-tls-positive": {
+      "mode": "tls-positive",
+      "uri": "wss://localhost:56673/probe?test=tcode",
+      "tls_handshake_succeeded": true,
+      "masked_tcode": true,
+      "masked_pong": true,
+      "normal_app_close": true,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-tls-untrusted": {
+      "mode": "tls-untrusted",
+      "uri": "wss://localhost:40809/probe?test=tcode",
+      "server_tls_alert": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1085)",
+      "tls_handshake_succeeded": false,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-tls-name-mismatch": {
+      "mode": "tls-name-mismatch",
+      "uri": "wss://127.0.0.1:34295/probe?test=tcode",
+      "server_tls_alert": "[SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1085)",
+      "tls_handshake_succeeded": false,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-auto-stall": {
+      "mode": "auto-stall",
+      "uri": "ws://127.0.0.1:48503/probe?test=tcode",
+      "tls_handshake_succeeded": null,
+      "automatic_stalled_upgrade_closed_after_seconds": 0.4994825660251081,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-manual-stall": {
+      "mode": "manual-stall",
+      "uri": "ws://127.0.0.1:55361/probe?test=tcode",
+      "tls_handshake_succeeded": null,
+      "manual_stalled_upgrade_cancelled_after_seconds": 0.02162416896317154,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-write-fault": {
+      "mode": "write-fault",
+      "uri": "ws://127.0.0.1:47369/probe?test=tcode",
+      "tls_handshake_succeeded": null,
+      "incomplete_frame_prefix": "81875e",
+      "write_failure_after_seconds": 0.27834942005574703,
+      "fresh_text_frame_after_reconnect": true,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "final-ui-uri": {
+      "mode": "tls-ui",
+      "uri": "wss://localhost:43013/probe?test=tcode",
+      "tls_handshake_succeeded": true,
+      "masked_tcode": true,
+      "masked_pong": true,
+      "normal_app_close": true,
+      "exit_code": 0,
+      "standalone_uri_settings_persisted": true
+    },
+    "exact-dns-overlap": {
+      "single_system_resolver_call": true,
+      "expired_attempt_did_not_dial": true,
+      "exact_ws_uri_persisted": true,
+      "closed_before_native_resolver_completed": true,
+      "close_elapsed_seconds": 1.0574689339846373
+    }
+  }
+}

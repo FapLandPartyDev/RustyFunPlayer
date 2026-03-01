@@ -1,0 +1,1 @@
+{"mode": "expiry", "expired_frame_never_sent": true, "delivered": "L03200I2000\n", "first_socket_port": 43258, "fresh_socket_port": 59640, "post_close_frames": 0}

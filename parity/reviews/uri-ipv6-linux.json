@@ -1,0 +1,99 @@
+{
+  "scope": "Read-only corrected IPv6AddressHelper implementation review; validation, canonical parse/format, scope UTF16/reference preservation, loopback and error class",
+  "verdict": "PASS within tested helper boundary; full URI/application parity remains OPEN/FAIL",
+  "prior_report": {
+    "path": "/tmp/mfp-uri-ipv6-implementation-review/report.json",
+    "sha256": "915b21504d0779c44634f4961c7be811a1b825ebe79304e50528d7e55cef9272",
+    "verdict": "FAIL preserved unchanged"
+  },
+  "production": {
+    "path": "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/media/uri/ipv6.rs",
+    "sha256": "6c0f38370cd74bf1f12809eec40d8972277a1bdfbc31354e328f2d5613130565",
+    "fixed_snapshot": "/tmp/mfp-uri-ipv6-implementation-review/snapshot/ipv6-fixed.rs"
+  },
+  "environment": {
+    "dotnet_sdk": "9.0.100, probe-root global.json disables rollforward",
+    "runtime": "Actual Microsoft.NETCore.App9.0.0 linux-x64 delegates, Environment.Version assertion9.0.0, --fx-version9.0.0 --roll-forwardDisable",
+    "original_configuration": "Release, DebugType=None, DebugSymbols=false; default tiering",
+    "globalization": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1",
+    "rust": "1.100.0(0ef1bc3862026-11-09), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "profiles": {
+      "debug": "opt0 with debug assertions",
+      "release": "opt3 thin-LTO debug1"
+    },
+    "runtime_environment": {
+      "COMPlus_TieredCompilation": null,
+      "COMPlus_TieredPGO": null,
+      "DOTNET_TieredCompilation": null,
+      "DOTNET_TieredPGO": null,
+      "COMPlus_ReadyToRun": null,
+      "DOTNET_ReadyToRun": null
+    }
+  },
+  "tests": {
+    "debug_independent": {
+      "Cases": 233672,
+      "FieldDifferences": 0
+    },
+    "debug_format": {
+      "Cases": 197888,
+      "FieldDifferences": 0
+    },
+    "debug_exceptions": {
+      "Cases": 36,
+      "FieldDifferences": 0
+    },
+    "debug_overflow": {
+      "Cases": 1,
+      "FieldDifferences": 0
+    },
+    "debug_malformed": {
+      "Cases": 100060,
+      "FieldDifferences": 0
+    },
+    "release_independent": {
+      "Cases": 233672,
+      "FieldDifferences": 0
+    },
+    "release_format": {
+      "Cases": 197888,
+      "FieldDifferences": 0
+    },
+    "release_exceptions": {
+      "Cases": 36,
+      "FieldDifferences": 0
+    },
+    "release_overflow": {
+      "Cases": 1,
+      "FieldDifferences": 0
+    },
+    "release_malformed": {
+      "Cases": 100060,
+      "FieldDifferences": 0
+    }
+  },
+  "cases_per_profile": 531657,
+  "differences": 0,
+  "independent_coverage": [
+    "Every raw UTF16 code unit at three body/scope/prefix-jump placements; scopes include NUL and both surrogate ranges.",
+    "Nonzero offsets, hostile prefix content, all valid caps for fixed address forms, suffix text after bracket and full-string canonicalizer reads beyond validator end.",
+    "197888 generated valid word arrays: all65536 final values for compatible and mapped forms, all65536 penultimate values with final1, all256 zero masks for four nonzero values, plus ISATAP/mapped combinations.",
+    "100060 malformed prefix-jump scenarios, including arbitrary mixed UTF16 suffixes, missing closing brackets, scope/prefix ordering and long overflowing decimal input. Original emits3930 IndexOutOfRangeException results; all errors, initial loopback and scope references match.",
+    "Explicit minimal overflow x1.2.3.4%[::.4294967296] no panic and exact original host bytes in both profiles."
+  ],
+  "resolved_findings": [
+    "Canonical parse now scans original full-string body independently of validation end, preserving the legacy backwards-end quirk.",
+    "Embedded IPv4 now uses unchecked signed decimal arithmetic for raw UTF16 units and unconditional separator steps, then byte truncation.",
+    "Typed ParseError distinguishes validator rejection from native IndexOutOfRangeException/ArgumentException; failed canonicalization retains seeded scope and loopback.",
+    "Actual Uri.FromHex invalid-character behavior verified as ArgumentException on original runtime; source code now matches it."
+  ],
+  "quality": "No remaining concrete correctness, safety, serious readability or performance defect found within the reviewed trusted-bounds/helper boundary. Parsing and formatting remain bounded linear scans with small fixed arrays and explicit integer overflow behavior.",
+  "limitations": [
+    "No claim that pathological arbitrary-prefix helper cases are reachable through public Uri construction.",
+    "Public Uri scheme/authority/host mapping, resource builder integration, repository/search/reload scheduling and plugin bridge remain outside this review.",
+    "No Windows/ARM execution in this scoped review.",
+    "No GUI, native adapter or full Linux/NixOS/application acceptance.",
+    "Differential evidence is strong bounded testing, not a mathematical proof of all possible input strings."
+  ],
+  "reproduction": "generate.py independently regenerates the first three frozen corpora byte for byte; malformed_generate.py regenerates the additional malformed corpus. Build external probe using frozen production source, run original Probe.dll with pinned runtime and each case file, compare all JSON fields. See source/build logs, raw cases/outputs and hashes."
+}

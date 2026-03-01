@@ -1,0 +1,16 @@
+# Independent per-index output connection shortcut review
+
+**Scoped pass on ELF `7fe9c785ceb6f07d7ce32334132719723a08defd374dcfb31198741ea553e28a`.** The launcher and executable receipts verified. All 11 modified production files reproduced from the `996b38d` base and frozen patch and matched the source manifest.
+
+The independent native test used Xvfb/Openbox at 96 DPI, a kernel Serial PTY, real mpv, one WebSocket peer and three TCP listeners. All network peers were privately owned loopback fixtures. Two listeners represented the successive owners of TCP/1, while the active TCP/0 listener remained untouched by their removal and replacement.
+
+- A physical Serial frame triggered a shortcut group whose first action attempted a real WebSocket upgrade. The peer received the HTTP request and withheld its reply for 1.973 seconds. The group also contained a toggle for the original TCP/1 and a media speed action.
+- While the upgrade remained pending, the native UI removed that TCP/1. It recorded the second binding's actual F8 input in the shortcut receiver before Add produced the fresh owner. The replacement's native port was edited to an independently monitored listener while the gate remained closed.
+- After upgrade, a valid Pong and mpv speed `1.5` showed both groups progressed. Neither pre-removal nor missing-owner actions connected either TCP/1 listener. A fresh invocation of the same toggle name connected the recreated owner once. An explicit real mpv seek sent exact `L06799` to the unchanged sibling and `L07999` to the replacement. Serial, WebSocket and both active TCP sockets all closed normally.
+- The native Settings action editor showed the saved assigned shortcut available before removal, struck through while its owner was absent and available again after Add. Exact filter screenshots show the corresponding Add row present, absent and present. The editor was reopened for each captured state. Its `Shortcuts` observer and registration notifications were inspected in source.
+
+The registry snapshots each valid output connection action's instance identity when the group is scheduled. Execution checks the same identity and retirement flag around idle or busy transitions. Removing the tab unregisters its three names. A compatible gesture generated after Add captures the new identity. The registered spellings match the public original target names and verbs. The original runner serializes work and resolves each registered action by name while executing. This port deliberately protects replacement ownership for delayed groups, as required by the review.
+
+The earlier Handy binary `eaa4474f` armed the Serial path but never reached TCP/0 through the new named action, which is the expected negative control before this feature. Initial fixture diagnostics remain preserved. The first sampled a folded output field, the second used mismatched WebSocket timing flags, and the first catalog probe sampled through an action label. The traced run used the shared expanded profile, the actual fixed WebSocket framing and a separate strikethrough detector.
+
+This review covers native output connection actions and owner lifetime. Other original output shortcuts and properties, plugin invocation of native output actions, matched Windows capture, physical outputs and installed NixOS remain outside these receipts.

@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /tmp/mfp-eroscripts-installed-retest-review-_l7_x1nm/guest/native-eroscripts-drop/mfp-eroscripts-drop/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 22188 serial commands; six axes reached exact targets

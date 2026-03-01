@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_X11_ALLOW_WINDOW_RESIZE_AND_COMPACT_GENERAL_CHECKBOX_POSITIONS",
+  "full_general_release": "OPEN: full General layout, remaining settings, platform and release acceptance not approved",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/compact-app",
+    "sha256": "2a311ffbbecd73a8417528b7142c4e577ec0484c7088c714620578327d9ad472",
+    "size": 114183960,
+    "mtime_ns": 1795136012730503717,
+    "launcher_sha256": "39d23fbb2f6e5db4ff02b6964ec3d01f65e095f3b5fea93bb29363abf3d9efeb"
+  },
+  "source_binding": {
+    "root_head_at_freeze": "668134838d5130735161941a956ecb39809b34c2",
+    "build_source": "main workspace; historical detached lab/source does not represent this compact binary",
+    "parent_confirmation": "built main workspace including plugin catalog eec6f67 and integrated Axis Offset; production paths frozen pending review",
+    "cargo_lock_sha256": "2b83010c1090a7f7b328867f017f7981846d794303d127bb91c69178de84e65a",
+    "source_sha256": {
+      "crates__mfp-ui__src__app.rs": "76f263bd17e8becc0006680c6ff26a400571e2adf44af07e9ac301dac599be06",
+      "crates__mfp-ui__src__main.rs": "5ea2c17851c4621e611cf8d077864195a82298a9e5b193e7717e11074f3aee02",
+      "crates__mfp-ui__src__app__x11.rs": "2889b24863c325c0d6f313eb76f01e91ab577da139f072f45fffe3db19f1bd42",
+      "crates__mfp-ui__src__app__window_resize.rs": "70cd8b883b89b329f0ef7c4b2eb989017cc6677497c5e69f64c0cae6a8bc5dc3",
+      "crates__mfp-ui__src__app__settings.rs": "2102818b9fd6dac98de14bde11127c58ba6208b1bb3272a7e3e34204270c6b9a",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "0f875d44876fa2961bb14163a227f6021eef1d4f8a036021e737f9577690fb25"
+    }
+  },
+  "closed_finding": {
+    "id": "WRX-VIS-001",
+    "result": "RESOLVED for the three checkbox row positions on exact compact2a311ffb",
+    "initial_report_sha256": "a73efd56b6177ce6504c5b6b1a224f529c7e73d5100b0c66de983185ba452801",
+    "initial_archive_sha256": "57ae0582c6bab0728e1587d8ca661024f7b8e007a31528571ab1293a3b348f80",
+    "historical_report_and_capture": "historical-hold/",
+    "measurement": {
+      "always": {
+        "original_normalized_ink": [
+          20,
+          93,
+          103,
+          106
+        ],
+        "native_ink": [
+          21,
+          93,
+          103,
+          105
+        ],
+        "start_delta": [
+          1,
+          0
+        ]
+      },
+      "resize": {
+        "original_normalized_ink": [
+          20,
+          111,
+          140,
+          121
+        ],
+        "native_ink": [
+          21,
+          110,
+          137,
+          120
+        ],
+        "start_delta": [
+          1,
+          -1
+        ]
+      },
+      "location": {
+        "original_normalized_ink": [
+          21,
+          129,
+          183,
+          139
+        ],
+        "native_ink": [
+          21,
+          128,
+          183,
+          138
+        ],
+        "start_delta": [
+          0,
+          -1
+        ]
+      },
+      "checkbox_geometry": {
+        "always": {
+          "accent_bbox": [
+            115,
+            91,
+            129,
+            105
+          ],
+          "center": [
+            121.5,
+            97.5
+          ]
+        },
+        "resize": {
+          "accent_bbox": [
+            151,
+            109,
+            165,
+            123
+          ],
+          "center": [
+            157.5,
+            115.5
+          ]
+        },
+        "location": {
+          "accent_bbox": [
+            194,
+            127,
+            208,
+            141
+          ],
+          "center": [
+            200.5,
+            133.5
+          ]
+        }
+      },
+      "row_pitch_native": 18,
+      "row_pitch_original": 18,
+      "reference_pitch_basis": "actual authenticated UIA bounds Y391/409/427 for three checkbox18px hit rectangles",
+      "ink_note": "Different letters/font rasterization give ink-top deltas0/-1px; ink-top spacing is not identical to row/control spacing."
+    }
+  },
+  "runtime": {
+    "display": ":173",
+    "screen": [
+      1280,
+      1024
+    ],
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "normal_app_exits": 4,
+    "new_native_failures": 0,
+    "x173_cleaned_up": true
+  },
+  "independent_actual_checks": [
+    {
+      "result": "PASS",
+      "check": "Real WM Alt+right corner resize blocked by default600x408. Enabling native General checkbox permits600x504; fixed width preserved. MPV membership changes retain manual height. Normal restart restores manual height and location/topmost; disabling returns automatic408, clearing saved height. Placement/topmost toggled off and centering restored.",
+      "evidence": [
+        "runtime.log",
+        "out/positions.json",
+        "out/first-settings.json",
+        "out/second-settings.json",
+        "out/initial-idle.png",
+        "out/centered.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "New compact General controls are visible and usable at actual updated coordinates. Always/Allow/Remember checkbox rectangles have18px pitch, matching authenticated original UIA. Label ink starts differ from original by only0..1px after removing original35px popup shadow inset.",
+      "evidence": [
+        "out/location-disabled.png",
+        "out/resize-enabled.png",
+        "reference/client.png",
+        "reference/manifest.json",
+        "reference/automation.json",
+        "compact-row-measurement.json",
+        "measure_rows.py"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Orientation picker works at compact position. Manual vertical600x504 switches to horizontal1200x504. Disabling returns1200x316; expanding L0 automatically fits410.",
+      "evidence": [
+        "paint/vertical-manual504-settled.png",
+        "paint/horizontal-manual504-settled.png",
+        "paint/horizontal-natural316-settled.png",
+        "paint/horizontal-natural410-expanded-settled.png",
+        "paint-events.jsonl"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Actual horizontal WM shrink reaches300 minimum while width remains1200. Wheel scrolling reaches complete lower L0 and Axis Values content. Disabling resize restores410 and resets usable viewport; collapse316, vertical return408. All recaptured views are settled and fully painted.",
+      "evidence": [
+        "paint/horizontal300-scrolled.png",
+        "paint/horizontal-recovered410-settled.png",
+        "paint/horizontal-collapsed316-settled.png",
+        "paint/vertical-recovered408-settled.png",
+        "paint-validation.json"
+      ]
+    }
+  ],
+  "visual_scope": {
+    "passed": "Narrow compact positioning and readability of the General checkbox rows, including Allow window resize.",
+    "minor_differences": [
+      "Resize label ink width116px versus original120px; native text/checkbox rasterization and color rendering differ. Checkbox visible14px accent box does not imply identical WPF hit rectangle. No pixel-identical rendering claim.",
+      "Native label starts x0..1px/y0..1px from normalized original. Checkbox appearance/metrics remain small differences."
+    ],
+    "still_open": [
+      "Full General native590x496 dialog versus original visible inner500x275 panel inside shadow-bearing570x345 client.",
+      "Native orientation selector uses button styling rather than fully matching original underlined combo box. Its placement and live switching are tested; close widget visuals not passed.",
+      "Error/logging controls absent; full General is not accepted."
+    ]
+  },
+  "source_assessment": [
+    "Exact compact build log names main workspace, not historical detached lab/source. Main source copies/hashes are retained; parent explicitly confirmed current compact source boundary. Integrated Axis Offset/catalog changes are previously reviewed separate components and are not reapproved here.",
+    "WindowResize state, X11 motif/normal-size hints, main startup/manual-height restoration and canvas fitting remain unchanged from prior functional review. Main editor adds compact18px checkbox rows, calibrated top inset and24px orientation row. No new ordinary lifecycle or policy defect found.",
+    "Actual WM gestures validate disabled/enabled policy and fixed width, independently of allowed-action metadata. Previous detailed source analysis and broader manual horizontal300 restart proof remain historical evidence, not retagged to this ELF.",
+    "Default minimum300 and scrollability remain usable under both orientations. Explicit source failure handling and maximized/fullscreen guards inspected previously; no new exhaustive lifecycle/display-scale test here."
+  ],
+  "validation": {
+    "PASS": true,
+    "binding": {
+      "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/compact-app",
+      "sha256": "2a311ffbbecd73a8417528b7142c4e577ec0484c7088c714620578327d9ad472",
+      "size": 114183960,
+      "mtime_ns": 1795136012730503717,
+      "launcher_sha256": "39d23fbb2f6e5db4ff02b6964ec3d01f65e095f3b5fea93bb29363abf3d9efeb"
+    },
+    "source_freeze_matches_current": true,
+    "positions": {
+      "initial": [
+        340,
+        315
+      ],
+      "saved": [
+        121,
+        175
+      ],
+      "first_settings": {
+        "remember": true,
+        "origin": [
+          121.0,
+          175.0
+        ]
+      },
+      "disabled_settings": {
+        "remember": false,
+        "origin": null
+      },
+      "default_size": [
+        600,
+        408
+      ],
+      "resized": [
+        600,
+        504
+      ]
+    },
+    "manual_height_restored": 504.0,
+    "final_allow_resize": false,
+    "final_window_height": null,
+    "checkbox_pitch": 18,
+    "x173_cleaned_up": true
+  },
+  "paint_validation": {
+    "PASS": true,
+    "screenshots": {
+      "vertical-manual504-settled.png": {
+        "size": [
+          600,
+          504
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-natural316-settled.png": {
+        "size": [
+          1200,
+          316
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-natural410-expanded-settled.png": {
+        "size": [
+          1200,
+          410
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-recovered410-settled.png": {
+        "size": [
+          1200,
+          410
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-collapsed316-settled.png": {
+        "size": [
+          1200,
+          316
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "vertical-recovered408-settled.png": {
+        "size": [
+          600,
+          408
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      }
+    }
+  },
+  "historical_limits_retained": [
+    "Previous exact8d7ea05b review had one unexplained private no-window startup timeout, unchanged retry then passed. This report records no new startup failure in4sessions but does not close that old startup-reliability question.",
+    "Previous early post-resize black-strip captures were not visual passes; this successor uses settled recapture for paint evidence."
+  ],
+  "private_analysis_note": "Initial draft tried to infer row pitch from different words ink tops (17px due0..1px raster-bearing difference). Final exact-color checkbox-rectangle centers establish18px, compared with original UIA row bounds. Native visual position values are not normalized beyond the actual35px original popup shadow inset.",
+  "limitations": [
+    "Host native X11/Openbox only; no new installed NixOS, Wayland, Windows, macOS, other WM, HiDPI or multi-monitor acceptance.",
+    "No new maximize/fullscreen, arbitrary startup reliability or every native border hit-test path coverage. Real Openbox WM corner gestures were exercised.",
+    "No protocol/physical-output change or emulator replay in this window-management scope.",
+    "Original1.32.1 authenticated reference is used; private1.34.6 matched runtime visuals remain unavailable. Full application/release remains open."
+  ],
+  "reproduction": [
+    "run.sh executes the copied maintained fixture, with only additional evidence screenshots/full settings capture",
+    "paint-run.sh plus paint-commands/001.json executes independent settled orientation/resize/scroll recovery",
+    "python3 validate.py; pinned Nix Python/Pillow executes measure_rows.py and paint_validate.py"
+  ],
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  }
+}

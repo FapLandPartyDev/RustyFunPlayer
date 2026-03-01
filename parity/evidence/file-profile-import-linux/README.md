@@ -1,0 +1,5 @@
+# Original File output profile import
+
+The native importer preserves both File formats, indexed settings, active output, fixed timing and axis ranges. It retains Linux absolute recording folders and asks for a directory when a profile carries a Windows path. Automatic scans preserve the preference and leave the recorder idle. The original configuration and the single private backup retained identical bytes.
+
+The maintained run imported two File targets, started and finalized a native CSV recording, and drove exact TCP TCode from real mpv. The pinned SR6 emulator replayed all 720 timed commands. Independent tests verified a Unicode directory and the exact L1 positions in a separately imported Funscript recording. Strict Clippy and 312 workspace tests passed. The independent archive includes the earlier Auto-connect mismatch and a corrected checker. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixture and validation](validation.tar.gz)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "libraries": [
+    {
+      "directory": "/tmp/mfp-static-library-hc62r88c/Library",
+      "recursive": false,
+      "paths": [
+        "/tmp/mfp-static-library-hc62r88c/Library/Café première.funscript",
+        "/tmp/mfp-static-library-hc62r88c/Library/Café suivante.funscript"
+      ]
+    }
+  ]
+}

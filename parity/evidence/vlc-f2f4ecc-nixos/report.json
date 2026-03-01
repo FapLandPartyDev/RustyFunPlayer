@@ -1,0 +1,102 @@
+{
+  "scope": "Independent read-only source/provenance/runtime evidence audit and actual guest TCode replay for focused booted NixOS VLC credential workflow checkpoint at f2f4ecc. No new production tests/builds or source edits.",
+  "reviewer": "/root/parity_review",
+  "date": "2026-11-19",
+  "verdict": "PASS_SCOPED_BOOTED_NIXOS_VLC_CREDENTIAL_WORKFLOW_CHECKPOINT",
+  "application_reference": "f2f4eccb415979599d4781cc767c5b333c8bdfe9",
+  "output": "/nix/store/s0x3fdhdn12z4jbq2zaij5kdjvz78qga-vm-test-run-multifunplayer-native",
+  "physical_capture": "/home/node/.nix-portable/nix/store/s0x3fdhdn12z4jbq2zaij5kdjvz78qga-vm-test-run-multifunplayer-native/native-vlc/mfp-vlc-smoke",
+  "binding_evidence": [
+    {
+      "check": "Frozen application identity",
+      "result": "PASS",
+      "detail": "All930 tracked application/native/vendor/assets/license/fixture inputs match exact Git blobs at f2f4ecc. Only3 tracked differences: focused nix/integration-test.nix selection and test-only smoke_vlc_x11.py/smoke_x11.py changes.",
+      "evidence": [
+        "source-binding.json",
+        "application-inputs.json",
+        "fixture-only.diff"
+      ]
+    },
+    {
+      "check": "Nix package source identity",
+      "result": "PASS",
+      "detail": "Derivation l7hm5hb01pl76jl92jcl6gq36rz0czfq points to6100rc0wwi186z9643ps4z61lb79f5f6-source; all909 actual packaged source files match frozen source.",
+      "evidence": "package-source-files.json"
+    },
+    {
+      "check": "Booted guest application path",
+      "result": "PASS",
+      "detail": "Driver configuration/test script selects machine VM; boot log init=iw4565x5 system. That system sw symlink selects gy846sll system path, whose multifunplayer executable points to h7nxrsij package.",
+      "evidence": [
+        "runtime-chain.json",
+        "nixos-long-fixture.log",
+        "9f635csqa81ndiivcfd9ya47m2nhjvr9-driverConfiguration.json",
+        "i64xrmdxsgb11xjingqxdjzxdqvy2rdn-test-script"
+      ]
+    },
+    {
+      "check": "Packaged native executable",
+      "result": "PASS",
+      "detail": "Native ELF64 x86_64. WrapperSHA8142f4c62216b19fcabed2230bfa3d938c11bbe0dac297fb2a44ecfbbf58d288; unwrappedSHAffb3a748836efc9a4a80890a93d5d12d487cef127863d9c371f6ccc997bbd960.",
+      "evidence": "source-binding.json"
+    },
+    {
+      "check": "Actual stored test fixture identity",
+      "result": "PASS",
+      "detail": "Every actual smoke-source file from h8qv0h9pgc17xjng1jgrjxj05fj2m35i-source matches frozen tools/gui file.",
+      "evidence": "stored-fixture-binding.json"
+    },
+    {
+      "check": "Ordinary-user native runtime",
+      "result": "PASS",
+      "detail": "Test invokes runuser-u mfp-test; PAM records uid1000 session; session D-Bus records uid1000. No escalation in shell helper. Test asserts mfp-test is dialout member and unrelated user is not.",
+      "evidence": [
+        "runtime-chain.json",
+        "nixos-long-fixture.log"
+      ]
+    }
+  ],
+  "executed_workflow": [
+    "Actual VLC3.0.24 opens synthetic300-second WAV, starts paused and exposes native authenticated HTTP interface.",
+    "GPUI initially has empty masked password, user types test secret, connects, discovers adjacent script/chapters and connects kernelPTY serial output.",
+    "Native GPUI resumes real VLC; exact low stroke3200 reaches actual serial. Heatmap seeks past20seconds; exact high6799 reaches serial. UI then pauses real VLC and enables auto-connect.",
+    "First application exits0 and serialEOF is observed. Fixture checks saved settings endpoint/autoconnect/saved_password metadata and excludes test password plaintext.",
+    "Second fresh application process reconnects to real VLC using restored Secret Service credential without typing password again.",
+    "EndpointA\u2192B clears A secret; test enters a different B secret; returning to savedA restores matching masked glyphs and successfully reauthenticates to realA. Second app exits0 and saved credential flag remains.",
+    "VLC-only VM test returns success and cleanup completes; total reported test runtime366.06seconds."
+  ],
+  "independent_wire_validation": {
+    "result": "PASS",
+    "evidence": [
+      "wire-integrity.json",
+      "independent-emulator.log"
+    ],
+    "frames": 3852,
+    "commands": 23112,
+    "raw_bytes": 231114,
+    "duration_seconds": 41.57914455200002,
+    "raw_sha256": "e924996e6d0d6e3ccbae6a2fb8af14096b57ab7f4742ac6e2f57e49563125cf5",
+    "details": "Every JSONL packet concatenates byte-exactly to raw serial-wire.bin; all terminate with newline; timestamps monotonic. Stroke3200 occurs at frame1868 and6799 later at2966. Independent pinned SR6 emulator replayed actual recorded time gaps; all six axes reached exact final wire targets."
+  },
+  "fixture_change_assessment": [
+    "VLC-only selection removes other workflow invocations but retains a final assert-not-failures for VLC; it does not provide a full integration-suite pass.",
+    "The media tail grew30\u2192300seconds and relative timeline pixel calculations preserve the same chapter and low-to-high seek boundary. New painted pause-control waits prevent clicking a stale icon. These are test fixture updates; application inputs remain unchanged.",
+    "Window-manager polling now closes its temporary X display and stale-window BadWindow errors are ignored during discovery. No application behavior is substituted.",
+    "The prior focused run failed waiting for paused real VLC. Its original nixos-focused.log is retained and not retagged. Long-tail fixture PASS does not itself prove every possible cause of that earlier failure."
+  ],
+  "warnings_not_failures": [
+    "Session D-Bus warns it cannot inspect /root/.nix-profile service directory; actual user-owned Secret Service workflow still passes.",
+    "KVM is unavailable; full guest boots using TCG. This is a native application in the guest, not Wine; it does not establish physical-device timing.",
+    "GPUI logs report no XInput mouse pointers, but this completed guest workflow actually routes all tested mouse interactions; do not treat that log alone as proof of launch failure."
+  ],
+  "explicit_limits": [
+    "This evidence binds f2f4ecc only. It does not validate subsequent Zoom/shared EndpointFields, multi-drop, recording, or other current application revisions.",
+    "Full NixOS suite is not approved; separate script-group/UDP failures remain open per parent report. The narrowed test selection cannot clear those gates.",
+    "No new matched visual approval, actual VLC4 native workflow, encrypted/locked/cancelled/interactively prompted vault, logout/reboot unlock, or cross-platform credential pass is claimed.",
+    "Credential storage proof is source inspection plus fresh-process restoration/authentication and test assertions. The temporary vault and settings file were cleaned by fixture; no captured standalone encrypted-vault forensic artifact is claimed.",
+    "KernelPTY and emulator are complementary; no physical serial device or hardware timing approval.",
+    "No full feature/UI/plugin/release approval or waiver of dependency advisories."
+  ],
+  "production_edits": false,
+  "evidence_collection": "Reviewer independently inspected frozen source, actual Nix derivation inputs and installed package links, hashed executable/source/artifacts, and replayed exact guest capture. No VM rerun or independent reproducible build is claimed."
+}

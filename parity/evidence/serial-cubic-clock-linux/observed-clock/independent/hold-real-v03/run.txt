@@ -1,0 +1,1 @@
+PASS native Serial v03/pchip negotiation and motion

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "source_visible": false,
+  "source_expanded": false,
+  "mpv_endpoint": "/tmp/mpv.sock",
+  "mpv_executable": null,
+  "mpv_arguments": "--keep-open --pause",
+  "mpv_auto_start": true,
+  "inverted_axes": [],
+  "motion": {
+    "L0": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 2.3456789,
+      "auto_home_enabled": true,
+      "home_delay": 5.123456789,
+      "home_duration": 3.98765,
+      "home_target": 0.2,
+      "home_inside_script": false
+    },
+    "L1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false
+    },
+    "L2": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false
+    },
+    "R0": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false
+    },
+    "R1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false
+    },
+    "R2": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false
+    }
+  },
+  "serial": {
+    "visible": false,
+    "expanded": false,
+    "path": "",
+    "baud_rate": 115200,
+    "preserve_pins": false,
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  }
+}

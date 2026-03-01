@@ -1,0 +1,82 @@
+{
+  "scope": "Independent read-only review of bounded ordered MPV transport, event receiver cancellation/termination, paired-socket ownership and Arc path sharing. This is not engine consumer integration or full MPV acceptance.",
+  "baseline": "public1.32.1 / 36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "verdict": {
+    "published_queue_FIFO_repeats_reset_and_shutdown": "PASS",
+    "consumer_drop_and_cancel_safe_recv": "PASS on tested Linux cases",
+    "Arc_path_sharing": "PASS",
+    "all_observation_events_through_peer_EOF": "FAIL",
+    "full_ordered_mpv_delivery_acceptance": "FAIL pending EOF race",
+    "complete_mpv_or_product": "FAIL",
+    "first_commit_authorized": false
+  },
+  "findings": [
+    {
+      "id": "ORDERED-MPV-EOF-RACE",
+      "severity": "P1",
+      "status": "OPEN",
+      "source": "crates/rfp-adapters/src/mpv.rs::ordered_worker select between exchange(command_stream) and receive_events(event_stream)",
+      "trigger": "A peer accepts both sockets, reads all five observer commands, writes eight valid speed property events on the observation socket (below queue capacity), then closes both sockets normally.",
+      "observed": {
+        "trials": 100,
+        "delivered_speed_event_counts": {
+          "0": 82,
+          "8": 18
+        },
+        "every_trial_terminal_reset": true
+      },
+      "effect": "Command socket EOF can win select before receive_events reads any valid observation bytes. Eight valid events already written by the peer are discarded, and receiver observes only terminal Reset. Published-queue drain remains correct, but initial/all-event retention is not established through normal peer termination.",
+      "baseline_difference": "The original has one read/write pipe. With no outgoing controls, the writer waits for a control message while ReadAsync reads and publishes buffered property lines until its own EOF; the new independent command-read EOF creates an extra early-termination race. Dropped Path/Playing/Position/etc messages can matter to engine lifecycle/plugin callbacks even if a final reset clears current values.",
+      "action": "Define and implement command-side termination versus observation drain without allowing command EOF to discard below-capacity observation data. Add a deterministic peer-close regression that requires every buffered observation in order followed by one final Reset; retain bounded explicit shutdown/drop behavior.",
+      "reproduction": "/tmp/mfp-mpv-ordered-review/rust/tests/termination_race.rs",
+      "evidence": "/tmp/mfp-mpv-ordered-review/peer-eof-counts.json"
+    }
+  ],
+  "passing_independent_probes": [
+    "Dropping an idle MpvEvents receiver closes both sockets, updates connected=false and causes EventConsumerClosed; cloned command client cannot retain connection.",
+    "Dropping a receiver while the64-entry queue is full cancels blocked send, closes both sockets and returns EventConsumerClosed without deadlock.",
+    "Cancelling a genuinely pending recv via timeout preserves next events; duplicate paths/speeds, repeated explicit resets, ignored invalid position, pending seek through reset and valid force-seek position stay ordered. Dropping session then drains all already-published events, final Reset exactly once and repeated None.",
+    "Observation-only EOF with command peer kept open drains published path/speed then one Reset and returns Disconnected.",
+    "TimeSpan Infinity conversion error terminates observation path, delivers only prior valid messages then one Reset, returns MediaTime and closes command connection.",
+    "Command-only EOF while observation queue is full cancels blocked producer, closes observation socket and drains the64 published events plus one Reset. Unpublished events discarded here are part of the explicit current stop contract; this does not prove all-event EOF parity.",
+    "A200,000-byte Path event shares the same Arc allocation with watch state; subsequent19 positions and cloned snapshots preserve that allocation.",
+    "Repository11 IPC tests independently pass, including96-value backpressure FIFO and full-queue explicit shutdown.",
+    "Both real native mpv0.35.1 tests independently pass: presentation controls/reconnect/reset and ordered initial pause/speed, path/duration, typed controls, force-seek and terminal reset."
+  ],
+  "architecture_and_coverage_limits": [
+    "connect_ordered writes all observer commands before return but does not await observer ACKs or first event; its return alone proves neither accepted observers nor retained initial values. Original also did not await observer ACKs.",
+    "Two sockets prevent the adapter event-send await from blocking its command ACK reader. The tests do not establish unlimited peer-side throughput/memory behavior or absence of IPC-server global blocking.",
+    "Bounded64 queue additionally retains at most one decoded pending send, raw/JSON line buffers up to1MiB each and shared presentation state. Bounded count does not mean64 small objects for arbitrary path lengths.",
+    "Receiver can cancel safely because tokio mpsc recv is cancellation-safe and ended flag is changed only on completed receive. Terminal Reset synthesis has no queue-slot dependency.",
+    "Presentation watch remains coalesced. Clients must not retain tokio watch borrow guards across awaits or operations requiring producer writes; this standard watch contract is not solved by Arc.",
+    "Native tests wait for selected messages before killing mpv; they do not exercise the reproduced paired-EOF data race. The initial missing-data path event correctly emits no invented Reset.",
+    "Actual ordered engine consumption, disposal reset suppression, complete JSON.NET coercion/grammar, raw quoting/culture/error completion, executable discovery/configuration and actual Windows/macOS/NixOS package execution remain OPEN."
+  ],
+  "source_sha256": {
+    "crates/rfp-adapters/src/mpv.rs": "b2097be3dac900e0b709f254ce22daa503f23136100ca94b13596ef956c6cfe3",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "506f1f5c03443049924371cd9dc909cecb33327ff0c9edcfa7412b24ea99a462",
+    "crates/rfp-adapters/tests/native_mpv.rs": "0e5abb32ad8df20978be7d4c919be0fc19cd356800f9f57ac52305af1d808d9d",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258"
+  },
+  "evidence_sha256": {
+    "ownership.log": "caf748ac6ee8a734030d292da03132720a259d1a990a40a827caebef02c9ce32",
+    "peer-eof-counts.json": "bd05d64471498d1f7650fd10a01cb96502cbf769c2af06359303dbe2b363a63a",
+    "initial-source-hashes.json": "33cfcb80e926659f629060c55ef2eba9fe39d8e5af5e528f44ec7933863ca2f8",
+    "native-repository-tests.log": "80be4bbcc27ff19aa8c61f8faa6fafbefbd8a9623e45b4091f075e752c21ceb8",
+    "ownership-second.log": "954c0d5146efaf624c1420d19cb9bf527c8d5a57a5a52715685fa89ab71ac244",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/Cargo.lock": "ead089d983005118a1150a826525ed000d71b68dcb049fb9c8b75ff7a5da77cb",
+    "rust/src/main.rs": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+    "rust/tests/ownership.rs": "ff4323bf4322d49ef7d37356dd7d81869fa865d8775e86fbc302fac04e895bc8",
+    "rust/tests/termination_race.rs": "ca9403b7c84fe7d84906c78979056ab43a3b1b349ed57051cb466e7a712862ce",
+    "initial-source/crates/rfp-adapters/src/mpv.rs": "b2097be3dac900e0b709f254ce22daa503f23136100ca94b13596ef956c6cfe3",
+    "initial-source/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "initial-source/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "initial-source/crates/rfp-adapters/tests/mpv_ipc.rs": "506f1f5c03443049924371cd9dc909cecb33327ff0c9edcfa7412b24ea99a462",
+    "initial-source/crates/rfp-adapters/tests/native_mpv.rs": "0e5abb32ad8df20978be7d4c919be0fc19cd356800f9f57ac52305af1d808d9d",
+    "initial-source/reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258"
+  },
+  "production_edits_by_reviewer": []
+}

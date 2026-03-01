@@ -1,0 +1,66 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 58ead1b..758ba5a 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -36,6 +36,7 @@ zed-version = "0.1.0"
+ zed-rev = "d2a4fb6ded7c470be25d1541281da3882495b65b"
+ 
+ [features]
++window-snapshot = ["gpui_wgpu?/window-snapshot", "dep:image"]
+ default = [
+     "wayland",
+     "x11",
+@@ -143,6 +144,11 @@ features = ["font-kit"]
+ optional = true
+ package = "gpui-pre-wgpu"
+ 
++[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.image]
++version = "0.25.1"
++default-features = false
++optional = true
++
+ [target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies.http_client]
+ version = "=0.3.12"
+ package = "gpui-pre-http-client"
+diff --git a/src/linux/wayland/window.rs b/src/linux/wayland/window.rs
+index 6647a8e..8f56112 100644
+--- a/src/linux/wayland/window.rs
++++ b/src/linux/wayland/window.rs
+@@ -2073,6 +2073,15 @@ impl PlatformWindow for WaylandWindow {
+         self.0.schedule_frame();
+     }
+ 
++    #[cfg(feature = "window-snapshot")]
++    fn render_to_image(&self, scene: &Scene) -> anyhow::Result<image::RgbaImage> {
++        self.borrow_mut()
++            .renderer
++            .as_mut()
++            .ok_or_else(|| anyhow::anyhow!("Window renderer is unavailable"))?
++            .snapshot(scene)
++    }
++
+     fn sprite_atlas(&self) -> Arc<dyn PlatformAtlas> {
+         self.borrow()
+             .renderer
+diff --git a/src/linux/x11/window.rs b/src/linux/x11/window.rs
+index f6ee76a..f17093d 100644
+--- a/src/linux/x11/window.rs
++++ b/src/linux/x11/window.rs
+@@ -1782,6 +1782,17 @@ impl PlatformWindow for X11Window {
+         }
+     }
+ 
++    #[cfg(feature = "window-snapshot")]
++    fn render_to_image(&self, scene: &Scene) -> anyhow::Result<image::RgbaImage> {
++        self.0
++            .state
++            .borrow_mut()
++            .renderer
++            .as_mut()
++            .ok_or_else(|| anyhow::anyhow!("Window renderer is unavailable"))?
++            .snapshot(scene)
++    }
++
+     fn sprite_atlas(&self) -> Arc<dyn PlatformAtlas> {
+         self.0
+             .state

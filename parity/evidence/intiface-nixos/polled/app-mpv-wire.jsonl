@@ -1,0 +1,33 @@
+{"time": 119.918756354, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 119.918756354, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 119.918756354, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 119.918756354, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 119.918756354, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000000"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-intiface-ysv2apfs/Intiface test.wav"}}
+{"time": 119.928963238, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}
+{"time": 148.124345888, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 148.138382868, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.000000"}}
+{"time": 148.157971112, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 169.507786239, "direction": "to_mpv", "data": {"command": ["set_property", "time-pos", "20.3460"]}}
+{"time": 169.510034011, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 169.512063319, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 169.512063319, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.346000"}}
+{"time": 169.529751042, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 169.562608291, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.345875"}}
+{"time": 182.772669903, "direction": "to_mpv", "data": {"command": ["set_property", "time-pos", "19.9827"]}}
+{"time": 182.773712494, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 182.776960113, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 182.776960113, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982700"}}
+{"time": 182.779408469, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 182.830336171, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982625"}}
+{"time": 195.919699203, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 195.919699203, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.000000"}}
+{"time": 195.928952893, "direction": "from_mpv", "data": {"event": "playback-restart"}}

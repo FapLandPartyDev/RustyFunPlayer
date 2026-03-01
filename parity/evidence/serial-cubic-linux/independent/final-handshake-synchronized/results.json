@@ -1,0 +1,11 @@
+{
+  "mode": "current",
+  "version_response_elapsed_ms": 252.94603710062802,
+  "old_motion_suppressed": true,
+  "cubic_checkbox_saved": true,
+  "wire": [
+    "D1\n",
+    "L06199I1000\n",
+    "L03800I10000G0\n"
+  ]
+}

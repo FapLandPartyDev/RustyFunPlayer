@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_NATIVE_SERIAL_AXIS_DRIVE_AND_TYPED_CSHARP_GUI_WORKFLOW",
+  "product_verdict": "OPEN: no full release, visual, platform or plugin compatibility approval",
+  "scope": "Owned kernel PTY Serial input, captured Axis Drive binding, GUI action filtering/assignment/settings, actual native .NET C# delegates, normal close/restart persistence. No physical device or external service.",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/typed-shortcuts-integrated.uuFCYt1R/integrated-app",
+    "sha256": "dfd40ba31989b63f716257defd3e556ba4ee3e5b7073912112f3418174a48d3b",
+    "size": 113903664,
+    "mtime_ns": 1795132016277918107,
+    "launcher_sha256": "55ad7c603c1d600f6abf0417e3f4dd101956acd9fc781658b9a0df82e168f957",
+    "helper_sha256": "c7b1811f41ef02bd0bbeeeb40f7d45a27561f6b9d1aa14571d634e1082751d72"
+  },
+  "source_sha256": {
+    "crates/mfp-ui/src/app/shortcuts.rs": "8f1fb7ec56dc911c525fe716fb6e2ee7f6cb46ab42fc089cc35a6df7ad185cc1",
+    "crates/mfp-ui/src/app/shortcuts/editor.rs": "45f6dcdac6bfefb9372c7c1c1b5669e6e57980ddcf54f418ce9b6129ef8dacce",
+    "crates/mfp-adapters/src/plugin_host.rs": "acaf15c2cfde0886e123afb069b7ba4f8a576e6c901771e5b61d7292ceb4210f",
+    "native/plugin-host/InputGestureData.cs": "6de26d04d85bcaa3c5075a42f9f5dad1ec1dd7ad13c4a575563b358b4a21bb9d",
+    "native/plugin-host/ShortcutGesture.cs": "36785362eb665abb38c07c74acc21c571f93a50b5bf9136c7e21541b514dbd1d",
+    "native/plugin-host/PluginActions.cs": "16ff061fe30a6c0ab84842b55c76af58f888e996c7ebf81819822a2cff400a36",
+    "native/plugin-host/PluginBase.cs": "a7bc12b79f766605a67a27d1f9969e2c00d8aa99f3cb95a444edd6332d5d398f"
+  },
+  "helper_snapshot": "managed/ and managed-snapshot.json",
+  "runtime": {
+    "display": ":172",
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "rendering": "Mesa26.3.0 lavapipe",
+    "dotnet": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+    "sessions": 3,
+    "normal_exits": 3,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "xvfb_cleaned_up": true
+  },
+  "independent_checks": [
+    {
+      "check": "real Serial axis capture",
+      "result": "PASS",
+      "details": "Connected owned PTY. Alternating @REVIEW:16384 and @REVIEW:49152 captured [TCode Axis: REVIEW]; selected Axis Drive and added binding.",
+      "evidence": [
+        "out/gesture-menu.png",
+        "out/type-menu.png",
+        "out/added-drive.png"
+      ]
+    },
+    {
+      "check": "typed-action filtering",
+      "result": "PASS",
+      "details": "Real C# plugin registered untyped, Empty, Toggle, Any and Axis actions. Axis Drive available list visibly contains ONLY Any and Axis; both assigned through plus controls. No negative callback occurs.",
+      "evidence": [
+        "DriveReview.cs",
+        "out/axis-action-list.png",
+        "out/typed-and-any-assigned.png",
+        "out/app-0.log",
+        "out/app-7.log",
+        "out/app-13.log"
+      ]
+    },
+    {
+      "check": "mode and Invert controls",
+      "result": "PASS",
+      "details": "Default Relative/Invert=false. Mouse selected all five original mode choices; long RelativePositiveOnly/RelativeNegativeOnly remain readable. Final Absolute/Invert=true.",
+      "evidence": [
+        "out/drive-default-relative.png",
+        "out/mode-menu.png",
+        "out/relative-negative-only.png",
+        "out/relative-positive-only.png",
+        "out/relative-joystick.png",
+        "out/absolute-inverted.png"
+      ]
+    },
+    {
+      "check": "actual C# value transport",
+      "result": "PASS",
+      "details": "After Settings close, fresh49152 sample invokes Any then Axis. Value bits exactly invert49152/65535, elapsed+0 bits, Absolute=true/Relative=false, argument0.25 bits.",
+      "expected": "[DriveReview:Axis:3FCFFF9FFF9FFFA0:0000000000000000:True:False:3FD0000000000000]",
+      "evidence": [
+        "out/app-0.log"
+      ]
+    },
+    {
+      "check": "first restart",
+      "result": "PASS",
+      "details": "Normal close/restart retains exact captured binding, Absolute/Invert, both action names and0.25. Reconnected PTY invokes matching callbacks.",
+      "evidence": [
+        "out/settings-6.json",
+        "out/restored-absolute-invert.png",
+        "out/restored-actions.png",
+        "out/app-7.log"
+      ]
+    },
+    {
+      "check": "typed numeric action editor",
+      "result": "PASS",
+      "details": "Opened action setting, confirmed painted focus, changed0.25 to0.125, Return committed. Assignment summary updated; actual callback receives exact0.125 bits.",
+      "expected": "[DriveReview:Axis:3FCFFF9FFF9FFFA0:0000000000000000:True:False:3FC0000000000000]",
+      "evidence": [
+        "out/axis-numeric-focused.png",
+        "out/axis-numeric-edited.png",
+        "out/axis-value-assigned.png",
+        "out/app-7.log"
+      ]
+    },
+    {
+      "check": "second restart",
+      "result": "PASS",
+      "details": "Second normal close/restart retains exact0.125 argument, Absolute/Invert and both assignments. Fresh sample again invokes matching callbacks.",
+      "evidence": [
+        "out/settings-13.json",
+        "out/settings-14.json",
+        "out/restored-custom-value.png",
+        "out/app-13.log"
+      ]
+    },
+    {
+      "check": "output capture guard",
+      "result": "PASS",
+      "details": "Entire raw byte stream equals concatenated complete JSONL frames, timestamps are nondecreasing, six default target values5000 and consistent per-frame I duration. Input review does not claim timing-semantic/output encoder or emulator revalidation.",
+      "evidence": [
+        "validation.py",
+        "validation.log",
+        "out/serial-wire.bin",
+        "out/serial-wire.jsonl"
+      ],
+      "capture": {
+        "frames": 20866,
+        "commands": 125196,
+        "raw_bytes": 1251942,
+        "span_seconds": 221.74202894908376,
+        "intervals": {
+          "0": 18,
+          "10": 121386,
+          "11": 2988,
+          "13": 234,
+          "14": 72,
+          "12": 474,
+          "15": 6,
+          "16": 12,
+          "18": 6
+        }
+      }
+    }
+  ],
+  "source_assessment": [
+    "Ordinary mode order, predicates and inversion agree with untouched pinned AxisDriveShortcut.cs. IPC transports raw ulong binary64 payloads for value and elapsed time.",
+    "UI metadata and helper runtime accept Any/Axis and exclude untyped/Empty/Toggle for Axis Drive, matching ordinary original IShortcutAction.AcceptsGestureData interface contracts.",
+    "Mode selector width150 and labels match original XAML. All mode labels are readable in actual captures. Native shared form uses13px and a55px fixed label column plus8px gap; original AxisDrive template uses12px and natural labels plus10px/5px margins. This compact spacing/style difference is recorded; there is no matched original Axis Drive runtime visual claim."
+  ],
+  "preserved_test_failures": [
+    {
+      "kind": "PRIVATE_FOCUS_GUARD_COORDINATE",
+      "evidence": [
+        "commands/011.json",
+        "out/error-11.png",
+        "events.jsonl"
+      ],
+      "details": "Command11 checked focus color at x205 in white field interior instead of blue left border x199/200. Screenshot already showed correct focus. Timeout occurred before typing. Command12 changed only guard coordinate to200 and succeeded on unchanged app/helper/state. No production defect inferred."
+    },
+    {
+      "kind": "OVERSTRICT_PRIVATE_CAPTURE_ASSERTION",
+      "evidence": [
+        "validation-initial-failure.txt"
+      ],
+      "details": "Initial draft assertion wrongly allowed only I0/I10. Actual measured cadence validly emitted I11 and other durations0..18. Final scope guard checks framing, consistent interval within each frame and unchanged default targets, not fixed10ms scheduling. No production change or timing-parity claim."
+    }
+  ],
+  "limits": [
+    "No exhaustive repetition of pure mode/normalization/signed-zero vectors, per assigned scope. Producer numerical fixtures and tests remain separate evidence.",
+    "Independent GUI run used Serial. Producer UDP exact-bit tests are not counted as independently executed here.",
+    "No external EroScripts plugin, arbitrary custom gesture subtype, arbitrary action setting types, async failure/unload, transport generation race, installed NixOS or other-platform approval.",
+    "No new SR6 replay: output encoding is unchanged and only a default-target raw capture guard was needed for this input/action scope.",
+    "Settings-open suppression remains deliberate safety behavior; this does not prove exact original editor lifetime semantics.",
+    "No authenticated private1.34.6 matched Axis Drive runtime visuals. Full shortcut UI, full application and release acceptance remain open."
+  ],
+  "reproduction": {
+    "launch": ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /bin/bash /tmp/mfp-axis-drive-review-7nifw4p7/run.sh",
+    "driver": "drive.py plus sequential commands/001.json through014.json",
+    "validation": "python3 validation.py",
+    "actual_events": "events.jsonl"
+  },
+  "review_constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  }
+}

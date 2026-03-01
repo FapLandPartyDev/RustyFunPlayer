@@ -1,0 +1,233 @@
+{
+  "scope": "Completed first Native GPUI controls and mpv receipt from existing full booted NixOS d7fb542 session. No new VM, guest interaction, process intervention or production edits.",
+  "reviewer": "/root/parity_review",
+  "verdict": "PASS_SCOPED_FIRST_BOOTED_NIXOS_MPV_GUI_PTY_WORKFLOW",
+  "reference": "d7fb542efc4e96ca55e99301f69e730987272758",
+  "full_suite_verdict": "NOT_APPROVED_SEPARATE_REMAINING_WORKFLOWS",
+  "receipt": {
+    "expected_full_output": "/nix/store/fx2d9q3frkac9clrpsavrbh55km2glwq-vm-test-run-multifunplayer-native",
+    "first_capture": "native-gui/mfp-gui-smoke",
+    "subtest_started_driver_seconds": 226.4,
+    "subtest_completed_driver_seconds": 1563.16,
+    "subtest_duration_seconds": 1336.76,
+    "uid": 1000,
+    "artifact_copy_completed_and_frozen": true,
+    "application_normal_exit_and_restart_exit": "Both asserted0 by the completed unchanged native fixture; third serialEOF observed",
+    "scope_result_basis": "Explicit end-of-main PASS plus completed artifact copy and independent validation. Per-workflow wrapper exit code is not separately serialized; final aggregate full-suite failure list remains pending."
+  },
+  "package_binding": {
+    "reference": "d7fb542efc4e96ca55e99301f69e730987272758",
+    "frozen_source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/mpv-reload/nixos-full.8avG1oqR",
+    "package": "/nix/store/m6jvanqwkx7gjscdg7wn66bkri8bl80n-multifunplayer-0.1.0",
+    "package_derivation": "/nix/store/nqgk2cg13qabr48wa70ff2am369x968v-multifunplayer-0.1.0.drv",
+    "package_source": "/nix/store/4kk2r385id7lhwgk2k2d9sypdjim1ws8-source",
+    "package_source_files": 917,
+    "package_source_frozen_differences": [],
+    "kernel_init_system": "/nix/store/lc7j7ngkx2rpbznny80jbrpjxxmh6fhy-nixos-system-machine-test",
+    "system_sw": "/nix/store/fibjaw0agab6a4zva7w52b8p9y9b49jq-system-path",
+    "system_app_link": "/nix/store/m6jvanqwkx7gjscdg7wn66bkri8bl80n-multifunplayer-0.1.0/bin/multifunplayer",
+    "wrapper_sha256": "2b0deff1b86bbd20e8734a44472c61362ca4575fbf6bd641d401e4105a9e35f9",
+    "unwrapped_sha256": "ba85b23fd9c4c7937297627cfae850e4993b091d8894b26d10e4597b1d6e9a69"
+  },
+  "capture_checks": {
+    "result": "PASS",
+    "frames": 89507,
+    "commands": 537042,
+    "raw_bytes": 5370534,
+    "raw_sha256": "4b5dfa0fcea2a0f130cae90e5b779bdd81b9a8cd94eeab5d31459a387cc9e324",
+    "complete_raw_matches_jsonl": true,
+    "gui_wire_bytes": 837,
+    "gui_wire_commands": 16,
+    "gui_wire_sha256": "f86d34e1502c9bf0c15ce6d5f84e52338dbb6f159cf985a860883db41d866218",
+    "gui_wire_complete_exact_match": true,
+    "speed_freeze_frames": 683,
+    "speed_freeze_code": 3323,
+    "home_observation": {
+      "pauseToObservedHomeSeconds": 10.404308926000056,
+      "targetCode": 5000,
+      "configuredDelaySeconds": 0.5,
+      "configuredDurationSeconds": 0.5
+    },
+    "script_stage_witnesses": [
+      {
+        "stage": "adjacent-before-library",
+        "frame": 45771,
+        "targets": {
+          "L0": 3800,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "library",
+        "frame": 47720,
+        "targets": {
+          "L0": 5799,
+          "L2": 2600
+        }
+      },
+      {
+        "stage": "recursive-library",
+        "frame": 55281,
+        "targets": {
+          "L0": 6599,
+          "L2": 6799
+        }
+      },
+      {
+        "stage": "group-default",
+        "frame": 56329,
+        "targets": {
+          "L0": 3400,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "within-group",
+        "frame": 58765,
+        "targets": {
+          "L0": 4200,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "reload-selected",
+        "frame": 60309,
+        "targets": {
+          "L0": 4600,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "cross-group",
+        "frame": 62465,
+        "targets": {
+          "L0": 6199,
+          "L1": 5000,
+          "L2": 6499
+        }
+      },
+      {
+        "stage": "return-group",
+        "frame": 64594,
+        "targets": {
+          "L0": 3400,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "clear-preserves-others",
+        "frame": 65916,
+        "targets": {
+          "L0": 5000,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "clear-restore",
+        "frame": 67735,
+        "targets": {
+          "L0": 3400,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "clear-again",
+        "frame": 68322,
+        "targets": {
+          "L0": 5000,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "restore-again",
+        "frame": 70212,
+        "targets": {
+          "L0": 3400,
+          "L1": 2840,
+          "L2": 3200
+        }
+      },
+      {
+        "stage": "locked-cross-group",
+        "frame": 74542,
+        "targets": {
+          "L0": 3400,
+          "L1": 5000,
+          "L2": 6499
+        }
+      },
+      {
+        "stage": "unlocked",
+        "frame": 78357,
+        "targets": {
+          "L0": 6199,
+          "L1": 5000,
+          "L2": 6499
+        }
+      },
+      {
+        "stage": "target-tab-drop",
+        "frame": 79357,
+        "targets": {
+          "L0": 6199,
+          "L1": 7399,
+          "L2": 6499
+        }
+      }
+    ],
+    "actual_restart_assertions": "source-native fixture completed; not inferred solely from saved JSON"
+  },
+  "completed_source_native_stages": [
+    "Initial GPUI paint; MPV source add/expand/endpoint edit/connect/collapse; play/pause with actual MPV status; exact pointer heatmap seek7.5000.",
+    "Axis mouse/keyboard selection and wrap; uppercase unsupported manual drop ignored while lowercase singleton loads script; chapters/bookmarks and native live bars; inversion and exact marker-start/end/bookmark seeks.",
+    "Serial tab addition; actual PTY; range edits0.3..0.7; additional duration24.375; continuous six-axis frames; speed limit zero holds683 exact code3323 frames despite inversion; direction resumes on disabling limit.",
+    "Auto-home settings0.5delay/0.5duration and exact5000 target; held/released stepper behavior; smart Value/Speed mode and exact5999 zero-factor freeze; interpolation preview/regeneration/Step yielding exact3000.",
+    "Joined serial disconnect with post-disconnect silence; reconnect fresh six-axis frame.",
+    "Media change loads adjacent script; Clear/Reload after Clear; real FIFO blocks an older manual read while media changes, then its released result is rejected; empty/no-match media and spaced uppercase alternate pack.",
+    "Adjacent\u2192library\u2192recursive-library group selections with exact PTY target tuples.",
+    "Within-group replacement and edited candidate Reload; cross-axis groups; Clear preserves other axes and catalog with mouse/keyboard restore; lock and unlock; targeted tab drop without changing selected tab; locked-target drop cannot fall back to selected axis.",
+    "MPV source remove waits IPC EOF while external peers remain alive and paused; re-add disconnected; normal app exit0.",
+    "Saved settings include ranges, pins-preservation flag, stretch, speed/home/Step/smart curve and script-lock/library-recursive state; fresh app process restores serial membership/path/ranges/stretch, smart curve/Speed mode, Step label and red Unlock state; reconnects PTY and exits0 with third serialEOF."
+  ],
+  "independent_audit_evidence": [
+    "initial-frozen-source-check.json",
+    "package-binding.json",
+    "package-source-files.json",
+    "fixture-binding.json",
+    "copied-artifact-binding.json",
+    "verify_capture.py",
+    "verify-capture.log",
+    "independent-capture-validation.json"
+  ],
+  "limitations": [
+    "Full guest suite remains separate and unapproved. This checks only its completed first workflow; no plugins or other source/output workflows are approved by implication.",
+    "537042TCodecommands/89507frames span1013.18seconds of recorded arrival gaps. Independent firmware replay completed successfully with these gaps preserved. This does not reconstruct unobserved physical write times.",
+    "Auto-home artifact reports10.404seconds from pre-click test timestamp to observed target with0.5+0.5configuration; includes UI/observation scheduling underTCG. This is functional target/configuration evidence, not proof of1second end-to-end latency or a measured engine delay defect.",
+    "PTY/emulator and software CPU/graphics do not establish physical serial pins/electrical behavior or precise wall-clock cadence/latency.",
+    "First script tests include ignored uppercase plus singleton drop; separate multi-file drop workflow is not covered here.",
+    "No matched original main-window/complete UI parity, Windows/macOS, all edge cases or release approval.",
+    "No independent VM rerun/reproducible binary build; source/derivation/output chain and exact hashes inspected read-only."
+  ],
+  "independent_firmware_replay": {
+    "result": "PASS",
+    "commands": 537042,
+    "frames": 89507,
+    "captured_arrival_timing_preserved_seconds": 1013.1826320340001,
+    "axes": "All six reached exact final wire targets",
+    "source": "Pinned unmodified EroScripts osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353,41 dependency files hashed and unchanged",
+    "evidence": [
+      "independent-emulator.log",
+      "emulator-dependency-files.json",
+      "emulator-dependency-final-check.json"
+    ]
+  },
+  "prior_observation": "Earlier host-only review correctly reported guest active/application stage unobservable. This completed first receipt establishes later progress; that historical observation/report is preserved unchanged.",
+  "remaining_full_suite_status_at_audit_end": "Host log advanced into Native C# companion view workflow and its artifact copying; no final full-suite result observed or approved."
+}

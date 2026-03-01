@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_INSTALLED_C81_X11_KEYBOARD_RECHECK",
+  "commit": "c81cc845daef5e05144399d396d0bbd59082ba1b",
+  "result": "/nix/store/7q0cibma1gcwmpia4c1rm0b1hyiv180a-vm-test-run-multifunplayer-native",
+  "registered_result_nar": {
+    "size": 311592,
+    "sha256": "4221b4165e5dba1f6778a7dd3ab393ee598cf0bd8099b2c00c210dcf70f4ca11",
+    "matches_registered_nar": true
+  },
+  "package_nar": {
+    "size": 80005288,
+    "sha256": "267c410b538f30778746801ae85cc66ea1ccd4717d3d4ec46f929b771e26dd18",
+    "matches_registered_nar": true
+  },
+  "helper_nar": {
+    "size": 18688232,
+    "sha256": "780be5da4178326edfc437aeaf0ffcf965cb157bb93a5c148222e8fab7e167f8",
+    "matches_registered_nar": true
+  },
+  "binaries": {
+    "wrapper": {
+      "path": "/home/node/.nix-portable/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0/bin/multifunplayer",
+      "sha256": "2381f62bdcffe235f59582c0dd6fa5cc44b757e95f8b150c37347fd2784ecd71",
+      "size": 5271
+    },
+    "elf": {
+      "path": "/home/node/.nix-portable/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0/bin/.multifunplayer-wrapped",
+      "sha256": "5d66621db028c4376470ae167a7ae2cc3871fd2bd15089b01ffd417ef3f404be",
+      "size": 79528704
+    },
+    "helper": {
+      "path": "/home/node/.nix-portable/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+      "sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+      "size": 255488
+    },
+    "fixture": {
+      "path": "/home/node/.nix-portable/nix/store/5mm1a7lj51ps7pldyx7zpjrqyqwpvsnr-source/smoke_keyboard_x11.py",
+      "sha256": "82e3c4ed5a0e12941003dc8943e72d7b0b14b6ec051669bd5d15761736b0a98a",
+      "size": 10560
+    }
+  },
+  "source_binding": {
+    "commit": "c81cc845daef5e05144399d396d0bbd59082ba1b",
+    "package_source": "/nix/store/nvmlr2qsfz6irgljyznckqhxv87ka71q-source",
+    "compared_files": 1014,
+    "different_bytes_or_modes": []
+  },
+  "boot_binding": {
+    "start_script_chain": [
+      "/nix/store/xxxxns2sp6l6mnycp950a1h6fb3llidl-nixos-vm/bin/run-machine-vm",
+      "/nix/store/hpxdr6f84l5yx1hhvjhlbpx57xxvcr3b-run-nixos-vm"
+    ],
+    "system": "/nix/store/all4afqiv9r4aw7f2n8rjicv26mj7hhk-nixos-system-machine-test",
+    "sw": "/nix/store/x2vlf0rxbf16cdc59yb0q3qqi4md15d1-system-path",
+    "installed_executable": "/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0/bin/multifunplayer"
+  },
+  "observations": {
+    "first": {
+      "sequence": [
+        "ready",
+        "probe",
+        "left",
+        "release",
+        "right",
+        "repeat",
+        "repeat",
+        "repeat",
+        "repeat",
+        "barrier",
+        "probe",
+        "left",
+        "bare"
+      ],
+      "counts": {
+        "ready": 1,
+        "probe": 2,
+        "left": 2,
+        "release": 1,
+        "right": 1,
+        "repeat": 4,
+        "barrier": 1,
+        "bare": 1
+      },
+      "no_repeat_after_barrier": true,
+      "gesture_order_exact": true
+    },
+    "restarted": {
+      "sequence": [
+        "ready",
+        "probe",
+        "left",
+        "release",
+        "right",
+        "repeat",
+        "repeat",
+        "repeat",
+        "barrier",
+        "probe",
+        "left",
+        "bare"
+      ],
+      "counts": {
+        "ready": 1,
+        "probe": 2,
+        "left": 2,
+        "release": 1,
+        "right": 1,
+        "repeat": 3,
+        "barrier": 1,
+        "bare": 1
+      },
+      "no_repeat_after_barrier": true,
+      "gesture_order_exact": true
+    },
+    "saved_capture": {
+      "button": "65477,65508",
+      "label": "Right Ctrl + F8",
+      "trigger": "button_press",
+      "actions": [],
+      "all9bindings_exact": true
+    }
+  },
+  "cleanup": {
+    "cleanup_log_complete": true,
+    "logged_pid2856803_exists": false,
+    "matching_owned_build_qemu": []
+  },
+  "independent_findings": [
+    "Immutable installed ELF5d66621d and helpere29b8285 match prior c81 evidence exactly. Whole package/helper NARs also match registration.",
+    "All1014 immutable package source files match c81Git object bytes and executable/symlink modes.",
+    "Generated driver boots the recorded system whose sw/bin points to exact2gq7339 package; fixture5mm1a7 source matches frozen focused fixture82e3c4ed.",
+    "Registered result independently reserialized to311592byteNAR withSHA4221b4165e5dba1f6778a7dd3ab393ee598cf0bd8099b2c00c210dcf70f4ca11. Copied artifact contents match immutable output.",
+    "UID1000 execution confirmed by runuser driver and kernel PAM session. Synthetic X11 events run while unrelated peer owns focus.",
+    "Both logs have exact left/release/right/left/bare gesture order. First4 and restart3 repeat markers precede one release barrier each; no repeats appear afterward. Fixture checks0.25seconds quiet after barrier.",
+    "Saved9bindings match seeded8plus actual captured RightCtrl+F8 button65477,65508, ButtonPress, enabled, emptyactions. Gesture selection screenshot shows RightCtrl+F8; all7PNGs decode andCRCverify.",
+    "Fixture suppresses seeded actions during Settings and capture, retains heldLeftCtrl across editorclose, then invokes bareA only afterControl release.",
+    "Both normal app exits and strict saved-binding assertions precede finalPASS; successfulguest script and ownedQEMUcleanup complete. LoggedPID absent, no matchingowned QEMU remains."
+  ],
+  "release_barrier_scope": "Rust runner consumes scheduled groups in one FIFO loop and awaits each plugin receipt. Fixture uses a distinctF11 action afterF10 keyup, then checks repeat count does not grow. This is observed action-runner release checking, not a general IPC reply-fence claim.",
+  "fixture_changes": "Focused keyboard diff only replaces fixedthree capture sends/paint-start wait with retries until actual gesture selector enables, adds a captured screenshot and failure screenshot diagnostics. Persisted exactcapture assertions remain. Helper capture/resize tooling is preserved separately in source/.",
+  "historical_status": [
+    "Earlier four-scope audit and failed aggregate remain as originally recorded under history/.",
+    "Earlier capture-selection, resize and helper-startup failures are not retagged as passes. This focused registered result closes the previously unverified c81 keyboard capture/restart slice.",
+    "No inference that the earlier multi-scope aggregate itself succeeded."
+  ],
+  "limits": [
+    "Installedc81only; no approval of latestcombinedad78/current Input/gamepad release package.",
+    "NativeX11/Xvfb synthetickeyboard/USkeys and first-partyKeyboardProbe C# actions; nophysicalkeyboard matrix, non-US layout/IME, Wayland/macOS/Windows or externalplugin compatibility approval.",
+    "CapturedRightCtrlF8binding has noassignedaction; saving/restoring is verified, execution of a newly assigned captured action is outside this fixture.",
+    "No mpv/Serial/TCode output in this keyboard-only check; no emulator replay applicable here.",
+    "No matched fullShortcutSettings visual or fullrelease acceptance."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_actions": false,
+    "new_vm": false,
+    "subagents": false
+  }
+}

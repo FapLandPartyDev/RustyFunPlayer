@@ -1,0 +1,151 @@
+{
+  "verdict": "scoped-pass",
+  "package": "/home/node/.nix-portable/nix/store/bsghfp5w105s634w9590nm5rlxrlqya4-multifunplayer-0.1.0",
+  "elf_sha256": "a7b0d49c7281888b8b442e1daa7691f646a282a2bd286f4a07c5d2b080e6648c",
+  "upstream_peer": "OFS v3.2.0@5b0c699",
+  "wire": {
+    "frames": 22048,
+    "commands": 132288,
+    "recorded_duration_s": 362.396217634,
+    "raw_sha256": "e4ac8399e09ae7421a0492f253e56c0d3e344ca75f0ead4266312f472a676bb1",
+    "jsonl_sha256": "cd4d9a4cef6ef2930863a7e26d8cb928937abd6f2bb66a6427beb1d73248f6e4",
+    "ranges": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        5000
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        4952,
+        5030
+      ],
+      "R1": [
+        4969,
+        5017
+      ],
+      "R2": [
+        4974,
+        5046
+      ]
+    }
+  },
+  "peer_exact_commands_replies": [
+    {
+      "command": 7.0,
+      "float32_observed": 7.0
+    },
+    {
+      "command": 9.9654,
+      "float32_observed": 9.965399742126465
+    },
+    {
+      "command": 20.0346,
+      "float32_observed": 20.03459930419922
+    },
+    {
+      "command": 9.9654,
+      "float32_observed": 9.965399742126465
+    },
+    {
+      "command": 15.0,
+      "float32_observed": 15.0
+    },
+    {
+      "command": 20.0346,
+      "float32_observed": 20.03459930419922
+    },
+    {
+      "command": 9.9654,
+      "float32_observed": 9.965399742126465
+    }
+  ],
+  "seeks": [
+    {
+      "session": "imported",
+      "receipts": [
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 198.59082856,
+          "serialStartFrame": 4391,
+          "phase": "",
+          "paintedAt": 216.843426025,
+          "serialSettledAt": 212.917956168,
+          "serialObservedAt": 217.053541836,
+          "independent_serial_run": 195,
+          "exact_frames_after_request": 195
+        },
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 228.496430246,
+          "serialStartFrame": 6348,
+          "phase": "",
+          "paintedAt": 246.188915183,
+          "serialSettledAt": 242.205914551,
+          "serialObservedAt": 246.49205399,
+          "independent_serial_run": 201,
+          "exact_frames_after_request": 201
+        },
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 285.853680114,
+          "serialStartFrame": 10114,
+          "phase": "-after-reconnect",
+          "paintedAt": 303.654366512,
+          "serialSettledAt": 299.587746313,
+          "serialObservedAt": 303.865264824,
+          "independent_serial_run": 193,
+          "exact_frames_after_request": 193
+        }
+      ]
+    },
+    {
+      "session": "reopened",
+      "receipts": [
+        {
+          "seconds": 15,
+          "serialCode": null,
+          "requestedAt": 404.885834466,
+          "serialStartFrame": 16514,
+          "phase": "-reanchor",
+          "paintedAt": 422.520473783
+        },
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 434.274410385,
+          "serialStartFrame": 18441,
+          "phase": "",
+          "paintedAt": 451.87680091,
+          "serialSettledAt": 447.88151408,
+          "serialObservedAt": 452.132847978,
+          "independent_serial_run": 200,
+          "exact_frames_after_request": 200
+        },
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 463.710571961,
+          "serialStartFrame": 20373,
+          "phase": "",
+          "paintedAt": 483.434541066,
+          "serialSettledAt": 478.774354926,
+          "serialObservedAt": 483.691994737,
+          "independent_serial_run": 190,
+          "exact_frames_after_request": 190
+        }
+      ]
+    }
+  ],
+  "matched_source_import_and_restart_settings": true,
+  "first_failure_preserved": true
+}

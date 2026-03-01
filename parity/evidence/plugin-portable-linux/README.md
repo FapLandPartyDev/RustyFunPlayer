@@ -1,0 +1,7 @@
+# Portable native plugin runtime
+
+The portable delivery jobs publish the framework-dependent managed helper with SDK 10.0.404. They stage the official runtime archive for the build host, verify its pinned SHA-512, and keep the executable host, framework, license and third-party notices. The payload contains no SDK. The application searches for the bundled runtime beside its own executable before falling back to the system runtime. [Microsoft release metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json)
+
+The final Linux x86-64 test used the official archive and checked that a mismatched digest left no runtime directory. The staged runtime reported `Microsoft.NETCore.App 10.0.15`. It passed the independent wire suite and the unchanged SHA-pinned author lifecycle sample. The actual GPUI process passed the plugin status, recompile, watch and shutdown workflow with both path overrides unset. The test host supplied its native graphics, ICU and OpenSSL libraries.
+
+The independent reviewer verified all six archive pins against the Microsoft metadata, exercised the bundled Linux muxer and helper, and checked Windows x64 and macOS Arm64 archive layout and notices. Linux x86-64 portable staging and startup passed. Native Windows, macOS and Linux Arm64 execution and complete release review remain open. The archive evidence gate still binds each shipped file to the exact reviewed bundle.

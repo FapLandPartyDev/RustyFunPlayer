@@ -1,0 +1,161 @@
+{
+  "recorded_utc": "2026-11-17T07:15:06.372041+00:00",
+  "verdict": "FAIL - findings from original and first remediation snapshots recorded; no approval of later in-progress fixes; historical/version gate remains unresolved and closed",
+  "scope": "Read-only audit of canonical source manifest and exact packaged-artifact validators. Historical first-commit/version-replacement logic explicitly out of this patch scope and still unimplemented. Findings below were confirmed against the originally reviewed implementation before the parent began fixes; they are not a fresh assessment of those in-progress fixes.",
+  "implementation_files_edited": false,
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s tools/parity -p test_*.py -v",
+    "exit_code": 0,
+    "count": 13
+  },
+  "probe_command": "python3 .artifacts/parity-gate-audit/probe.py",
+  "probe_exit_code": 1,
+  "probe_results": {
+    "excluded_intermediate_symlink": {
+      "manifest_unchanged": true,
+      "effective_source_changed": true,
+      "accepted_alias_record": {
+        "mode": "120000",
+        "target": "parity/evidence/redirect"
+      }
+    },
+    "unreadable_directory": {
+      "manifest_unchanged": true,
+      "manifest_accepted": true,
+      "hidden_file_omitted": true
+    },
+    "wrong_build_metadata_and_same_review": {
+      "accepted": true,
+      "requested_target": "x86_64-unknown-linux-gnu",
+      "evidence_target": "aarch64-apple-darwin",
+      "requested_profile": "release",
+      "evidence_profile": "debug",
+      "same_record_for_execution_and_review": true
+    },
+    "unreviewed_package_entry": {
+      "accepted": true,
+      "manifest_unchanged": true,
+      "unreviewed_entry": "dist/unreviewed-runtime.dll"
+    }
+  },
+  "findings": [
+    {
+      "id": "P1-intermediate-link",
+      "path": "tools/parity/subject.py:102",
+      "finding": "Only the final resolved symlink target is checked. An excluded intermediate symlink can be retargeted between already-hashed source files without changing the accepted manifest.",
+      "required_validation": "Trace and validate every symlink hop, including intermediate directory components; add an excluded-intermediate-link retargeting test. Immediate plus final checks alone are insufficient: parent-alias -> parity and source-alias -> parent-alias/evidence/redirect still bypass them. The separate path-component reproduction confirms this case."
+    },
+    {
+      "id": "P1-build-metadata",
+      "path": "tools/parity/artifacts.py:35",
+      "related": "tools/parity/check.py:93",
+      "finding": "Artifact execution evidence and review are not checked against the requested build target/profile; explicit aarch64-apple-darwin/debug metadata can satisfy an x86_64-unknown-linux-gnu/release artifact record.",
+      "required_validation": "Validate expected target, release profile and trusted build recipe/artifact identity in both evidence records; test contradictions in evidence metadata rather than only record labels."
+    },
+    {
+      "id": "P1-review-role",
+      "path": "tools/parity/artifacts.py:37",
+      "finding": "One self-described JSON record can satisfy both execution and independent review by listing both coverage strings.",
+      "required_validation": "Bind distinct evidence kinds and authenticated execution/reviewer provenance to the exact artifact and reviewed evidence set; filenames alone cannot establish independence."
+    },
+    {
+      "id": "P2-directory-traversal",
+      "path": "tools/parity/subject.py:84",
+      "finding": "os.walk without onerror silently omits unreadable source directories, including tracked source files, and accepts a manifest that does not enumerate them.",
+      "required_validation": "Raise traversal errors and cross-check tracked nonexcluded input paths against the manifest; add an unreadable tracked-source test."
+    },
+    {
+      "id": "P2-package-closure",
+      "path": ".github/workflows/delivery.yml:67",
+      "related": "tools/parity/artifacts.py:33",
+      "finding": "The check binds one executable, but upload-artifact publishes the whole dist directory. Additional or changed libraries, license files and resources are not bound by the verified binary record.",
+      "required_validation": "Validate a complete distribution manifest or immutable archive and upload only that verified bundle; test additions, removals and mutations of nonbinary package entries."
+    }
+  ],
+  "portability_notes": [
+    "The new tests run only on Linux. Windows Git executable-mode handling and symlink checkout semantics still require dedicated coverage.",
+    "A Git symlink checked out as a regular file with core.symlinks=false enters the Windows regular-file branch and receives mode120000 plus sha256, whereas POSIX records mode120000 plus target. Define supported semantics or reject this representation clearly.",
+    "Canonical source hashing still assumes excluded outputs/evidence are not direct production dependencies. Source and build provenance must enforce that boundary; symlink checks alone cannot establish a hermetic dependency closure."
+  ],
+  "strengths": [
+    "Previously omitted root README, pyproject and future root policy files are now included.",
+    "Source bin directories are retained.",
+    "Direct outside/generated/evidence symlinks and tracked source in named generated directories are rejected.",
+    "Artifact binary checksum, expected target-record selection and pre-upload validation improve the earlier source-only gate."
+  ],
+  "saved_evidence_sha256": {
+    "probe.py": "69a2a05da7c845fb38b671a3aad193eabf7646dc05bafc62473cd65bb324ac1c",
+    "probe.log": "8fe3595c652b28c25996bbce23c33f3f2cc75fcb535c8efe56ed4b0cf81e01e5",
+    "probe-results.json": "f5131390f47002d9a219d8de3bcbb01903e90e66a58983cd01b9c3e76c6a0d51",
+    "unit-tests.log": "3ea412163c0108fc36b5e470559e886239fddb290a2f98692eaeeb404a4050fb",
+    "probe-symlink-components.py": "d2f3bd221aeab80eabb23c659ee4ab2ea9585560889bf77b7ccc4e5ab7b9d344",
+    "probe-symlink-components.json": "82531dc01bbce3c71ccc35c10edfdb2c443a379f8f89ef2351c98a75a357b12e",
+    "probe-bundle-modes.py": "333ae971ffbd4b0ed9c0dff7f8393aa5bbe7aa887c953841c626a672f6de23a1",
+    "probe-bundle-modes.json": "3be9bfc96cb2d8ca314629e144083f3ca02c9c9c1a2400566f40ca2989d844e9",
+    "upload-artifact-README.md": "e4e2a8bd3ede3addd3703424614c764c59c5c4b6f555c097054f78f68de061c4"
+  },
+  "rerun_source_snapshot_sha256": {
+    "tools/parity/subject.py": "951f19fa8e101aa21da6e1c9f30ffa1e2317e03f150ebaaf824a78d0e4856daf",
+    "tools/parity/artifacts.py": "554c60d9f4a89fe2c6e1383c66ecd2bf5879a2f48b03624a946b9704f3dd9081",
+    "tools/parity/check.py": "e26dbb530ddd993cb685e75fc5fd983c43e526fbe0b1e2ef16344f45e045bcf0",
+    "tools/parity/test_subject.py": "db196a7eb9ed856390a754a0f5ef4957825aac82e36b465a86b906af7aa42cf7",
+    "tools/parity/test_artifacts.py": "3076be9eefdefec72965acc510148457c4a84b63565dadd5dc28741541544695",
+    ".github/workflows/quality.yml": "717b8af8c9fa6675d4ff696fca71e7daac83210dcfc18e901f7add6e80875dc1",
+    ".github/workflows/delivery.yml": "a62d876d22dd53e440fb4cd9c8133323dd4549bdd0e0a0a04bbbf27380868b18",
+    "parity/artifact-acceptance.json": "2505d7d9ac2e4d2889404ed0ee153a1b8d3bd126cd3afc9d7d58d7285ec71cdc",
+    "pyproject.toml": "6d54297105942cde5749d4d6286ac4b9d898126938805afb5cf8f0399b5e5576"
+  },
+  "rerun_source_snapshot_stable_during_failed_import": true,
+  "probe_results_scope": "Initial successful probe results retained from before parent fixes; not generated by the later blocked rerun.",
+  "rerun_note": "A follow-up evidence capture raced active parent edits: check.py imported bundle_manifest before artifacts.py defined it. The rerun exited1 at import and did not regenerate probe-results.json. This transient import error is not reported as a product finding.",
+  "symlink_components_probe": {
+    "manifest_unchanged": true,
+    "effective_source_changed": true,
+    "accepted_alias": {
+      "mode": "120000",
+      "target": "parent-alias/evidence/redirect"
+    },
+    "source_sha256": "b7285fee5814be0677561e00a1aab26df0c492cce5b162f5b47ffefabfd72c4a"
+  },
+  "finalized_utc": "2026-11-17T07:20:32.927950+00:00",
+  "follow_up_test_observation": {
+    "command": "python3 -m unittest discover -s tools/parity -p 'test_*.py' -v",
+    "count": 19,
+    "exit_code": 0,
+    "scope": "Observed after the first four parent fixes, before later narrow-alias and manifest-digest changes. No full release approval."
+  },
+  "remediation_observations": {
+    "P1-intermediate-link": "Immediate+final check addresses the initial simple reproduction but the directory-alias path-component reproduction still passes. Parent acknowledged and plans a narrow direct-file-alias-only policy; that later change is not reviewed here.",
+    "P1-build-metadata": "Expected target and release profile are now passed to actual check_evidence and compared exactly; negative regression tests pass.",
+    "P1-review-role": "Execution and independent-review kinds and distinct evidence paths are now checked. This is structural validation, not authentication of reviewer identity.",
+    "P2-directory-traversal": "os.walk now receives an onerror callback which re-raises; the new traversal regression passes.",
+    "P2-package-closure": "Unexpected file names/content are now checked against the declared bundle and required in evidence inputs. Full mode/closure binding to those evidence records still needs a canonical manifest digest."
+  },
+  "follow_up_findings": [
+    {
+      "id": "P1-bundle-manifest-binding",
+      "path": "tools/parity/artifacts.py:73",
+      "finding": "Current evidence metadata binds file SHA256s but not the canonical complete bundle manifest (including modes). chmod755->644 plus changing only the excluded artifact acceptance mode remains accepted with unchanged execution/review evidence.",
+      "evidence": "probe-bundle-modes.json",
+      "required_validation": "Include the canonical complete bundle manifest digest in both execution and independent-review evidence; test mode-only changes and bundle-set changes against unchanged evidence."
+    },
+    {
+      "id": "P1-upload-payload-equivalence",
+      "path": ".github/workflows/delivery.yml:67",
+      "finding": "The pinned upload-artifact action normalizes uploaded file permissions and excludes hidden files by default. The uploaded directory therefore need not preserve the reviewed filesystem manifest.",
+      "source": "https://github.com/actions/upload-artifact/blob/b7c566a772e6b6bfb58ed0dc250532a479d7789f/README.md#permission-loss",
+      "evidence": "upload-artifact-README.md",
+      "required_validation": "Create and verify a mode-preserving immutable distribution archive and its extracted manifest; upload only that verified archive and retain its checksum."
+    }
+  ],
+  "bundle_modes_probe": {
+    "changed_mode_accepted_with_unchanged_execution_and_review_evidence": true,
+    "original_mode": "100755",
+    "changed_mode": "100644",
+    "source_manifest_unchanged": true,
+    "source_sha256": {
+      "tools/parity/artifacts.py": "6d32c16ca3ca7680129728e10fe006bf1b25c50975a26f21af9c1f0b534faead",
+      "tools/parity/check.py": "2aac8c96cf32e4bf3a649c4f87b59645f05b403854e43fafe098dbb668b9ba63"
+    }
+  }
+}

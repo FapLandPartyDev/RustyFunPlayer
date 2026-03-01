@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "archive": "/home/user/.t3/scratch/2026-11-17-act-as-the-test-sub-b8d1047b/capture-evidence/mfp-native-reference-initial.zip",
+  "sha256": "461f08a11120528e4104910b370dc357ae6f5be30511fd9ae803193136ca4c9c",
+  "size": 106919,
+  "chunkCount": 35,
+  "maxDataCharactersPerChunk": 4096,
+  "encoding": "base64",
+  "chunkMarker": "MFP_TRANSFER_CHUNK:index:total:data",
+  "members": [
+    {
+      "path": "idle-default/automation.json",
+      "size": 68931,
+      "sha256": "7e0dc614d98826ea845fc8e5af376c3be4fc07d9a345a657918c76bfff207f71"
+    },
+    {
+      "path": "idle-default/client.png",
+      "size": 24298,
+      "sha256": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f"
+    },
+    {
+      "path": "idle-default/manifest.json",
+      "size": 6395,
+      "sha256": "d8ffa013144dae82027037d920e659e7c9b00796c6b82929d4a6303d963e4bf3"
+    },
+    {
+      "path": "idle-default/state.json",
+      "size": 1862,
+      "sha256": "899a9b0d542e2d9eaecd7ed0e07117e32a025771cc4912f627ab961a94e1f976"
+    },
+    {
+      "path": "idle-default/window.png",
+      "size": 24298,
+      "sha256": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f"
+    },
+    {
+      "path": "initial-config.json",
+      "size": 23430,
+      "sha256": "57d994bde43b8e4c6b28d5c1162fde6aec39fddccb6e8014f2213c368fda47a6"
+    },
+    {
+      "path": "l0-settings-expanded.png",
+      "size": 30692,
+      "sha256": "74335d9cf116af532a99f3d8eb56ffec9d8a9fc0e49b950b74def087e5fde093"
+    },
+    {
+      "path": "mpv-source-expanded.png",
+      "size": 32889,
+      "sha256": "e354616173287a855851792e42927b07d03c29c5ed4c9cd52b7265bd9ca97f77"
+    },
+    {
+      "path": "provenance/runtime-pins.json",
+      "size": 1823,
+      "sha256": "db86339c80f3c5c91590aafe3be0b552a6e98c1ed094e56cdc666cf9186bd000"
+    },
+    {
+      "path": "reference-summary.json",
+      "size": 29000,
+      "sha256": "5271b3de7e80b0d5674b9bd7ce3d7bc85724bc0b7c1e4aa71c4dc60ab6d8c956"
+    },
+    {
+      "path": "saved-config.json",
+      "size": 23451,
+      "sha256": "5651fa83ff56c6d95182da0c1392620ac8fa95c13fa74cee3b95089e7e94cbcc"
+    }
+  ]
+}

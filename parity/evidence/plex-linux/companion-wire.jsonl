@@ -1,0 +1,6 @@
+{"action": "poll", "sequence": 1, "position": 20000, "state": "paused"}
+{"action": "play", "sequence": 2, "position": 20000, "state": "playing"}
+{"action": "poll", "sequence": 3, "position": 20000, "state": "playing"}
+{"action": "seekTo", "sequence": 4, "position": 7993, "state": "playing"}
+{"action": "poll", "sequence": 5, "position": 7993, "state": "playing"}
+{"action": "pause", "sequence": 6, "position": 7993, "state": "paused"}

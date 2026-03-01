@@ -1,0 +1,145 @@
+{
+  "status": "FAIL: full product parity incomplete; scoped locale counterexample remains",
+  "reviewed_at_utc": "2026-11-17T07:12:16.705253+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "sources_sha256": {
+    "crates/rfp-core/src/tcode/input.rs": "4ed3a2a65284a37f238b956d7917a1fd4d7db144abdd5985c74fb1eb3fa02106",
+    "crates/rfp-core/src/math.rs": "aa14f039851cdebfc1f8db523b107adc684fe6c5595d96179a1cf2eec0a6edaf",
+    "crates/rfp-adapters/src/serial.rs": "7dfe26c567b1c27f4f065d80aa79f2bfaacddfd7da56f6a0b49fb14815ed24c2",
+    "crates/rfp-adapters/tests/native_serial.rs": "02af652aee0f73abdc6f99dc18bca5a37cc9555f47e99ee9e7bbda12d9cf3234",
+    "tools/oracle/TCodeInputFixtures.cs": "e94e1ceb24ea0336c0226d5bb8491ffe2a0d24c3b0561c530f36e4ea38ec311c",
+    "tools/oracle/Program.cs": "02172a2e8d5c9dcf8e0d08a6099050d154f0b7a5cff3fcfcfd53a3961bc113a0",
+    "tools/oracle/UpstreamOracle.csproj": "537fdd17e7edfcf2e95ef2fbc1909ae65245510de8882714cb455c44c0e3778e",
+    "parity/fixtures/upstream-engine.json": "322d3f5624df122194c4e8f83fbe290a9b43776ca0b7b4f7fe9745acb7283193",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeInputProcessor.cs": "dc764ac3f0621a0ac14ac5d3ea3bc8035179320caa751c696bf80c8bf5256d10",
+    "reference/upstream/Source/MultiFunPlayer/Common/SplittingStringBuffer.cs": "f789cf15d9cfb3390444017b0d81f14cbfe5df34df20fa8cef5add8371778dc9",
+    "reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs": "aa30c767e098e17f05a68a0e37b560d8d6670f24987b06716efeb5350384f30b",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeAxisGesture.cs": "d8ce3e4597ea92a754233c9c9f5f20040e19abf3c2c2ec8aae0a30b64f1c10ee",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeButtonGesture.cs": "5d5907e6efadd3cbc8b2dbe5212fb774f90471988c739a7dabdb26484e74defa",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputProcessor.cs": "c8740a0260e52081eae3f8ffbf0544552431f406c267bdf35f94a861f7fd6050",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputGesture.cs": "76ac869e3c009cf2bd059aae84ad5fe79ff3e118813424c707c6631ff845fd32",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputGestureDescriptor.cs": "ae71996c542c28f6aaa20db92024af10ca528e20183d403a0ae5c3ed0df7ce69",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/ViewModels/SerialOutputTarget.cs": "af1e4f5512d6786e117d151dc65b75cf39bea850de6e07b2a192c8aee106551d"
+  },
+  "evidence_sha256": {
+    "cases.jsonl": "05dfc8e6a018edbb9973d692661c37c6d76aa9b32c96438653369886bea4b68f",
+    "csharp-sdk9.jsonl": "2d0a12b110539a913dbbf286c40b9023b0e49a2b443c8c5ba37472e70c458e1a",
+    "rust-debug.jsonl": "281cf1146ad540e5426eb7400bffbbc401e53c7b63ecad9d944a14550b4e2212",
+    "rust-release.jsonl": "281cf1146ad540e5426eb7400bffbbc401e53c7b63ecad9d944a14550b4e2212",
+    "differences-sdk9-rust-debug.jsonl.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "differences-sdk9-rust-release.jsonl.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "culture-cases.jsonl": "d190aebbb2c8d2729df0b016685202493ff4a16092bb5b482594a9c62e6c9837",
+    "culture-rust.jsonl": "dc27722c91422c647086ed8450462187ed52a88631a6a1f561a119bf49ff5694",
+    "culture-sdk9-ar-SA.jsonl": "3d702713be038080a6ab527026a5f7ea8a554ee43f9e92548b7acbba1692ef3d",
+    "culture-sdk9-fa-IR.jsonl": "3d702713be038080a6ab527026a5f7ea8a554ee43f9e92548b7acbba1692ef3d",
+    "culture-sdk9-en-US.jsonl": "9bfea3c5b5fde824055646afb2bd305a375ebe85b139ad6a718ae56ef6248dab",
+    "culture-sdk9-sv-SE.jsonl": "9bfea3c5b5fde824055646afb2bd305a375ebe85b139ad6a718ae56ef6248dab",
+    "culture-sdk9-fi-FI.jsonl": "9bfea3c5b5fde824055646afb2bd305a375ebe85b139ad6a718ae56ef6248dab",
+    "SerialPort-v9.0.0.cs": "8b23ff3dd5972ee79ea5cd7b7c0d4d76e73b543307f8afe4fd64f8e56891cc97",
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "cc21cc18d2891d283db9091da7c8c8853f676542eee4986f6f57670b5997592f",
+    "native-test.log": "89599904246bb55e60d4b877da5c6700b7567fa9ce5bfbb10ae91e4a79411adc",
+    "pinned-build.log": "9aaf2b591aeb30130cb1d075ff7c903cc36df1beb97ba4aa787acd2f87c62200",
+    "culture-pinned-build.log": "950ccce170fddea0e2b11d80f248b6c886debea08dc69e55eb9ffaa93aaab36b",
+    "dotnet/Probe.csproj": "d0469b416b7eab883556d60ff16c284fe139c65a7616102c3bc38d2501466b8a",
+    "dotnet/Boundary.cs": "c9655646996ddbed59035ccedba6e6c33e42d4fe124e3e4268b08c54c160f754",
+    "dotnet/Program.cs": "a28e9094c61956569b445d1d32568766fdfd440aac5b630079be2bdd0942d899",
+    "dotnet/bin-pinned/Probe.dll": "a308db0422bf5d5b9cee7f61d804eeef2a5149eab26268a68b5d2f59821df6a2",
+    "culture/Program.cs": "bd70a6ad43bc38f0860aabb4ba2c8bf0b9388723bae2da63cf2045de4e76ac6c",
+    "culture/bin-pinned/Probe.dll": "37451e868ec2e61a43d54d2dec75bbedcda93d538e322b088a2c3768b7aae885",
+    "rust/Cargo.toml": "911e5d1248b6db6e6b697b63d37657f2db7458b2806795d091bd12fbdca597f7",
+    "rust/Cargo.lock": "11b5c091e2cc01116319a683785d0e673125e7811b6ab069e6f7beb718234e36",
+    "rust/src/main.rs": "1dfdcdea55029ff726dc4e25349daf8667b9f6d21c2f7f65a105b70e8eca89aa",
+    "rust/src/input.rs": "db89199c9c263375e734940071f8e35b8934003356b08ba7190eb75f1e270a82",
+    "rust/target/debug/input-probe": "55bfc8d6832d6aa6d8380b9535a13b24b49b32492c5d5b59318d6df62981e718",
+    "rust/target/release/input-probe": "59d90db4d1700de82e9b82b206eb2e4748202951ee7ad799a98c97da49d25f12"
+  },
+  "runtime_sha256": {
+    "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/libcoreclr.so": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9",
+    "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1": "6ae74e03d74c29774be16f877aeba4b8c347ea83d8cb43b730fd283e205b375e",
+    "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1": "6ff8ea51aebfa7b77587a4ac3b691e894263e08a2e9d93b636f0d276e4dcaeb2"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "dotnet_sdk": "9.0.100 pinned by external global.json",
+    "dotnet_runtime": "9.0.0, --fx-version 9.0.0 --roll-forward Disable",
+    "dotnet_build": "Release; DebugType=none; DebugSymbols=false; net9.0; default tiering (no flags)",
+    "invariant_fuzz": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1; CurrentCulture=InvariantCulture",
+    "locale_probe": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0; ICU72; CurrentCulture=CultureInfo.GetCultureInfo(args[1])",
+    "rust": "rustc1.100.0, LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "rust_profiles": "external default Cargo dev and release profiles; production parser copied exactly; review-only private state getter appended; core math dependency uses actual repo source"
+  },
+  "golden_fixture": {
+    "scenarios": 107,
+    "parse_calls": 11950
+  },
+  "independent_fuzz": {
+    "scenarios": 21133,
+    "parse_calls": 219563,
+    "debug_mismatches": 0,
+    "release_mismatches": 0,
+    "assertions": "ordered event names/kinds/states, exact double bits, error category, retained buffer, cloned unsigned/signed state after each call"
+  },
+  "native_test": {
+    "command": "cargo test --locked -p mfp-adapters --test native_serial serial_input_fragments_emit_original_button_and_axis_gestures -- --exact",
+    "result": "1 passed; 0 failed; 0.03s",
+    "scenarios": 4,
+    "scope": "real Unix PTY, ASCII-only input, reads max3bytes, no throwing callbacks"
+  },
+  "findings": [
+    {
+      "severity": "behavioral mismatch",
+      "title": "Locale-dependent original integer conversion is forced invariant by fixture and Rust",
+      "paths": [
+        "crates/rfp-core/src/tcode/input.rs:74",
+        "tools/oracle/Program.cs:6",
+        "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeInputProcessor.cs:45"
+      ],
+      "input": [
+        "$x:-1\n",
+        "@y:1\n",
+        ""
+      ],
+      "observed_original": "ar-SA/fa-IR under ICU72: FormatException on all3calls, no events/state changes, full buffer retained. en-US/fi-FI/sv-SE succeed.",
+      "observed_rust": "succeeds, emits signed x then unsigned y, drains buffer.",
+      "limit": "Untouched source linked into .NET9 Linux oracle; hosted Windows original runtime locale confirmation remains pending. No app CurrentCulture override found."
+    },
+    {
+      "severity": "integration coverage gap",
+      "title": "Native PTY test excludes byte decoding and receive lifecycle",
+      "paths": [
+        "crates/rfp-adapters/tests/native_serial.rs:203",
+        "crates/rfp-adapters/tests/native_serial.rs:214",
+        "crates/rfp-adapters/src/serial.rs:173"
+      ],
+      "evidence": "Test asserts ASCII then directly from_utf8 on arbitrary read chunks. Original SerialPort defaults to ASCII, ReadExisting feeds parser; raw 40 78 3a ff 0a decodes @x:?\\n; valid UTF8 c3a9 in a name becomes two ? characters originally. Production SerialInput exposes bytes without matching decoding/parser bridge.",
+      "scope": "Not a demonstrated defect in byte-oriented SerialInput API. Must not count this ASCII-only test as full incoming serial compatibility."
+    }
+  ],
+  "not_covered": [
+    "invalid UTF16/lone surrogate strings cannot enter Rust &str; fixture fragments at scalar boundaries",
+    "reentrant original observer calls into same parser; Rust borrow API excludes direct safe reentry",
+    "actual Stylet observer/channel scheduling, production gesture binding/shortcut lifecycle",
+    "Windows serial hardware/readexisting/error and locale execution",
+    "full UI/plugin/Linux functionality"
+  ],
+  "readability_performance": "Custom matching is compact and linear per command for tested valid UTF8; no serious additional source-quality defect identified. Existing original unlimited buffer/state retention intentionally preserved.",
+  "reviewed_source_snapshots": {
+    "crates/rfp-core/src/math.rs": "aa14f039851cdebfc1f8db523b107adc684fe6c5595d96179a1cf2eec0a6edaf",
+    "crates/rfp-adapters/src/serial.rs": "7dfe26c567b1c27f4f065d80aa79f2bfaacddfd7da56f6a0b49fb14815ed24c2",
+    "crates/rfp-adapters/tests/native_serial.rs": "02af652aee0f73abdc6f99dc18bca5a37cc9555f47e99ee9e7bbda12d9cf3234",
+    "tools/oracle/Program.cs": "02172a2e8d5c9dcf8e0d08a6099050d154f0b7a5cff3fcfcfd53a3961bc113a0",
+    "tools/oracle/UpstreamOracle.csproj": "537fdd17e7edfcf2e95ef2fbc1909ae65245510de8882714cb455c44c0e3778e",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeInputProcessor.cs": "dc764ac3f0621a0ac14ac5d3ea3bc8035179320caa751c696bf80c8bf5256d10",
+    "reference/upstream/Source/MultiFunPlayer/Common/SplittingStringBuffer.cs": "f789cf15d9cfb3390444017b0d81f14cbfe5df34df20fa8cef5add8371778dc9",
+    "reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs": "aa30c767e098e17f05a68a0e37b560d8d6670f24987b06716efeb5350384f30b",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeAxisGesture.cs": "d8ce3e4597ea92a754233c9c9f5f20040e19abf3c2c2ec8aae0a30b64f1c10ee",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeButtonGesture.cs": "5d5907e6efadd3cbc8b2dbe5212fb774f90471988c739a7dabdb26484e74defa",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputProcessor.cs": "c8740a0260e52081eae3f8ffbf0544552431f406c267bdf35f94a861f7fd6050",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputGesture.cs": "76ac869e3c009cf2bd059aae84ad5fe79ff3e118813424c707c6631ff845fd32",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputGestureDescriptor.cs": "ae71996c542c28f6aaa20db92024af10ca528e20183d403a0ae5c3ed0df7ce69",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/ViewModels/SerialOutputTarget.cs": "af1e4f5512d6786e117d151dc65b75cf39bea850de6e07b2a192c8aee106551d",
+    "crates/rfp-core/src/tcode/input.rs": "4ed3a2a65284a37f238b956d7917a1fd4d7db144abdd5985c74fb1eb3fa02106"
+  }
+}

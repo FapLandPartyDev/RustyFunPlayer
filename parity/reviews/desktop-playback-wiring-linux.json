@@ -1,0 +1,92 @@
+{
+  "review": "Independent desktop playback wiring follow-up",
+  "verdict": "Scoped tested boundaries PASS; no remaining concrete finding in reviewed snapshot",
+  "product_verdict": "FAIL",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "source_before_after_equal": true,
+  "subject_sha256": {
+    "crates/rfp-ui/src/app.rs": "acc5a421157b16c80cba8953a83192c3237a6c715521512476f70f00c4cdb2d4",
+    "crates/rfp-ui/src/app/playback.rs": "92569aa8811fee5405d8486c3b5906f5218419b11938c29da7477e4c19b8e385",
+    "crates/rfp-adapters/src/playback.rs": "067ddd607efa879418204bc9af818a377bba08b4f9e67973e4a01dbdb29657aa",
+    "crates/rfp-core/src/media/builder.rs": "fbc40cd9a7b26581907e6ede2be4228cf50da10417d314218f13b6538187720a",
+    "crates/rfp-core/src/media/path.rs": "751f8c0f6a4c82612ff89d5bdd7e57b84c26c042665d78bc23686abbeae369b8",
+    "crates/rfp-ui/src/main.rs": "25687482e0ee01ae445c9ee089521e92f88986c225049577e2339d19df0d1b6e",
+    "Cargo.lock": "387b34cee6551eb2a54e3f4e40073129704fa1ad0c92abe60899052504fbf0e5"
+  },
+  "reference_sha256": {
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858",
+    "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/ScriptViewModel.cs": "3104cecc1510ef394a786c04239bafc58d33af4465d2b3c04b0409995c19debe"
+  },
+  "evidence_sha256": {
+    "initial-recheck-report.json": "f965005c3ab8345294d14c66c4cc85ec558b3e4c5fb8db05f34b9afedded7e11",
+    "control-debug-result.json": "af27e0a42a1e99b42a52394525b3234f7da739afd1ceb96d0bad5434d93795c9",
+    "control-release-result.json": "b24b36cad33666fd3fa4a43fdc3089a4c56430fd6e3a6ed491bf6a93d243220a",
+    "admission-final-debug-result.jsonl": "081f22f5f4258aef94abd4f64e36e33773d954936791303962de380fd2dc9a57",
+    "admission-final-release-result.jsonl": "081f22f5f4258aef94abd4f64e36e33773d954936791303962de380fd2dc9a57",
+    "admission-final-debug-build.log": "3a446b1d465970b34b19b11a1ce541e33d11146a59a3765becf6856c74283bd1",
+    "admission-final-release-build.log": "756eb0d7ea08c08d4853156a66bdbddaae19c8ad3dbe95cb5b3d86439ea89042",
+    "admission-final-debug-tests.log": "d6f7cc0150dfc5b0d72118203661f7169aa02ac8bef01cf00d24d0e142cbe90e",
+    "admission-final-release-tests.log": "2aafd2652573aa095e3a3152563e3cad9d8836a55ba00b64890c77c45119bdee",
+    "deleted-cwd-results.json": "0ca87eac1f8d66b648b5873383faa78d741cc88349002cfbc3721045e9b1871a",
+    "deleted-cwd-final-results.json": "7b9330d77c8dce4d4c0b7249f570a421b69d2e11bc4ca62743c1bc99b36b705e",
+    "replay_deleted_cwd.py": "262dfc6de42c8bcc085ca159564e514eb356a70888938fd9953af093b2394f6d",
+    "cwd-native/Program.cs": "96272e763864fd807edb8779370222a6b78c8246ed772734593955b5cd5325bf",
+    "cwd-native/Review.csproj": "eec57ca9519e1475c3c79611640c18a8710bf9edba88841545f1502b85e3f883",
+    "cwd-native/global.json": "d88a714876930294931b64b5bd089cd8707664e8eaca4bff34eb15513617f148",
+    "cwd-native/bin/Release/net9.0/Review.dll": "668fddd1f561d689cceec854a709cf6d5c2c330582029efc270cd3c95e9ba353",
+    "cwd-upstream/MediaResourceInfoBuilder.cs": "bea1a8ef4d25fddf96c554f40a64d2df77fced59029cc29cf7351b0450c464e4",
+    "cwd-upstream/MediaResourceInfo.cs": "443b2feac2b58e66eaa61dc54c3ef01606711b2348635b58fc82e84eab7c12bd",
+    "cwd-upstream/IMediaPathModifier.cs": "aeb36ff29841a09cadc25e195c629b650666f90607c510f790b154a9509c0c0c",
+    "private-workspace/crates/rfp-adapters/examples/review.rs": "2a92913465a02bbd8ba56081101896cf6b9212d9c921d73d691810d5e5519896",
+    "private-workspace/crates/rfp-adapters/examples/desktop_module.rs": "d79081b0c1a87b7d2d80e62e1dcfd5ef07448b7fc813272923e986f0184b3c41",
+    "Random.Xoshiro256StarStarImpl.cs": "82261c9e775aa31b94b8eea9c07224c9daa4bf1eed7e5bdd007d98a8602bbd1e",
+    "private-dependency-hashes.json": "324a174041cb1525cfafff9e73cba6a0a4fd7c0eb6662f8564b38559be735a5f"
+  },
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "closed_findings": [
+    {
+      "id": "SEED-EXCLUSIVE-MAX",
+      "original_problem": "Native entropy right-shift included i64MAX whereas original Random.Shared.NextInt64 rejects it.",
+      "fix": "Rejection sampling before provider creation.",
+      "verification": "Pristine frozen production module seed regression passed both profiles; source matches runtime9 exclusive upper bound."
+    },
+    {
+      "id": "SEEK-PAUSE-ORDER",
+      "original_problem": "Seek passed through owner but play/pause bypassed owner, allowing admission reorder.",
+      "fix": "Both actions share owner FIFO; observed Playing changes only on actual notification.",
+      "verification": "4000alternating controls per profile retain exact payload/generation/order; unchanged128control regression also passed."
+    },
+    {
+      "id": "CONTROL-HANDOFF-ADMISSION",
+      "original_problem": "Generation sampled at owner dispatch could retag disconnected-period or old-session requests with new peer.",
+      "before_evidence": "initial-recheck-report.json and initial source snapshots retain FAIL; 9257debug/9181Release seeks retagged in captured runs.",
+      "fix": "GUI captures Connectedgeneration or0 at admission; Request retains Optiongeneration; outgoing action effects forward it; dispatcher rejects0/mismatch. None reserved for live cadence/default callers. Consumer additionally requires matchinggeneration and Connected.",
+      "verification": "100two-phase blocked-dispatch trials perprofile: queue contexts0/17/18/None whileblocked, bind18, release; exactlynew18/liveNone delivered. Already-published18envelope stays18afterbind19. 10000disconnected backlog perprofile emits0controls afternewbind. LiveNone whiledisconnected emits0."
+    },
+    {
+      "id": "DELETED-CWD-UNCONDITIONAL",
+      "original_problem": "Path event unconditionally fetched CWD, rejecting absolute URLs/files when launchdirectory deleted.",
+      "fix": "Fallible lazy getter only on valid native relative branch; fileURI native failures preserve original catch/fallback boundary. Openmedialocation uses stored owner ResourceInfo.",
+      "verification": "12actual original builder cases vs bothprofiles =24comparisons, zero success/value differences. Absolute URL/native/fileURI require0gettercalls; relative branch fails ratherthaninventCWD. Empty/emptyURL/root cases preserveNone. Error display/class not claimed equivalent across .NET/Rust."
+    }
+  ],
+  "other_checks": [
+    "Owner drop joins promptly in bothprofiles with retainedclient and unconsumed control receiver; terminal statusStopped and subsequent enqueue fails.",
+    "All3unchanged frozen desktop module tests passed perprofile in private workspace.",
+    "Source inspection: reset barrier precedes new source binding, disconnect/EOF clear live source, wrapping generation reserves0.",
+    "Main starts runtime/seeded owner before window; creation errors propagate failure; callbacks do not block on MPV I/O.",
+    "Original OnSeekRequest already performs TotalSeconds then TimeSpan.FromSeconds: no extra numeric precision deviation alleged for matching path."
+  ],
+  "limitations": [
+    "NativeGPUI handoff scheduling was not independently replayed; controlled actual-owner/dispatcher probes plus source inspection establish reviewed contract. Parent nativeGUI smoke is not independently credited here.",
+    "Only current no-op observer desktop dispatch reviewed: no registered plugin observers or native plugin/view execution.",
+    "Automatic script repository reload explicitly disabled; complete app repository integration not accepted.",
+    "GUI feature/visual gaps remainFAIL, including known source/editor/settings and layout work.",
+    "No claim of output orchestration, full platform/runtime acceptance, or Windows/macOS native execution.",
+    "No full resource/URI or File.Exists reapproval implied by focused lazy-CWD cases."
+  ]
+}

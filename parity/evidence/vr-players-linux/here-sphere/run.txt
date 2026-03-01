@@ -1,0 +1,1 @@
+PASS native here_sphere protocol fixture, local script, Serial TCode and restart

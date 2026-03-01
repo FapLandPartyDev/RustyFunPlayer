@@ -1,0 +1,2 @@
+PASS native General Settings orientation, natural fit and restart
+PASS real mpv and Serial stay active across orientation changes

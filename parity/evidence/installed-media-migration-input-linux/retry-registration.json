@@ -1,0 +1,11 @@
+{
+  "id": 27808,
+  "path": "/nix/store/r5bxxazdi6bm9v5bcaa17mpvwrgx52n7-vm-test-run-multifunplayer-native",
+  "hash": "sha256:9960cace06f9663c3b00d885bb7d0c8bdd9e75618cc07721fdc92049139ce0f2",
+  "registrationTime": 1795151597,
+  "deriver": "/nix/store/jyl8vmn0hbdmbmqwkk5n152w3x3hqyk7-vm-test-run-multifunplayer-native.drv",
+  "narSize": 138112,
+  "ultimate": 1,
+  "sigs": null,
+  "ca": null
+}

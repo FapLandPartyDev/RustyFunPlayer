@@ -1,0 +1,150 @@
+{
+  "Verdict": "Original-behavior research only; no configured Rust implementation or product acceptance. Full baseline remains FAIL/open.",
+  "Scope": "Actual unchanged FunscriptReader private nested Script/Action/ScriptAxis/Metadata/Chapter/Bookmark contracts, leading metadata, creator/list conversion and recovery, application trace changes.",
+  "PriorEvidencePreserved": [
+    "/tmp/mfp-generic-json-reader-review",
+    "/tmp/mfp-typed-json-research",
+    "/tmp/mfp-funscript-stream-review-e271EhgE"
+  ],
+  "NoProductionChanges": true,
+  "NoRootOrArchivedOracleBuilds": true,
+  "NoSubagents": true,
+  "NativeSourceBoundary": "Copied archived source-linked UpstreamOracle.dll, with original IScriptReader.cs linked verbatim by original project; no replacement DTO. This is not a newly built or modified public release DLL. Its actual unchanged FunscriptReader methods run for controls; its real private model Type is passed to Newtonsoft.Json.JsonSerializer.Deserialize.",
+  "SourceAndHarnessHashes": {
+    "native-original/UpstreamOracle.dll": "a6653a70cf51e59bceeee793bb13ec0e2bd7300fb15471c3c7407a9743cd229e",
+    "native-original/Newtonsoft.Json.dll": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "native-original/NLog.dll": "a3ab311be101f8132df3b333a10328eef0033f2c783e42b39b6986346d0097ac",
+    "source/IScriptReader.cs": "0cb5afad94b0cbf9c80a190366308b12785fa99a1307b931e2e4c6f3ecc86be5",
+    "source/SourceConfiguredBootstrap.cs": "b32d1016800bdd3b08e540193c1615affb9efd65c167bf24ecd8f9487066c048",
+    "dotnet/Program.cs": "adbf8f4f84fa7c1bbb840b04acf1cb5aaa5e16e30f1e7d557797f23da892f1d8",
+    "dotnet/Review.csproj": "eac48f105e4fc2455a690368d4bed2603321fe4fe2e1bef9850a1c5c7d7dc4ec",
+    "dotnet/global.json": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+    "dotnet/bin/Release/net9.0/Review.dll": "92c297f5fa4b531f5ad7d1bff32796782ccb8ddb67aa461699aae374845e2812"
+  },
+  "Runtime": {
+    "Framework": ".NET9.0.0",
+    "Sdk": "9.0.100 pinned rollForward:disable",
+    "Execution": "dotnet --fx-version9.0.0 --roll-forward Disable",
+    "Configuration": "Release; DebugType=None; DebugSymbols=false; normal default runtime tiering",
+    "JsonPackage": "13.0.3; actual assembly13.0.0.0",
+    "Platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "Timezone": "UTC",
+    "Globalization": "ICU72.1, invariant culture for322 base input profiles; explicit invariant/fr-FR/de-DE for10 focused metadata profiles"
+  },
+  "Summary": {
+    "Batches": {
+      "main": {
+        "Cases": 822,
+        "InputProfiles": 274,
+        "Methods": {
+          "Read": 8438,
+          "ReadAsDouble": 192,
+          "ReadAsString": 146
+        },
+        "TypedCalls": 8776,
+        "TypedRecoveries": 296
+      },
+      "supplemental-": {
+        "Cases": 126,
+        "InputProfiles": 42,
+        "Methods": {
+          "Read": 1690,
+          "ReadAsDouble": 87,
+          "ReadAsString": 13
+        },
+        "TypedCalls": 1790,
+        "TypedRecoveries": 43
+      },
+      "confirmation-": {
+        "Cases": 18,
+        "InputProfiles": 6,
+        "Methods": {
+          "Read": 272,
+          "ReadAsDouble": 15,
+          "ReadAsString": 3
+        },
+        "TypedCalls": 290,
+        "TypedRecoveries": 10
+      },
+      "culture-": {
+        "Cases": 20,
+        "InputProfiles": 10,
+        "Methods": {
+          "Read": 278,
+          "ReadAsDouble": 20
+        },
+        "TypedCalls": 298,
+        "TypedRecoveries": 2
+      }
+    },
+    "Cases": 986,
+    "VariantRuns": 2958,
+    "TypedCalls": 11154,
+    "TypedRecoveries": 351,
+    "ControlDifferences": []
+  },
+  "TraceChangingInputProfiles": 17,
+  "Policy": "Actual unchanged Bootstrapper.ConfigureJson extraction invoked via archived SourceConfiguredBootstrap.Apply; converter factory/defaultlogger boundary retained from prior source research. Passive error observer appended after original handler; actual TraceWriter wrapped to observe then forward. Bare diagnostic policy separately tested.",
+  "InstrumentationControls": "All986cases compare direct-vs-wrapped resource result/error/bytecalls/recovery/trace and wrapped-vs-typed byte+charcalls/recovery/trace. Zero differences. Typed diagnostic does not run resource builder; model completion can be null or contain null members that resource building rejects.",
+  "Data": [
+    "cases.jsonl:274payloads\u00d73policies",
+    "supplemental-cases.jsonl:42payloads\u00d73policies",
+    "confirmation-cases.jsonl:6payloads\u00d73policies",
+    "culture-cases.jsonl:10metadata/culture profiles\u00d72app policies",
+    "observations*.jsonl:complete ordered native observations",
+    "witnesses.json:selected exact calls and identity graphs",
+    "trace-semantic-changes.json:17logging-dependent typed outcomes",
+    "observations.jsonl.contracts.json:actual resolved policy/contracts"
+  ],
+  "ImplementationPriorities": [
+    "Implement reader-driven immutable creator/list state machines; do not preprocess into a deduplicated generic object.",
+    "Recognize only original contiguous leading ordinal metadata, preserving extra reads and malformed-value behaviors.",
+    "Retain shared record/list identity and publication timing; unhandled reference type mismatch/NullReference errors stay distinct from handled JSON errors.",
+    "Keep missing constructor slots separate from explicit Null conversion, with exact Double bits and TimeSpan ticks.",
+    "Use per-list error-position guard and original Skip/read-depth recovery.",
+    "Integrate actual trace token writer and reference logging behavior; passive tracing changes success/failure.",
+    "Separate metadata generic-value ToString/current culture from typed string lexeme conversion."
+  ],
+  "Open": [
+    "No Rust configured model/serializer equivalence tested or approved.",
+    "No default date kernel approval or all-culture/globalization/timezone guarantee.",
+    "No disposal/FromFileInfo/native repository/application/plugin/GUI acceptance.",
+    "No resource builder acceptance inferred from typed model; only direct original controls exercised it.",
+    "Original source behavior can throw non-JSON exceptions; do not broaden handler to ignore them."
+  ],
+  "ObserverCorrection": "Initial private observer final-state Path getter threw on an already-malformed native reader state. The observer now records getter exceptions without propagating them. Initial partial output/log retained as initial-observer-*. All final controls pass, including those malformed inputs.",
+  "DecisionTable": "DECISIONS.md",
+  "Replay": "REPLAY.md",
+  "OriginalPrimarySources": {
+    "source/JsonPropertyCollection.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Serialization/JsonPropertyCollection.cs",
+      "Sha256": "3174fb0ac88501ca188bf899d6683b02484f8965ba17cc15328c4c1f2ede3649"
+    },
+    "source/DefaultReferenceResolver.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Serialization/DefaultReferenceResolver.cs",
+      "Sha256": "616add9c7da2db21f8203ae94a5dd9c5ed02920abf182be2430d90427a01de61"
+    },
+    "source/JsonSerializerInternalBase.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Serialization/JsonSerializerInternalBase.cs",
+      "Sha256": "e541da7176fb5b068c64faa913a9366873ef05c4d7281cd49a2485c77904a065"
+    },
+    "source/ExpressionReflectionDelegateFactory.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/ExpressionReflectionDelegateFactory.cs",
+      "Sha256": "0049076d36924a7a3a572c1c1ff49403547d335d90e5ad6cdbc66d647f63a7d7"
+    },
+    "source/BidirectionalDictionary.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/BidirectionalDictionary.cs",
+      "Sha256": "62ef3f62b9bd312b1e21fb7c6fcdbef5cad1581557b062eef3d99bb36fa405d4"
+    },
+    "source/JsonSerializerInternalReader.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Serialization/JsonSerializerInternalReader.cs",
+      "Sha256": "476b09c58f279a00838ed92807c4242bb4610ece7333e963d5fa4e0301556b0c",
+      "CopiedFrom": "immutable original streaming research"
+    },
+    "source/JsonSerializer.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/JsonSerializer.cs",
+      "Sha256": "1aa48b9cedf9cc9dc8c491ceb9368f2179d05ae732c804e4b83c8a00059da86b",
+      "CopiedFrom": "immutable original streaming research"
+    }
+  }
+}

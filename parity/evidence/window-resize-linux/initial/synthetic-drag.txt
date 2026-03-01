@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_window_location_x11.py", line 269, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_window_location_x11.py", line 210, in exercise
+    resized = drag_resize(ui, 96, True)
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_window_location_x11.py", line 151, in drag_resize
+    resize = ui.wait(
+        lambda: _drag_step(ui, x + 45, y + delta, width, height + delta),
+        "window manager applies a bottom-edge drag and keeps its width",
+    )
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for window manager applies a bottom-edge drag and keeps its width

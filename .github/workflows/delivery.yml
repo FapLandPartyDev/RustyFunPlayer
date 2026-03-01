@@ -1,0 +1,218 @@
+name: Native delivery
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Build review candidates or promote reviewed archives
+        type: choice
+        required: true
+        default: promote
+        options: [stage, promote]
+      candidate-run:
+        description: Successful candidate workflow run ID for promotion
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+# The repository releases are published on and the minisign public key
+# AppImage updates are signed with, unless repository variables override
+# them. The secret key stays in the RFP_UPDATE_SIGNING_KEY secret.
+env:
+  RFP_UPDATE_REPOSITORY: ${{ vars.RFP_UPDATE_REPOSITORY || 'FapLandPartyDev/RustyFunPlayer' }}
+  RFP_UPDATE_PUBLIC_KEY: ${{ vars.RFP_UPDATE_PUBLIC_KEY || 'RWTzFIG0cdMQaGYJGV8M7P8KtlANOhD9O/E3rYk/FB+mAwrnMCNmY59+' }}
+
+jobs:
+  stage-policy:
+    name: Authorize private review candidates
+    if: inputs.operation == 'stage'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require the owner's private staging opt-in
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+          REVIEW_CANDIDATES_ENABLED: ${{ vars.RFP_ENABLE_REVIEW_CANDIDATES }}
+        run: |
+          if [[ "$REPOSITORY_PRIVATE" != "true" || "$REVIEW_CANDIDATES_ENABLED" != "true" ]]; then
+            echo "::error::Candidate uploads require a private repository with RFP_ENABLE_REVIEW_CANDIDATES=true."
+            exit 1
+          fi
+
+  package:
+    name: Build review candidate (${{ matrix.os }})
+    needs: stage-policy
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    env:
+      RFP_TARGET: ${{ matrix.target }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-native
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: Build native application for the runner target
+        shell: bash
+        run: |
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "$RFP_TARGET"
+          cargo build --release --locked --target "$RFP_TARGET" --bin rustyfunplayer --bin rustyfunplayer-detect
+      - name: Publish native plugin helper and bundle its runtime
+        shell: bash
+        run: |
+          (cd native/plugin-host && dotnet restore --locked-mode && dotnet publish \
+            --configuration Release --no-restore -p:UseAppHost=false --output "$GITHUB_WORKSPACE/dist")
+          RFP_DOTNET=$(python tools/plugin_host/stage_runtime.py --payload dist)
+          export RFP_DOTNET RFP_PLUGIN_HOST_DLL="$GITHUB_WORKSPACE/dist/Rfp.PluginHost.dll"
+          python tools/plugin_host/check.py
+      - name: Collect native binary and retained notices
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp "target/$RFP_TARGET/release/rustyfunplayer" "target/$RFP_TARGET/release/rustyfunplayer-detect" LICENSE.md dist/
+          cp assets/io.github.faplandpartydev.RustyFunPlayer.desktop assets/io.github.faplandpartydev.RustyFunPlayer.metainfo.xml dist/
+          cp assets/icon.svg dist/io.github.faplandpartydev.RustyFunPlayer.svg
+          cp assets/icon-symbolic.svg dist/io.github.faplandpartydev.RustyFunPlayer-symbolic.svg
+          mkdir -p dist/licenses
+          cp licenses/* dist/licenses/
+          cp assets/fonts/LICENSE.txt dist/licenses/Roboto-Apache-2.0.txt
+          cp assets/fonts/README.md dist/fonts-README.md
+          cp vendor/gpui-pre-linux/LICENSE-APACHE dist/licenses/GPUI-Linux-Apache-2.0.txt
+          python tools/parity/cargo_notices.py --target "$RFP_TARGET" --output dist/licenses/cargo
+      - name: Include the matching source and build scripts
+        shell: bash
+        run: |
+          git diff --exit-code --quiet HEAD
+          python tools/parity/package.py --source --output dist/rustyfunplayer-source.tar.gz
+      - name: Seal the candidate archive for independent review
+        shell: bash
+        run: |
+          RFP_ARCHIVE=".artifacts/delivery/rustyfunplayer-$RFP_TARGET.tar.gz"
+          python tools/parity/package.py --output "$RFP_ARCHIVE"
+          echo "RFP_ARCHIVE=$RFP_ARCHIVE" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: review-candidate-${{ matrix.target }}
+          path: ${{ env.RFP_ARCHIVE }}
+          include-hidden-files: true
+          if-no-files-found: error
+
+  quality:
+    if: inputs.operation == 'promote'
+    uses: ./.github/workflows/quality.yml
+
+  promote:
+    name: Promote independently reviewed Linux archives
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: Install UI evidence decoder
+        run: python -m pip install -r tools/parity/requirements.txt
+      - name: Require retained Linux baseline acceptance
+        run: python tools/parity/check.py --linux-baseline
+      - name: Download both candidates from the selected staging run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate-run }}
+        run: |
+          if [[ ! "$CANDIDATE_RUN" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Supply the numeric workflow run ID of both reviewed candidates."
+            exit 1
+          fi
+          workflow_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/delivery.yml" --jq .id)
+          gh run view "$CANDIDATE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --json conclusion,event,workflowDatabaseId |
+            jq -e --argjson workflow "$workflow_id" \
+              '.conclusion == "success" and .event == "workflow_dispatch" and .workflowDatabaseId == $workflow'
+          for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
+            gh run download "$CANDIDATE_RUN" --repo "$GITHUB_REPOSITORY" \
+              --name "review-candidate-$target" --dir .artifacts/delivery
+          done
+      - name: Verify both exact binaries, corresponding sources and independent reviews
+        shell: bash
+        run: |
+          for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
+            python tools/parity/check.py --linux-baseline --staged \
+              --artifact dist/rustyfunplayer --artifact-target "$target" \
+              --archive ".artifacts/delivery/rustyfunplayer-$target.tar.gz"
+          done
+      - name: Install the AppImage update tools
+        if: env.RFP_UPDATE_REPOSITORY != ''
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends minisign zsync
+      - name: Pack the verified archives as AppImages
+        shell: bash
+        run: |
+          for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
+            # Update information and a zsync file let the app and AppImage
+            # updaters download only the blocks a release changed.
+            python tools/parity/appimage.py --target "$target" \
+              --archive ".artifacts/delivery/rustyfunplayer-$target.tar.gz" \
+              --output ".artifacts/delivery/RustyFunPlayer-${target%%-*}.AppImage" \
+              ${RFP_UPDATE_REPOSITORY:+--update-repository "$RFP_UPDATE_REPOSITORY"}
+          done
+      - name: Sign the AppImages for in-app updates
+        if: env.RFP_UPDATE_REPOSITORY != '' && env.RFP_UPDATE_PUBLIC_KEY != ''
+        shell: bash
+        env:
+          RFP_UPDATE_SIGNING_KEY: ${{ secrets.RFP_UPDATE_SIGNING_KEY }}
+        run: |
+          if [[ -z "$RFP_UPDATE_SIGNING_KEY" ]]; then
+            echo "::error::RFP_UPDATE_PUBLIC_KEY is set, so the RFP_UPDATE_SIGNING_KEY secret must hold its unencrypted minisign secret key."
+            exit 1
+          fi
+          public=$(printf '%s\n' "$RFP_UPDATE_PUBLIC_KEY" | grep -v -e '^untrusted comment:' -e '^[[:space:]]*$' | tail -n 1)
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          key="$RUNNER_TEMP/update-signing.key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$RFP_UPDATE_SIGNING_KEY" > "$key")
+          for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu; do
+            name="RustyFunPlayer-${target%%-*}.AppImage"
+            image=".artifacts/delivery/$name"
+            # The reviewed binary must trust the key the image is signed with.
+            if ! tar -xzOf ".artifacts/delivery/rustyfunplayer-$target.tar.gz" rustyfunplayer/rustyfunplayer |
+              grep -F -- "$public" > /dev/null; then
+              echo "::error::The $target binary was built without RFP_UPDATE_PUBLIC_KEY."
+              exit 1
+            fi
+            # The app accepts only a signature naming this file and version.
+            minisign -S -s "$key" -m "$image" -x "$image.minisig" -t "$name $version" < /dev/null
+            minisign -V -P "$public" -m "$image" -x "$image.minisig"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: rustyfunplayer-linux
+          path: |
+            .artifacts/delivery/rustyfunplayer-x86_64-unknown-linux-gnu.tar.gz
+            .artifacts/delivery/rustyfunplayer-aarch64-unknown-linux-gnu.tar.gz
+            .artifacts/delivery/RustyFunPlayer-x86_64.AppImage
+            .artifacts/delivery/RustyFunPlayer-aarch64.AppImage
+            .artifacts/delivery/RustyFunPlayer-*.AppImage.zsync
+            .artifacts/delivery/RustyFunPlayer-*.AppImage.minisig
+          include-hidden-files: true
+          if-no-files-found: error

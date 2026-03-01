@@ -1,0 +1,5 @@
+# Native Windows Serial output reference
+
+These six 96 DPI states were captured from the unchanged public MultiFunPlayer 1.32.1 release during the isolated native Windows capture run. They show the original Add Output menu, both expanded Serial instances, the duplicate selection, removal and re-addition. The archive includes measured window and control bounds and the corresponding entries from the native capture report. [Native capture run](t3-thread://v2/61139d1d-3d77-43d5-b33f-f525d3c9cfbb/mcp:launch:9c27421ecd965211461539314123e234c73e49867326c28998deb5dd4fad5de0)
+
+The capture report confirms that each instance displays the same Serial tab title, with its index visible on selection. Removal selected the remaining instance, and re-addition opened a fresh index 1 with the original defaults. All 14 transfer chunks, the 39,208-byte archive and eight evidence files passed their expected SHA-256 checks. [Archive](mfp-1.32.1-serial-output-96dpi.tar.xz) · [Transfer receipts](activity-transfer.json) · [Transfer run](t3-thread://v2/61139d1d-3d77-43d5-b33f-f525d3c9cfbb/mcp:launch:fcb119844e0850207603d8f4faaacb7953195ad9dcdfc3f12015a5b5dbec5d5a)

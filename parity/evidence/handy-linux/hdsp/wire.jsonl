@@ -1,0 +1,10 @@
+{"path": "connected", "data": null, "time": 886313.403921743}
+{"path": "info", "data": null, "time": 886313.405498639}
+{"path": "mode2", "data": {"mode": 2}, "time": 886313.406656552}
+{"path": "hdsp/xpt", "data": {"xp": 0.32000000000000006, "t": 10000, "stop_on_target": true, "immediate_rsp": false}, "time": 886313.46828931}
+{"path": "hdsp/xpt", "data": {"xp": 0.6800000000000002, "t": 15000, "stop_on_target": true, "immediate_rsp": false}, "time": 886313.498325343}
+{"path": "mode2", "data": {"mode": 7}, "time": 886313.55663103}
+{"path": "connected", "data": null, "time": 886314.963732655}
+{"path": "info", "data": null, "time": 886314.965076557}
+{"path": "mode2", "data": {"mode": 2}, "time": 886314.966281893}
+{"path": "mode2", "data": {"mode": 7}, "time": 886314.998403412}

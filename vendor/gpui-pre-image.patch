@@ -1,0 +1,29 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 0a2b483..222c054 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -361,23 +361,12 @@ version = "2.3.0"
+ features = ["compiled_data"]
+ default-features = false
+ 
++# RustyFunPlayer maintenance: decode only the PNG, GIF and WebP formats GPUI uses.
+ [dependencies.image]
+ version = "0.25.1"
+ features = [
+-    "bmp",
+-    "dds",
+-    "exr",
+-    "ff",
+     "gif",
+-    "hdr",
+-    "ico",
+-    "jpeg",
+     "png",
+-    "pnm",
+-    "qoi",
+-    "rayon",
+-    "tga",
+-    "tiff",
+     "webp",
+ ]
+ default-features = false

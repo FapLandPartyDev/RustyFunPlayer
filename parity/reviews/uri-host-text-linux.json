@@ -1,0 +1,71 @@
+{
+  "scope": "Read-only invariant host casing, UTF16 length/two-argument substring, DomainNameHelper canonical host text, loopback seeds and CLR identity",
+  "verdict": "PASS for the frozen helpers against actual .NET9/ICU72; full URI/application acceptance remains OPEN/FAIL",
+  "production_source_sha256": {
+    "crates/rfp-core/src/text/casing.rs": "f5a9c8dab4231f06d76caae4fbf1153bebf37a1f1ca39f6edc7a96caccddc89a",
+    "crates/rfp-core/src/text.rs": "fd79d4650b3cc3a43ea82d15ada941dedea3d09f9d93097de03c0ad372829b40",
+    "crates/rfp-core/src/media/uri/dns.rs": "709a2540b65dcfadc3acc6bd673456ed424639ad36d6e85dd0a203e1f53d1785"
+  },
+  "runtime": {
+    "Runtime": "9.0.0",
+    "Compare": 30873,
+    "Maps": [
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+    ]
+  },
+  "toolchain": {
+    "dotnet_sdk": "9.0.100, probe-root global.json rollForward=disable",
+    "reference_execution": "dotnet --fx-version9.0.0 --roll-forwardDisable; actual runtime helpers via delegates; Environment.Version assertion",
+    "reference_build": "Release Optimize default, DebugType=None DebugSymbols=false",
+    "globalization": "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0; LD_LIBRARY_PATH=/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu",
+    "rust": "1.100.0(0ef1bc3862026-11-09), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "rust_debug": "unoptimized with debug assertions",
+    "rust_release": "opt3 thin-LTO debug1"
+  },
+  "comparison": {
+    "Cases": 1703985,
+    "Operations": {
+      "Lower": 207157,
+      "Substring": 141621,
+      "Canonical": 1355207
+    },
+    "Differences": 0,
+    "Examples": []
+  },
+  "direct_length_clone_full_slice_and_invalid_bounds": {
+    "debug": {
+      "Cases": 1703985,
+      "LengthCloneFullSliceInvalidBoundsFailures": 0
+    },
+    "release": {
+      "Cases": 1703985,
+      "LengthCloneFullSliceInvalidBoundsFailures": 0
+    }
+  },
+  "independent_input_coverage": [
+    "Every raw UTF16 unit in three-unit surrogate contexts; adjacent/split pair lowercasing and substrings, nonzero canonical ranges.",
+    "All1048576 valid surrogate pairs through ASCII-triggered canonical lowercase; all BMP units through mixed lowercasing contexts.",
+    "Exhaustive length0..5 products over ASCII upper/lower, colon, NUL, U0130, Greek sigma and high/low surrogates; both loopback seeds.",
+    "Every ASCII uppercase/lowercase pattern of localhost and loopback with8 suffix patterns, hostile surrounding text, full/partial slices and both loopback seeds.",
+    "Every substring of Normal/Localhost text with both input allocation identities and empty Normal/EmptyDistinct; every operation and both loopback seeds.",
+    "10000 deterministic random raw-UTF16 paths with valid arbitrary ranges; all3operations; long mixed strings across15/16/17,31/32/33,63/64/65,255/256/257,4095unit boundaries."
+  ],
+  "observed_contract": [
+    "ASCII upper or colon triggers are selected by their last position. Lastcolon trims then checks remainingASCIIuppercase; uppercase aftercolon lowers the complete selected span instead.",
+    "Unicode-only uppercase without ASCII trigger is retained. Triggered lowercasing uses simple invariant mappings, preserves U0130/unpaired surrogates and performs no normalization.",
+    "Aliases are recognized before lowercasing and return global localhost; nonaliases preserve the incoming loopback flag. E.g LOOPBAC-KELVIN can lowercase to loopback without becoming an alias.",
+    "Nonempty lower results allocate fresh; entire nonempty no-lower substring retains input identity; proper nonempty substring allocates; zero-length two-argument substrings use globalEmpty even for a separately allocated empty input.",
+    "Clones share storage and utf16_len equals original raw-unit count for every generated input."
+  ],
+  "findings": [],
+  "quality": "No concrete correctness, panic, state, identity or serious performance/readability defect found within this scope. Scans are bounded and linear; source preserves allocation semantics explicitly.",
+  "harness": "Independent case generator and direct length/clone probe; minimal Rust helper wrapper and C# actual-method delegates use the existing project probe interfaces. Expectations come only from actual CLR results, not Python/Rust case conversion.",
+  "limits": [
+    "Pinned.NET9linux-x64/ICU72 only; native Windows/NLS, macOS and otherICUversions unexecuted.",
+    "Trusted valid UTF16 bounds only for the actual-method differential; Rust invalid-bound None separately checked, CLR exception classes for invalid or negative bounds not claimed.",
+    "Two-argument String.Substring(start,length) only. Its allocated-empty behavior differs from String.Substring(start), which must not silently reuse this contract.",
+    "DNS validation implementation was explicitly outside this review; full normalization, IDNA/IRI, URI host dispatch, plugin/object bridge, resources, UI and full Linux/NixOS product remain open."
+  ]
+}

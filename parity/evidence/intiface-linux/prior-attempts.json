@@ -1,0 +1,17 @@
+{
+  "mapping": [
+    "Invalid 0.3 s sync preference stopped startup.",
+    "The original test expected exact 319 after a FixedUpdate ramp, where the documented 0.005 dirty threshold allowed 320.",
+    "Another fixture expected exact 679 at restart and the wire ended at 678.",
+    "Keyboard navigation followed pointer hover, which selected the wrong axis. Fresh captures then exposed unselected Index 0.",
+    "The hover-driven mapping selected and added the intended row but a single immediate seek click did not reach mpv. The passing run waited for a matching position and retried the same click."
+  ],
+  "polled": [
+    "The fixture expected remaining time to the next keyframe. The unchanged Polled movement carries the duration of the 15 s segment.",
+    "The first toggle witness was a hover change and failed to prove L0 was re-enabled.",
+    "The next test sought inside the same 15 s segment. The final fixture selected a distinct 5 s segment and verified exact timing."
+  ],
+  "persistent": [
+    "The first real compatible simulated peer advertised rotation as ScalarCmd. The later peer advertised signed RotateCmd as a separate capability."
+  ]
+}

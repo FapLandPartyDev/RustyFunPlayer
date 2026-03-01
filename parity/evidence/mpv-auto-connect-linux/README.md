@@ -1,0 +1,5 @@
+# Native MPV Auto-connect and Auto-start
+
+MPV now exposes the original separate toolbar controls and both Auto-connect shortcut actions. The scanner attaches to an existing Unix socket, or launches native mpv when Auto-start also permits it. An automatic miss and a normal player exit stay quiet. A direct manual connection still reports a failure. Original profiles preserve both preferences independently, and closing the desktop leaves the launched player running.
+
+The maintained native MPV and Serial test, manual media-shortcut regression, and original-profile import all passed. The maintained and independent runs replayed 26,412 exact timed commands with the pinned SR6 emulator. All 313 workspace tests and strict Clippy passed. The independent review matched the three toolbar glyph bounds within one pixel at 96 DPI. The expanded panel, installed NixOS execution of this revision and physical devices remain open. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixtures and validation](validation.tar.gz)

@@ -1,0 +1,15 @@
+{
+  "Name": "CRUD seed",
+  "Axes": [
+    {
+      "Name": "R0",
+      "FriendlyName": "Clone captured",
+      "FunscriptNames": [
+        "seed"
+      ],
+      "DefaultValue": 0.25,
+      "Enabled": true
+    }
+  ],
+  "OutputPrecision": 5
+}

@@ -1,0 +1,36 @@
+{
+  "Scope": "Maintained clock and token-pasting replacements, browser asset dependency features and GPUI menu integrations",
+  "Replacements": {
+    "instant": "web-time 1.1.0",
+    "paste": "pastey 0.2.3"
+  },
+  "Packages": [
+    {
+      "Crate": "gpui-base",
+      "Version": "0.10.0",
+      "Archive": "reference/vendor/gpui-base-0.10.0.crate",
+      "Sha256": "4f4e5aff50636223b268a687ad5788ec54fa77c8e57ca9e53d158f19e0425d95"
+    },
+    {
+      "Crate": "gpui-component",
+      "Version": "0.10.0",
+      "Archive": "reference/vendor/gpui-component-0.10.0.crate",
+      "Sha256": "607c90f6985ac2b96e54102338994eaea143aff521375c6f9e7fc7ecb3ba3646",
+      "MenuPatch": {
+        "File": "vendor/gpui-component-menu.patch",
+        "Sha256": "c9e6b7572daab03d3fe5b73c3205219a84a7c61ed7a586d30c99b401cba0169b"
+      }
+    },
+    {
+      "Crate": "gpui-kit-assets",
+      "Version": "0.10.0",
+      "Archive": "reference/vendor/gpui-kit-assets-0.10.0.crate",
+      "Sha256": "655474e0a0069db561d7d4029f84de59e41c0f1afff2301b23e00329968d3148",
+      "License": {
+        "File": "licenses/GPUI-Kit-Assets-Apache-2.0.txt",
+        "Source": "https://raw.githubusercontent.com/longbridge/gpui-kit/f697c3133d55c64fa8a5b67926147fb3dadd276d/LICENSE-APACHE",
+        "Sha256": "d1b0449e5478c574ba4f686c2656df7fe77d66821a61f8b6ed3378a58ed9a811"
+      }
+    }
+  ]
+}

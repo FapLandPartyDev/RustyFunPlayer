@@ -1,0 +1,10 @@
+# Composed native Linux checkpoint
+
+This checkpoint covers the exact `ec3e6ca` Linux runtime, including the maintained font, SVG, clock and D-Bus dependency changes. The unchanged dependency policy passed advisory, source, license and ban checks. The workspace passed 352 tests when run serially, with 16 opt-in cases ignored. The first parallel run recorded five timing failures. Strict Clippy identified two source-level lint violations addressed in the follow-up. [Dependency audit](dependency-audit.log) · [Serialized tests](workspace-serial-retry.log) · [Earlier test run](workspace-test.log) · [Lint findings](clippy.log)
+
+- The independent visual comparison captured all 14 original states. Thirteen match the measured content dimensions. The relocated Input logging checkbox passed keyboard, pointer and restart checks. The retained Serial Advanced fields matched order and were individually edited and restored. Its full panel remains 42 pixels shorter with the Windows driver-buffer fields excluded. [Review](VISUAL-REVIEW.md) · [Raw and paired images](matched-captures.tar.xz)
+- Independent mpv and Serial tests passed all 24 popup cycles across three runs, including a delayed mpv startup. The original failed relay ordering was reproduced and confirmed by its empty observer trace and default wire output. The independent SR6 emulator accepted all 67,332 timed commands in the passing runs. [Review](MPV-REVIEW.md) · [Playback evidence](mpv-tests.tar.gz)
+- The composed runtime passed all eight indexed output tests, including preservation of a queued Buttplug move after an unrelated edit and its retirement after a mapped limit tightened. Independent SR6 replay verified six axes across 73,506 commands. [Review](OUTPUT-REVIEW.md) · [Output evidence](native-indexed-output-ec3e6ca.tar.gz)
+- Native Handy credential checks passed masked editing, clipboard privacy, restart, ordered reconnect and rejection of a delayed vault reply for a reused card index. The installed key stayed private in a disposable Secret Service. [Credential checks](handy-credential-fixtures.log)
+
+Installed NixOS and final architecture packages have their own acceptance gates.

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "verdict": "PASS_INTEGRATED_GENERAL_SPOT_CHECK",
+  "binding": {
+    "candidate": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-layout.gyuq65fO/integrated-app",
+    "sha256": "a643801b5f1e120155efc2a97afdb58ec1ff08acee8424bca5bad6d2c4ed1896",
+    "launcher_sha256": "510b9893f4f34a083a392a8e4c5e1e7e49bbcd312720386ad89e1fc3973e3f70",
+    "source_sha256": {
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "f3495a0751bb3637101063930a107a3ffcdcf1b2a243cede68c38da23279d50d",
+      "crates__mfp-ui__src__app.rs": "ef4a54af1feabd57f32866c3e8cc7f6908e15b3837b58d702a27b271110b3784",
+      "crates__mfp-ui__src__main.rs": "17610bef4ff52f37b17926fda8d3b4e1ae014d8b3814930bae6693999df9d378"
+    }
+  },
+  "result": {
+    "accepted_default_pixel_equal": true,
+    "difference_bbox": null,
+    "application_exit": 0,
+    "fresh_tab_toggle_persisted": true,
+    "orientation_prior_checkbox_preserved": true,
+    "orientation_reopens_space_and_return": true,
+    "general_device_general_sizes": [
+      [
+        500,
+        275
+      ],
+      [
+        590,
+        496
+      ],
+      [
+        500,
+        275
+      ]
+    ],
+    "PASS": true
+  },
+  "command": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-general-integrated-review-_hm_g82y/verify.py",
+  "command_exit": 0,
+  "accepted_visual_comparison": {
+    "basis": "Prior scoped e51811 default-General acceptance",
+    "basis_report": "/tmp/mfp-general-restore-review-j3n80jfh/report.json",
+    "basis_report_sha256": "285081718333d1516f1c7ea1e0ef82782dc0c6f57afe9cb36bc2338838d5e90e",
+    "actual_integrated500x275_png_byte_identical": true,
+    "png_sha256": "0afe2687c323f5515395b8bf9ad1afa7d324b665ab453c6f78b835d985494090",
+    "evidence": "visual-result.json"
+  },
+  "independent_checks": [
+    "Fresh keyboard traversal works. Enabled Input now adds one tab stop; seven Tabs reach Always on top, Space toggles and exacttrue persists.",
+    "Mouse-focus UI checkbox \u2192 mouse-open Orientation \u2192 Escape \u2192 Space and Return each reopen actual selector; prior checkbox retainstrue.",
+    "General500x275 \u2192 Device590x496 \u2192 General500x275 in actual integrated runtime.",
+    "Normal Settings close, application exit0, persisted fresh keyboard toggle and UI checkbox value."
+  ],
+  "source_observation": "Compared editor source to accepted e518 source: differences add MouseEditor/SettingsPage::Input and render its page, with Input tab enabled. General focus/render bodies unchanged.",
+  "preserved_harness_attempts": [
+    {
+      "log": "runtime.log",
+      "driver": "verify-old-disabled-tab-count.py",
+      "reason": "Old6Tab count assumed disabled Input; Space correctly activated Shortcut. Later checkbox assertion failed on wrong page. Not product failure."
+    },
+    {
+      "log": "runtime2.log",
+      "driver": "verify-missing-final-dismiss-paint.py",
+      "reason": "Final Escape lacked dismissal paint wait; probe sampled checkbox under still-rendered menu. Corrected wait in final runtime3 then passes."
+    }
+  ],
+  "limits": [
+    "Spot check only; prior General acceptance retains its minor visual differences and platform/open-popup limits.",
+    "No complete Mouse/Input/device feature review, playback repeat, guest run, other-platform or release approval."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

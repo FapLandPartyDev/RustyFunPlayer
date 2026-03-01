@@ -1,0 +1,289 @@
+{
+  "schema": "mfp-independent-installed-checkpoint-review-v1",
+  "scope": "Four native installed NixOS workflows: TCP and Pipe PolledUpdate, Serial TCode v0.4 PCHIP, Serial v0.3-advertised PCHIP fallback",
+  "verdict": {
+    "observed_four_workflow_checkpoint": "PASS with evidence limits below",
+    "compact_and_linear_serial_current_revision": "NOT RUN in this receipt",
+    "serial_complete_EOF_capture_attestation": "OPEN: not explicitly gated in frozen fixture",
+    "physical_devices_other_OS_full_visual_or_release": "NOT APPROVED"
+  },
+  "origin": {
+    "frozen_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/source-delivery-installed-nixos.ivA9y0",
+    "result": "/home/node/.nix-portable/nix/store/y27386wjipyxh947j42sb0mfa71c0qrc-vm-test-run-multifunplayer-native",
+    "package": "/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0",
+    "source": "/nix/store/510vd140d8js43x6z9wya8qhajsbdbjd-source",
+    "fixtures": "/nix/store/x751gi0nyhy3nlsz05f1iza33x4xcxh3-source"
+  },
+  "binding_summary": {
+    "frozen_full_manifest_files": 2720,
+    "frozen_full_manifest_mismatches": [],
+    "package_input_files": 950,
+    "package_input_mismatches": [],
+    "fixture_files": 23,
+    "fixture_mismatches": [],
+    "fixture_patch_exact": true,
+    "installed_elf": "/home/node/.nix-portable/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0/bin/.multifunplayer-wrapped",
+    "installed_elf_sha256": "fe030f4c5e94558fe748182a8e8c3edd1320f922d49097a6ae0f05d4b7277111",
+    "wrapper_sha256": "2ba22e4d9b0afd8ecf6095c6e649c603ab414fadf9e2b44638b14fe2af71ffa7",
+    "system_path_symlink": "/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0/bin/multifunplayer",
+    "system_sw_symlink": "/nix/store/401jz1j5whbl3q9hkmzvn94j6q7mjdwf-system-path",
+    "source_files_changed_between_installed_and_7765737": [
+      "crates/mfp-adapters/src/serial/blocking.rs"
+    ]
+  },
+  "provenance_notes": [
+    "Frozen source.sha256 is authoritative; no exact archive commit is inferred from unrecorded base metadata. Tracked working overlay and test-selection patch are preserved.",
+    "950 actual package source files and23 actual GUI fixture files match frozen source byte for byte; all2720 full frozen source manifest entries validate.",
+    "Actual derivation output and system /sw/bin symlink chain bind installed package x66hiph3, ELFfe030f4c, test-script ch2azz and final result y27386.",
+    "Comparison against7765737 finds only serial/blocking.rs difference: post-test Windows-only sub-ms write deadline guard plus equivalent timeout-expression lift. The remaining949 package input entries agree. This receipt does not test the later Windows code or newer UDP changes."
+  ],
+  "native_runtime": {
+    "uid1000_log_entries": 4,
+    "user": "mfp-test",
+    "normal_user_command": "runuser -u mfp-test -- env \u2026 xvfb-run \u2026 python \u2026 --binary /run/current-system/sw/bin/multifunplayer",
+    "cpu": "Booted QEMU TCG,3virtualCPUs; native Linux ELF, noWine",
+    "suite_wall_seconds": 703.89,
+    "cleanup": "Existing guest finished and was cleaned up by original driver. Reviewer launched no guest and interacted with no live guest.",
+    "selected_scripts": [
+      "smoke_stream_polled_x11.py --transport tcp",
+      "smoke_stream_polled_x11.py --transport pipe",
+      "smoke_serial_cubic_x11.py",
+      "smoke_serial_cubic_x11.py --firmware v03"
+    ],
+    "explicitly_skipped": [
+      "compact",
+      "orientation",
+      "linear Serial",
+      "Serial PolledUpdate separate fixture",
+      "plugin/shortcut/VLC/Zoom/media-navigation and other exercise entries"
+    ],
+    "nonfatal_log_warnings": [
+      "Read-only /nix/store/.links caused register-nix-paths.service failure during guest startup; multi-user target and all4 selected app workflows still completed.",
+      "GPUI logs report no XInput mouse pointers under Xvfb; fixture controls and wire assertions completed."
+    ]
+  },
+  "wire_summary": {
+    "v04": {
+      "captured_frames": 7,
+      "motion_commands": 6,
+      "version_queries": 1,
+      "gradients": [
+        46,
+        0,
+        -38,
+        -38,
+        0
+      ],
+      "raw_bytes": 90,
+      "raw_jsonl_exact": true,
+      "latest_source_alignment": [
+        {
+          "segment": 0,
+          "segment_start": 0,
+          "latest_mpv_position": 0.0,
+          "latest_mpv_observation_time": 373.162495215,
+          "pty_frame_time": 379.569848942,
+          "observation_to_capture_ms": 6407.353727000043,
+          "command": "L04220I2050\n"
+        },
+        {
+          "segment": 1,
+          "segment_start": 2,
+          "latest_mpv_position": 2.041907,
+          "latest_mpv_observation_time": 385.824519018,
+          "pty_frame_time": 385.829718003,
+          "observation_to_capture_ms": 5.198984999992717,
+          "command": "L05419I2050G46\n"
+        },
+        {
+          "segment": 2,
+          "segment_start": 4,
+          "latest_mpv_position": 4.003992,
+          "latest_mpv_observation_time": 387.785792029,
+          "pty_frame_time": 387.789607318,
+          "observation_to_capture_ms": 3.8152889999878425,
+          "command": "L06199I2050G0\n"
+        },
+        {
+          "segment": 3,
+          "segment_start": 6,
+          "latest_mpv_position": 6.028766,
+          "latest_mpv_observation_time": 389.812431727,
+          "pty_frame_time": 389.816649023,
+          "observation_to_capture_ms": 4.217296000035731,
+          "command": "L05239I2050G-38\n"
+        },
+        {
+          "segment": 4,
+          "segment_start": 8,
+          "latest_mpv_position": 8.003755,
+          "latest_mpv_observation_time": 391.789416511,
+          "pty_frame_time": 391.79268201,
+          "observation_to_capture_ms": 3.265499000008276,
+          "command": "L04580I2050G-38\n"
+        },
+        {
+          "segment": 5,
+          "segment_start": 10,
+          "latest_mpv_position": 10.023968,
+          "latest_mpv_observation_time": 393.805509059,
+          "pty_frame_time": 393.808598837,
+          "observation_to_capture_ms": 3.089778000003207,
+          "command": "L03620I2050G0\n"
+        }
+      ],
+      "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 6 commands, 5 gradients, 34474 samples\n"
+    },
+    "v03": {
+      "captured_frames": 7,
+      "motion_commands": 6,
+      "version_queries": 1,
+      "gradients": [],
+      "raw_bytes": 75,
+      "raw_jsonl_exact": true,
+      "latest_source_alignment": [
+        {
+          "segment": 0,
+          "segment_start": 0,
+          "latest_mpv_position": 0.0,
+          "latest_mpv_observation_time": 451.262700679,
+          "pty_frame_time": 454.539046694,
+          "observation_to_capture_ms": 3276.3460150000014,
+          "command": "L04220I2050\n"
+        },
+        {
+          "segment": 1,
+          "segment_start": 2,
+          "latest_mpv_position": 2.061947,
+          "latest_mpv_observation_time": 460.982948642,
+          "pty_frame_time": 460.98688769,
+          "observation_to_capture_ms": 3.939048000006551,
+          "command": "L05419I2050\n"
+        },
+        {
+          "segment": 2,
+          "segment_start": 4,
+          "latest_mpv_position": 4.037459,
+          "latest_mpv_observation_time": 462.956513718,
+          "pty_frame_time": 462.961856296,
+          "observation_to_capture_ms": 5.3425780000111445,
+          "command": "L06199I2050\n"
+        },
+        {
+          "segment": 3,
+          "segment_start": 6,
+          "latest_mpv_position": 6.046862,
+          "latest_mpv_observation_time": 464.965017033,
+          "pty_frame_time": 464.968944348,
+          "observation_to_capture_ms": 3.9273149999985435,
+          "command": "L05239I2050\n"
+        },
+        {
+          "segment": 4,
+          "segment_start": 8,
+          "latest_mpv_position": 8.003722,
+          "latest_mpv_observation_time": 466.923011974,
+          "pty_frame_time": 466.9273832,
+          "observation_to_capture_ms": 4.371225999989292,
+          "command": "L04580I2050\n"
+        },
+        {
+          "segment": 5,
+          "segment_start": 10,
+          "latest_mpv_position": 10.063021,
+          "latest_mpv_observation_time": 468.984645505,
+          "pty_frame_time": 468.986817289,
+          "observation_to_capture_ms": 2.171783999983745,
+          "command": "L03620I2050\n"
+        }
+      ],
+      "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 6 commands, 0 gradients, 28329 samples\n"
+    },
+    "tcp": {
+      "commands": 3,
+      "payloads": [
+        "L06799I2050\n",
+        "L03200I2050\n",
+        "L06799I2050\n"
+      ],
+      "time_span_seconds": 27.34652644099998,
+      "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 3 commands, 0 gradients, 31398 samples\n"
+    },
+    "pipe": {
+      "commands": 3,
+      "payloads": [
+        "L06799I2050\n",
+        "L03200I2050\n",
+        "L06799I2050\n"
+      ],
+      "time_span_seconds": 20.877774407999993,
+      "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 3 commands, 0 gradients, 24929 samples\n"
+    }
+  },
+  "independent_checks": [
+    "Reconstructed both entire saved serial-wire.bin files byte exactly from JSONL; finite monotonic times; each1D1 plus6expectedI2050 motion frames, no extra captured frames.",
+    "Independently recomputed latest paired MPV observation at each PTY capture; all6 commands in eachSerial trace match the correct source interval0/2/4/6/8/10, agreeing with saved source-alignment.json.",
+    "v0.4 first frame lacksG, next5gradients are46,0,-38,-38,0; v0.3-advertised fallback has noG. Both show target sequence4220,5419,6199,5239,4580,3620 exactly once.",
+    "TCP/Pipe each capture exactlyL06799I2050, L03200I2050, L06799I2050. Frozen native fixture asserts paused silence, manual seek,2sessions/2EOFs, no duplicate on reconnect, normal exit0, and savedPolledUpdate+50ms.",
+    "Serial native fixture asserts query exactly once, checked cubic setting saved, PolledUpdate saved, realMPV play/pause, and normal exit0; onlyL0enabled, configured range.2\u2013.8.",
+    "Compiled unchanged hash-pinned TempestTCode parser+Axis762a469 with private Arduino/EEPROM/clock shim and c++12.2-O2; all4original-timing captures passed every simulated millisecond with sixaxes within2000..8000 and exact final command target."
+  ],
+  "firmware_provenance": {
+    "upstream": "https://github.com/multiaxis/TempestTCode/tree/762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1",
+    "license": "MIT",
+    "revision": "762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1",
+    "source_hashes": "Frozen private firmware-harness/verify.py SOURCE_HASHES; every original parser/Axis/header/LICENSE hash verified before each compile. Full source retained underTempestTCode/.",
+    "compiler": "c++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "python": "3.11.2",
+    "replay_commands": "python3 firmware-harness/verify.py TempestTCode guest/{capture} --minimum2000 --maximum8000 [--require-gradient forv04] --samples{output}; exact paths/scripts retained.",
+    "clock": "Recorded relative arrival timing retained, quantized to nearest firmware millisecond and simulated rather than wall-clock slept; no rescaling/acceleration of firmware time.",
+    "sample_counts": {
+      "serial_v04": 34474,
+      "serial_v03": 28329,
+      "tcp": 31398,
+      "pipe": 24929
+    }
+  },
+  "limits_and_findings": [
+    {
+      "id": "INSTALLED-001",
+      "status": "scope correction",
+      "detail": "Requested compact/linear current scope is not in this test selection. Prior compact/linear successes remain attached to prior revision; they are not promoted to the newer package."
+    },
+    {
+      "id": "INSTALLED-002",
+      "status": "capture gate limitation",
+      "detail": "Frozen SerialProbe.close setsstop thenjoins rather than explicitly waiting for observedEIO/closed_sessions; cubic fixture never requires client closure before success. Savedraw bytes are complete newline frames and exactly reconstructJSONL, but artifacts do not prove no queued unread late suffix existed before stopping. Only observed exact-once6motion is accepted. TCP/Pipe frozen fixture does require bothEOFs and empty partial buffer."
+    },
+    {
+      "id": "INSTALLED-003",
+      "status": "screenshot publication limitation",
+      "detail": "TCP update-settings.png still displays focused0 while nativewireI2050 and saved50ms assertions pass. Screenshot is captured immediately after commit without waiting for painted50. It supports popover/PolledUpdate appearance only, not a matched painted50field. Serial playback screenshot can also lag queriedMPVpause. No pixel-level visual approval inferred."
+    },
+    {
+      "id": "INSTALLED-004",
+      "status": "retained failure",
+      "detail": "Prior95c8565 installed Serial missed/late frame failures remain preserved verbatim underpreserved-prior-failure/. New4workflow result does not rewrite their diagnosis or establish arbitrary-load/deadline guarantees."
+    },
+    {
+      "id": "INSTALLED-005",
+      "status": "hardware and parser scope",
+      "detail": "Negotiation is a kernelPTY peer advertisingv0.4/v0.3; no actualUART orphysicalfirmware device was used. BothIandG replay through genuinev0.4Tempest parser/Axis; fallbackI acceptance is not a nativev0.3device test. OnlyL0active andPCHIP tested here; noMakima/Step/silent firmware orotherphysicalchannels."
+    },
+    {
+      "id": "INSTALLED-006",
+      "status": "simulation boundary",
+      "detail": "Host clock/EEPROM/Arduino shim does not prove bootloader/UART scheduling/MCUinteger-widthoverflow/rollover/electricalhandshake/actuation. CapturedTCode spans and bounds are short and valid; no extrapolated all-duration guarantee."
+    }
+  ],
+  "prior_failure": {
+    "source_path": "parity/evidence/serial-cubic-95c8565-nixos",
+    "preserved_copy": "/tmp/mfp-source-delivery-installed-audit-tb0oumpa/preserved-prior-failure",
+    "README_sha256": "77662dcd7d60c98b79dd9a334bb429eed3987063e98ffb6a2de35ccad8b9c80c"
+  },
+  "reviewer_actions": {
+    "production_changes": false,
+    "new_guests": false,
+    "tests": "Private source/fixture/package checks andhostfirmware replay only. Initial Pythonextractall(filter) compatibility andprivateDTOkey mismatch corrected; diagnostic retained where available, not product failures."
+  }
+}

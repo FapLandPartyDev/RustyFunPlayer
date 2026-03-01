@@ -1,0 +1,5 @@
+# Internal Load Additional Scripts
+
+The original toolbar toggle and its Set and Toggle shortcut actions reload the selected playlist item. The default reads the exact file. A single script uses the default axis alias even when the filename carries a suffix. An embedded script supplies its own axes. Additional mode searches adjacent files and configured local libraries, with shared alias precedence and first embedded-file reservation. The preference lasts through reconnect and resets on a cold launch, as in the original. Shortcut assignments survive restart.
+
+Both maintained native Internal workflows passed, and the pinned SR6 emulator replayed 8,706 exact timed commands. The existing real-mpv static-library test passed against the same executable. Independent testing verified scoped motion, a delayed exact read superseded by a new item, and playback state across valid and malformed replacements. The archives retain the initial regressions and fixture diagnostics. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixtures and validation](validation.tar.gz)

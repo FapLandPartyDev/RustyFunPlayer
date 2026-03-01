@@ -1,0 +1,110 @@
+vm-test-run-multifunplayer-native> machine # [  121.840596] dbus-broker-launch[612]: NSS returned no entry for 'systemd-timesync'
+vm-test-run-multifunplayer-native> machine # [  121.849021] dbus-broker-launch[612]: Invalid user-name in /nix/store/lh0sryrzh7fhgc15ggdgdnxcrjn3s1xg-system-path/share/dbus-1/system.d/org.freedesktop.timesync1.conf +16: user="systemd-timesync"
+vm-test-run-multifunplayer-native> machine # [  121.913740] systemd[1]: Stopping Name Service Cache Daemon (nsncd)...
+vm-test-run-multifunplayer-native> machine # [  122.181046] systemd[1]: Starting Virtual Console Setup...
+vm-test-run-multifunplayer-native> machine # [  122.211799] systemd[1]: Started D-Bus System Message Bus.
+vm-test-run-multifunplayer-native> machine # [  122.251790] systemd[1]: nscd.service: Deactivated successfully.
+vm-test-run-multifunplayer-native> machine # [  122.266781] systemd[1]: Stopped Name Service Cache Daemon (nsncd).
+vm-test-run-multifunplayer-native> machine # [  122.274833] systemd[1]: nscd.service: Consumed 304ms CPU time over 3.658s wall clock time, 3.9M memory peak, 2.5M read from disk.
+vm-test-run-multifunplayer-native> machine # [  122.355946] dbus-broker-launch[612]: Ready
+vm-test-run-multifunplayer-native> machine # [  122.466472] systemd[1]: Finished resolvconf update.
+vm-test-run-multifunplayer-native> machine # [  122.559152] iTCO_wdt iTCO_wdt.0.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+vm-test-run-multifunplayer-native> machine # [  122.590291] iTCO_wdt iTCO_wdt.0.auto: initialized. heartbeat=30 sec (nowayout=0)
+vm-test-run-multifunplayer-native> machine # [  122.683992] systemd[1]: Reached target Preparation for Network.
+vm-test-run-multifunplayer-native> machine # [  122.732142] systemd[1]: Starting DHCP Client...
+vm-test-run-multifunplayer-native> machine # [  122.840626] systemd[1]: Starting Address configuration of eth1...
+vm-test-run-multifunplayer-native> machine # [  122.928065] systemd[1]: Starting Extra networking commands....
+vm-test-run-multifunplayer-native> machine # [  123.052309] kvm_amd: Nested Virtualization enabled
+vm-test-run-multifunplayer-native> machine # [  123.056416] kvm_amd: Nested Paging enabled
+vm-test-run-multifunplayer-native> machine # [  123.065298] kvm_amd: Virtual GIF supported
+vm-test-run-multifunplayer-native> machine # [  123.065716] kvm_amd: PMU virtualization is disabled
+vm-test-run-multifunplayer-native> machine # [  123.060875] systemd[1]: Starting Name Service Cache Daemon (nsncd)...
+vm-test-run-multifunplayer-native> machine # [  123.264414] systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+vm-test-run-multifunplayer-native> machine # [  123.280098] systemd[1]: Stopped Virtual Console Setup.
+vm-test-run-multifunplayer-native> machine # [  123.732844] nsncd[729]: Nov 19 10:25:16.804 INFO started, config: Config { ignored_request_types: {}, worker_count: 8, handoff_timeout: 10s }, path: "/var/run/nscd/socket"
+vm-test-run-multifunplayer-native> machine # [  123.758793] systemd[1]: Starting Virtual Console Setup...
+vm-test-run-multifunplayer-native> machine # [  123.765089] systemd[1]: Started Name Service Cache Daemon (nsncd).
+vm-test-run-multifunplayer-native> machine # [  124.103863] systemd[1]: Reached target Host and Network Name Lookups.
+vm-test-run-multifunplayer-native> machine # [  124.127908] systemd[1]: Reached target User and Group Name Lookups.
+vm-test-run-multifunplayer-native> machine # [  125.738570] network-addresses-eth1-start[725]: adding address 192.168.1.1/24... done
+vm-test-run-multifunplayer-native> machine # [  125.895965] network-addresses-eth1-start[725]: adding address 2001:db8:1::1/64... done
+vm-test-run-multifunplayer-native> machine # [  126.050800] systemd[1]: Starting User Login Management...
+vm-test-run-multifunplayer-native> machine # [  126.142097] systemd[1]: Finished Address configuration of eth1.
+vm-test-run-multifunplayer-native> machine # [  126.794099] systemd-vconsole-setup[740]: Configuration of first virtual console was skipped, ignoring remaining ones.
+vm-test-run-multifunplayer-native> machine # [  126.799887] systemd[1]: Finished Virtual Console Setup.
+vm-test-run-multifunplayer-native> machine # [  126.904515] systemd[1]: etc-machine\x2did.mount: Deactivated successfully.
+vm-test-run-multifunplayer-native> machine # [  126.945791] systemd[1]: Finished Save Transient machine-id to Disk.
+vm-test-run-multifunplayer-native> machine # [  127.183930] systemd[1]: Finished Extra networking commands..
+vm-test-run-multifunplayer-native> machine # [  127.215112] systemd[1]: Reached target Network.
+vm-test-run-multifunplayer-native> machine # [  127.293481] systemd-logind[764]: New seat seat0.
+vm-test-run-multifunplayer-native> machine # [  127.309969] systemd[1]: Starting Permit User Sessions...
+vm-test-run-multifunplayer-native> machine # [  127.383941] systemd-logind[764]: Watching system buttons on /dev/input/event2 (QEMU Virtio Keyboard)
+vm-test-run-multifunplayer-native> machine # [  127.389964] systemd-logind[764]: Watching system buttons on /dev/input/event3 (Power Button)
+vm-test-run-multifunplayer-native> machine # [  127.395959] systemd-logind[764]: Watching system buttons on /dev/input/event0 (AT Translated Set 2 keyboard)
+vm-test-run-multifunplayer-native> machine # [  127.416054] systemd[1]: Started User Login Management.
+vm-test-run-multifunplayer-native> machine # [  127.539096] systemd[1]: Starting linger-users.service...
+vm-test-run-multifunplayer-native> machine # [  127.735632] systemd[1]: Finished Permit User Sessions.
+vm-test-run-multifunplayer-native> machine # [  127.773555] dhcpcd[753]: dhcpcd-10.3.2 starting
+vm-test-run-multifunplayer-native> machine # [  127.856075] systemd[1]: Started Getty on tty1.
+vm-test-run-multifunplayer-native> machine # [  127.873869] dhcpcd[834]: dev: loaded udev
+vm-test-run-multifunplayer-native> machine # [  127.887743] systemd[1]: Reached target Login Prompts.
+vm-test-run-multifunplayer-native> machine # [  128.247423] 8021q: 802.1Q VLAN Support v1.8
+vm-test-run-multifunplayer-native> machine # [  128.265661] 8021q: adding VLAN 0 to HW filter on device eth1
+vm-test-run-multifunplayer-native> machine # [  128.295065] systemd[1]: linger-users.service: Deactivated successfully.
+vm-test-run-multifunplayer-native> machine # [  128.302990] systemd[1]: Finished linger-users.service.
+vm-test-run-multifunplayer-native> machine # [  129.114104] systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+vm-test-run-multifunplayer-native> machine # [  130.282687] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+vm-test-run-multifunplayer-native> machine # [  130.301498] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+vm-test-run-multifunplayer-native> machine # [  130.304967] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+vm-test-run-multifunplayer-native> machine # [  130.312744] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+vm-test-run-multifunplayer-native> machine # [  130.316391] cfg80211: failed to load regulatory.db
+vm-test-run-multifunplayer-native> machine # [  130.696451] 8021q: adding VLAN 0 to HW filter on device eth0
+vm-test-run-multifunplayer-native> machine # [  130.650400] dhcpcd[834]: eth0: waiting for carrier
+vm-test-run-multifunplayer-native> machine # [  130.652401] dhcpcd[834]: eth0: carrier acquired
+vm-test-run-multifunplayer-native> machine # [  130.697914] dhcpcd[834]: DUID 00:01:00:01:32:91:8b:13:52:54:00:12:34:56
+vm-test-run-multifunplayer-native> machine # [  130.700389] dhcpcd[834]: eth0: IAID 00:12:34:56
+vm-test-run-multifunplayer-native> machine # [  130.702246] dhcpcd[834]: eth0: adding address fe80::5054:ff:fe12:3456
+vm-test-run-multifunplayer-native> machine # [  132.271562] dhcpcd[834]: eth0: soliciting a DHCP lease
+vm-test-run-multifunplayer-native> machine # [  132.373327] NET: Registered PF_PACKET protocol family
+vm-test-run-multifunplayer-native> machine # [  132.345450] dhcpcd[834]: eth0: offered 10.0.2.15 from 10.0.2.2
+vm-test-run-multifunplayer-native> machine # [  132.355678] dhcpcd[834]: eth0: probing address 10.0.2.15/24
+vm-test-run-multifunplayer-native> machine # [  133.320375] dhcpcd[834]: eth0: soliciting an IPv6 router
+vm-test-run-multifunplayer-native> machine # [  133.344413] dhcpcd[834]: eth0: Router Advertisement from fe80::2
+vm-test-run-multifunplayer-native> machine # [  133.348441] dhcpcd[834]: eth0: adding address fec0::5054:ff:fe12:3456/64
+vm-test-run-multifunplayer-native> machine # [  133.356053] dhcpcd[834]: eth0: adding route to fec0::/64
+vm-test-run-multifunplayer-native> machine # [  133.358832] dhcpcd[834]: eth0: adding default route via fe80::2
+vm-test-run-multifunplayer-native> machine # [  137.748481] dhcpcd[834]: eth0: leased 10.0.2.15 for 86400 seconds
+vm-test-run-multifunplayer-native> machine # [  137.756143] dhcpcd[834]: eth0: adding route to 10.0.2.0/24
+vm-test-run-multifunplayer-native> machine # [  137.758832] dhcpcd[834]: eth0: adding default route via 10.0.2.2
+vm-test-run-multifunplayer-native> machine # [  138.618862] systemd[1]: Started DHCP Client.
+vm-test-run-multifunplayer-native> machine # [  138.629550] systemd[1]: Reached target Multi-User System.
+vm-test-run-multifunplayer-native> machine # [  138.636316] systemd[1]: Startup finished in 4.690s (kernel) + 30.826s (initrd) + 1min 43.116s (userspace) = 2min 18.634s.
+vm-test-run-multifunplayer-native> [326.97s] machine: (finished: waiting for unit multi-user.target, in 31.14 seconds)
+vm-test-run-multifunplayer-native> [326.97s] machine: must succeed: test -x /run/current-system/sw/bin/multifunplayer
+vm-test-run-multifunplayer-native> [327.06s] machine: (finished: must succeed: test -x /run/current-system/sw/bin/multifunplayer, in 0.08 seconds)
+vm-test-run-multifunplayer-native> [327.06s] machine: must succeed: id -nG mfp-test
+vm-test-run-multifunplayer-native> [327.23s] machine: (finished: must succeed: id -nG mfp-test, in 0.17 seconds)
+vm-test-run-multifunplayer-native> [327.23s] machine: must succeed: id -nG unrelated
+vm-test-run-multifunplayer-native> [327.37s] machine: (finished: must succeed: id -nG unrelated, in 0.14 seconds)
+vm-test-run-multifunplayer-native> [327.37s] machine: must succeed: test -x /nix/store/8jgwa9fn1syc727lqdbgj8zg4sa9andl-xvfb-run-1+g87f6705/bin/xvfb-run && test -r /nix/store/v8h46fgq5z7sk0mgwx50a2nm9s82gs61-source/smoke_plugin_x11.py
+vm-test-run-multifunplayer-native> [327.46s] machine: (finished: must succeed: test -x /nix/store/8jgwa9fn1syc727lqdbgj8zg4sa9andl-xvfb-run-1+g87f6705/bin/xvfb-run && test -r /nix/store/v8h46fgq5z7sk0mgwx50a2nm9s82gs61-source/smoke_plugin_x11.py, in 0.09 seconds)
+vm-test-run-multifunplayer-native> [327.46s] subtest: Native GPUI orientation with live mpv and Serial
+vm-test-run-multifunplayer-native> machine # [  140.404545] runuser[1020]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  364.540996] runuser[1020]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native General Settings orientation, natural fit and restart
+vm-test-run-multifunplayer-native> PASS real mpv and Serial stay active across orientation changes
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [551.92s] machine: must succeed: mkdir -p /tmp/shared/native-orientation
+vm-test-run-multifunplayer-native> [552.03s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-orientation, in 0.11 seconds)
+vm-test-run-multifunplayer-native> [552.03s] machine: must succeed: cp -r /tmp/mfp-orientation-smoke /tmp/shared/native-orientation/mfp-orientation-smoke
+vm-test-run-multifunplayer-native> [552.21s] machine: (finished: must succeed: cp -r /tmp/mfp-orientation-smoke /tmp/shared/native-orientation/mfp-orientation-smoke, in 0.18 seconds)
+vm-test-run-multifunplayer-native> [552.23s] (finished: subtest: Native GPUI orientation with live mpv and Serial, in 224.77 seconds)
+vm-test-run-multifunplayer-native> [552.23s] (finished: run the VM test script, in 552.22 seconds)
+vm-test-run-multifunplayer-native> [552.52s] test script finished in 552.51s
+vm-test-run-multifunplayer-native> [552.52s] cleanup
+vm-test-run-multifunplayer-native> [552.53s] kill QemuMachine (pid 1598015)
+vm-test-run-multifunplayer-native> machine # qemu-system-x86_64: terminating on signal 15 from pid 1598015 (/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/bin/python3.14)
+vm-test-run-multifunplayer-native> machine # [2026-11-19T10:29:19Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> machine # [2026-11-19T10:29:19Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> [553.24s] (finished: cleanup, in 0.71 seconds)
+/nix/store/i071kvc89zk8ild5dls8l0h7zqsj7lz4-vm-test-run-multifunplayer-native

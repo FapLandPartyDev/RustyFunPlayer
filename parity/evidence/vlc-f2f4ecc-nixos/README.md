@@ -1,0 +1,9 @@
+# Installed VLC playback and credential restoration on NixOS
+
+The reviewed checkpoint covers application commit `f2f4ecc` in a booted x86-64 NixOS guest. GPUI ran as UID 1000 through the installed package `/nix/store/h7nxrsijv0gjbrm37myq16lqbxnlfzam-multifunplayer-0.1.0`. Independent review matched 930 frozen application inputs with Git and 909 included package sources with the frozen inputs. The unwrapped native executable SHA-256 is `ffb3a748836efc9a4a80890a93d5d12d487cef127863d9c371f6ccc997bbd960`. [Independent review](report.json) · [Runtime chain](runtime-chain.json)
+
+Actual VLC 3.0.24 opened local media and GPUI discovered the adjacent script. Playback and seeking drove exact L0 values of `3200` and `6799` through a kernel PTY. The independent SR6 emulator accepted 23,112 TCode commands in 3,852 frames at their recorded times. The raw and structured captures matched byte for byte. [Playing state](vlc-playing-serial.png) · [Replay log](independent-emulator.log) · [Wire integrity](wire-integrity.json)
+
+The fresh application process authenticated through the ordinary user's Secret Service session using the restored credential. Editing the endpoint cleared the prior password. Returning to the saved endpoint restored that endpoint's credential and reauthenticated. The settings assertions excluded test password plaintext. [Restored state](vlc-restored.png)
+
+The successful focused test used a 300-second fixture and software CPU emulation. The previous 30-second fixture timed out while waiting for VLC to pause and its log is retained. This checkpoint leaves the full NixOS suite, later application revisions, physical serial timing, actual VLC 4, interactive keyring prompts and matched visual acceptance open. [Passing run](nixos-long-fixture.log.gz) · [Earlier run](nixos-focused-first-run.log.gz) · [Artifact checksums](SHA256SUMS)

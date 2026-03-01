@@ -1,0 +1,159 @@
+{
+  "verdict": "PASS focused keyboard on nested native Weston and retained native X11",
+  "successor_app_sha256": "7bf017d5e1d90f547b4831579edb333ff831a4b4ed7c37dcff82ae2a3a3b9b8a",
+  "successor_launcher_sha256": "23da7aab2e6181c334688b9dde95ea7091240e75bc0ab34a563ca687edc8e20b",
+  "preceding_app_sha256": "fadb4f80e29ad59f6111290d068769e73fb1df219a25b2cd02a0a2588c83fc4f",
+  "review_base": "41f8155",
+  "native_focused_tests": {
+    "compositor": "Weston 16.0.0 nested within private Xvfb, native app DISPLAY removed",
+    "distinct_left_and_right_control": true,
+    "capture_across_restart": "65477,65508",
+    "scope": "real compositor focus, compositor-timed input, actual native managed action calls; user-dragged Settings when needed",
+    "result": {
+      "actions": [
+        "ready",
+        "left",
+        "release",
+        "right",
+        "bare",
+        "repeat",
+        "repeat",
+        "repeat",
+        "repeat",
+        "barrier",
+        "hold",
+        "bare"
+      ],
+      "leave_seconds_after_press": 0.15357158705592155
+    }
+  },
+  "protocol_lifecycle_tests": {
+    "scope": "only lifecycle notifications injected through private socket proxy; physical input, compositor, and plugin helper real",
+    "predecessor": {
+      "keyboard": 13,
+      "seat": 3,
+      "actions_after_repetition_disabled": 12,
+      "hold_actions_after_keyboard_capability_removed": 1,
+      "trace_observed": true
+    },
+    "successor": {
+      "keyboard": 13,
+      "seat": 3,
+      "actions_after_repetition_disabled": 0,
+      "actions_in_half_second_at_slower_live_rate": 6,
+      "rebound_press_observed": true,
+      "hold_actions_after_keyboard_capability_removed": 0,
+      "trace_observed": true
+    }
+  },
+  "native_x11_regression": "PASS keyboard chords, held modifiers, XKB repeat, capture and restart",
+  "unverified": [
+    "physical capability hotplug",
+    "installed NixOS guest",
+    "other Wayland compositors",
+    "global and portal workflows",
+    "full release"
+  ],
+  "artifacts": {
+    "frozen_initial_digest_manifest": {
+      "path": "../runtime.sha256",
+      "sha256": "fcefd520459487e6bed4fd41d1efd2f87f3fda86b8f97550c2b3ab49375a205b"
+    },
+    "frozen_successor_digest_manifest": {
+      "path": "../retire/runtime.sha256",
+      "sha256": "7b6a053960d0fccc7b3b56d5a948bd6d04d860e54674a1753b58e85a0f28371d"
+    },
+    "predecessor_lifecycle_defects": {
+      "path": "protocol-lifecycle-reproduced/receipt.json",
+      "sha256": "eb664128bec8d3aeae949ccc75e471e5a35094f9a3c4783f4dcbf7ead8670bfc"
+    },
+    "predecessor_lifecycle_app_trace": {
+      "path": "protocol-lifecycle-reproduced/app.log",
+      "sha256": "9c601cb0bfa55081d0bedaa509a4d263e8b14467e403e1f9827665b3b2f7f695"
+    },
+    "predecessor_failed_focus_placement_log": {
+      "path": "../wayland-switch-deadline.log",
+      "sha256": "91f9092066026696b22af2c37ff9a0d482858127d438372bbc8b44c6be3eeb17"
+    },
+    "predecessor_failed_focus_placement_capture": {
+      "path": "../wayland-switch-deadline/last.png",
+      "sha256": "16f6cd72f7ac72c544fdcd67af6444bc8df82246306c894ae5c17ad11a320619"
+    },
+    "predecessor_failed_editor_locator_log": {
+      "path": "../wayland-settings-first.log",
+      "sha256": "2ecb52d8b89c0531397ca0ebbfee3e19e1df581974bda23db00c683556c10295"
+    },
+    "predecessor_failed_editor_locator_capture": {
+      "path": "../wayland-settings-first/last-write.png",
+      "sha256": "db9da6214b4f036708ba3b2768cc89b9b977b994208585f75f5539c38acc833e"
+    },
+    "successor_older_fixture_clipped_restart_log": {
+      "path": "settings-successor/smoke.log",
+      "sha256": "44b547eddfe4bf4d3a7de85c842886d6e9d22245a05ebd71e482cd66f532cf03"
+    },
+    "successor_older_fixture_clipped_restart_capture": {
+      "path": "settings-successor/last-restart.png",
+      "sha256": "0f4284a5acdc1ddcf1461ef3e591fbec6022d5d5e4321eb7d57c47b7f894169b"
+    },
+    "successor_maintained_first_rerun_plain_drag_log": {
+      "path": "maintained-successor/smoke.log",
+      "sha256": "2beb69613f7f856a9c939966d6d17d1192a3fdb3ac507408c8da15c19c9bd834"
+    },
+    "successor_maintained_first_rerun_plain_drag_capture": {
+      "path": "maintained-successor/editor/last-restart.png",
+      "sha256": "9aeeea328f19f4f0d99f95d1904ac44e4c8acb31c71bfb152890715c8216566e"
+    },
+    "successor_lifecycle_fixture": {
+      "path": "protocol-lifecycle-successor/probe.py",
+      "sha256": "b948ebed1df1ae886f9a5c71bba8ed0279d3fb11210a5989bb01b4e21f3b08aa"
+    },
+    "successor_lifecycle_receipt": {
+      "path": "protocol-lifecycle-successor/receipt.json",
+      "sha256": "d7a2f7f49da81635ececf6a8abda03acaf7590d34985912cbc9692af23495fe7"
+    },
+    "successor_lifecycle_app_trace": {
+      "path": "protocol-lifecycle-successor/app.log",
+      "sha256": "cb446105b7fa3375edd6f4356a48924a3267a8bb7a01017c3c6bcf47d1e707d9"
+    },
+    "successor_native_full_fixture": {
+      "path": "shell-placement-successor/test.py",
+      "sha256": "c2cd314902ef672d40514e6f587189f39ebecd5baf276896132cff8d435d646e"
+    },
+    "successor_native_full_result": {
+      "path": "shell-placement-successor/smoke.log",
+      "sha256": "20391c890a21cbf84535e076edfa738bc03d2a28a20884418b9092ac1ded7f06"
+    },
+    "successor_native_focus_receipt": {
+      "path": "shell-placement-successor/dispatch/receipt.json",
+      "sha256": "c990bde1712094b4ddf8792484c96eb128c85818d1b774423a2d5f9ca7df8c30"
+    },
+    "successor_native_focus_app_trace": {
+      "path": "shell-placement-successor/dispatch/app.log",
+      "sha256": "71eb2fa53dc7b14ea6d29f4795072cdfad0b2de7158c7c7a0362eba16c57961b"
+    },
+    "successor_native_editor_capture": {
+      "path": "shell-placement-successor/editor/keyboard-captured-gesture.png",
+      "sha256": "15115a560304fdac1b93add341f3dfd85ab2cd37fd0669ed3cd390cfd7413797"
+    },
+    "successor_native_editor_restart_capture": {
+      "path": "shell-placement-successor/editor/settings-restart.png",
+      "sha256": "e48703ef7dfc0e8c18fbedc64d49a084e9c9e5c24eabaedc6b762e5305096d30"
+    },
+    "successor_native_editor_settings": {
+      "path": "shell-placement-successor/editor/saved-shortcuts.json",
+      "sha256": "71c721a10383f2c5c7c8c8c58fcf17a0d99802d1b93e46fa3df1f25ea1fb577c"
+    },
+    "successor_native_editor_restart_trace": {
+      "path": "shell-placement-successor/editor/restart.log",
+      "sha256": "2085a2ee43c17d52284d29f3ac926bd453a92470f96e0421fee0b9153637a300"
+    },
+    "successor_native_x11_result": {
+      "path": "x11-regression-successor/smoke.log",
+      "sha256": "d5bbb1f7e417e40cef2c4a1f10626e4fff996c6a2bbabb856fb1416d793a4171"
+    },
+    "successor_vendor_patch": {
+      "path": "../source/vendor/gpui-wayland-focused-keys.patch",
+      "sha256": "caca8bd6cd1e3227c388e7b866100f45b59087eeca45080261446a314bbe2145"
+    }
+  }
+}

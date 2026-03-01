@@ -1,0 +1,2 @@
+2026-11-21T03:37:01.016Z Warn  multifunplayer::shortcut shortcut-visible-warn
+2026-11-21T03:37:01.016Z Fatal mfp::fatal shortcut-visible-fatal

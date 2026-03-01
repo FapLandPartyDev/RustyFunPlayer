@@ -1,0 +1,53 @@
+{
+  "scope": "Final correction recheck: axis-tab keyboard, focus, underline, and source-declared selected-role metadata; no full UI/application acceptance.",
+  "verdict": "Enumerated keyboard/border/blue-focus-ring/role-selection source fixes verified; overall axis-tab/full-product parity remains FAIL because animation, tooltip placement and broader coverage remain open.",
+  "binary": "9cf403eab85178aabc730cf845a14d05f58495fd37e92c0b4996f6adce2720b7",
+  "axis_source_sha256": "f934b56f819e860c1ee83be45a5c4db0b313ee304c1b024d0f072c19b65008e4",
+  "app_source_sha256": "f65ea982913423a3c30d4ef4debd58d91ca8e4978cbb644f366ee76747617269",
+  "widgets_source_sha256": "f7e76a54c4babb60e52ee10a1110fefb6cd840fc6ee880687d5ffa608b392e64",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "native_gui": {
+    "environment": "Owned Xvfb:212, pinned proot xkbcomp paths, Openbox, native minimal fontconfig, Mesa25 llvmpipe, GPUI debug binary.",
+    "keyboard_interactions": 32,
+    "failures": 0,
+    "observation_coordinate": "Original x14+46\u00d7axis index; original expected selected values unchanged.",
+    "selected_underline_pixel_counts": [
+      2
+    ],
+    "hover": "Four-line status tooltip captured successfully; no font panic.",
+    "coverage": [
+      "Home/End",
+      "contained Left/Right edge handling",
+      "CtrlTab/CtrlShiftTab wrapping and repeated cycles",
+      "plain Tab and ShiftTab focus return",
+      "arrows while focused inside content",
+      "Home/End/CtrlTab/CtrlShiftTab from content",
+      "mouse-down selection before release",
+      "release off-tab retains selection"
+    ]
+  },
+  "prior_failures_preserved": {
+    "initial_axis_report": "/tmp/mfp-axis-tab-review/report.json",
+    "initial_axis_report_sha256": "677cf720754693af205260731f4cd356c93dfcd5e4691f8382869392ccff3124",
+    "role_fix_review": "/tmp/mfp-axis-keyboard-review/report.json",
+    "role_fix_review_sha256": "34e0aa283d468b73b95bfab0b56dfae1578718d0535ef822ed6b0bdf268c452f",
+    "c770_x14_failed_observation": "/tmp/mfp-axis-keyboard-review/final/captures/results.json",
+    "description": "Prior source defects, minimal-font hover panic, missing semantic selected state and focus-ring overpaint remain historically recorded. No failure records or original expected values changed."
+  },
+  "source_checks": {
+    "semantics": "Explicit aria_selected(selected) is written through AxisTab\u2019s delegated same Interactivity. Button/base render preserves field; GPUI writes accesskitNode.set_selected. RoleTab/TabList declarations and selected-only tab_stop retained.",
+    "blue_ring": "toolbar_button now disables focus ring. Original MaterialDesignToolBarMenuItem explicitly has FocusVisualStyle=null. Original x14 case now passes without alternative-coordinate allowance.",
+    "limits": "No native AT-SPI/UIA peer attached or native accessibility tree captured; no full menu keyboard/rendering/accessibility bridge approval. New native Windows keyboard execution not performed; expected keyboard behavior derives from original inherited WPFv9 source."
+  },
+  "open": [
+    "Original.2sSineEase selected-highlight animation",
+    "Original right tooltip placement with8/-42offsets",
+    "Broader absolute layout including tab strip\u2019s3px vertical offset",
+    "Live UI coverage of every provider/link/bypass/limit state",
+    "Themes/DPI/RTL/full accessibility and complete menu/workflow parity",
+    "Full plugin and Linux/NixOS product parity"
+  ],
+  "first_commit_approved": false,
+  "hash_manifest_sha256": "b6e998ac45a089bf30fcdee5b89c7325be7285c7d920845e2eb9d8e7f827bc5f"
+}

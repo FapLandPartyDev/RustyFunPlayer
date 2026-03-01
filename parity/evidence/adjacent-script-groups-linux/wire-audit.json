@@ -1,0 +1,55 @@
+{
+  "host": "Debian 12 x86-64, Nix-built native toolchain and X11/Mesa, Linux kernel PTY",
+  "frames": 3859,
+  "commands": 23089,
+  "spanSeconds": 39.652612086967565,
+  "serialSha256": "98e3ab5c488edaacd299a65baa46ce36236cc5cc53a16d4bee9b983225416f5b",
+  "binaryMatchesOrderedFrames": true,
+  "observations": {
+    "conventional": {
+      "frame": 1731,
+      "time": 806179.293306379,
+      "data": "L03400I10 L12840I10 L23200I10 R04645I10 R14799I10 R25486I10\n"
+    },
+    "within_group": {
+      "frame": 1954,
+      "time": 806181.540515483,
+      "data": "L04200I10 L12840I10 L23200I10 R04774I10 R14952I10 R25346I10\n"
+    },
+    "reload": {
+      "frame": 2167,
+      "time": 806183.687459892,
+      "data": "L04600I10 L12840I10 L23200I10 R04794I10 R14981I10 R24987I10\n"
+    },
+    "switch_group": {
+      "frame": 2971,
+      "time": 806191.791142898,
+      "data": "L06199I10 L15000I10 L26499I10 R04444I10 R15733I10 R25302I10\n"
+    },
+    "return_from_other_axis": {
+      "frame": 3186,
+      "time": 806193.958393184,
+      "data": "L03400I10 L12840I10 L23200I10 R04498I10 R15639I10 R25255I10\n"
+    },
+    "keyboard_clear": {
+      "frame": 3294,
+      "time": 806195.046686535,
+      "data": "L05000I10 L12840I10 L23200I10 R04818I10 R15320I10 R24935I10\n"
+    },
+    "keyboard_restore": {
+      "frame": 3496,
+      "time": 806197.083971163,
+      "data": "L03400I10 L12840I10 L23200I10 R03426I10 R15626I10 R26396I10\n"
+    },
+    "pointer_clear": {
+      "frame": 3599,
+      "time": 806198.122285121,
+      "data": "L05000I10 L12840I10 L23200I10 R03621I10 R14525I10 R26194I10\n"
+    },
+    "pointer_restore": {
+      "frame": 3800,
+      "time": 806200.148125849,
+      "data": "L03400I10 L12840I10 L23200I10 R05194I10 R14468I10 R24251I10\n"
+    }
+  }
+}

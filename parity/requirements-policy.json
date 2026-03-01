@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "target": "1.34.6",
+  "ui": "close visual and functional parity",
+  "minorVisualDifferences": {
+    "limit": "Only minor deviations, individually and together, accepted by independent matched-state review.",
+    "examples": [
+      "fonts",
+      "spacing",
+      "shadows",
+      "animations"
+    ],
+    "blanketExemptions": false
+  },
+  "behavior": "user-visible workflows and real plugin dependencies",
+  "linuxBaseline": {
+    "target": "1.32.1",
+    "reason": "Linux delivery targets the retained public workflows and defers third-party C# plugin compatibility and later feature additions.",
+    "requirements": [
+      "baseline.e4d32303d7e4",
+      "baseline.acde406e4f91",
+      "baseline.39b8b2e593f1",
+      "baseline.a17d0ff3498b",
+      "baseline.9599307361c0",
+      "baseline.c5b6fa34414e",
+      "baseline.d8cb380c80a8",
+      "baseline.f13ddbde01e0"
+    ],
+    "views": [
+      "Plugin/PluginViewBase.xaml",
+      "UI/Controls/Views/PluginStatusView.xaml",
+      "UI/Controls/Views/PluginView.xaml"
+    ],
+    "controls": [
+      "RootView.xaml#Button-3d0f79dbcf",
+      "RootView.xaml#PackIcon-cc49fff630",
+      "RootView.xaml#ContentControl-bb7c298f3d",
+      "RootView.xaml#ContentControl-5878907138",
+      "MediaSource/Views/PlexMediaSource.xaml#StackPanel-5f5abe9d0d",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-5fbb8bc0a2",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-7273ad5998",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-7c417612a9",
+      "MediaSource/Views/PlexMediaSource.xaml#StackPanel-fc3c69e3b0",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-6e9c21480b",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-ad923fad3a",
+      "MediaSource/Views/PlexMediaSource.xaml#TextBlock-9371537cd5"
+    ],
+    "uiStates": ["plugin-manager", "plugin-view"],
+    "workflowScope": {
+      "baseline.04368b63e860": {
+        "retained": "All portable built-in shortcut names, arguments, defaults, null-axis behavior, completion, ordering, output instance identity, registration and availability.",
+        "excluded": "Third-party C# plugin action registration and property APIs, and built-in actions specific to waived obsolete or excluded features."
+      },
+      "baseline.4ac7f8287a73": {
+        "retained": "Plex endpoint and credential handling, named account refresh and selection, connection lifecycle and persistence, playback synchronization and capability-gated client controls.",
+        "excluded": "The former client-only discovery panel's device class, product and network address details."
+      },
+      "baseline.5e510bf13720": {
+        "retained": "Internal playlist playback and controls, source configuration and persistence, and automatic script assignment through repositories.",
+        "excluded": "The superseded Internal Load Additional Scripts toggle and its two shortcuts."
+      }
+    }
+  },
+  "historicalWpfKinds": {
+    "reason": "WPF bootstrap, binding proxies and converter instances are implementation details. Their observable effects are covered by the retained workflows and matched visual states.",
+    "kinds": [
+      "Application",
+      "ApplicationLoader",
+      "AutoToolTipValueToPercentConverter",
+      "BindingProxy",
+      "BooleanAndConverter",
+      "BooleanOrConverter",
+      "BooleanToVisibilityConverter",
+      "Bootstrapper",
+      "ButtplugDeviceConnectedConverter",
+      "CollectionContainsItemConverter",
+      "DescriptionConverter",
+      "DisplayNameConverter",
+      "DoubleToPercentConverter",
+      "EmptyStringToNullConverter",
+      "FileSystemInfoToStringConverter",
+      "FunscriptNameListToStringConverter",
+      "GamepadKeyToStringConverter",
+      "GestureDescriptorToBrushConverter",
+      "GestureDescriptorToPackIconConverter",
+      "InvertValueConverter",
+      "InvertedNullableToBooleanConverter",
+      "ItemIndexInContainerConverter",
+      "KeyToStringConverter",
+      "MathConverter",
+      "MotionProviderOverridesScriptConverter",
+      "MotionProviderSelectorConverter",
+      "MsToHzConverter",
+      "MultiDictionaryKeyToValueConverter",
+      "MultiObjectEqualToBooleanConverter",
+      "NotConverter",
+      "NullableToBooleanConverter",
+      "PortToStringConverter",
+      "WindowCaptionButtonEnabledConverter",
+      "WindowCaptionButtonVisibilityConverter",
+      "WindowTitleBarIconVisibilityConverter",
+      "WindowTitleVisibilityConverter"
+    ],
+    "retainedRequirements": [
+      "baseline.0287fe44f696",
+      "baseline.367e17902a7b",
+      "baseline.4d4fb07ee269",
+      "baseline.d67ed53b1d62"
+    ]
+  },
+  "userExcluded": [
+    {
+      "integration": "HereSphere script repository",
+      "views": [],
+      "baseline": [],
+      "patreon": [
+        "patreon.a56180e22778"
+      ],
+      "reason": "The user removed the HereSphere-specific script repository from the port on 2026-11-19. DeoVR and HereSphere playback returned on 2026-11-26."
+    },
+    {
+      "integration": "SLR (SexLikeReal)",
+      "views": [],
+      "baseline": [],
+      "patreon": [
+        "patreon.c974490f4d56",
+        "patreon.dba6dcd09b5b",
+        "patreon.2c429e6a3aad",
+        "patreon.34247591e44d",
+        "patreon.958d1118a88b",
+        "patreon.2fd6eee1ade7",
+        "patreon.28c2175e6b21"
+      ],
+      "reason": "The user excluded the SLR provider. Generic Web playback, live script streaming and other providers remain in scope where otherwise required."
+    },
+    {
+      "integration": "PotPlayer",
+      "views": [
+        "MediaSource/Views/PotPlayerMediaSource.xaml"
+      ],
+      "baseline": [
+        "baseline.320565378eb4"
+      ],
+      "patreon": [
+        "patreon.e563358f0e28",
+        "patreon.71d842bcfc82"
+      ],
+      "reason": "PotPlayer commands and discovery require native Windows window messages, a process window handle and registry access."
+    },
+    {
+      "integration": "Zoom Player",
+      "views": [],
+      "baseline": [],
+      "patreon": [
+        "patreon.c43ad8e84ca1"
+      ],
+      "reason": "The user removed the Zoom Player adapter on 2026-11-24. Zoom Player runs only on Windows, and the adapter was never tested against a real player."
+    },
+    {
+      "integration": "Windows and macOS runtime acceptance",
+      "views": [],
+      "baseline": [
+        "baseline.9bfcf16f61c6"
+      ],
+      "patreon": [],
+      "reason": "The release requires installed Linux and NixOS runtime evidence. Existing cross-platform CI remains in place."
+    },
+    {
+      "integration": "Windows Serial driver buffer sizes",
+      "views": [],
+      "baseline": [],
+      "patreon": [],
+      "controls": [
+        "OutputTarget/Views/SerialOutputTarget.xaml#DockPanel-17688eafbb",
+        "OutputTarget/Views/SerialOutputTarget.xaml#TextBlock-ab85dfa300",
+        "OutputTarget/Views/SerialOutputTarget.xaml#NumericUpDown-23e7c45065",
+        "OutputTarget/Views/SerialOutputTarget.xaml#DockPanel-e4b5bd453c",
+        "OutputTarget/Views/SerialOutputTarget.xaml#TextBlock-44a0ef446b",
+        "OutputTarget/Views/SerialOutputTarget.xaml#NumericUpDown-508031e897"
+      ],
+      "reason": "The original Unix SerialStream.SetBufferSizes performs no operation. Linux sets terminal buffering in the kernel. Retain all other Serial controls and workflows.",
+      "source": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialStream.Unix.cs#L350"
+    }
+  ],
+  "linuxWorkflowScope": {
+    "baseline.2d0ff72edce4": {
+      "retained": "Native Linux credential storage and safe settings import. Preserve the unavailable-key state for imported DPAPI values and prompt for credentials again when needed.",
+      "excluded": "Decryption through the original Windows user account's DPAPI key."
+    },
+    "baseline.50d382584742": {
+      "retained": "Native Unix socket IPC, executable discovery, launch and reconnection for mpv on Linux.",
+      "excluded": "Connecting through Windows named-pipe IPC."
+    },
+    "baseline.487b092193e3": {
+      "retained": "Native X11 global keyboard and pointer gestures, Linux controller gestures, focused Wayland capture and key repeat, and compositor-supported Wayland global shortcuts.",
+      "excluded": "Portable Wayland access to arbitrary background physical-key events and their repeat cadence, or passive global pointer movement without compositor support."
+    },
+    "baseline.c5b6fa34414e": {
+      "retained": "Unmodified portable C# plugins and companion XAML that can be rendered through GPUI, including synchronous calls, shared-object identity and UI interactions.",
+      "excluded": "Plugin views that must instantiate actual WindowsDesktop WPF objects, or invoke Windows-only UI runtime APIs with no portable equivalent. Report unsupported dependencies when loading these plugins."
+    },
+    "baseline.d67ed53b1d62": {
+      "retained": "Device, Input, Shortcut, General and Theme settings. The window controls retain X11 position restore and stacking, Wayland dialog ownership, and Wayland placement or restoration where the compositor supports it.",
+      "excluded": "Application-enforced absolute toplevel positions and stacking above unrelated applications through standard Wayland xdg-shell alone."
+    }
+  },
+  "superseded": [
+    {
+      "id": "baseline.1e0ea9b1e98e",
+      "replacement": "patreon.4ac5abb0167c",
+      "reason": "Upstream removed local ZIP discovery in 1.34.5. Keep loose funscripts supported and waive ZIP discovery for Linux 1.32.1 delivery.",
+      "source": "https://www.patreon.com/yoooi/posts/multifunplayer-6-152637601"
+    },
+    {
+      "id": "MediaSource/Views/InternalMediaSource.xaml#ToggleButton-92d4cef233",
+      "replacement": "patreon.d6fe8c5229a5",
+      "reason": "Upstream moved script loading from Internal to repositories in 1.34.6. Retain playlist playback and automatic script matching without requiring the legacy toggle or its shortcuts.",
+      "source": "https://www.patreon.com/yoooi/posts/multifunplayer-6-152637601"
+    },
+    {
+      "id": "MediaSource/Views/InternalMediaSource.xaml#PackIcon-0c7134b7af",
+      "replacement": "patreon.d6fe8c5229a5",
+      "reason": "Disabled-state icon of the removed Internal script loading toggle.",
+      "source": "https://www.patreon.com/yoooi/posts/multifunplayer-6-152637601"
+    },
+    {
+      "id": "MediaSource/Views/InternalMediaSource.xaml#PackIcon-086f859ee2",
+      "replacement": "patreon.d6fe8c5229a5",
+      "reason": "Enabled-state icon of the removed Internal script loading toggle.",
+      "source": "https://www.patreon.com/yoooi/posts/multifunplayer-6-152637601"
+    }
+  ],
+  "milestones": {
+    "foundation": [
+      "foundation.engine",
+      "foundation.mpv",
+      "foundation.serial",
+      "foundation.nixos",
+      "foundation.quality",
+      "foundation.licensing"
+    ],
+    "mpv-serial": [
+      "mpv-serial.ui",
+      "mpv-serial.playback",
+      "mpv-serial.limits",
+      "mpv-serial.lifecycle",
+      "mpv-serial.persistence",
+      "mpv-serial.emulator",
+      "mpv-serial.nixos",
+      "mpv-serial.licensing"
+    ],
+    "ofs-serial": [
+      "ofs-serial.ui",
+      "ofs-serial.playback",
+      "ofs-serial.limits",
+      "ofs-serial.lifecycle",
+      "ofs-serial.persistence",
+      "ofs-serial.emulator",
+      "ofs-serial.nixos",
+      "ofs-serial.licensing"
+    ]
+  },
+  "uiStandard": "as-close-as-possible-minor-deviations-only",
+  "uiReview": {
+    "preserve": [
+      "compact density",
+      "control placement and grouping",
+      "control sizes",
+      "labels and iconography",
+      "colors and visual hierarchy",
+      "dialogs and popups",
+      "expanded and interactive states",
+      "workflows and small details"
+    ],
+    "evidence": [
+      "matched original and port screenshots",
+      "functional interaction results",
+      "recorded minor deviations and rationale"
+    ],
+    "functionalOnlyApproval": false,
+    "requiredStates": {
+      "mpv-serial": [
+        "mpv-source-collapsed",
+        "mpv-source-expanded",
+        "loaded-script-axis",
+        "axis-controls-expanded",
+        "axis-speed-limit",
+        "axis-smart-limit",
+        "axis-auto-home",
+        "serial-disconnected",
+        "serial-settings",
+        "serial-connected",
+        "serial-error",
+        "serial-reconnected",
+        "settings-restored"
+      ],
+      "ofs-serial": [
+        "ofs-source-collapsed",
+        "ofs-source-expanded",
+        "live-script-axis",
+        "axis-controls-expanded",
+        "axis-speed-limit",
+        "axis-smart-limit",
+        "axis-auto-home",
+        "serial-settings",
+        "serial-connected",
+        "serial-error",
+        "serial-reconnected",
+        "settings-restored"
+      ],
+      "baseline": [
+        "main-idle",
+        "main-horizontal",
+        "mpv-source-expanded",
+        "loaded-script-axis",
+        "axis-controls-expanded",
+        "axis-smart-limit",
+        "axis-speed-limit",
+        "axis-auto-home",
+        "axis-values-expanded",
+        "serial-settings",
+        "settings-general",
+        "settings-device",
+        "settings-input",
+        "settings-shortcuts",
+        "plugin-manager",
+        "plugin-view"
+      ],
+      "patreon": [
+        "script-groups",
+        "split-heatmap",
+        "repository-grouping",
+        "repository-index",
+        "shortcut-replacement",
+        "web-player",
+        "handy-modes",
+        "sync-options",
+        "current-media-script-details",
+        "plugin-manager",
+        "plugin-view"
+      ]
+    }
+  }
+}

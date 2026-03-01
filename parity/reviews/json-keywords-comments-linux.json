@@ -1,0 +1,183 @@
+{
+  "Review": "Independent keywords/comments composed with buffer/TextReader",
+  "DateUTC": "2026-11-18T00:02:44.674375+00:00",
+  "Verdict": "SCOPED PASS",
+  "ProductVerdict": "FAIL; no full reader, Linux port, feature/visual parity or first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuiltOrUsedAsExpected": false,
+  "SourceHashesBefore": {
+    "json_lex.rs": "4a1fe05d029468c751b927c572d6119d20bcc24fde74c873e251dd664ff3e94f",
+    "json_buffer.rs": "9aacdffc7f3bb50d1f1c8c8030fc000f736ac6196326b3a68780b444d24d3920",
+    "json_number.rs": "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd",
+    "text_reader.rs": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+    "text_reader/decoder.rs": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+  },
+  "SourceHashesAfter": {
+    "json_lex.rs": "4a1fe05d029468c751b927c572d6119d20bcc24fde74c873e251dd664ff3e94f",
+    "json_buffer.rs": "9aacdffc7f3bb50d1f1c8c8030fc000f736ac6196326b3a68780b444d24d3920",
+    "json_number.rs": "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd",
+    "text_reader.rs": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+    "text_reader/decoder.rs": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+  },
+  "Runtime": {
+    "OS": "Linux x86_64",
+    "Dotnet": "9.0.0, --fx-version 9.0.0 --roll-forward Disable",
+    "SDK": "9.0.100 pinned in private global.json",
+    "Rust": "1.100.0 (0ef1bc386 2026-11-09)",
+    "Profiles": [
+      "debug",
+      "Release with lto=thin"
+    ],
+    "NativeLibrary": "Actual Nuget Newtonsoft.Json13.0.3 net6.0 assembly, no rewritten scanner algorithm",
+    "Culture": "Invariant for this lex test"
+  },
+  "NativeProvenance": {
+    "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/JsonTextReader.cs",
+    "DownloadedSHA256": "a90a4b5899e60963dabfcfabe225a7ff23c6b46e310cf18a5afe7f4ac1b4f0a0",
+    "ExistingSHA256": "a90a4b5899e60963dabfcfabe225a7ff23c6b46e310cf18a5afe7f4ac1b4f0a0",
+    "ByteEqual": true,
+    "NewlineNormalizedEqual": true,
+    "NugetRepositoryCommit": "0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "MIT": true
+  },
+  "Method": [
+    "Private independently authored harness invokes actual JsonTextReader MatchValue(string), MatchValueWithTrailingSeparator(string), ParseComment(bool), EnsureBuffer/EnsureChars/ReadData/ShiftBufferIfNeeded via reflection.",
+    "Rust harness compiles exact frozen source copies; only a private read-only buffer-tail accessor is appended. No production modules or root oracle are built.",
+    "All UTF16 and bytes are numeric JSON arrays, avoiding JSON string surrogate normalization. Native chars come from custom TextReader or actual StreamReader with BOM detection; Rust uses copied TextReader/decoder.",
+    "Every initial/after-operation frame compares result, error discriminator, cursor, used count, initialized UTF16 contents, next16 storage units, capacity, internal line count/start and EOF. Requested/returned read lengths, positions, zeros and IOException events are also exact.",
+    "Native JsonReaderException prefixes independently classify LiteralEnd, CommentEnd and CommentMarker; Rust LexError variants must match. Unknown prefixes would fail. Full exception display text/line/path is not claimed.",
+    "Faults arm only after initial slash/keyword setup and can recur during follow-up operations. Comment ranges are copied immediately before any subsequent mutation.",
+    "Both first exception-class-only proof and strengthened discriminator proof are retained; final verdict binds strengthened current sources and traces."
+  ],
+  "Results": {
+    "debug": {
+      "Cases": 87383,
+      "Frames": 1070838,
+      "Differences": 0
+    },
+    "release": {
+      "Cases": 87383,
+      "Frames": 1070838,
+      "Differences": 0
+    }
+  },
+  "Corpus": {
+    "Cases": 87383,
+    "Groups": {
+      "all-u16": 65536,
+      "keywords": 8960,
+      "truncated": 135,
+      "comments-errors": 1610,
+      "offsets": 210,
+      "long-comments": 612,
+      "bytes-bom-errors": 7776,
+      "composed-large-io": 400,
+      "random-comments": 2048,
+      "ascii-match-api": 96
+    }
+  },
+  "Observed": {
+    "Observed": {
+      "Operations": 983455,
+      "Error:JsonReaderException:LiteralEnd": 81560,
+      "CharReads": 247601,
+      "CharReads:IOError": 6902,
+      "CharReads:Zero": 81811,
+      "Error:JsonReaderException:CommentEnd": 1023,
+      "Error:IOException": 6902,
+      "Error:JsonReaderException:CommentMarker": 162,
+      "ByteReads": 32174,
+      "ByteReads:IOError": 3700,
+      "ByteReads:Zero": 5342,
+      "ConditionalCommentSkipped": 1152
+    },
+    "ErrorsByOperation": {
+      "Match": {
+        "Error:JsonReaderException:LiteralEnd": 81158,
+        "Error:IOException": 683
+      },
+      "Literal": {
+        "Error:JsonReaderException:LiteralEnd": 402,
+        "Error:IOException": 1103
+      },
+      "Comment": {
+        "Error:JsonReaderException:CommentEnd": 389,
+        "Error:IOException": 1343,
+        "Error:JsonReaderException:CommentMarker": 81
+      },
+      "SkipComment": {
+        "Error:JsonReaderException:CommentEnd": 214,
+        "Error:IOException": 216,
+        "Error:JsonReaderException:CommentMarker": 81
+      },
+      "Read": {
+        "Error:IOException": 1368
+      },
+      "Ensure": {
+        "Error:IOException": 775
+      },
+      "MaybeComment": {
+        "Error:IOException": 1414,
+        "Error:JsonReaderException:CommentEnd": 420
+      }
+    }
+  },
+  "Findings": [],
+  "SourceConfirmedBehaviors": [
+    "MatchValue ensures the entire expected keyword before comparing; insufficient input publishes cursor=used and LiteralEnd, while mismatch consumes only the matching prefix.",
+    "Closing parenthesis is a separator in Constructor and ConstructorStart only; slash peeks one further unit and can refill/compact/fail after keyword consumption.",
+    "Embedded NUL is a keyword separator and preserved comment text, distinct from the sentinel at used.",
+    "ParseComment requires marker plus another unit before marker validation; isolated // and /* produce CommentEnd as original.",
+    "Line comments leave CR/LF unconsumed; block CR uses original EnsureChars(1), retaining terminal CRLF edge behavior and IOException publication ordering.",
+    "Comment text preserves raw surrogate units and is non-nesting; SkipComment compares scanning/cursor effects without allocating a returned comment value."
+  ],
+  "PreconditionsAndLimits": [
+    "match_value/literal take nonempty ASCII expected bytes by declared API; native empty/nonASCII expected strings, null CLR arguments and arbitrary reflection-corrupted state are excluded.",
+    "comment starts at an actually buffered slash; out-of-contract panics are not parity failures. In1152 byte-decoding cases where split BOM handling did not yield slash, MaybeComment records NotInvoked on both sides; these are not counted as parsed comments.",
+    "The corpus includes all65536 UTF16 units as separators/comment text, but does not exhaust every multi-unit sequence or unbounded allocation size.",
+    "ReadChars success obeys count<=output length. Arbitrary TextReader subclasses which mutate caller storage then throw independently of the tested StreamReader composition are not exhaustively tested.",
+    "Range indices refer to current buffer storage; integration must consume/copy them before refill/compaction. This review does not approve retaining a range across buffer mutation.",
+    "Native EndComment SetToken, reader token/state orchestration, Value allocation/reference identity, public Read()/typed reads, constructor-name parser, numeric/string scanner integration, error Path/culture formatting and recovery policies remain separate work.",
+    "Default array pool only; custom IArrayPool/reflected private-field mutation, asynchronous reads and huge overflow/allocation-failure behavior are not approved.",
+    "Execution is actual .NET9 on Linux, not native Windows/macOS runtime acceptance. No GUI or original application runtime is exercised by this proof."
+  ],
+  "WriterProvenance": "All authored review sources/evidence live only in this fresh private directory. Production hashes checked before and after; private harness hashes checked after execution. No unattributed source changes observed in this scope. A first native build without ICU LD_LIBRARY_PATH failed before execution; rebuilt successfully with the required native environment.",
+  "EvidenceSHA256": {
+    "cases.jsonl": "0e190d1e05f6c1f3864f814f9f72121792a596f76befba0eb1210fa8fa89c7fd",
+    "corpus-summary.json": "51b552858199c0c59ed6b6dffc6d32ddc12790a21d5ec410ce5efae7a7fffad0",
+    "coverage-observed.json": "babed07726dfec5f943a9529cad8f5b7fe60b24fee086fb50c1ec6c20611e69b",
+    "results.json": "dea3c03de71f54c5ed97cb3fa3f2aca73696d36da5528788f0d03e9b9eb82227",
+    "native.jsonl": "0651dd5d86d04df10f9d9fd0476f9a0494eb41c198d581b9846a0b181f5bd888",
+    "debug.jsonl": "853b25b074b2c693141e6fb97da8d909a285f78d427691299f69f27044c87ddd",
+    "release.jsonl": "853b25b074b2c693141e6fb97da8d909a285f78d427691299f69f27044c87ddd",
+    "debug-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "release-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "error-kind-run.log": "7594d7b868f6d383e26f1af5bbb4abea2b5bf986c78065a8c136d7eb4b132081",
+    "source-reference.json": "8df799959e88e21410c750240974938a961ff21d2527699b93d5dcf72dfa5d7d",
+    "run.py": "e887cc339d1791ea3e226d6bd97f546c0aec506aa57fed211d9205eaa5287183",
+    "generate.py": "94bdd7071b01e21beb4c7df4ef44c64eea03bd0d763156ff487651e9f5d8fe75",
+    "native/Program.cs": "90312d29f33c652d4451e8900c869e9aec1022503f607a7c4f98e9d0a545c99c",
+    "native/Probe.csproj": "529fa6f4dfe4adcfcc23ecf1ad3b92dffaec327bf042ad287f4901307bc13e93",
+    "native/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "native/bin/Release/net9.0/Probe.dll": "a1186e84869ea1068b2f2bccc56eb158d669d43d38c559cc8fa2a41994fb9902",
+    "rust/src/main.rs": "544307d85b0630f952e0ef7c4866f5b836e8e418f9840691217626d76ff2060b",
+    "rust/Cargo.toml": "7afbcb86aa3b9335caf8076afac3e14d8fb4c2465feed043c0495670a6e4bbbe",
+    "rust/Cargo.lock": "893378a346d040cc76b4cbcbb6d52a5e66f6ec4601b3c730e341f70977df546d",
+    "rust/target/debug/json-lex-review": "6218e1e6f26d441f544e9b944cdb774fc2eadc938f02e775cd1f9f954620710d",
+    "rust/target/release/json-lex-review": "1d6928cfc0fad7c280ae43e2152fa7f57f7e5af7af45cf662c5ac1fc7dfdd7c1",
+    "snapshots/JsonTextReader.authoritative.cs": "a90a4b5899e60963dabfcfabe225a7ff23c6b46e310cf18a5afe7f4ac1b4f0a0",
+    "native-error-kind-build.log": "848eeb6d8692be613a5df9e2f28becbdbbff28b5b8edf5dff6ee2e64f3ae6c27",
+    "rust-error-kind-debug.log": "e51d60d4d244f1a4c646f05ec2ef493726978e2159dcfd57fd436e93459be888",
+    "rust-error-kind-release.log": "a600851fadaf485877246c60e07e807be8f2ea62ce49bf08df297f69da5dfcc6",
+    "pre-error-kind/results.json": "0b22f14c374ebc96a371925f35626aaa1af6c9d28603f5950852ce8b137cd554",
+    "pre-error-kind/native/Program.cs": "300d180be3c6358b086207c6dff53b0f9d8b54c4c43fa8c4b47e1dbdc38bedbe",
+    "pre-error-kind/rust/src/main.rs": "82029b70b534346b2099661995d2310415c70f0cde6165346b1daa913a741193"
+  },
+  "ExternalSHA256": {
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/lib/net6.0/Newtonsoft.Json.dll": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.nuspec": "64aeffca22289eeb3bd32cbe72722ac878d2eadcee9f8885f17daa2e8357c518",
+    "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.Private.CoreLib.dll": "79115b3571c44da6f5f99b1ee491e49894a761810887b25d74b6580414c9e9fa"
+  },
+  "Reproduce": "Run source /tmp/mfp-gpui-env.sh for native build, pinned SDK dotnet build -c Release in native/; source /tmp/mfp-rust-env.sh and cargo build --offline plus --release in rust/; python3 generate.py then python3 run.py. run.py rejects any frozen production/harness hash drift."
+}

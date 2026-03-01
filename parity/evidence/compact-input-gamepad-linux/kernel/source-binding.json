@@ -1,0 +1,17 @@
+{
+  "elf_hashes": {
+    "final": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+    "retimed": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+    "first": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af"
+  },
+  "production_comparisons": {
+    "first": {
+      "compared_final_files": 984,
+      "different_files": []
+    },
+    "retimed": {
+      "compared_final_files": 984,
+      "different_files": []
+    }
+  }
+}

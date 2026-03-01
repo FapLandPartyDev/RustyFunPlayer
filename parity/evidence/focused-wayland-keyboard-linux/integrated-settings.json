@@ -1,0 +1,64 @@
+[
+  {
+    "button": "97,65507",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::left",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "97",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::bare",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65480",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65477,65508",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": []
+  }
+]

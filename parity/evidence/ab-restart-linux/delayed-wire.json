@@ -1,0 +1,174 @@
+{
+  "commands": [
+    {
+      "at": 852381.263198936,
+      "request": {
+        "command": [
+          "observe_property_string",
+          1,
+          "pause"
+        ]
+      }
+    },
+    {
+      "at": 852381.263255648,
+      "request": {
+        "command": [
+          "observe_property_string",
+          2,
+          "duration"
+        ]
+      }
+    },
+    {
+      "at": 852381.263272969,
+      "request": {
+        "command": [
+          "observe_property_string",
+          3,
+          "time-pos"
+        ]
+      }
+    },
+    {
+      "at": 852381.263282048,
+      "request": {
+        "command": [
+          "observe_property_string",
+          4,
+          "path"
+        ]
+      }
+    },
+    {
+      "at": 852381.263289032,
+      "request": {
+        "command": [
+          "observe_property_string",
+          5,
+          "speed"
+        ]
+      }
+    },
+    {
+      "at": 852382.048919656,
+      "request": {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      }
+    },
+    {
+      "at": 852382.328177254,
+      "request": {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      }
+    },
+    {
+      "at": 852383.023388444,
+      "request": {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "at": 852381.37014544,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "yes"
+      }
+    },
+    {
+      "at": 852381.370148792,
+      "response": {
+        "event": "property-change",
+        "name": "path",
+        "data": "/tmp/mfp-ab-restart-sv_o94jb/delayed-progress/first.wav"
+      }
+    },
+    {
+      "at": 852381.370151167,
+      "response": {
+        "event": "property-change",
+        "name": "duration",
+        "data": 30.0
+      }
+    },
+    {
+      "at": 852381.370152145,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 6.0
+      }
+    },
+    {
+      "at": 852381.767501077,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 9.0
+      }
+    },
+    {
+      "at": 852382.120448293,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 6.0
+      }
+    },
+    {
+      "at": 852382.209117559,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "no"
+      }
+    },
+    {
+      "at": 852382.209164703,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 8.95
+      }
+    },
+    {
+      "at": 852382.334724734,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 8.98
+      }
+    },
+    {
+      "at": 852382.723435467,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 6.0
+      }
+    },
+    {
+      "at": 852382.841774322,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 8.95
+      }
+    }
+  ]
+}

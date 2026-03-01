@@ -1,0 +1,31 @@
+{
+  "scope_result": "PASS_TESTED_NATIVE_UNIX_ABSOLUTE_MINIMAL_STAGE",
+  "full_uri": "FAIL_NOT_APPROVED",
+  "full_product": "FAIL",
+  "source_hashes": {
+    "crates/rfp-core/src/media/uri/minimal.rs": "ec3e1c9b67cbddcc21687219f6c3d6fba825d613d4f7cbee9e2b7daff3b4746f",
+    "crates/rfp-core/src/media/uri.rs": "fe6a17a49f8280669b9202687f5d5f2ec8bc917ed2e36447c9afa2c558133c1a",
+    "crates/rfp-core/src/media/uri/syntax.rs": "5e361a96891aaf94224a792d6ff5d49179cce3f259e7bbdea4da393d9805755a",
+    "crates/rfp-core/src/media/uri/authority.rs": "145fef719268267a4263b7a7d157de2ef4a4275f8fb369094427ce51aa66d30c",
+    "crates/rfp-core/src/text.rs": "85b469bfe659a4f0283e9376def55d673aad05fa98c566cbe77271adea5db84f"
+  },
+  "main_cases_per_profile": 713300,
+  "userinfo_expansion_cases_per_profile": 282,
+  "normalization_growth_cases_per_profile": 30,
+  "total_cases_per_profile": 713612,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "mismatches": 0,
+  "native_exceptions_observed": 0,
+  "production_edits": false,
+  "comparison_allowances": false,
+  "open": [
+    "complete Uri constructor/InitializeUri/relative promotion",
+    "remaining IRI and component offsets/getters/LocalPath/resource",
+    "custom registered parser callbacks",
+    "Windows/NLS/other globalization data",
+    "managed marshalling and full application/NixOS compatibility"
+  ]
+}

@@ -1,0 +1,2 @@
+vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for native stroke toggle hover
+vm-test-run-multifunplayer-native> AssertionError: Installed Intiface polled: exit 1

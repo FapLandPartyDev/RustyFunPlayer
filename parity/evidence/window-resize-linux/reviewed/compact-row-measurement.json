@@ -1,0 +1,98 @@
+{
+  "always": {
+    "original_normalized_ink": [
+      20,
+      93,
+      103,
+      106
+    ],
+    "native_ink": [
+      21,
+      93,
+      103,
+      105
+    ],
+    "start_delta": [
+      1,
+      0
+    ]
+  },
+  "resize": {
+    "original_normalized_ink": [
+      20,
+      111,
+      140,
+      121
+    ],
+    "native_ink": [
+      21,
+      110,
+      137,
+      120
+    ],
+    "start_delta": [
+      1,
+      -1
+    ]
+  },
+  "location": {
+    "original_normalized_ink": [
+      21,
+      129,
+      183,
+      139
+    ],
+    "native_ink": [
+      21,
+      128,
+      183,
+      138
+    ],
+    "start_delta": [
+      0,
+      -1
+    ]
+  },
+  "checkbox_geometry": {
+    "always": {
+      "accent_bbox": [
+        115,
+        91,
+        129,
+        105
+      ],
+      "center": [
+        121.5,
+        97.5
+      ]
+    },
+    "resize": {
+      "accent_bbox": [
+        151,
+        109,
+        165,
+        123
+      ],
+      "center": [
+        157.5,
+        115.5
+      ]
+    },
+    "location": {
+      "accent_bbox": [
+        194,
+        127,
+        208,
+        141
+      ],
+      "center": [
+        200.5,
+        133.5
+      ]
+    }
+  },
+  "row_pitch_native": 18,
+  "row_pitch_original": 18,
+  "reference_pitch_basis": "actual authenticated UIA bounds Y391/409/427 for three checkbox18px hit rectangles",
+  "ink_note": "Different letters/font rasterization give ink-top deltas0/-1px; ink-top spacing is not identical to row/control spacing."
+}

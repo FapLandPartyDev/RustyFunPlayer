@@ -1,0 +1,113 @@
+[workspace]
+members = ["crates/rfp-core", "crates/rfp-adapters", "crates/rfp-detect", "crates/rfp-sr6-emu", "crates/rfp-ui"]
+exclude = [
+    "fuzz",
+    "vendor/accesskit_atspi_common",
+    "vendor/accesskit_unix",
+    "vendor/atspi-common",
+    "vendor/atspi-proxies",
+    "vendor/cosmic-text",
+    "vendor/gpui-base",
+    "vendor/gpui-component",
+    "vendor/gpui-kit-assets",
+    "vendor/gpui-pre",
+    "vendor/gpui-pre-linux",
+    "vendor/gpui-pre-scheduler",
+    "vendor/gpui-pre-wgpu",
+    "vendor/serialport",
+    "vendor/zbus-secret-service-keyring-store",
+]
+resolver = "3"
+
+[patch.crates-io]
+accesskit_atspi_common = { path = "vendor/accesskit_atspi_common" }
+accesskit_unix = { path = "vendor/accesskit_unix" }
+atspi-common = { path = "vendor/atspi-common" }
+atspi-proxies = { path = "vendor/atspi-proxies" }
+cosmic-text = { path = "vendor/cosmic-text" }
+gpui-base = { path = "vendor/gpui-base" }
+gpui-component = { path = "vendor/gpui-component" }
+gpui-kit-assets = { path = "vendor/gpui-kit-assets" }
+gpui-pre = { path = "vendor/gpui-pre" }
+gpui-pre-linux = { path = "vendor/gpui-pre-linux" }
+gpui-pre-scheduler = { path = "vendor/gpui-pre-scheduler" }
+gpui-pre-wgpu = { path = "vendor/gpui-pre-wgpu" }
+serialport = { path = "vendor/serialport" }
+zbus-secret-service-keyring-store = { path = "vendor/zbus-secret-service-keyring-store" }
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "AGPL-3.0-or-later"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+thiserror = "2.0"
+tokio = { version = "1.48", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync", "process"] }
+tokio-util = { version = "0.7", features = ["codec", "rt"] }
+tokio-tungstenite = { version = "=0.30.0", features = ["rustls-tls-native-roots"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+serialport = { version = "=4.10.1", default-features = false }
+tempfile = "3.23"
+gpui = { package = "gpui-pre", version = "=0.3.12" }
+gpui-platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit", "wayland", "x11"] }
+gpui-component = "=0.10.0"
+gpui-base = "=0.10.0"
+gpui-component-assets = { package = "gpui-kit-assets", version = "=0.10.0" }
+unicode-general-category = "=0.6.0"
+unicode-normalization = "=0.1.22"
+ryu = "=1.0.23"
+getrandom = "=0.4.3"
+jiff = "=1.0.1"
+rustix = { version = "=1.1.6", features = ["fs"] }
+env_logger = { version = "0.11", default-features = false }
+notify = "=8.2.2"
+sha2 = "=0.11.1"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+# The recorded Release numeric evidence used thin LTO with `debug = 1` and the
+# default codegen units. One codegen unit, no debug info and stripped symbols
+# came later to shrink the binary; that evidence does not cover them, and the
+# `release-debug` profile below restores only the debug info. Fat LTO saved
+# only about 4 MB more at twice the build time. Keep the default
+# `panic = "unwind"`: playback supervision relies on catch_unwind.
+lto = "thin"
+codegen-units = 1
+debug = false
+strip = "symbols"
+
+# Release code generation with line tables and symbols for backtraces and
+# profiling: `cargo build --profile release-debug`.
+[profile.release-debug]
+inherits = "release"
+debug = 1
+strip = "none"
+
+# Keep debug info out of the link: on a 16-thread machine this halved the
+# clean dev build (365 s to about 200 s) and cut a touched `rfp-ui` rebuild
+# from about 9.5 s to 4-5 s. GDB and LLDB read the unpacked debug info from the
+# object files in `target/`.
+[profile.dev]
+split-debuginfo = "unpacked"
+
+# Dependencies keep line tables for backtraces; full debug info for them made
+# the debug binary 1.4 GB. Workspace crates keep full debug info, since line
+# tables there saved no measurable time.
+[profile.dev.package."*"]
+opt-level = 1
+debug = "line-tables-only"

@@ -1,0 +1,17 @@
+{
+  "scope": "Additional speed-limit help glyph; original runtime extraction, no visual acceptance",
+  "OriginalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "observation": {
+    "Assembly": "MaterialDesignThemes.Wpf, Version=1.0.1.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a",
+    "Runtime": ".NET 9.0.0",
+    "DictionaryCount": 7242,
+    "Results": [
+      {
+        "Name": "Help",
+        "Value": 3665,
+        "Path": "M10,19H13V22H10V19M12,2C17.35,2.22 19.68,7.62 16.5,11.67C15.67,12.67 14.33,13.33 13.67,14.17C13,15 13,16 13,17H10C10,15.33 10,13.92 10.67,12.92C11.33,11.92 12.67,11.33 13.5,10.67C15.92,8.43 15.32,5.26 12,5A3,3 0 0,0 9,8H6A6,6 0 0,1 12,2Z",
+        "PathSHA256": "c2791d6d6d44045cf856c21dd6509fd9d1e836723588cecd55c222627e32165c"
+      }
+    ]
+  }
+}

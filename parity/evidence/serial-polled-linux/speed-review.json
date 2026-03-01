@@ -1,0 +1,38 @@
+{
+  "live_step_moves": [
+    {
+      "code": 4317,
+      "interval_ms": 1000,
+      "observed_time": 848598.518987292
+    },
+    {
+      "code": 4516,
+      "interval_ms": 1000,
+      "observed_time": 848599.505460953
+    },
+    {
+      "code": 4317,
+      "interval_ms": 1000,
+      "observed_time": 848600.507103427
+    },
+    {
+      "code": 4516,
+      "interval_ms": 1000,
+      "observed_time": 848601.515528344
+    },
+    {
+      "code": 4317,
+      "interval_ms": 1000,
+      "observed_time": 848602.515838158
+    }
+  ],
+  "exceeded_configured_speed": [],
+  "output_connected_with_no_backlog": true,
+  "reconnect_emits_only_fresh_step": [
+    {
+      "code": 4592,
+      "interval_ms": 1000,
+      "observed_time": 848603.896555397
+    }
+  ]
+}

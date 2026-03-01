@@ -1,0 +1,7 @@
+{
+  "disconnect_elapsed_seconds": 0.06628361507318914,
+  "old_http_response_still_held_after_reconnect": true,
+  "late_old_item_l0_4100_reappeared": false,
+  "new_item_l0": 3200,
+  "appended_native_serial_frames": 99
+}

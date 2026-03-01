@@ -1,0 +1,15 @@
+{
+  "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-logging.IZP9SzQc/reader-app",
+  "sha256": "262f57fd86a9164829e4c3a6570a14ba8b99919f0452ebc99bc8228b91ee6792",
+  "size": 115455432,
+  "launcher_sha256": "9a9fe1f26ac68e874abd0e7000b0f29e6cb2dbeb80ae51cb9756dcd0b663152a",
+  "source_sha256": {
+    "crates__mfp-ui__src__main.rs": "17610bef4ff52f37b17926fda8d3b4e1ae014d8b3814930bae6693999df9d378",
+    "crates__mfp-ui__src__logging.rs": "4b1ebf8480428be515b9a476d699c439fcdc14f675a57aecb820a61c33bd9fe7",
+    "crates__mfp-ui__src__app.rs": "1ecb56463e15176a59589e343276c88d552587721064814fa824f7c2a275d6fc",
+    "crates__mfp-ui__src__app__settings.rs": "93686779bd6852712625c72b0b647883aa0a5c63bb9bd3afe4034da454acd6e8",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "e2b7ff5b09f03b3e49bdffd358489613f59b1115be163eda9fe0e6711959133a",
+    "crates__mfp-ui__src__app__errors.rs": "af4e5c49d5d71237c1b67f02f11ea42c53bd63d6279b3b85b5e8088078b14d00",
+    "crates__mfp-ui__src__app__manual_scripts.rs": "1425acc83e8b7219037b18bbffe687ca5cb104b545da5671516708b0ed7f4136"
+  }
+}

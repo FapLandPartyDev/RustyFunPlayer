@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "subject": "DeviceAxisUtils evaluated extension-cache construction and CurrentCulture collation",
+  "verdict": "PASS_SCOPED_EVALUATED_CACHE",
+  "product_verdict": "FAIL",
+  "first_commit_approved": false,
+  "production_edits_by_reviewer": false,
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "runtime": {
+    "dotnet": "9.0.0",
+    "sdk": "9.0.100",
+    "icu": "72.1",
+    "globalization_invariant": false,
+    "os": "Linux x86_64",
+    "rust": "1.100.0",
+    "profiles": [
+      "debug",
+      "release thin LTO"
+    ]
+  },
+  "source_hashes": {
+    "crates/rfp-core/src/script/extensions.rs": "9141b8abb6eef1bf6e60a5d80900c9d6da5c40046bd8e1afed638efceef5b7d0",
+    "crates/rfp-core/src/script/extensions/sort.rs": "79f9cee62f07b282af21a5355504e831c11fde287a4e5b51e40cc571ffe6793b",
+    "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "evidence_manifest_sha256": "b69677091059b2d5a78e52719e0197e4cc72a2bb03e08fd9850e979a933e23e9",
+  "results": {
+    "ProductionHashes": {
+      "crates/rfp-core/src/script/extensions.rs": "9141b8abb6eef1bf6e60a5d80900c9d6da5c40046bd8e1afed638efceef5b7d0",
+      "crates/rfp-core/src/script/extensions/sort.rs": "79f9cee62f07b282af21a5355504e831c11fde287a4e5b51e40cc571ffe6793b",
+      "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+    },
+    "OwnedSourceHashes": {
+      "run.py": "4584541b4841d83ff2c316cf18be439324f0c4f5f5c4116cda9a0a6ff0ff57fd",
+      "dotnet/Program.cs": "7ea5e6eaa4c5e81834fa66d6ad7234ed705aa0d4b5d2d1500b1261bc32546f1d",
+      "dotnet/Boundary.cs": "2995024164232d564d54327bc19f4fe340b3d7106015ac5ef76d1f0775241c2b",
+      "rust/src/main.rs": "204246073b4c7384fc7f942c0e92f69f7247ae5e283472c031c1e1ea2c055193",
+      "rust/src/races.rs": "c639a84f9a585f5830b86df5e1031cddecbce3c24b5d1757868d7b8d6bac31a3",
+      "rust/Cargo.toml": "91f68fa279d0bb00170ba757b75b252eb04982003311b4b217979e9b8e36612d"
+    },
+    "ComparisonCases": 535020,
+    "AcceptedInputCultureNames": 36,
+    "CultureCounts": {
+      "": 135011,
+      "tr-TR": 135011,
+      "ja-JP": 135011,
+      "root": 3939,
+      "C": 3939,
+      "en": 3939,
+      "en-US": 3939,
+      "en-US-u-kf-upper": 3939,
+      "en-US-u-kn-true": 3939,
+      "en-US-u-ka-shifted": 3939,
+      "en-US-u-ks-level1": 3939,
+      "de-DE": 3939,
+      "de-DE_phoneb": 3939,
+      "de-DE-u-co-phonebk": 3939,
+      "es-ES_tradnl": 3939,
+      "es-ES-u-co-trad": 3939,
+      "zh-CN_stroke": 3939,
+      "zh-Hans-CN-u-co-stroke": 3939,
+      "sv-SE": 3939,
+      "ja-JP_unicod": 3939,
+      "fr-FR": 3939,
+      "notareal-locale": 3939,
+      "da-DK": 3939,
+      "lt-LT": 3939,
+      "hu-HU": 3939,
+      "cs-CZ": 3939,
+      "th-TH": 3939,
+      "ko-KR": 3939,
+      "ar-SA": 3939,
+      "he-IL": 3939,
+      "az-Latn-AZ": 3939,
+      "en-US-u-kk-true": 3939,
+      "en-US-u-kc-true": 3939,
+      "de-DE-u-co-phonebk-ks-level1": 3939,
+      "zh-TW-u-co-zhuyin": 3939,
+      "en-US-u-kn-false-kf-lower": 3939
+    },
+    "RejectedCultures": {
+      "en-US@colStrength=primary": "CultureNotFoundException",
+      "invalid_foo_bar": "CultureNotFoundException"
+    },
+    "ProductionCacheCases": 3480,
+    "GenericSetCases": 795,
+    "ActualFileOrders": 8,
+    "Profiles": {
+      "debug": {
+        "ComparisonDifferences": [],
+        "CacheDifferences": [],
+        "CacheIdentityFailures": [],
+        "SetReferenceIndexDifferences": [],
+        "SortPermutationDifferences": [],
+        "StableSortDifferences": [],
+        "ActualFileOrderDifferences": [],
+        "RaceAndIdentityControls": {
+          "CachedCallbacksNeverInvoked": true,
+          "FailedInitializationRetries": true,
+          "LastPublisherWins": true,
+          "NonemptySuffixFreshAcrossCaches": true,
+          "OverlappingInitializerTrials": 100,
+          "SharedDotIdentity": true,
+          "SharedEmptySetIdentity": true
+        }
+      },
+      "release": {
+        "ComparisonDifferences": [],
+        "CacheDifferences": [],
+        "CacheIdentityFailures": [],
+        "SetReferenceIndexDifferences": [],
+        "SortPermutationDifferences": [],
+        "StableSortDifferences": [],
+        "ActualFileOrderDifferences": [],
+        "RaceAndIdentityControls": {
+          "CachedCallbacksNeverInvoked": true,
+          "FailedInitializationRetries": true,
+          "LastPublisherWins": true,
+          "NonemptySuffixFreshAcrossCaches": true,
+          "OverlappingInitializerTrials": 100,
+          "SharedDotIdentity": true,
+          "SharedEmptySetIdentity": true
+        }
+      }
+    }
+  },
+  "native_controls": {
+    "collator_configurations": 26,
+    "attributes_per_collator": 8,
+    "attribute_differences": 0,
+    "original_cache_states": 705,
+    "null_collection_failures_not_assigning_cache": 5,
+    "stale_cache_states": 45,
+    "stale_cache_states_unsorted_after_culture_switch": 5,
+    "uninitialized_All_error": "InvalidOperationException; field remains null; initialized All allows retry",
+    "empty_set_reset_returns_same_native_singleton": true,
+    "dot_suffix_is_native_interned_literal": true
+  },
+  "resolved_findings": [
+    {
+      "id": "CACHE-001",
+      "issue": "Last-kept dedup differs from immediate-predecessor dedup for nontransitive native collation equality.",
+      "historical_source_sha256": "e78a6e323eccb055fdc8c748d9aff29ef79b0c830c865ece623c2a2ebd7e9a90",
+      "historical_failures": 6,
+      "counterexample": {
+        "culture": "en-US-u-ka-shifted",
+        "default_aliases": [],
+        "active_aliases_utf16": [
+          [
+            173
+          ],
+          [
+            769,
+            768,
+            768,
+            769
+          ],
+          [
+            0,
+            0,
+            173,
+            769
+          ]
+        ],
+        "native_retains_utf16": [
+          [
+            46,
+            173
+          ]
+        ],
+        "old_Rust_retains_utf16": [
+          [
+            46,
+            173
+          ],
+          [
+            46,
+            0,
+            0,
+            173,
+            769
+          ]
+        ]
+      }
+    },
+    {
+      "id": "CACHE-002",
+      "issue": "OnceLock adds first-initializer semantics absent from the original unsynchronized field.",
+      "resolution": "Construction now runs outside the mutex, publishes, and rereads; controlled overlapping initializer trials permit the late publisher to overwrite. Complete CLR memory/graph races are not approved."
+    },
+    {
+      "id": "CACHE-003",
+      "issue": "Literal dot and empty-set instances are shared; nonempty generated suffixes are fresh.",
+      "resolution": "Shared DOT/EMPTY sentinels and native/Rust identity controls pass."
+    }
+  ],
+  "design_requirements": [
+    "Feed default-device aliases before active-axis aliases. Original Union/Distinct equality is ordinal. Exclude only exact *. Null and empty both prefix to dot. All default axes contribute, including disabled axes; preset aliases yield27 prefixed names before active aliases.",
+    "Preserve .NET9 unstable bulk sort permutations and compare each current sorted value with its immediately preceding sorted input for dedup. First insertion, stable sorting, and last-retained dedup change observable winners.",
+    "CurrentCulture CompareOptions.None uses the unchanged base ICU collator opened with CultureInfo.InteropName. Preserve raw UTF16, NULs and unpaired surrogates via UChar(Vec<u16>); handle nullable strings separately.",
+    "CultureInfo.Name loses options: de-DE-u-co-phonebk has Name de-DE but InteropName de-DE@collation=phonebook; \u00e4 versus ae reverses relative to plain de-DE. Do not guess Windows aliases such as phoneb.",
+    "FullName OrderBy is stable for culture-equal paths. .NET9 captures StringComparer.CurrentCulture after source buffering on first enumeration; query creation does not freeze culture, and subsequent yields retain the sorted map.",
+    "Cache contents remain frozen after alias/culture changes. Original GenericComparer consults current culture when used, while existing tree enumeration stays in its original order.",
+    "Pin matching ICU code/data/ABI and discover actual CurrentCulture separately. ICU accepts fallback locale identifiers that CultureInfo rejects, so the wrapper does not replace managed locale validation.",
+    "The tested UCollator owns NonNull and has no Send/Sync implementation. Construct and use it on its owning worker thread or use thread-local safe instances; this research adds no application unsafe code."
+  ],
+  "limits": [
+    "No production ICU integration, CurrentCulture/default-locale discovery, locale validation or packaging approval.",
+    "Caller supplies already evaluated aliases and culture comparer. Live registry/collection initialization, null-collection error interop, async culture flow, CLR lazy iterator callbacks and full concurrent graph/memory semantics remain outside scope.",
+    "Native getter links unchanged DeviceAxisUtils/DeviceAxis/DeviceSettings with notification-only Stylet/collection stand-ins. Actual preset alias sequences are captured at startup; reset reconstructs those aliases, not unrelated preset fields.",
+    "Native Windows/macOS/NLS, other ICU versions and cross builds are unexecuted.",
+    "Real-filesystem tests cover ordering Unicode regular-file FullNames, not repository globbing/I/O/errors, archives, script parsing, full selection or cross-filesystem enumeration reproducibility.",
+    "No UI, plugin, complete MPV/repository/Linux/NixOS/product acceptance. Overall FAIL and first-commit prohibition remain."
+  ],
+  "provenance_note": "An earlier temporary Python driver had unexplained edits; its snapshot is quarantined under provenance and no authorship is inferred. Final evidence uses a fresh inspected/authored harness, fresh .NET/Rust builds, and native expected values generated directly from unchanged original methods. Production and owned source hashes held before/after execution. Only frozen raw inputs were reused; no previous expected-output file was imported.",
+  "sources": {
+    "upstream_cache": "https://github.com/Yoooi0/MultiFunPlayer/blob/36c08fbb99ac9398a63ff1cca1bbf68cd2228a94/Source/MultiFunPlayer/Common/Utils/DeviceAxisUtils.cs",
+    "upstream_repository": "https://github.com/Yoooi0/MultiFunPlayer/blob/36c08fbb99ac9398a63ff1cca1bbf68cd2228a94/Source/MultiFunPlayer/Script/Repository/ViewModels/LocalScriptRepository.cs",
+    "immutable_refill": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Collections.Immutable/src/System/Collections/Immutable/ImmutableSortedSet_1.cs",
+    "introsort": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/ArraySortHelper.cs",
+    "ordered_linq": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Linq/src/System/Linq/OrderedEnumerable.cs",
+    "icu_pal": "https://github.com/dotnet/runtime/blob/v9.0.0/src/native/libs/System.Globalization.Native/pal_collation.c",
+    "culture_resolution": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/CultureData.Icu.cs"
+  }
+}

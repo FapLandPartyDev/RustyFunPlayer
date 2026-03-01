@@ -1,0 +1,222 @@
+{
+  "scope": "Independent narrow RawInput/XInput opt-in gesture logging review on frozen ELF 3310213f; host X11 and completed diagnostic NixOS uinput guest",
+  "verdict": {
+    "default_and_independent_backend_preferences": "PASS scoped",
+    "real_keyboard_pointer_on_off_and_restart": "PASS scoped",
+    "real_kernel_uinput_trace_on_and_dispatch_with_trace_off": "PASS scoped",
+    "current_logging_gate_source_inspection": "PASS scoped",
+    "reproducible_original_candidate_source_build_binding": "Not established",
+    "matched_final_version_visuals_full_gamepad_and_release": "HOLD"
+  },
+  "runtime": {
+    "ELF_sha256": "3310213facb291576514bdfcea6a2834edbea49cdcb5afdb47fa6d54ea6afa2d",
+    "ELF_bytes": 1292872528,
+    "lab": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/input-logging.WVRT62fK",
+    "lab_launcher_sha256": "e864f4e904caf9435365d02af98b0696b2fcf13829bc2813d90029bf54bff86b",
+    "guest_package": {
+      "id": 27870,
+      "path": "/nix/store/9zx5jggjmjyah8vgz3dndmpfn2lmyk45-multifunplayer-uinput-probe",
+      "hash": "sha256:62ec1879286add8819eeff9e5fbb03634ac3414e4062ab82747157042e9aad0e",
+      "registrationTime": 1795152942,
+      "deriver": "/nix/store/3j8sdf3a2jqxfqqfqp9caq2j6i02lj64-multifunplayer-uinput-probe.drv",
+      "narSize": 1292878168,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "guest_ELF_equals_frozen_candidate": true,
+    "package_NAR": {
+      "bytes": 1292878168,
+      "sha256": "62ec1879286add8819eeff9e5fbb03634ac3414e4062ab82747157042e9aad0e"
+    },
+    "package_NAR_matches_registration": true,
+    "package_type": "runCommand prebuilt-ELF diagnostic wrapper; not Rust release-built package"
+  },
+  "independent_host": {
+    "display": "X173 isolated Xvfb and temporary profile",
+    "command": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-input-logging-review-g5h2ackl/harness/smoke_gamepad_x11.py --settings-only --binary /home/node/.t3/projects/multifunplayer-linux/.artifacts/input-logging.WVRT62fK/launcher --output /tmp/mfp-input-logging-review-g5h2ackl/independent-native --timeout 75",
+    "exit": 0,
+    "result": "PASS native gamepad settings editor and restart",
+    "fixture_sha256": "ab1e639a256c277cc26fafc5d2a585ee57d94dbf5c94b7b6927782172499ee65",
+    "asserted_sequence": [
+      "Fresh missing preferences show both logging checkboxes unchecked",
+      "RawInput enabled without changing XInput preference; XInput then enabled separately",
+      "Right dead zone edited and saved as0.25",
+      "After Settings closes, real F8 press/release and real pointer motion produce Trace records",
+      "Restart restores both enabled preferences",
+      "RawInput disabled without changing XInput preference; XInput then disabled separately",
+      "Further real F8 and pointer events yield no input Trace records",
+      "Saved flags are false; both app sessions exit0"
+    ],
+    "enabled_records": [
+      "2026-11-20T05:41:25.615Z Trace multifunplayer::input Keyboard 65477 Button(true)",
+      "2026-11-20T05:41:25.616Z Trace multifunplayer::input Keyboard 65477 Button(false)",
+      "2026-11-20T05:41:25.646Z Trace multifunplayer::input Mouse X Axis { value: 1.0, delta: 0.74, elapsed: 0.0 }",
+      "2026-11-20T05:41:25.646Z Trace multifunplayer::input Mouse Y Axis { value: 1.0, delta: 0.69, elapsed: 0.0 }"
+    ],
+    "disabled_records": "",
+    "keyboard_mouse_bindings": "None: positive traces prove monitor activation solely for logging, not an assigned binding",
+    "painted_dimensions": {
+      "RawInput": [
+        500,
+        306
+      ],
+      "XInput": [
+        500,
+        254
+      ]
+    },
+    "settled_host_images": "Readable checkbox labels and numeric controls; retained compact style. No matched1.34.6 visual acceptance."
+  },
+  "installed_guest": {
+    "result": {
+      "id": 27886,
+      "path": "/nix/store/s8k4836w99558gi94pgpb8y29if9rkk2-vm-test-run-multifunplayer-native",
+      "hash": "sha256:81ac95fd140a51092a7b8feeedebe231a21a4e39260dde67d78cd3986cc0127e",
+      "registrationTime": 1795153409,
+      "deriver": "/nix/store/26gg3bwhq205vvfdfvzmpgk6vnl65syx-vm-test-run-multifunplayer-native.drv",
+      "narSize": 356032,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "result_NAR_bytes": 356032,
+    "result_NAR_sha256": "81ac95fd140a51092a7b8feeedebe231a21a4e39260dde67d78cd3986cc0127e",
+    "result_NAR_matches_registration": true,
+    "binding": {
+      "driver": "/nix/store/kn1cpbhaxy4ywhx7hpv419vz35pfg5cv-nixos-test-driver-multifunplayer-native",
+      "configuration": "/nix/store/6mqxgfbm2zdgnp9dsiypzih8a4zzjab4-driverConfiguration.json",
+      "system": "/home/node/.nix-portable/nix/store/9595kn6zfisjh7dkvl4hd2zv36jawvbf-nixos-system-machine-test",
+      "app": "/home/node/.nix-portable/nix/store/9zx5jggjmjyah8vgz3dndmpfn2lmyk45-multifunplayer-uinput-probe/bin/multifunplayer",
+      "fixture": "/nix/store/m1hjv7r3a353j3ss15iy2nckg61r6ibx-source",
+      "fixture_differences": []
+    },
+    "UID": 1000,
+    "kernel_devices": [
+      "input6",
+      "input7",
+      "input8",
+      "input9"
+    ],
+    "sessions": {
+      "first": {
+        "trace_records": 2950,
+        "trace_bytes": 244575,
+        "trace_owners": {
+          "Keyboard": 148,
+          "Mouse": 188,
+          "Gamepad(0)": 1695,
+          "Gamepad(1)": 919
+        },
+        "callbacks": {
+          "readyInput": 2,
+          "press": 3,
+          "release": 3,
+          "repeat0": 6,
+          "repeat1": 5,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] "
+        ],
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 6.764454698999998
+        },
+        "missing_asset_errors": 105
+      },
+      "restart": {
+        "trace_records": 0,
+        "trace_bytes": 0,
+        "trace_owners": {},
+        "callbacks": {
+          "readyInput": 2,
+          "press": 3,
+          "release": 3,
+          "repeat0": 5,
+          "repeat1": 5,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] "
+        ],
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 4.705054971000038
+        },
+        "missing_asset_errors": 62
+      }
+    },
+    "enabled_trace_exact_axis_examples": [
+      "RightThumbX value0.6666666666666666 delta0.16666666666666663",
+      "RightThumbX value0.5 delta-0.16666666666666663"
+    ],
+    "typed_Csharp_axis_bits_both_sessions": [
+      "3FE5555555555555",
+      "3FE0000000000000"
+    ],
+    "disabled_path_evidence": "Restart trace file is empty after flags are switched off, while real gamepad press/release, both-pad repeats, exact typed axes and connected Hold/unplug still execute. Therefore silence is not just loss of dispatch.",
+    "scope_of_empty_trace": "Only records after the fixture captured previous_log, after disabling; not the entire enabled-startup log before disabling.",
+    "saved_preferences": "Mouse logging false/default omitted; gamepad logging false and right_dead_zone0.25 checked after restart shutdown",
+    "hold_baseline_fix": "Fixture records completed=count(retired) before controlled Hold and requires completed+1, so prior session timing caveat is not reused",
+    "elapsed_with_cleanup_seconds": 442.49,
+    "QEMU_cleanup_PID": 2970467,
+    "QEMU_PID_gone": true,
+    "thumb_direction_scope": "This older logging candidate/fixture contains no diagonal callback witness. Separate fe085739 thumb-direction report remains separate.",
+    "helper_sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+    "helper_path": "/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll"
+  },
+  "source_review": {
+    "reviewed_current_integrated_source_sha256": {
+      "crates/mfp-ui/src/app/shortcuts.rs": "7ac7476a9ae913f60d4af2af8b58d8aaaa8341eab11f9db0f96c29404edcb388",
+      "crates/mfp-ui/src/app/shortcuts/input_editor.rs": "40dbb29be9f1bb0b2d7a57c62f90bc060b33878f1c84ac1692d30cdaa00033fa",
+      "crates/mfp-ui/src/app/shortcuts/gamepad.rs": "991f55a8c9c59723350dadb5592799b17503352497f9f984482e5441b1671b1b",
+      "crates/mfp-ui/src/app/shortcuts/mouse.rs": "ab4664ea4b4064d5adbadaf2e18f5d0978817fe1948b741bba036ae3e66e8e6d"
+    },
+    "current_git_head_at_inspection": "acc9112594b8b2f6d68d7c413eb766daf0959e3b",
+    "diff": "current-logging-only.diff",
+    "inspection": [
+      "Both Preferences defaults set logging=false and serde defaults missing fields",
+      "RawInput preference controls Keyboard and Mouse; separate Gamepad preference controls XInput",
+      "receive rejects stale epoch before Trace; logging occurs before editor/dispatch handling",
+      "input_logging excludes TCode and guards trace formatting; global Trace level still required",
+      "refresh_desktop_input activates a backend for assigned bindings/capture OR its logging flag",
+      "Switching logging off does not disable gamepad dispatch when bindings remain active",
+      "Editor may log accepted gestures but suppresses action dispatch as before",
+      "Checkbox updates only selected backend preference and refreshes monitor activity"
+    ],
+    "no_new_blocking_defect_found": true,
+    "provenance_limit": "Exact pre-integration logger Rust source was not contemporaneously frozen. Parent confirmed it could only be reconstructed from c9a9a8b plus current logging hunks after separate direction/Wayland commits. Guest source snapshot is older base and does not contain logging changes. Thus runtime proof binds exact ELF and fixture; source inspection binds current files only. No reconstructed source is presented as a historical hash."
+  },
+  "preserved_failure": {
+    "log": "native.log",
+    "artifacts": "producer-first-failure/",
+    "failure": "Timed out waiting for logging checkbox updates",
+    "status": "Retained historical producer fixture/paint failure; settled producer and independent exact-candidate driver both pass. No contemporaneous full source/ELF binding for the original failed attempt is inferred."
+  },
+  "differences_and_limits": [
+    {
+      "id": "INPUTLOG001",
+      "type": "retained diagnostic-format difference",
+      "description": "Logs contain accepted normalized gesture owner/name/value, not original raw WM_INPUT payloads, full XInput packet states/capabilities or identical trace text. Opt-in logging functionality is verified; exact original trace-payload parity is not."
+    },
+    {
+      "id": "INPUTLOG002",
+      "type": "visual/version evidence limit",
+      "description": "Authenticated public1.32.1 XAML and captures have no logging row; candidate adds26px. Final-version1.34.6 matched runtime appearance remains unverified. Guest diagnostic wrapper has105/62 missing-asset errors; do not use guest images for visual acceptance."
+    },
+    {
+      "id": "INPUTLOG003",
+      "type": "source/build provenance limit",
+      "description": "Exact ELF and NAR/fixture binding passes, but this diagnostic run is not a release-built Rust package or contemporaneous complete candidate-source attestation."
+    }
+  ],
+  "reviewer_operations": "No tracked source edits, duplicate VM, guest interaction, physical hardware or external services. One owned host Xvfb settings-only run and read-only evidence/hash checks.",
+  "full_release_and_physical_gamepad_status": "HOLD; no broader numeric, all-device or cross-platform acceptance."
+}

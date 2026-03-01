@@ -1,0 +1,27 @@
+{
+  "scope": "Selected original PackIcon geometry and historical author metadata; no raster parity claim",
+  "originalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "review": "parity/reviews/original-icons.md",
+  "files": {
+    "reference/material-icons-4.7.0/selected-manifest.json": "573dace707aef56a6864ff5ea89e689d7a7c4dcd2dc52a9860dc1062c1f10f79",
+    "reference/material-icons-4.7.0/authors.json": "88cc5ea6657518631c9b62367d178174915fea7444400a025de22d4af509dddf",
+    "licenses/MaterialDesignInXaml-MIT.txt": "cb86f21ecf6ac317fb1d9920e8b2bd2e6ef0903f07bd853d126e9fc5bf234585",
+    "licenses/MaterialDesign-Icons-policy.txt": "3bae6305bcaa6d10219b999f65c342034c2d40b1c0e8567fa08605e73ccba829",
+    "licenses/MaterialDesign-Icons-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "reference/material-icons-4.7.0/help-original-dll.json": "930523abc31dbde047f02609a823127314d851c6deee98ac433b364b499eceaf",
+    "reference/material-icons-4.7.0/plugin-original-dll.json": "c1578299ce02f16968a0a1d4effb253a530cc2eb40748d74136a50fc1e60d10e",
+    "reference/material-icons-4.7.0/shortcut-original-dll.json": "c17578addf8094b9a0c5ea6f65738d53b4669642c989cd6259c76c56433c3ef0",
+    "reference/material-icons-4.7.0/file-output-original-dll.json": "adcc94f6f902e3c7b3729275172d47ae19cb68b58c90288becd58737a7ec8e37",
+    "reference/material-icons-4.7.0/sync-settings-original-dll.json": "373165a1153c3d98dd31ab1f9fd7ec0a2f2720d64f5bf3054b49bf4e035c192f",
+    "reference/material-icons-4.7.0/media-navigation-original-dll.json": "c3701ad16dbba1fcbd481ae5d9cfaf9a19d8015aa055cde97d68c3ccb592705d",
+    "reference/material-icons-4.7.0/information-original-dll.json": "9df722d1f750b53dd2e6e3d95fef116ef11fd2f924fef62b89aab0dffd90991c",
+    "reference/material-icons-4.7.0/script-link-original-dll.json": "7c8211c94d858d87e3da105c5a15cc79919893efeb4ba5d498133d1bc557b8e0",
+    "reference/material-icons-4.7.0/static-index-original-source.json": "d850e10e78e92a54b23beb6c3e0d9a1cdf45261230e071c57d81ee198a89ff29",
+    "reference/material-icons-4.7.0/internal-playlist-original-source.json": "1b4a5e0a9515c80db15828b14e891aba995ac5011d613f6f298cbd341a6d53ac",
+    "reference/material-icons-4.7.0/buttplug-scan-original-source.json": "dc0ca7bfe9b7ac1f74f9ed506c4a0fb9af9c049c89a0bf7f36ba8354ec769786",
+    "reference/material-icons-4.7.0/buttplug-mapping-original-source.json": "f6ab218f64f9486865731f0a230bb71e4e5893dfa3e626e73ec7d0caa9fee824",
+    "reference/material-icons-4.7.0/axis-bypass-original-source.json": "e4d619aa0ddc2091517cbbfbdf27a520cff78ef59bd31ca8de1f30d7a96647a4",
+    "reference/material-icons-4.7.0/shortcut-gestures-original-source.json": "6b6a18087dbc67832b0750456c86fece74d98d00463b4e8d2e81240c1b6ab243"
+  },
+  "additionalObservation": "Help glyph appended for speed-limit tooltip; source and original DLL agree. Prior subset remains in commit 6b03410; new geometry requires current visual review."
+}

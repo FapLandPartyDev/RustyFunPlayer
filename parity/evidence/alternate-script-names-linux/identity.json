@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-11-18T15:52:12.205175+00:00",
+  "head": "f6d9dca5cd1ff2c30ca804d5d453374b91cec667",
+  "sources": {
+    "crates/mfp-core/src/script/matching.rs": "822a248faeeb10a94980823f5bd52f414e31621879569d04635a16d72944c7ef",
+    "crates/mfp-adapters/src/script_directory.rs": "e08e9c250484749144779de8efc23cb3e9d3bebeca97c238c8057c401eb55e5b",
+    "crates/mfp-core/src/script/repository.rs": "a06b1b1a4cd31497ea538ba305fac9e9e06dfb64d3d95b6a48cf790d981fee4f",
+    "tools/gui/smoke_x11.py": "acc3f1b129b43d19d3dbd0ce0ab3bf291aa74b8aad2e94456c94ce61fb1edf1e"
+  },
+  "observed_application_binary_sha256": "bad30532f123255a7f199ae4a3675286afe4fec4ee160f14ab28596bfaa6dc44"
+}

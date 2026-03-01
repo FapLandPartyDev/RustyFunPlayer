@@ -1,0 +1,14 @@
+{
+  "root_head_at_freeze": "668134838d5130735161941a956ecb39809b34c2",
+  "build_source": "main workspace; historical detached lab/source does not represent this compact binary",
+  "parent_confirmation": "built main workspace including plugin catalog eec6f67 and integrated Axis Offset; production paths frozen pending review",
+  "cargo_lock_sha256": "2b83010c1090a7f7b328867f017f7981846d794303d127bb91c69178de84e65a",
+  "source_sha256": {
+    "crates__mfp-ui__src__app.rs": "76f263bd17e8becc0006680c6ff26a400571e2adf44af07e9ac301dac599be06",
+    "crates__mfp-ui__src__main.rs": "5ea2c17851c4621e611cf8d077864195a82298a9e5b193e7717e11074f3aee02",
+    "crates__mfp-ui__src__app__x11.rs": "2889b24863c325c0d6f313eb76f01e91ab577da139f072f45fffe3db19f1bd42",
+    "crates__mfp-ui__src__app__window_resize.rs": "70cd8b883b89b329f0ef7c4b2eb989017cc6677497c5e69f64c0cae6a8bc5dc3",
+    "crates__mfp-ui__src__app__settings.rs": "2102818b9fd6dac98de14bde11127c58ba6208b1bb3272a7e3e34204270c6b9a",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "0f875d44876fa2961bb14163a227f6021eef1d4f8a036021e737f9577690fb25"
+  }
+}

@@ -1,0 +1,1 @@
+PASS actual blocked serial enumeration cancelled on tab removal and window close {'mode': 'timeout', 'pid': 1603073, 'time_to_reap': 9.754890638054349, 'states': [(0.00029284798074513674, 'State:\tS (sleeping)'), (9.754885050002486, 'gone')]}

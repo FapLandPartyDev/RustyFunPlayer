@@ -1,0 +1,90 @@
+{
+  "Packages": [
+    {
+      "Crate": "accesskit_unix",
+      "Version": "0.22.1",
+      "Archive": "reference/vendor/accesskit_unix-0.22.1.crate",
+      "Sha256": "03e156ed3802e35eefe894ef2671bc6c889303d8a7e110b5e1b48f504b91362f",
+      "Upstream": "https://github.com/AccessKit/accesskit",
+      "Revision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+      "Patch": {
+        "File": "vendor/linux-dbus-patches/accesskit_unix.patch",
+        "Sha256": "349379929c300df7f75fae34daf006977411969641bd69e7a483452b7e3406c2"
+      },
+      "Licenses": [
+        {
+          "File": "vendor/linux-dbus-patches/LICENSE-APACHE",
+          "Sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "Source": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE"
+        },
+        {
+          "File": "vendor/linux-dbus-patches/LICENSE-MIT",
+          "Sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "Source": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "Crate": "accesskit_atspi_common",
+      "Version": "0.19.1",
+      "Archive": "reference/vendor/accesskit_atspi_common-0.19.1.crate",
+      "Sha256": "023da0e5097f46df7092d5280b02efb9bbf8d93298daeced42652463e357d636",
+      "Upstream": "https://github.com/AccessKit/accesskit",
+      "Revision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+      "Patch": {
+        "File": "vendor/linux-dbus-patches/accesskit_atspi_common.patch",
+        "Sha256": "be18af84212b15912865938990a08af2039df56b4d6049562df65b0274e98fa3"
+      },
+      "Licenses": [
+        {
+          "File": "vendor/linux-dbus-patches/LICENSE-APACHE",
+          "Sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+          "Source": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE"
+        },
+        {
+          "File": "vendor/linux-dbus-patches/LICENSE-MIT",
+          "Sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "Source": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "Crate": "atspi-common",
+      "Version": "0.13.0",
+      "Archive": "reference/vendor/atspi-common-0.13.0.crate",
+      "Sha256": "20c5617155740c98003016429ad13fe43ce7a77b007479350a9f8bf95a29f63d",
+      "Upstream": "https://github.com/odilia-app/atspi",
+      "Revision": "f486755b9bf993613f63a779133aafc54925004a",
+      "Patch": {
+        "File": "vendor/linux-dbus-patches/atspi-common.patch",
+        "Sha256": "e8b4801135ef4787c7818c302885b51d1fb1d8ba48f0a92b88d3c6f5b8651cd8"
+      }
+    },
+    {
+      "Crate": "atspi-proxies",
+      "Version": "0.13.0",
+      "Archive": "reference/vendor/atspi-proxies-0.13.0.crate",
+      "Sha256": "2230e48787ed3eb4088996eab66a32ca20c0b67bbd4fd6cdfe79f04f1f04c9fc",
+      "Upstream": "https://github.com/odilia-app/atspi",
+      "Revision": "f486755b9bf993613f63a779133aafc54925004a",
+      "Patch": {
+        "File": "vendor/linux-dbus-patches/atspi-proxies.patch",
+        "Sha256": "49bfd4f909e9b1167e5feb8fde0c5a74ae1ba549b29175bfb6c0e44bf1e9d305"
+      }
+    },
+    {
+      "Crate": "zbus-secret-service-keyring-store",
+      "Version": "1.0.1",
+      "Archive": "reference/vendor/zbus-secret-service-keyring-store-1.0.1.crate",
+      "Sha256": "74801d001b9e7729adb4f1825b67b398185fed424749aa3d8bacf70417137d9a",
+      "Upstream": "https://github.com/open-source-cooperative/zbus-secret-service-keyring-store.git",
+      "Revision": "a97612aa64dd0148ad2504b3a9d4d82ca94e070b",
+      "Patch": {
+        "File": "vendor/linux-dbus-patches/zbus-secret-service-keyring-store.patch",
+        "Sha256": "1afadf699b564df82391c8c5a5b91dd40f0f664b2b61f8fef54141adb4159594"
+      },
+      "PatchSource": "https://github.com/open-source-cooperative/zbus-secret-service-keyring-store/pull/39/commits/23e84801144a8c59d6983ef79ca84e1d86701561",
+      "SecretService": "6.0.0-rc.1"
+    }
+  ]
+}

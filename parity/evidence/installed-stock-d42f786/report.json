@@ -1,0 +1,272 @@
+{
+  "scope": "Independent audit of stock release-built installed x86_64 NixOS package: focused real mpv/Serial media actions, minimal profile migration, and virtual-uinput logging/directions/restart/Hold",
+  "verdict": "PASS for these three scoped installed workflows and package provenance only. Full release, full visual parity, other workflows and physical hardware remain HOLD.",
+  "package": {
+    "registration": {
+      "id": 27935,
+      "path": "/nix/store/4yh8irrg4nbm2hpx4qk96x3i9yga8rfg-multifunplayer-0.1.0",
+      "hash": "sha256:64dac5c7aca523e6d07653c20d1b13a02b7977225b2e1e28124f59cbc2b343c5",
+      "registrationTime": 1795154631,
+      "deriver": "/nix/store/dxdb08ixh7r5z3pj3322fk2vn8b8kica-multifunplayer-0.1.0.drv",
+      "narSize": 81294152,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "build_type": "release",
+    "build_flags": "--package mfp-ui --bin multifunplayer",
+    "ELF_sha256": "3091a07f0139b33c6abc860d4689252c5d08f2bf1a1535ccef49b8071161fa0e",
+    "ELF_bytes": 80817192,
+    "wrapper_sha256": "0548eb29f6f17f3863086138c167d35c6327ce53e3dcf95747eb6393965983b6",
+    "NAR": {
+      "bytes": 81294152,
+      "sha256": "64dac5c7aca523e6d07653c20d1b13a02b7977225b2e1e28124f59cbc2b343c5"
+    },
+    "NAR_matches_registration": true,
+    "source": {
+      "commit": "d42f786bb23e72d0ddf6f94392a92d9507186037",
+      "source": "/home/node/.nix-portable/nix/store/5fgz7cgdsg2ahhjyxfg3v061hnwlislz-source",
+      "count": 1019,
+      "frozen_differences": [],
+      "focused_differences": [],
+      "git_differences": []
+    },
+    "description": "Actual cargo release derivation, not a prebuilt-ELF diagnostic transplant. All1019packaged sourcefiles match Gitd42f786bb23e72d0ddf6f94392a92d9507186037 in bytes/Gitblob and executablemode, and match both original and focused freezes. Original snapshot baseacc911+workingoverlay retained."
+  },
+  "guest": {
+    "result": {
+      "id": 27952,
+      "path": "/nix/store/nppalynd7nw04xwfhzw7bfkmy5vykb6m-vm-test-run-multifunplayer-native",
+      "hash": "sha256:409831929c27c142a0d3a8263bcc8ef4a86b0a068fe6ad37c7d02954187d1930",
+      "registrationTime": 1795155326,
+      "deriver": "/nix/store/jzhrhr3c2njgkazkmn7ivma2mmdqnn88-vm-test-run-multifunplayer-native.drv",
+      "narSize": 2680912,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "NAR_bytes": 2680912,
+    "NAR_sha256": "409831929c27c142a0d3a8263bcc8ef4a86b0a068fe6ad37c7d02954187d1930",
+    "NAR_matches_registration": true,
+    "binding": {
+      "driver": "/nix/store/c4g0y497yrlm4sys9ilhi26mq4l2ls6m-nixos-test-driver-multifunplayer-native",
+      "configuration": "/nix/store/2gpi09wsdws4avinqrg0w6qrg7khsssm-driverConfiguration.json",
+      "system": "/home/node/.nix-portable/nix/store/bahcv29468y4lp1kl63kagllkx7fqbkv-nixos-system-machine-test",
+      "installed_app": "/home/node/.nix-portable/nix/store/4yh8irrg4nbm2hpx4qk96x3i9yga8rfg-multifunplayer-0.1.0/bin/multifunplayer",
+      "fixture": "/nix/store/65ksagn7sdqjak5z6lmp7xb2lnijniw9-source",
+      "fixture_count": 39,
+      "fixture_differences": [],
+      "fixture_vs_d42f786_differences": []
+    },
+    "UID": 1000,
+    "fixture_hashes": {
+      "tools/gui/smoke_media_shortcuts_x11.py": "a9c5e0cdd92390cd3cec14149cb5a88e273a067ab9a600c12bd2958df31a8198",
+      "tools/gui/smoke_settings_migration_x11.py": "514203bd47cca5a49af7e975be93e88c42c9c9aa548b7d3f64f454df1d055999",
+      "tools/gui/smoke_gamepad_x11.py": "830d31df567e648bb59c8588cf2c1f6f9b4d7f6f397e5272d30b73668b7d41ce",
+      "tools/gui/serial_probe.py": "659fbb99ad698c8c1ef82219a266106eac4f83b0367836abe19a813290b1b184",
+      "nix/integration-test.nix": "1359c1fbe48e24ea5e113ea255a04fc73163d324957b598b8a429b3691c41941"
+    },
+    "focused_selection": "Only three selected subtests; full suite not run. Test-only selection diff retained;39actual GUI fixture files match focused source AND Gitd42f786. Same real package selected through actual guest systemsw.",
+    "helper_path": "/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+    "helper_sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+    "helper_runtime": "dotnet-runtime10.0.15",
+    "elapsed_with_cleanup_seconds": 632.05,
+    "cleanup_PID": 3019625,
+    "cleanup_PID_gone": true
+  },
+  "mpv_serial_media": {
+    "verdict": "PASS scoped",
+    "native_player": "Real mpv with null audio/video output, ordinary IPC; actual GPUI and kernel PTYSerial",
+    "wire": {
+      "frames": 13625,
+      "commands": 81750,
+      "bytes": 817506,
+      "sha256": "fbab941c2ef9de631aa5d8241ca324b3b9d632b4078d9b09e80acc02a177f37f",
+      "bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          4855,
+          5033
+        ],
+        "R1": [
+          4866,
+          5037
+        ],
+        "R2": [
+          4866,
+          5038
+        ]
+      },
+      "duration_ms": [
+        0,
+        958
+      ],
+      "span_seconds": 146.17643497699999,
+      "raw_equals_jsonl": true,
+      "complete_frames": true,
+      "axes_in_order": [
+        "L0",
+        "L1",
+        "L2",
+        "R0",
+        "R1",
+        "R2"
+      ]
+    },
+    "independent_bounds": "Everycommand checked, not sampled: L0within3000..6999, allotheraxes2000..7999; exactsix-axisorder; rawJSONL reconstructs completebin, no partialtail. Actual L0range3200..6799.",
+    "tested_actions": [
+      "GUIassign PercentSet0.75 then mpv22.5000 and upperplateau6799",
+      "TimeSet6.25 then lowerplateau3200",
+      "Toggleplayclockadvance andpause",
+      "OffsetSet/Add actual outputplateau transitions",
+      "Loopstart/end creates7.5000 seek and at leastone automaticreturn whileplaying",
+      "SpeedSet1.2500,Add1.5000,floor0.0100,snap1.0000 exactwire andactualmpvquery"
+    ],
+    "saved_actions": "Fixture verifies actual assigned Percent0.75 and configuredactionlist after normalclose",
+    "shutdown": "Normalapp exit0 and singleSerial sessionjoin asserted; entirecapture byte-complete",
+    "emulator_command": "npm run verify -- /tmp/mfp-stock-release-review-zysksdwu/native-media-shortcuts/mfp-media-shortcuts/serial-wire.jsonl --live",
+    "emulator_exit": 0,
+    "emulator_result": "PASS independent SR6 emulator: 81750 serial commands; six axes reached exact targets",
+    "emulator_revision": "Eroscripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "timing": "Originalcaptured146.176434977secondsspan replayed unchanged",
+    "protocol_limit": "I-only captured output. No G/gradient, physicaldevice or everySerial advancedmode approval."
+  },
+  "profile_migration": {
+    "verdict": "PASS scoped",
+    "receipt": [
+      {
+        "name": "desktop-v1",
+        "original_sha256": "a8a67b406d6e72ee149a4f1f22f22b298975f0d1048f2a4c3dadf0419059bde4",
+        "width": 1200
+      },
+      {
+        "name": "original",
+        "original_sha256": "ad00faa534882caaaa4107b978d2c3e240b8657593fdfca71647ea7a406025ba",
+        "width": 1200
+      }
+    ],
+    "asserted": [
+      "Native schema1 minimalprofile upgrades to datebasedschema",
+      "Synthetic originalConfigVersion44 Generalprofile imports",
+      "Both horizontal1200width first/restart",
+      "Exactoriginalbytebackup retained once, nativeandbackup0600",
+      "Original input unchanged",
+      "Loggingwarn/ui/json andDialog imported",
+      "Native negativezerooffset preserved",
+      "Noadditionalbackup onrestart; allfourappsessionsexit0"
+    ],
+    "limits": "Minimal synthetic profiles, not every originalconfigtype, all44migrationsteps or encryptedsecretbehavior. Temporaryprofiles deleted after assertions; exact fixture/receipt/log retained."
+  },
+  "controller": {
+    "verdict": "PASS scoped virtualkernel workflow",
+    "kernel_devices": [
+      "input6",
+      "input7",
+      "input8",
+      "input9"
+    ],
+    "sessions": {
+      "first": {
+        "direction_callback_order": [
+          "leftDiagonal",
+          "leftNeutral",
+          "rightDiagonal",
+          "rightNeutral"
+        ],
+        "callbacks": {
+          "leftDiagonal": 1,
+          "leftNeutral": 1,
+          "rightDiagonal": 1,
+          "rightNeutral": 1,
+          "repeat0": 8,
+          "repeat1": 5,
+          "press": 3,
+          "release": 3,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "typed_axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] ",
+          "Info [GamepadAxis:3FEAAAAAAAAAAAAA:True] "
+        ],
+        "trace_records": 3118,
+        "trace_owners": {
+          "Keyboard": 140,
+          "Mouse": 196,
+          "Gamepad(0)": 1815,
+          "Gamepad(1)": 967
+        },
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 5.8840693430000215
+        },
+        "missing_asset_errors": 0
+      },
+      "restart": {
+        "direction_callback_order": [
+          "leftDiagonal",
+          "leftNeutral",
+          "rightDiagonal",
+          "rightNeutral"
+        ],
+        "callbacks": {
+          "leftDiagonal": 1,
+          "leftNeutral": 1,
+          "rightDiagonal": 1,
+          "rightNeutral": 1,
+          "repeat0": 6,
+          "repeat1": 5,
+          "press": 3,
+          "release": 3,
+          "arming": 3,
+          "holdRelease": 3,
+          "retired": 1
+        },
+        "typed_axis_lines": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] ",
+          "Info [GamepadAxis:3FEAAAAAAAAAAAAA:True] "
+        ],
+        "trace_records": 0,
+        "trace_owners": {},
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 2.223406047000026
+        },
+        "missing_asset_errors": 0
+      }
+    },
+    "numeric_scope": "Synthetic-32768..32768axis and25%deadzone yield exacttyped2/3\u21921/2, then5/6diagonal. Halftraveldigitaldirectionthreshold is deliberateLinuxdesign, not originalnumericparity.",
+    "direction_scope": "Leftup-left thenneutral, rightdown-right thenneutral, eachpress/releaseexactlyonce andinorder inbothsessions. Otherdirections/physicalcontrollercoverage separate.",
+    "repeat_scope": "Bothcontrollers require4additionalrepeatcallbacks whileheld; actualtotals8/5first,6/5restart includeinitialdowns.",
+    "hold_scope": "FreshconnectedHold completionbaseline captured before8secondwait. SubsequentHoldactuallyarmed, unplug5.884069343/2.223406047seconds<8, wait8.2seconds andnoextraHold.",
+    "logging": "Enabledfirst3118acceptedinputTraces:Keyboard140,Mouse196,Gamepad0 1815,Gamepad1 967. Afterrestart, bothpreferences restoredthen switched off; subsequenttracefileempty whileactions, axes/repeats/Holdcontinue.",
+    "persisted_preferences": "Rightdeadzone0.25, firstloggingtrue andpostrestartfalse verified",
+    "normal_exit_twice": true,
+    "assets": "Zero missingasseterrors in bothsessions. UsualXvfb noxinputmousepointers startupdiagnostic remains, withactualmouse/keyboard/GUIoperationproven."
+  },
+  "paint_observation": {
+    "verdict": "Actual scoped captures painted; no full matchedvisual approval",
+    "observed": "gamepad-restart.png showscorrectXInputcontent,25.00%,uncheckedEnablelogging, fullcard; media screenshotshowsconnectedMPVandSerial, actualscript/heatmap. PreviousstaleRawInputcrop/missingassetdiagnosticreceipts are historical, not repeated in thisstockreceipt.",
+    "PNG_checks": "All10PNG CRC-valid; InputRaw500x306 andXInput500x254. Finalversion1.34.6 matchedloggingrow visualproof remainsopen."
+  },
+  "remaining_limits": [
+    "Only these three selected subtests passed. Other scriptloader, source/output/service/pluginview and full workflows are not approved by this receipt.",
+    "No physicalcontroller, actualserialmotor, standardasymmetric32767 range, allaxes/triggers/hats or completeWindowsXInput behavior claimed.",
+    "No releasegate/fullquality/advisoryclearance or ARM64distribution acceptance inferred.",
+    "No duplicateVM, trackededit, newbuild, guestinteraction or processstop by reviewer. Only evidencecopy, readonlyhash/provenance, privateboundsverifier and unchangedexternalSR6replay."
+  ]
+}

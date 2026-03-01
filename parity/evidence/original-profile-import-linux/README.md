@@ -1,0 +1,7 @@
+# Original device and indexed output profile import
+
+The native launcher imports original 1.32.1 device definitions and supported Serial, TCP, UDP, Pipe and WebSocket output settings. It preserves output order and selection, editable device definitions, enabled axes, exact ranges, line settings and supported timing fields. Successful import leaves the original input intact and writes one byte-exact private backup.
+
+The first candidate incorrectly opened outputs with the native default device. Independent tests reproduced the four-digit and six-axis mismatch, a malformed IPv6 address accepted into the profile, and the wrong null-selection fallback. The corrected build imports the device before initialization and starts migrated targets with Auto-connect disabled. The original flags remain in the backup. The reviewer verified explicit Connect emitted the correct parked values and channel widths for built-in and custom devices, and that invalid endpoints or ranges failed without writes.
+
+The maintained GUI run verified ordered tabs, startup and restart, exact playback values 4000 and 6999 from real mpv, plus 1,452 timed commands on the pinned SR6 emulator. The authentic Windows General profile also migrated with its original bytes preserved. All 310 workspace tests passed. File, Handy, Buttplug, media-source and motion-provider profile import remain open. Windows serial identifiers and native-driver buffer sizes require platform-specific configuration. [Independent results, raw fixtures and tests](validation.tar.gz)

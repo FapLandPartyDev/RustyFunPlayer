@@ -1,0 +1,32 @@
+test input SHA256 33c1b490ae9c424a79f6604075d620f488fdc110e72503bf87051dfc2e8e06f7 integration-test.nix
+test input SHA256 8a1b9a3c6112d6875911237819e6b05a967c6e9b2a0b40581f7a380ec5ffa0a0 smoke_keyboard_x11.py
+test input SHA256 bc5050c98b1384bd5b30a08bf20b95e12e903c906ae5c31c9a501a8339f7b93e smoke_error_display_x11.py
+test input SHA256 80d378ae048f2f6d3d8e8d2b043a53544bd9069c40f756d3f3ef9305e5d9bd90 smoke_script_drop_x11.py
+commit 8b363cb29f40f84772c0b5977a54b0c4fe433012
+guest n1flrn059nbyirm084gp80c86synkcg0-nixos-system-machine-test
+system path zjs1ffyp72cmdcqhacwba0wh2lp5g7yf-system-path
+package igzj3s2jbr5xg2in7m8qd6kmhppmx1r3-multifunplayer-0.1.0
+helper 1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0
+GUI source fmwvb3a9gps099qk5b5bsrqb599k5xyx-source
+Nix driver 0z3by74ny1hs1l1ypnndyx8mb4libldq-nixos-test-driver-multifunplayer-native
+expected result m9jhfkcq8csn9sgp5z7fb6kd5812bvbn-vm-test-run-multifunplayer-native
+wrapper multifunplayer bytes 5271 SHA256 d3545105ea4e8c85e533066bcac1b08dc79d23758b07df9f81fb09dfeda46f16
+ELF .multifunplayer-wrapped bytes 79234680 SHA256 352f1175ae923914fd25f2cb7798f1e2558d271fcc58f801d4e65f0d5292d662
+helper DLL Mfp.PluginHost.dll bytes 255488 SHA256 e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716
+test script zibl8aybz92c5wga93vki0p2pgap4vb4-test-script bytes 2643 SHA256 ff08f99f23972c26a9ec207835fee83b27defd924c4fc980c8eff2d3a646ba90
+qn5qsgxiykl8ws4s1pwmg56hscm0ap5f-source 1009 byte and mode exact to archived files; git differences []
+9pm2wh6hh6qvif62ww6wwasjxp8jsl3w-source 37 byte and mode exact to archived files; git differences []
+fmwvb3a9gps099qk5b5bsrqb599k5xyx-source 34 byte and mode exact to archived files; git differences []
+assert machine.succeed("systemctl show -p Result --value register-nix-paths.service").strip() == "success"
+machine.succeed('nix-store --check-validity "$(dirname "$(dirname "$(readlink -f /run/current-system/sw/bin/multifunplayer)")")"')
+machine.succeed("test -x /run/current-system/sw/bin/multifunplayer")
+"/nix/store/8x4c8zah3fbnyckaic4sskjbw7d2y98n-util-linux-2.42.4-bin/bin/runuser -u mfp-test -- env LP_NUM_THREADS=2 "
+def exercise(name: str, script: str, args: str, output: str, artifact: str, session: str = "") -> None:
+user + session + desktop + f"/nix/store/fmwvb3a9gps099qk5b5bsrqb599k5xyx-source/{script} --binary /run/current-system/sw/bin/multifunplayer "
+exercise("Installed native error notifications and details", "smoke_error_display_x11.py",
+"--timeout 180", "/tmp/mfp-error-display", "native-error-display")
+exercise("Installed global X11 keyboard through the native C# helper", "smoke_keyboard_x11.py",
+"--timeout 180", "/tmp/mfp-keyboard-x11", "native-keyboard-x11")
+exercise("Installed multi-file Xdnd through real mpv and Serial", "smoke_script_drop_x11.py",
+"--timeout 180", "/tmp/mfp-script-drop", "native-script-drop")
+assert not failures, "\n".join(failures)

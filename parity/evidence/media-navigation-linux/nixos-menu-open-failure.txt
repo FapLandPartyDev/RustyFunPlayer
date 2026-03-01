@@ -1,0 +1,3 @@
+1047:vm-test-run-multifunplayer-native> machine #     menu_choice(controls, 2)
+1054:vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for media loop command painted
+1082:vm-test-run-multifunplayer-native> AssertionError: Native GPUI Auto-skip and AB loop with real mpv: exit 1

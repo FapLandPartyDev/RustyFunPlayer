@@ -1,0 +1,2 @@
+PASS independent SR6 emulator: 216078 serial commands; six axes reached exact targets
+node exit 0

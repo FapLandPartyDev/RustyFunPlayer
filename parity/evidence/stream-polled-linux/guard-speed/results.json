@@ -1,0 +1,9 @@
+{
+  "frames": [
+    "L06799I2267\n",
+    "L03200I2050\n",
+    "L06799I2267\n"
+  ],
+  "wire_limit_units_per_second": 3000,
+  "reconnect_reset": true
+}

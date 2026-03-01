@@ -1,0 +1,1202 @@
+{
+  "scope": "24 copied cases; final v0.4 case interrupted; aggregate FAIL",
+  "cases": [
+    {
+      "case": "Native per-output connection shortcuts through Serial",
+      "status": "pass",
+      "start_s": 59.02,
+      "elapsed_s": 249.45,
+      "artifact": "native-output-connections",
+      "explicit_guest_pass": "PASS native indexed output connection shortcuts, real mpv and ownership changes (manual)"
+    },
+    {
+      "case": "Native per-output Auto-connect shortcuts through Serial",
+      "status": "pass",
+      "start_s": 308.48,
+      "elapsed_s": 94.22,
+      "artifact": "native-output-auto",
+      "explicit_guest_pass": "PASS native indexed output connection shortcuts, real mpv and ownership changes (automatic)"
+    },
+    {
+      "case": "Native indexed axis range shortcuts through Serial",
+      "status": "fail",
+      "start_s": 402.69,
+      "elapsed_s": 149.67,
+      "artifact": "native-output-axis-range",
+      "error_class": "single independent real-mpv IPC query timed out at ordered Offset barrier"
+    },
+    {
+      "case": "Native tcp endpoint shortcuts through mpv and TCode",
+      "status": "pass",
+      "start_s": 552.38,
+      "elapsed_s": 249.79,
+      "artifact": "native-endpoint-tcp",
+      "explicit_guest_pass": "PASS TCP/1 endpoint shortcut, live peer isolation, invalid input, reconnect, and restart with queued action isolation after index reuse"
+    },
+    {
+      "case": "Native udp endpoint shortcuts through mpv and TCode",
+      "status": "pass",
+      "start_s": 802.17,
+      "elapsed_s": 144.27,
+      "artifact": "native-endpoint-udp",
+      "explicit_guest_pass": "PASS UDP/1 endpoint shortcut, live peer isolation, invalid input, reconnect, and restart"
+    },
+    {
+      "case": "Native pipe endpoint shortcuts through mpv and TCode",
+      "status": "pass",
+      "start_s": 946.44,
+      "elapsed_s": 204.52,
+      "artifact": "native-endpoint-pipe",
+      "explicit_guest_pass": "PASS Pipe/1 endpoint shortcut, live peer isolation, invalid input, reconnect, and restart"
+    },
+    {
+      "case": "Native websocket endpoint shortcuts through mpv and TCode",
+      "status": "pass",
+      "start_s": 1150.96,
+      "elapsed_s": 174.72,
+      "artifact": "native-endpoint-websocket",
+      "explicit_guest_pass": "PASS WebSocket/1 endpoint shortcut, live peer isolation, invalid input, reconnect, and restart"
+    },
+    {
+      "case": "Native GPUI UDP through mpv and TCode",
+      "status": "pass",
+      "start_s": 1325.68,
+      "elapsed_s": 166.48,
+      "artifact": "native-udp",
+      "explicit_guest_pass": "PASS native GPUI UDP \u2192 real mpv script \u2192 exact TCode datagrams and persisted target"
+    },
+    {
+      "case": "Native GPUI import of original indexed outputs",
+      "status": "pass",
+      "start_s": 1492.17,
+      "elapsed_s": 104.8,
+      "artifact": "native-original-outputs",
+      "explicit_guest_pass": "PASS original indexed output migration, native settings and TCP persistence"
+    },
+    {
+      "case": "Native GPUI File output in Funscript and CSV formats",
+      "status": "pass",
+      "start_s": 1596.96,
+      "elapsed_s": 199.45,
+      "artifact": "native-recording",
+      "explicit_guest_pass": "PASS native File output writes and finalizes Funscript and CSV from real mpv motion"
+    },
+    {
+      "case": "Two independently indexed native File recorders through mpv",
+      "status": "pass",
+      "start_s": 1796.47,
+      "elapsed_s": 323.18,
+      "artifact": "native-indexed-file",
+      "explicit_guest_pass": "PASS independent native Funscript and CSV recording, live removal and fresh reuse"
+    },
+    {
+      "case": "Native GPUI TCP FixedUpdate and reconnect",
+      "status": "fail",
+      "start_s": 2119.65,
+      "elapsed_s": 314.29,
+      "artifact": "native-tcp",
+      "error_class": "glyph-sensitive fixed-pixel white surface predicate timed out"
+    },
+    {
+      "case": "Two independently indexed native GPUI TCP targets through mpv",
+      "status": "pass",
+      "start_s": 2433.94,
+      "elapsed_s": 246.9,
+      "artifact": "native-indexed-tcp",
+      "explicit_guest_pass": "PASS indexed TCP peers, isolated removal and reuse, real mpv and restart"
+    },
+    {
+      "case": "Mixed output creation order and selected overflow restoration",
+      "status": "pass",
+      "start_s": 2680.85,
+      "elapsed_s": 136.28,
+      "artifact": "native-ordered-outputs",
+      "explicit_guest_pass": "PASS mixed native output chronology, neighbor selection and overflow restore"
+    },
+    {
+      "case": "Native GPUI Pipe FixedUpdate and reconnect",
+      "status": "pass",
+      "start_s": 2817.13,
+      "elapsed_s": 117.47,
+      "artifact": "native-pipe",
+      "explicit_guest_pass": "PASS native Pipe FixedUpdate with real mpv, exact TCode, reconnect and persisted pipe name"
+    },
+    {
+      "case": "Two independently indexed native GPUI Pipe targets through mpv",
+      "status": "pass",
+      "start_s": 2934.6,
+      "elapsed_s": 261.63,
+      "artifact": "native-indexed-pipe",
+      "explicit_guest_pass": "PASS indexed Pipe peers, isolated removal and reuse, real mpv and restart"
+    },
+    {
+      "case": "Native GPUI TCP PolledUpdate and reconnect",
+      "status": "pass",
+      "start_s": 3196.23,
+      "elapsed_s": 103.9,
+      "artifact": "native-tcp-polled",
+      "explicit_guest_pass": "PASS native tcp PolledUpdate with exact mpv segments, reconnect and persistence"
+    },
+    {
+      "case": "Native GPUI PIPE PolledUpdate and reconnect",
+      "status": "pass",
+      "start_s": 3300.13,
+      "elapsed_s": 95.38,
+      "artifact": "native-pipe-polled",
+      "explicit_guest_pass": "PASS native pipe PolledUpdate with exact mpv segments, reconnect and persistence"
+    },
+    {
+      "case": "Native GPUI UDP PolledUpdate and reconnect",
+      "status": "pass",
+      "start_s": 3395.52,
+      "elapsed_s": 101.13,
+      "artifact": "native-udp-polled",
+      "explicit_guest_pass": "PASS native udp PolledUpdate with exact mpv segments, reconnect and persistence"
+    },
+    {
+      "case": "Native GPUI WebSocket PolledUpdate over trusted TLS",
+      "status": "pass",
+      "start_s": 3496.65,
+      "elapsed_s": 109.07,
+      "artifact": "native-websocket-polled",
+      "explicit_guest_pass": "PASS native websocket PolledUpdate with exact mpv segments, reconnect and persistence"
+    },
+    {
+      "case": "Native GPUI WebSocket FixedUpdate over trusted TLS",
+      "status": "pass",
+      "start_s": 3605.72,
+      "elapsed_s": 118.94,
+      "artifact": "native-websocket",
+      "explicit_guest_pass": "PASS native wss FixedUpdate, exact real-mpv TCode, Pong, normal close and restored URI"
+    },
+    {
+      "case": "Two independently indexed native GPUI Serial targets through mpv",
+      "status": "pass",
+      "start_s": 3724.66,
+      "elapsed_s": 301.42,
+      "artifact": "native-indexed-serial",
+      "explicit_guest_pass": "PASS native two indexed Serial targets, restart, removal, index reuse, and shutdown"
+    },
+    {
+      "case": "Native X11 Serial advanced settings and owned popup shutdown",
+      "status": "pass",
+      "start_s": 4026.08,
+      "elapsed_s": 66.27,
+      "artifact": "native-serial-advanced",
+      "explicit_guest_pass": "PASS native Serial popup anchor, focus, independent edits and dismissal"
+    },
+    {
+      "case": "Native GPUI Serial PolledUpdate with real mpv",
+      "status": "pass",
+      "start_s": 4092.35,
+      "elapsed_s": 89.5,
+      "artifact": "native-serial-polled",
+      "explicit_guest_pass": "PASS native polled serial with exact six-axis targets, scaled timing, and restart"
+    },
+    {
+      "case": "Native GPUI Serial TCode v0.4 with real mpv",
+      "status": "interrupted-at-aggregate-limit",
+      "start_s": 4181.85,
+      "artifact": null
+    }
+  ],
+  "wire_captures": {
+    "native-endpoint-pipe/mfp-endpoint-pipe/serial-wire.jsonl": {
+      "frames": 11644,
+      "commands": 69864,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "4427eae37ca228d9a88b26b0f42d935260b701d6c126aa06d406d3559eb88e75",
+      "raw_bytes_match": true,
+      "raw_sha256": "88f3a231e255b4c07364174e38b82bf5ce13b9dd2085aab99c4b746e543fa989"
+    },
+    "native-endpoint-tcp/mfp-endpoint-tcp/serial-wire.jsonl": {
+      "frames": 15666,
+      "commands": 93996,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "57681bf021d7485778213ed2452dce905a169e6b05229c6b390f684c03d8eaa4",
+      "raw_bytes_match": true,
+      "raw_sha256": "4701802f21a127519cb33da79913e986f995f723da62371132cbcd34cec13f14"
+    },
+    "native-endpoint-udp/mfp-endpoint-udp/serial-wire.jsonl": {
+      "frames": 8120,
+      "commands": 48720,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "97dab86729bf12fc53cac042d910ef93ad921a87dfe9a9513bc5f92f410d9f95",
+      "raw_bytes_match": true,
+      "raw_sha256": "dff1a287702a76bde398442b303dbaf5aac30b4373dc8b893c38b9d9a8c81b39"
+    },
+    "native-endpoint-websocket/mfp-endpoint-websocket/serial-wire.jsonl": {
+      "frames": 10555,
+      "commands": 63330,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "c0d532c05b0a4f511b50b65e7ecbd1ba4e6aa26edbf2b11b34953b9783f17632",
+      "raw_bytes_match": true,
+      "raw_sha256": "8545f2d0e3c832ea05ffc6ae5effdec7c4acc8f59ef91ff1410a2cf5cf29e78d"
+    },
+    "native-indexed-file/mfp-indexed-file/serial-wire.jsonl": {
+      "frames": 14231,
+      "commands": 85386,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "1bff402069c5f2445a04cfe7e073ceb4ad086a197f6e7b31a3ebce69e81d122d",
+      "raw_bytes_match": true,
+      "raw_sha256": "f18d7f3ded36ac727ea0fe667164b9e348c1911926dd7bcfcfce4833ab8d03f3"
+    },
+    "native-indexed-pipe/mfp-indexed-pipe/primary-wire.jsonl": {
+      "frames": 9693,
+      "commands": 58158,
+      "ranges": {
+        "L0": [
+          2000,
+          7999
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "632c66e3ccd1848cb1863ac8c9aaf1c5e97576b1310ffbed1c981bc14c135884"
+    },
+    "native-indexed-pipe/mfp-indexed-pipe/secondary-wire.jsonl": {
+      "frames": 12310,
+      "commands": 73860,
+      "ranges": {
+        "L0": [
+          3500,
+          6499
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "5e7735fb59d8f02eda54b4a89777513a9467487e5e5128eff82ab12bb8f2ce1e"
+    },
+    "native-indexed-serial/mfp-indexed-serial/primary/serial-wire.jsonl": {
+      "frames": 10411,
+      "commands": 62466,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          2000,
+          7999
+        ],
+        "L2": [
+          2000,
+          7999
+        ],
+        "R0": [
+          2000,
+          7999
+        ],
+        "R1": [
+          2000,
+          7999
+        ],
+        "R2": [
+          2000,
+          7999
+        ]
+      },
+      "sha256": "acff02244eb362baa035a3ca510ffe685e493aba17bb494429443b3d72dd8884",
+      "raw_bytes_match": true,
+      "raw_sha256": "eb2e616819e9eb1b4532884ec72003b6c2776dac10e21bb4d2f22e3a33ecf4cc"
+    },
+    "native-indexed-serial/mfp-indexed-serial/secondary/serial-wire.jsonl": {
+      "frames": 36,
+      "commands": 36,
+      "ranges": {
+        "L0": [
+          3500,
+          6499
+        ],
+        "L1": [
+          3500,
+          6499
+        ],
+        "L2": [
+          3500,
+          6499
+        ],
+        "R0": [
+          3500,
+          6499
+        ],
+        "R1": [
+          3500,
+          6499
+        ],
+        "R2": [
+          3500,
+          6499
+        ]
+      },
+      "sha256": "32ae32636aece82d2b2a502941d969dd54b70253d66dbe36ba107abdf998a2a5",
+      "raw_bytes_match": true,
+      "raw_sha256": "5c768f2e582f8a8244730b0ce9a70840bf18f0e1b97ee1879fd4664edb13a381"
+    },
+    "native-indexed-tcp/mfp-indexed-tcp/primary-wire.jsonl": {
+      "frames": 9680,
+      "commands": 58080,
+      "ranges": {
+        "L0": [
+          2000,
+          7999
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "4278eaeb0d146fb83647c0f31cbe81ea1b41e42ad030f8e8de6e7a151c06084a"
+    },
+    "native-indexed-tcp/mfp-indexed-tcp/secondary-wire.jsonl": {
+      "frames": 12024,
+      "commands": 72144,
+      "ranges": {
+        "L0": [
+          3500,
+          6499
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "e3f55a2e02503b805ba0d6f5518c4e5966da6e5289c47d05490691d7b2b9e835"
+    },
+    "native-original-outputs/mfp-original-outputs/tcp-wire.jsonl": {
+      "frames": 3147,
+      "commands": 18882,
+      "ranges": {
+        "L0": [
+          4000,
+          6999
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "ff20fa86054dfd7d2dd80bf5f8b67b8363882cbf03f0a6f9718cc66e51f2954e"
+    },
+    "native-output-auto/mfp-output-auto/serial-wire.jsonl": {
+      "frames": 6217,
+      "commands": 37302,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "79e3236d0e35a6173038ed761e87c290abbaad183e25f40cdfe867394709e3d1",
+      "raw_bytes_match": true,
+      "raw_sha256": "d01c3573f048427ab5557f277ccbeaff11dcf44f2be2141a4b652c88869a50f2"
+    },
+    "native-output-auto/mfp-output-auto/tcp-0.jsonl": {
+      "frames": 0,
+      "commands": 0,
+      "ranges": {},
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-output-auto/mfp-output-auto/tcp-1.jsonl": {
+      "frames": 2865,
+      "commands": 17190,
+      "ranges": {
+        "L0": [
+          3500,
+          6499
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "4a2e3fbd8b8e180848d8c14c819c84a0fff8eade8527a95899a0e672d1a95ce0"
+    },
+    "native-output-axis-range/mfp-output-axis-range/serial-wire.jsonl": {
+      "frames": 8190,
+      "commands": 49140,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "306ad995c98f80fb3b8c287d732ef4b7448a4cc6db78e3ff1ca5bea77f72f466",
+      "raw_bytes_match": true,
+      "raw_sha256": "fe5e858031163c39d577570729447a8efb48696fc519ef68a7ba702fd6194bf0",
+      "last_250_l0": 4700
+    },
+    "native-output-axis-range/mfp-output-axis-range/tcp-0.jsonl": {
+      "frames": 6473,
+      "commands": 38838,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "77179a4657bfe9fafc4f6f440ffb9a7df8c5cfbdfb7d42fabf9017441518b8db",
+      "last_250_l0": 3200
+    },
+    "native-output-axis-range/mfp-output-axis-range/tcp-1.jsonl": {
+      "frames": 6166,
+      "commands": 36996,
+      "ranges": {
+        "L0": [
+          2875,
+          7749
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "5792061f4aaab86978ce1434b5489c08cbaf65b14064dc466ec31db9f8bfd9f5",
+      "last_250_l0": 2875
+    },
+    "native-output-connections/mfp-output-connections/serial-wire.jsonl": {
+      "frames": 17922,
+      "commands": 107532,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "0e567b9ef657548861d631448bc156d5b5427307cd9530065744df6e7c95b490",
+      "raw_bytes_match": true,
+      "raw_sha256": "4e4ca328179b1d18b808e47b52438c0022094bdbf57af9b07ca3f84fdf89a7fe"
+    },
+    "native-output-connections/mfp-output-connections/tcp-0.jsonl": {
+      "frames": 15561,
+      "commands": 93366,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "e77b707dc76f22b3feda6145ebdce7b44efec496da4f4d4c19cf5f328ba47b0c"
+    },
+    "native-output-connections/mfp-output-connections/tcp-1.jsonl": {
+      "frames": 4996,
+      "commands": 29976,
+      "ranges": {
+        "L0": [
+          2000,
+          7999
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "61277a2f62de5eaa4323485c523d72517dfadef76b2562e8ae7de52f78facfa6"
+    },
+    "native-pipe/mfp-pipe-smoke/pipe-wire.jsonl": {
+      "frames": 3024,
+      "commands": 18144,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "2d006951840efecd4efd9466f4892cd3084cf7ea06e3fb6cc792b3c09fed91d4"
+    },
+    "native-pipe-polled/mfp-pipe-polled/stream-wire.jsonl": {
+      "frames": 3,
+      "commands": 3,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ]
+      },
+      "sha256": "63c672babd04465f961e1ec0ff78c82020f72ec517f974aabe592cc21770cc29",
+      "exact_polled_tcode": true
+    },
+    "native-recording/mfp-recording-smoke/serial-wire.jsonl": {
+      "frames": 11733,
+      "commands": 70398,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "023c59092bb38332edafcebb9276b8922456b0580633f59407d553f0b5d83170",
+      "raw_bytes_match": true,
+      "raw_sha256": "28e07a499f6216bb5583a47e4cac2e739009a9fd07f57f641169cb4e7530b551"
+    },
+    "native-serial-polled/mfp-serial-polled-smoke/serial-wire.jsonl": {
+      "frames": 36,
+      "commands": 36,
+      "ranges": {
+        "L0": [
+          4100,
+          5599
+        ],
+        "L1": [
+          3800,
+          6799
+        ],
+        "L2": [
+          3800,
+          6799
+        ],
+        "R0": [
+          3800,
+          6799
+        ],
+        "R1": [
+          3800,
+          6799
+        ],
+        "R2": [
+          3800,
+          6799
+        ]
+      },
+      "sha256": "b845176595942807bf0ebcd0e0b7fd0f76cf2b33105cd46189ae8fc83024f0a8",
+      "raw_bytes_match": true,
+      "raw_sha256": "6e3f6e3f85ade91d63b8e5b8220b11d7f1b581e1efc3a35550bc13acc476cedc",
+      "exact_restarted_polled_tcode": true
+    },
+    "native-tcp/mfp-tcp-smoke/tcp-wire.jsonl": {
+      "frames": 0,
+      "commands": 0,
+      "ranges": {},
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-tcp-polled/mfp-tcp-polled/stream-wire.jsonl": {
+      "frames": 3,
+      "commands": 3,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ]
+      },
+      "sha256": "ee25ab64fcea917978e6614395851c76c0a24bd05b428f9f5c8a061a537085bf",
+      "exact_polled_tcode": true
+    },
+    "native-udp/mfp-udp-smoke/udp-wire.jsonl": {
+      "frames": 3379,
+      "commands": 17862,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          4966,
+          5000
+        ],
+        "R1": [
+          4984,
+          5015
+        ],
+        "R2": [
+          4984,
+          5015
+        ]
+      },
+      "sha256": "35c905b296d50be868fe66bac9cdeab21640ae9885a2845c4957d5c24dd062ef"
+    },
+    "native-udp-polled/mfp-udp-polled/udp-wire.jsonl": {
+      "frames": 3,
+      "commands": 3,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ]
+      },
+      "sha256": "c000abab63a82037306e07c600ae6c54c30dcce4adb144cf135c731c30f529c7",
+      "exact_polled_tcode": true
+    },
+    "native-websocket/mfp-websocket-smoke/websocket-wire.jsonl": {
+      "frames": 1449,
+      "commands": 8694,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "sha256": "62f77be95aa5b92983bdc59f79d8822ddbe5b7994047a37baa386285393fa3a3"
+    },
+    "native-websocket-polled/mfp-websocket-polled/websocket-wire.jsonl": {
+      "frames": 3,
+      "commands": 3,
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ]
+      },
+      "sha256": "11b530795b088e299d732f80385dd4dfc5fb03bd7189f6faff3ee1fce461dbf0",
+      "exact_polled_tcode": true
+    }
+  },
+  "endpoint_stroke_sample_counts": {
+    "native-endpoint-pipe/mfp-endpoint-pipe/stroke-values.json": {
+      "primary": 8578,
+      "old": 4266,
+      "new": 1456
+    },
+    "native-endpoint-tcp/mfp-endpoint-tcp/stroke-values.json": {
+      "primary": 12414,
+      "old": 2414,
+      "new": 1476
+    },
+    "native-endpoint-udp/mfp-endpoint-udp/stroke-values.json": {
+      "primary": 2409,
+      "old": 1759,
+      "new": 899
+    },
+    "native-endpoint-websocket/mfp-endpoint-websocket/stroke-values.json": {
+      "primary": 4917,
+      "old": 1482,
+      "new": 1621
+    }
+  },
+  "file_captures": {
+    "native-indexed-file/mfp-indexed-file/axis-L0.csv": {
+      "rows": 3,
+      "min": 0.35,
+      "max": 0.65,
+      "sha256": "0ac38fbe93a87ffa6e42fda52e6b0fcc4ccbaf3b4844b8161af2259caa23648e"
+    },
+    "native-indexed-file/mfp-indexed-file/axis-L0.funscript": {
+      "rows": 2,
+      "min": 32.00000000000001,
+      "max": 68.00000000000001,
+      "sha256": "fe0245f4e1cba4807d1ef8afa48a084b30d92566400feea050e7130b7e1dc383"
+    },
+    "native-original-outputs/mfp-original-outputs/migrated-L0.csv": {
+      "rows": 2,
+      "min": 0.35,
+      "max": 0.55,
+      "sha256": "abe6fe9f2e3b4f3e7582bb83cdfede33f75411ee90ef181b14bae90fffd532ab"
+    },
+    "native-recording/mfp-recording-smoke/recorded.csv": {
+      "rows": 155,
+      "min": 0.3200000000238643,
+      "max": 0.6800000000000002,
+      "sha256": "bc8a5203df438d9cdece295b4f1a36aaa6fc22f0343a63b1040827bb751f3764"
+    },
+    "native-recording/mfp-recording-smoke/recorded.funscript": {
+      "rows": 155,
+      "min": 32.00000000000001,
+      "max": 67.99999999386637,
+      "sha256": "93541417767442d001761a77193e367bfdfe6d1aed502c2ccf5d6dd1fc24620d"
+    }
+  },
+  "package": "/nix/store/bsghfp5w105s634w9590nm5rlxrlqya4-multifunplayer-0.1.0",
+  "source_commit": "a73d68a74a37ef7d9ca0f445ab6cbd0b54e888ae",
+  "wrapped_elf_sha256": "a7b0d49c7281888b8b442e1daa7691f646a282a2bd286f4a07c5d2b080e6648c",
+  "fixture_pins": {
+    "mpv.py": "6cf16bcc047205c6c005899c5553059456a768b663b3c5ceac9c5ed26339cbc0",
+    "serial_advanced.py": "78a340280bd77b4c59b6c11a55deefb4556bd529b0e8746c3ba3e53391b5eb54",
+    "serial_probe.py": "10bcd6adb2fd9a451772cb561d229485e34a810a8a821378540a8dafbae4d345",
+    "smoke_action_catalog_x11.py": "8d61dc7208f2ba3cdbb0358278e82ab925af2afd248f1146f245859206fa79a1",
+    "smoke_axis_bypass_set_x11.py": "fe479c95856bf3f7500ee824c54cec2f1a9529c189d151ada944bc2f10a07055",
+    "smoke_axis_choices_x11.py": "fd42fbda08c85bf7f162ea88513a639ac109712135c3e6b8946ddffe8a0bd31e",
+    "smoke_axis_drive_x11.py": "080a83a4177d0de9b1bc30bf13d4669f0d07dcbf4e9ea624d3e2e9f50ba2c2ef",
+    "smoke_axis_numeric_x11.py": "bb6038be9cc729bb30ffe19878959b9968f8f513f760ceb23fd4bcd5e9893676",
+    "smoke_axis_script_shortcuts_x11.py": "5759d54bc6e54dac8ac49ba05e3332887bc8b60efd48101a39fac7a1545f88bf",
+    "smoke_axis_sync_shortcuts_x11.py": "3648f330b4d17b91514373b9b326c8a03f05e908cadd8369c83517820febe1db",
+    "smoke_compact_x11.py": "e2544208fae3b3a41ddcadb373e142c6e0ccb81693126330f7d834c2f1a50df8",
+    "smoke_curve_points_shortcut_x11.py": "f7f7a4796c59c1e144396825b6a8081dc333b5d7ba0ea1e18eeb517982bacc4a",
+    "smoke_device_settings_x11.py": "c8e17d1295c422cfad7463775cf4497fbeb4bd7fde77251775ed555965cbc283",
+    "smoke_error_display_x11.py": "4e3e54a03bf3264e445179a6673273a9a54fae084cbeb426b4764f5172104ad9",
+    "smoke_gamepad_x11.py": "4dc093a3c558a3ed23024f0f0ce6d28a5153f105659d38ede097f44ed81b3d5c",
+    "smoke_indexed_file_x11.py": "ff506a5fbd7f2d8d5532048d40513f0603e994d9e473969c14f374d498210ce8",
+    "smoke_indexed_serial_x11.py": "4eceb82259b85927bf7f7f46e2738d7687756c3800b12dc06c3ce86dbd87c6f9",
+    "smoke_indexed_tcp_x11.py": "e0e69dacefd9363a7991248eed212d71c590738dbcd0603af95b5f8b8f6af3a1",
+    "smoke_information_x11.py": "d15a1ad1e3667b834b01f2896878dd8bef19311386cb87b2756ff1a4fda8bcf3",
+    "smoke_internal_x11.py": "0353cecc34a5c087b917f49c15245f94233a6e6ef9570b65ee1a07409bdec6e7",
+    "smoke_keyboard_wayland.py": "c9561051f6307988c62e08306237227adc112cbf72cd09f417d2347987aa16f4",
+    "smoke_keyboard_x11.py": "31ccc7f43d594d855e8fd549371455dfe6e18a03214b2c5870d93c595b5691a5",
+    "smoke_legacy_outputs_x11.py": "f8b7b2b84536f8f9b86668c463909aa1b60fdc05bbc56bb805ec2acee7d5e6aa",
+    "smoke_logging_x11.py": "1ef067a35fca97113e3a4c69b0e5ae86d4742015c99a823c5b68e964b5d24a09",
+    "smoke_manager_bridge_x11.py": "d0f0b3d787a7405c5f7ecfe3771165d4fd79ee60e834f798143bdd7fb30117b1",
+    "smoke_marker_shortcuts_x11.py": "ce4b399acf1f19578ff0b2b9c2a26619ea6cf2ce27260bee5b832ea35e95dc83",
+    "smoke_media_navigation_x11.py": "68c5c2ff9ac8613351a918a8ba45e01df3a0b1cd1fb220832762b067ff70ed02",
+    "smoke_media_path_x11.py": "7d825f9a6ca11bc60f379ecba61fe18687fc7fb4806d779c8ed16e9867925e97",
+    "smoke_media_shortcuts_x11.py": "a7050b584d406146076998e0755dea9a7375ae1a8e59ffca5c9d4ea3492ba244",
+    "smoke_motion_provider_x11.py": "9413751ddbf84987167e1a9209f55b6f6605d373acef056b973daf70d2e5d4ac",
+    "smoke_mouse_x11.py": "179f26b2cebe79a50d47019285f753f55e9b0040b8dc70d3d7d249fd6086ba2f",
+    "smoke_mpc_x11.py": "8e517d8779aa8aedbfe1d1484b80cc093e0911a76f337b08106758f15a9ad3df",
+    "smoke_mpv_auto_x11.py": "0cdcea03a102a16d15a72e734c7694cea158dfc19a5bd17061599b360be04cf7",
+    "smoke_mpv_owned_window_x11.py": "9edc841d574014facb54b67936544aa79d3d7ab09e4d5cd35ff2668e40ee8a3e",
+    "smoke_mpv_settings_x11.py": "ab376bf551f3d2f2bcefbe9163a79728eb749ff0d213cdaa096f84d1d68c1e65",
+    "smoke_ordered_outputs_x11.py": "1009f79962c510aefbb4c00a44e8241939d2377679e7231fc4d5f856f4c1cfef",
+    "smoke_orientation_x11.py": "7a2dca52c181f739e1857e9530145be83d1f503926f0475bb35624eb6cdfe05f",
+    "smoke_output_connections_x11.py": "cf01fdc467bfca86db970bf71795b722933876bf21bc6bc19346a374b077983c",
+    "smoke_output_endpoint_shortcuts_x11.py": "bb80a4555bd9463b1c649229a2397ba75e38b89309c52fb2286791bb2360c7c2",
+    "smoke_pipe_x11.py": "63bcaf03759de30fead5e4ac12c817ec373055adf5b34c02ae07dbc403b18263",
+    "smoke_plex_x11.py": "22c0726be02e7e8292513c17bf2cb339a5c3c936d375d23e443cd5b8cd7a865d",
+    "smoke_plugin_axis_async_x11.py": "617b2a7a719713b4002a462b51b37e7acf39cca8d48d68c41d3c26dc6d2c094a",
+    "smoke_plugin_checkbox_x11.py": "e94c5b22d112632275f3a004253879ab38a93307410ac3900c67db7f0a768b1e",
+    "smoke_plugin_x11.py": "ea1ccd340894f4896005e624c2efcce772210eb8d4b9e3adb040d8acf80b9a9d",
+    "smoke_provider_parameter_x11.py": "0e7fd138f8f9096d91e0291d3a061af532e71b0278e950d7a111c09ff2cce6eb",
+    "smoke_provider_shortcuts_x11.py": "489b7ef5b37beb32b8458b95dae81a824195fcb9307f3e4eaba5f888a6244518",
+    "smoke_random_shortcuts_x11.py": "6696ea3907df16866aab0e425549264a2a21398a46d9834a18f6cbbf8ce20aaf",
+    "smoke_recording_x11.py": "ade55b814b72c8df4b211d7a1dcc571fd48fceb0e31aa0a536067a8cab43bc09",
+    "smoke_script_drop_x11.py": "80d378ae048f2f6d3d8e8d2b043a53544bd9069c40f756d3f3ef9305e5d9bd90",
+    "smoke_script_shortcut_x11.py": "7d2b45d96f42d3d71122e951412f7850e794ab6338fa9de5d72c7dc5874d7c85",
+    "smoke_serial_advanced_x11.py": "1a81f2b60ab3d1fe6b0a4c4a86f2b641232a8bff4af4f8fa1052420bd3b8bea1",
+    "smoke_serial_cubic_x11.py": "2ef9830e88b9816ff94bf6122209a094306ad61d0bf5e1f3ac69fc0cb0aadf9d",
+    "smoke_serial_polled_x11.py": "edbfeeadda392b9f2871bc1b62bc3771ca10dc5987ff56994bf7843886006c89",
+    "smoke_settings_migration_x11.py": "e0088c2b437a98272b98832022a4991fdfbd2ad0015b8641400fdc277b4d8b04",
+    "smoke_shortcut_clipboard_x11.py": "9172ee576d5d94532404cc470d5df789717c0dc1ed005a2879dd9d9733b90dc5",
+    "smoke_shortcut_x11.py": "6f5728457709a615142d93d8eefae63badb4d47bb86a2c12f94381919d9029a6",
+    "smoke_smart_limit_shortcut_x11.py": "7d0d720b6b1d089a5f7aeabd49a1da1084cdedd292858a185b32dd22ebb2ee69",
+    "smoke_static_library_x11.py": "2c20c886aed3cdbe3b8113b566d8276d394e57fae8c2b5c3ea10722d30039c32",
+    "smoke_stream_polled_x11.py": "2381611cd75070a16403ee3ed6d742577ccb4d1165cf6f8af46acf1551543afc",
+    "smoke_sync_x11.py": "0cad7ad9a140fd3871a1f79665b529c4dc66940ee6d1edff03baf5307c165d41",
+    "smoke_tcode_gestures_x11.py": "55981e2b890c8923efd423a7f8a9340617d55fedaf548b0dbdaccf2bfce76bbb",
+    "smoke_tcp_x11.py": "fbf2ded249c659c1b7bd0c959629b6c52343b2f93d9f7f8393646cc83aac8aac",
+    "smoke_udp_x11.py": "cbf0547b019484d1801b078ab6ef659c67665ff2c199de00c9933c67720a1fce",
+    "smoke_view_x11.py": "d9ff423426d8cea5ecbcb72f5ad2fff3ee6b7e8421ebc98a4f4a8181ed82ba09",
+    "smoke_vlc_x11.py": "0b7f5907f7dec31a7c6e13bef94e0e774760db0434c1a850001e3cdb41d2ec30",
+    "smoke_wayland_global_shortcuts.py": "72bc6e9857fa0457cdb2745d0e073bdcf1d870cd651caf532e0b617bc20e3712",
+    "smoke_web_x11.py": "cffb073b261b932e2536e34c99de9d57e3e21ca609a6fe1ab020a085094be503",
+    "smoke_websocket_x11.py": "cd62b9695a358d767d5cd62c261d91a2a7106de147db041aae6fa56df86635ed",
+    "smoke_whirligig_x11.py": "d3776e39d3c15349fd2a407b2fe3200f5c8d9f470c7a51f1f158473b1010cc78",
+    "smoke_window_location_x11.py": "68d45db361d95ab822f4af71b2c3bc23099a58e28f96bf3af54efe0c25ffce6e",
+    "smoke_x11.py": "c1f4ab7e2e10e6a2e0380e86d2338a3549450565b45ae57d17762069c933154f",
+    "smoke_zoom_x11.py": "b8de8a04d54275dd83fe675286ff7a44b969af10f574ea1147611aa02c7e36c2",
+    "with_secret_service.sh": "2f14c4f8058d681f058d1829a92e10732023afb3b9c2abc892428c1a0605286b"
+  },
+  "generated_driver_sha256": "714d810ae989a2ce330932099f74e2608e834bd46e7b64078269f82d2c0c9fec",
+  "guest_console_sha256": "70c4dcbf2835e98bf558175799b19c121542c25022805658bde635d0e9e4a6c2"
+}

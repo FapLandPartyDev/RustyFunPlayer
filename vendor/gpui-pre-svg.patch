@@ -1,0 +1,70 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index f233094..0a2b483 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -450,8 +450,10 @@ features = [
+ default-features = true
+ 
+ [dependencies.resvg]
+-version = "0.46.0"
++# RustyFunPlayer maintenance: use the maintained SVG and font stack.
++version = "=0.50.0"
+ features = [
++    "svgz",
+     "text",
+     "system-fonts",
+     "memmap-fonts",
+@@ -489,6 +491,11 @@ features = [
+     "raw_value",
+ ]
+ 
++[dependencies.skrifa]
++version = "=0.49.0"
++features = ["std"]
++default-features = false
++
+ [dependencies.slotmap]
+ version = "1.0.6"
+ 
+@@ -536,9 +543,6 @@ default-features = false
+ [dependencies.thiserror]
+ version = "2.0.12"
+ 
+-[dependencies.ttf-parser]
+-version = "0.25"
+-
+ [dependencies.unicode-segmentation]
+ version = "1.10"
+ 
+@@ -546,7 +550,7 @@ version = "1.10"
+ version = "2.2"
+ 
+ [dependencies.usvg]
+-version = "0.46.0"
++version = "=0.50.0"
+ default-features = false
+ 
+ [dependencies.uuid]
+diff --git a/src/svg_renderer.rs b/src/svg_renderer.rs
+index 49f77a1..75a9e2f 100644
+--- a/src/svg_renderer.rs
++++ b/src/svg_renderer.rs
+@@ -40,13 +40,13 @@ fn is_emoji_presentation(c: char) -> bool {
+ }
+ 
+ fn font_has_char(db: &usvg::fontdb::Database, id: usvg::fontdb::ID, ch: char) -> bool {
++    // RustyFunPlayer maintenance: use the same nominal Unicode mapping as usvg's fallback.
+     db.with_face_data(id, |font_data, face_index| {
+-        ttf_parser::Face::parse(font_data, face_index)
+-            .ok()
+-            .and_then(|face| face.glyph_index(ch))
+-            .is_some()
++        let font = skrifa::FontRef::from_index(font_data, face_index).ok()?;
++        skrifa::charmap::Charmap::new(&font).map(ch)
+     })
+-    .unwrap_or(false)
++    .flatten()
++    .is_some()
+ }
+ 
+ fn select_emoji_font(

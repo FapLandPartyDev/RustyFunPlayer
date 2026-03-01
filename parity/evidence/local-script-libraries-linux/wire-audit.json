@@ -1,0 +1,23 @@
+{
+  "frames": 5876,
+  "commands": 35196,
+  "serialSha256": "3289621cc951f9e6f99f8926b6e71341ad22ee6fbc2e8d641bdf1de3ab155bd2",
+  "binaryMatchesOrderedFrames": true,
+  "scriptLibraryTransitions": {
+    "mediaDirectory": {
+      "frame": 1731,
+      "time": 808191.801670435,
+      "data": "L03800I10 L15599I10 L23200I10 R04699I10 R14520I10 R25132I10\n"
+    },
+    "libraryRoot": {
+      "frame": 1944,
+      "time": 808193.947970023,
+      "data": "L05799I10 L15503I10 L22600I10 R04376I10 R14907I10 R25492I10\n"
+    },
+    "recursiveSubdirectory": {
+      "frame": 2233,
+      "time": 808196.861837805,
+      "data": "L06599I10 L15000I10 L26799I10 R04387I10 R14917I10 R25484I10\n"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Installed GPUI plugin manager on NixOS
+
+The `ceb2682` application and native .NET 10.0.15 helper ran inside a booted x86-64 NixOS guest using Xvfb and software rendering. The installed application ran as UID 1000. The configured account belonged to `dialout`, and the unrelated account did not. The independent reviewer matched the Rust, managed, and fixture derivation inputs to the commit and verified the wrapped executable's runtime and managed assembly paths.
+
+The plugin-manager subtest passed startup, manual recompilation with saved settings, recovery from a real Roslyn diagnostic, file watching, deletion and recreation during close, and normal shutdown. The app executable SHA-256 was `bbbefc3d3328c2a1338539a8054ebda7f0f3dd45affe9fa0d1f2d07e03bd576c`. The helper assembly SHA-256 was `237b6d0ba570100983ec88b80da9c4e43c3f8cfca0243628f61e4aeb7a55575f`. The old 30-second compilation deadline previously expired during cold Roslyn startup under QEMU software CPU emulation. With the 90-second compilation deadline the subtest completed in 245 seconds, including several recompilations.
+
+The separate mpv playback subtest on that build reached its script-group checks and failed after the fixed 4 MB serial capture buffer filled. The incomplete trace recorded 66,666 complete frames and 399,996 validated commands over 734.315 seconds before the harness stopped reading. The independent SR6 emulator replayed those commands at their recorded times and matched all six last targets. Its JSONL SHA-256 is `cafc8ea382f046a024cd29cbd4967973773d75680a1d3340a622efae09e5f6c2`. The failure preceded the plugin media callback in that test.
+
+On the `395fdce` snapshot the installed plugin-manager subtest passed again. The mpv test failed during its direct backend seek calibration, before establishing the port's mpv connection. Both complete guest playback attempts remain open.

@@ -1,0 +1,161 @@
+{
+  "scope": "Independent ordinal casing research extended to frozen production helper review: nonnull raw UTF16 Equals, EndsWith and streaming uppercase. No production edits.",
+  "scoped_verdict": "PASS for exact frozen ordinal helper/data on pinned .NET9.0.0/ICU72.1 baseline in debug and thin-LTO release; no counterexample to proposed mapping or current implementation.",
+  "overall_product_verdict": "FAIL; script/chapter/bookmark caller integration and full native application/feature/visual compatibility remain unapproved; no first-commit approval.",
+  "production_hashes": {
+    "ordinal.rs": "e0a6e7a7fec73ad750bd71c47c52d26135b405fa3b7bda5b8d2fff4fec7677c2",
+    "ordinal_data.rs": "406df11033941c6cfe440df4d653c1b83a5dcca00313b19f9ec3d67a4a8dc5f6",
+    "text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "1e42d652b421998b64abd370c2ef65aaff972e83e2c3ebc1c31ec285d71302f2",
+    "runtime": {
+      "Runtime": "9.0.0",
+      "Invariant": false,
+      "UseNls": null,
+      "IcuMaps": [
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+      ]
+    },
+    "launch": "Actual dotnet --fx-version9.0.0 --roll-forward Disable, globalization invariant=false for main corpus; Linux x86_64.",
+    "native_private_method": "Typed delegate int Upper(ReadOnlySpan<char>,Span<char>) binds actual System.Globalization.Ordinal.ToUpperOrdinal from System.Private.CoreLib. Disjoint exact-sized destination char[]; returned length asserted. Not TextInfo.ToUpperInvariant, string full-casing or copied runtime substitute.",
+    "native_public_methods": "Actual string.Equals(a,b,StringComparison.OrdinalIgnoreCase), a.EndsWith(b,StringComparison.OrdinalIgnoreCase), reverse EndsWith.",
+    "raw_units": "Every input/output is numeric raw u16 array; isolated surrogates preserved. No replacement decoding in test protocol.",
+    "rust": "Harness compiles exact frozen ordinal.rs/data + actual ClrString dependencies. Each case also verifies owned nonClone equals_utf16 against ClrString equals and streams uppercase from nonClone owned iterators.",
+    "source_urls": {
+      "Ordinal.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/Ordinal.cs",
+      "OrdinalCasing.Icu.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/OrdinalCasing.Icu.cs",
+      "SurrogateCasing.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/SurrogateCasing.cs",
+      "pal_common.c": "https://github.com/dotnet/runtime/blob/v9.0.0/src/native/libs/System.Globalization.Native/pal_common.c",
+      "String.Comparison.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/String.Comparison.cs",
+      "GlobalizationMode.Unix.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/GlobalizationMode.Unix.cs",
+      "UnicodeData15": "https://www.unicode.org/Public/15.0.0/ucd/UnicodeData.txt"
+    },
+    "unicode_data_sha256": "806e9aed65037197f1ec85e12be6e8cd870fc5608b4de0fffd990f689f376a73",
+    "generator": "Frozen production generator reproduces ordinal_data.rs byte-for-byte from SHA-checked Unicode15 source. Exhaustive actual production uppercase output independently detects any compression/table lookup error.",
+    "metadata_note": "UseNls property is absent from this Linux CoreLib private reflection surface and is recorded null, not guessed from reflection; source Unix globalization mode and loaded ICU establish Linux ICU target.",
+    "reproduction": "Latest metadata-safe native probe rebuilt and reproduces prior complete changed-fold maps byte-for-byte; source/binary hashes bound.",
+    "prior_reports_preserved": "Completed builder and unescape reports were not modified."
+  },
+  "fold_mapping": {
+    "ValuesChecked": 1114112,
+    "UnicodeScalars": 1112064,
+    "IsolatedSurrogateUnits": 2048,
+    "NativeChangedMappings": 1448,
+    "CandidateChangedMappings": 1448,
+    "AsciiMappingsHandledInCode": 26,
+    "GeneratedNonAsciiMappings": 1422,
+    "DifferencesCandidateVsNative": 0,
+    "DifferencesProductionDebugVsNative": 0,
+    "DifferencesProductionThinLtoVsNative": 0,
+    "InvariantModeFoldMapDifferences": 0,
+    "rule": "Unicode15 UnicodeData field12 simple uppercase, ASCIIa-z toA-Z, reject nonASCII-toASCII mappings (U0131 andU017F), decode valid UTF16 pairs and preserve isolated surrogate units. All mapped scalars preserve UTF16 width."
+  },
+  "pair_differential": {
+    "Cases": 2714065,
+    "Differences": 0,
+    "TrueCounts": {
+      "Equal": 1180315,
+      "EndsWith": 2298755,
+      "ReverseEndsWith": 1180346
+    },
+    "Fields": [
+      "Equal",
+      "EndsWith",
+      "ReverseEndsWith",
+      "UpperA",
+      "UpperB"
+    ],
+    "Profiles": [
+      "debug",
+      "thinLTO release"
+    ],
+    "OwnedNonCloneChecksEveryCase": true
+  },
+  "families": {
+    "all_scalars_and_raw_surrogates_to_fold": 1114112,
+    "every_supplementary_raw_low_suffix": 1048576,
+    "all_bmp_xor_surrogate_contexts": 196608,
+    "all_bmp_mixed_ascii_nonascii": 196608,
+    "fold_equivalence_classes_with_prefix": 58210,
+    "fold_equivalence_classes_simd_context": 58210,
+    "cased_supplementary_split_suffix": 5200,
+    "special_pairs_simd_lengths": 12493,
+    "random_raw_suffixes": 24000,
+    "long_prefix_suffix": 24,
+    "long_equal_context": 24
+  },
+  "owned_iteration": {
+    "summary": {
+      "CasesPerProfile": 56,
+      "MaxUnits": 655360,
+      "MaxExtraReads": 2,
+      "EqualProfiles": true
+    },
+    "coverage": "56 cases/profile, nonClone owned iterators for uppercase and equals_utf16, source widths up to655360 units. Raw high/low/unpaired/mixed BMP/supplementary/Greek/ASCII patterns at0/1/2/3/16/4096/65536 repetitions.",
+    "observed_bound": "At most n+2 underlying next calls for uppercase and both equality operands in measured corpus; terminal high surrogate can require extra EOF poll. Same results/width in both profiles.",
+    "source_reasoning": "decode_utf16 streaming with fixed one-unit replay, bounded table partition lookup and fixed one/two-unit output array. No input cloning, full folded-string allocation or unbounded lookahead."
+  },
+  "required_suffix_boundary": {
+    "rule": "Select raw original UTF16 suffix window before any casing. Same-width case mapping alone does not make whole-string-fold-then-suffix correct.",
+    "positive": {
+      "Source": [
+        55297,
+        56360
+      ],
+      "Suffix": [
+        56360
+      ],
+      "NativeEndsWith": true
+    },
+    "negative": {
+      "Source": [
+        55297,
+        56360
+      ],
+      "Suffix": [
+        56320
+      ],
+      "NativeEndsWith": false
+    },
+    "explanation": "Source D801 DC28 is lowercase Deseret and folds toD801 DC00. A suffix starting at its low unit compares that raw low unit as an isolated surrogate. Folding whole source first reverses these two outcomes.",
+    "current_implementation": "Correct: checked_sub on UTF16 lengths followed by original input.utf16_units().skip(start) before equals_utf16.",
+    "coverage": "Every supplementary codepoint raw low-unit suffix, all260 changed supplementary mappings with raw/upper low-unit variants and shifted malformed prefixes."
+  },
+  "semantic_examples": [
+    "Greek U1F80 equals U1F88, but does not equal base-uppercase U1F08. Full uppercase expansion/first-expanded-character approximations are wrong.",
+    "U00DF sharp-s differs from U1E9E capital sharp-s and from ASCII SS; no expanding casefold.",
+    "U0131 dotless-i differs from ASCII I; U017F long-s differs from ASCII S; Kelvin sign differs from ASCII K.",
+    "Micro sign, Greek small mu and Greek capital mu compare equal; Greek sigma/final-sigma/capital-sigma compare equal.",
+    "No canonical/compatibility normalization; composed and decomposed sequences are not made equal.",
+    "Empty suffix matches, longer raw UTF16 suffix cannot match, and suffix windows may split a surrogate pair."
+  ],
+  "globalization_boundaries": [
+    "Ordinal comparison is independent of CurrentCulture selection in the inspected implementation; the main corpus runs InvariantCulture with ICU globally enabled.",
+    "ICU ordinal BMP pages use native u_toupper one-to-one, with hardcoded basic-Latin mapping and no-casing pages; pal_common explicitly disables U0131/U017F ASCII folding. Supplementary casing uses managed CharUnicodeInfo/SurrogateCasing data.",
+    "Changing OS ICU can change eligible BMP page mappings; net9.0 alone does not freeze all casing. Frozen Unicode15 table is validated for the explicit ICU72 target, not all possible .NET9 installations.",
+    "Globalization invariant-mode private fold map matches across all1114112 values here. Public equality/suffix invariant and hardware-disabled controls match the8 targeted quick cases; full2714065 public corpus was run only with ICU globally enabled.",
+    "Windows NLS follows separate compare/casing paths and was not executed. Native Windows/macOS/default ICU versions remain unapproved.",
+    "Deployed .NET helper/runtime data and frozen Rust compatibility target must agree before claiming cross-runtime name-matching parity."
+  ],
+  "implementation_review": [
+    "Compressed ranges sorted and guarded by start/stride; scalar addition fits validated Unicode scalar range. Full1114112-value production mapping comparison and generator byte equality validate all ranges/gaps.",
+    "uppercase preserves each valid scalar width and emits original unpaired units. Constant output array avoids expansion and preserves streaming ownership.",
+    "equals ClrString pointer fast path and equal UTF16 length agree with actual string.Equals on all corpus cases; iterator equality requires no Clone bound.",
+    "ends_with correctly uses raw UTF16 suffix positioning, including a low-unit start that is unpaired only inside the comparison window.",
+    "ends_with computes UTF16 lengths/skip linearly for UTF8 storage; allocation-free bounded linear behavior is checked, exact CLR suffix-only complexity/allocation counts are not claimed.",
+    "Generator locks source SHA, excludes nonASCII-toASCII folds, validates UTF16 width, and has Unicode data attribution/license separately retained."
+  ],
+  "production_defects_found": [],
+  "limits": [
+    "Nullable CLR string equality and EndsWith(null) handling are caller boundaries; current Rust helpers take nonnull typed strings.",
+    "FindByName first-match ordering, duplicate names, script suffix integration and UI/action wiring remain separate required tests.",
+    "Ordinal ordering/Compare, IndexOf/Replace and comparer hashing were not implemented or accepted by this helper review; folding equality does not establish every StringComparison operation.",
+    "Overlap/too-small destination behavior of private ToUpperOrdinal span API is not part of the Rust iterator API.",
+    "Full native cross-platform/globalization deployment and product feature/visual parity remain FAIL."
+  ],
+  "repository_files_modified_by_reviewer": []
+}

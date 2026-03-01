@@ -1,0 +1,444 @@
+{
+  "guest": {
+    "uid": 1000,
+    "launcherPid": 145264,
+    "reapedGuestProcesses": [
+      145282,
+      145283,
+      145284,
+      145292
+    ],
+    "registered": true,
+    "passes": [
+      "PASS native MPV Auto-connect, controlled Auto-start and real Serial playback",
+      "PASS compact native MPV settings and edited Unix socket across restart",
+      "PASS native Internal playlist, repository and manual selection, cleanup, restart and Serial TCode",
+      "PASS native two-way companion checkbox uses mouse, keyboard and managed notifications"
+    ],
+    "assertions": [],
+    "warnings": [
+      "vm-test-run-multifunplayer-native> machine # qemu-system-x86_64: failed to initialize kvm: No such file or directory",
+      "vm-test-run-multifunplayer-native> machine # [  864.616558] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1547207726 wd_nsec: 1547015910"
+    ]
+  },
+  "cases": {
+    "native-mpv-auto": {
+      "status": "PASS",
+      "wire": {
+        "commands": 35088,
+        "packets": 5848,
+        "captureSeconds": 63.347458398000015,
+        "sessionStarts": [
+          0
+        ],
+        "restartGapsSeconds": [],
+        "maxWithinSessionGapSeconds": 0.06711104400000067,
+        "inSessionGapsOverTwoSeconds": 0,
+        "axisBounds": {
+          "L0": [
+            3200,
+            6799
+          ],
+          "L1": [
+            5000,
+            5000
+          ],
+          "L2": [
+            5000,
+            5000
+          ],
+          "R0": [
+            5000,
+            5000
+          ],
+          "R1": [
+            5000,
+            5000
+          ],
+          "R2": [
+            5000,
+            5000
+          ]
+        },
+        "final": {
+          "L0": 3200,
+          "L1": 5000,
+          "L2": 5000,
+          "R0": 5000,
+          "R1": 5000,
+          "R2": 5000
+        },
+        "wireSHA256": "c66589207d972e6ec9f473e672abd54689cc1c8edba43d106d815d2665c039a0",
+        "rawSHA256": "9a94f5eb1a475e52236ee3df7328404637a04d2daa29cbd9ef2c3a84cb1d75a5",
+        "intervals": {
+          "0": 1,
+          "11": 4858,
+          "10": 89,
+          "12": 592,
+          "15": 13,
+          "13": 198,
+          "16": 7,
+          "14": 88,
+          "19": 1,
+          "20": 1
+        }
+      },
+      "exactL06799Packets": 2526,
+      "firstExactTargetPacket": 2518,
+      "screenshots": {
+        "disabled.png": {
+          "width": 600,
+          "height": 480,
+          "sha256": "8f8f74dc9c7bfc0b72b70981963b984029db2f6ca9428d97fc68b77fd3c7aeec"
+        },
+        "attached.png": {
+          "width": 600,
+          "height": 480,
+          "sha256": "a9b4b657e3e736935102357fd9636e9c85aa4579ab8f2f53d4f02f8ad8fb1f19"
+        },
+        "restart-attached.png": {
+          "width": 600,
+          "height": 480,
+          "sha256": "f593507eb6334402f5ca3d9562b8ae846c3c7e93aea9326519b36b991ea39a6f"
+        },
+        "launched.png": {
+          "width": 600,
+          "height": 480,
+          "sha256": "ac826ad6800b5f82a0823ee4258d3f68d5c5f1da2439d0b3cf593c2d1aeecf56"
+        }
+      }
+    },
+    "native-mpv-settings": {
+      "status": "PASS",
+      "screenshots": {
+        "expanded.png": {
+          "width": 600,
+          "height": 545,
+          "sha256": "9ecba5d7f61a07644c4f6724ee5dbdde31e94828f905879dd99047a88b9c81af"
+        },
+        "ipc-dialog.png": {
+          "width": 600,
+          "height": 545,
+          "sha256": "018db37f68cb0ebd7abda389cd5917a24779c990cbaba4f5909806a0e9aef983"
+        },
+        "connected.png": {
+          "width": 600,
+          "height": 545,
+          "sha256": "384ece4ed05c90677c7fa6a4c781fee69eb8ceeeac4c36885d7ac182733aa599"
+        }
+      }
+    },
+    "native-internal": {
+      "status": "PASS",
+      "wire": {
+        "commands": 202704,
+        "packets": 33784,
+        "captureSeconds": 397.64115099500003,
+        "sessionStarts": [
+          0,
+          29995
+        ],
+        "restartGapsSeconds": [
+          26.498127552000028
+        ],
+        "maxWithinSessionGapSeconds": 0.416876726000055,
+        "inSessionGapsOverTwoSeconds": 0,
+        "axisBounds": {
+          "L0": [
+            3200,
+            6799
+          ],
+          "L1": [
+            3800,
+            6499
+          ],
+          "L2": [
+            5000,
+            5000
+          ],
+          "R0": [
+            4929,
+            5105
+          ],
+          "R1": [
+            4975,
+            5129
+          ],
+          "R2": [
+            4948,
+            5095
+          ]
+        },
+        "final": {
+          "L0": 3200,
+          "L1": 6499,
+          "L2": 5000,
+          "R0": 5000,
+          "R1": 5000,
+          "R2": 5000
+        },
+        "wireSHA256": "9643e1e364854b4540061bb45a47e3764f47c2c695f1fbd9f530a3d07f6d4019",
+        "rawSHA256": "a4d634655cbbadf732a860578eae667b9cd7213e61789a446ada135b8123f84a",
+        "intervals": {
+          "0": 2,
+          "11": 27840,
+          "12": 3290,
+          "13": 1020,
+          "14": 455,
+          "10": 573,
+          "15": 226,
+          "20": 20,
+          "16": 89,
+          "17": 74,
+          "18": 45,
+          "23": 9,
+          "28": 6,
+          "19": 31,
+          "36": 2,
+          "27": 4,
+          "22": 13,
+          "25": 6,
+          "41": 2,
+          "21": 11,
+          "26": 8,
+          "38": 1,
+          "34": 2,
+          "345": 1,
+          "33": 1,
+          "30": 1,
+          "62": 1,
+          "81": 1,
+          "84": 1,
+          "340": 1,
+          "57": 1,
+          "43": 1,
+          "55": 1,
+          "124": 1,
+          "64": 2,
+          "94": 1,
+          "47": 1,
+          "32": 4,
+          "182": 1,
+          "106": 1,
+          "46": 1,
+          "42": 2,
+          "53": 1,
+          "80": 1,
+          "98": 1,
+          "58": 1,
+          "29": 3,
+          "48": 1,
+          "87": 1,
+          "24": 7,
+          "75": 2,
+          "39": 1,
+          "51": 2,
+          "296": 1,
+          "76": 1,
+          "71": 1,
+          "45": 2,
+          "50": 2,
+          "95": 1,
+          "88": 1,
+          "31": 1
+        }
+      },
+      "orderedTargets": [
+        [
+          3200,
+          5000
+        ],
+        [
+          3200,
+          6499
+        ],
+        [
+          6799,
+          3800
+        ],
+        [
+          3200,
+          6499
+        ],
+        [
+          6799,
+          3800
+        ],
+        [
+          3200,
+          6499
+        ],
+        [
+          6799,
+          3800
+        ],
+        [
+          3200,
+          3800
+        ]
+      ],
+      "orderedTargetPackets": [
+        0,
+        2843,
+        11198,
+        13472,
+        16104,
+        18302,
+        24363,
+        25230
+      ],
+      "exactMidpointPackets": {
+        "4999/4250": 9,
+        "5000/4250": 2439
+      },
+      "saved": {
+        "visible": true,
+        "auto_connect": false,
+        "playlist": "/tmp/mfp-internal-playlist-ikmoxw39/playlist.txt",
+        "shuffle": true,
+        "looping": false
+      },
+      "screenshots": {
+        "selected-file-only.png": {
+          "width": 600,
+          "height": 603,
+          "sha256": "bd5e2efb479945cd2defd94f877a53a0b9cd6f975781c34e5d7e59b448a4fbef"
+        },
+        "first-playlist-item.png": {
+          "width": 600,
+          "height": 603,
+          "sha256": "63a8cc7275f4f154ae6e0e9bef8478e310f234161ab81db5e5c5098adf176214"
+        },
+        "manual-script-hover.png": {
+          "width": 600,
+          "height": 603,
+          "sha256": "8509322ed3be28ac2f03f10b9d1cd44a4a15a63db9ccbc1d1a3dd656ebb3fc02"
+        },
+        "manual-script-halfway.png": {
+          "width": 600,
+          "height": 603,
+          "sha256": "d0fbd2dc879604b79209a7de9ab577a4a3225418d4a341aa6c079a85abf2f6e8"
+        },
+        "reopened-before-serial.png": {
+          "width": 600,
+          "height": 603,
+          "sha256": "1f1cba190b37b37672caee00518d2e9172d5ce1e508a5bcc4794197dc3974798"
+        },
+        "cleared-by-shortcut.png": {
+          "width": 600,
+          "height": 590,
+          "sha256": "0f44ae52a4056a028d26333b371e2cd6a785f137e391e11e16a9c8cbe7d59517"
+        }
+      }
+    },
+    "native-plugin-checkbox": {
+      "status": "PASS",
+      "managedCallbacks": [
+        [
+          "apply",
+          "True"
+        ],
+        [
+          "apply",
+          "False"
+        ],
+        [
+          "apply",
+          "True"
+        ],
+        [
+          "apply",
+          "False"
+        ],
+        [
+          "optional",
+          "False"
+        ],
+        [
+          "optional",
+          "True"
+        ],
+        [
+          "optional",
+          "null"
+        ],
+        [
+          "optional",
+          "False"
+        ],
+        [
+          "optional",
+          "True"
+        ],
+        [
+          "optional",
+          "False"
+        ]
+      ],
+      "screenshots": {
+        "unchecked.png": {
+          "width": 600,
+          "height": 740,
+          "sha256": "baff31ac8226871410efa4c398a4b6de3dda2d55c5533ab6e59ec9b33f1830b7"
+        },
+        "checked.png": {
+          "width": 600,
+          "height": 740,
+          "sha256": "0472e2f49d3cf80e49540f00083978b092c0adc6d76873df869b5e88909303cc"
+        },
+        "cleared-by-managed-action.png": {
+          "width": 600,
+          "height": 740,
+          "sha256": "e4d5ffbde453be52961fc190a79bf8bc61695dda4b2e06d833d4097b936da8ac"
+        },
+        "indeterminate.png": {
+          "width": 600,
+          "height": 740,
+          "sha256": "4bb0700e4c425596a9e2e9a454cf925f762ee0ee5a238ceb8836f0d6a633c832"
+        }
+      }
+    }
+  },
+  "capturedArtifacts": {
+    "native-mpv-settings/mfp-mpv-settings/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-mpv-settings/mfp-mpv-settings/mpv.log": "044b0a674ae74bb6f7ec6f75aa4604c527ef0802a9ca5ba5ac549b280b1c7246",
+    "native-mpv-settings/mfp-mpv-settings/expanded.png": "9ecba5d7f61a07644c4f6724ee5dbdde31e94828f905879dd99047a88b9c81af",
+    "native-mpv-settings/mfp-mpv-settings/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-mpv-settings/mfp-mpv-settings/ipc-dialog.png": "018db37f68cb0ebd7abda389cd5917a24779c990cbaba4f5909806a0e9aef983",
+    "native-mpv-settings/mfp-mpv-settings/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-mpv-settings/mfp-mpv-settings/connected.png": "384ece4ed05c90677c7fa6a4c781fee69eb8ceeeac4c36885d7ac182733aa599",
+    "native-mpv-auto/mfp-mpv-auto/launched.png": "ac826ad6800b5f82a0823ee4258d3f68d5c5f1da2439d0b3cf593c2d1aeecf56",
+    "native-mpv-auto/mfp-mpv-auto/autostart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-mpv-auto/mfp-mpv-auto/external-second.log": "f08638411bbb17c4277050c93ef466105cd4b5ffa563509c5ac7a326b0d7e874",
+    "native-mpv-auto/mfp-mpv-auto/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-mpv-auto/mfp-mpv-auto/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-mpv-auto/mfp-mpv-auto/attached.png": "a9b4b657e3e736935102357fd9636e9c85aa4579ab8f2f53d4f02f8ad8fb1f19",
+    "native-mpv-auto/mfp-mpv-auto/restart.log": "3c02c8a18744825b76bd9a2e77eacad941fa24e2c5c1bf5059c07eb28ecbc2f3",
+    "native-mpv-auto/mfp-mpv-auto/disabled.png": "8f8f74dc9c7bfc0b72b70981963b984029db2f6ca9428d97fc68b77fd3c7aeec",
+    "native-mpv-auto/mfp-mpv-auto/external-first.log": "a03e0bb59274ac2025cc4efa1014ffb5b718b0e9c4b286daaa00c598eabdf602",
+    "native-mpv-auto/mfp-mpv-auto/serial-wire.jsonl": "c66589207d972e6ec9f473e672abd54689cc1c8edba43d106d815d2665c039a0",
+    "native-mpv-auto/mfp-mpv-auto/restart-attached.png": "f593507eb6334402f5ca3d9562b8ae846c3c7e93aea9326519b36b991ea39a6f",
+    "native-mpv-auto/mfp-mpv-auto/serial-wire.bin": "9a94f5eb1a475e52236ee3df7328404637a04d2daa29cbd9ef2c3a84cb1d75a5",
+    "native-internal/mfp-internal-smoke/saved-internal.json": "6dcef129d94ac68a4f368b396bb2fa728d46a4134733f669c7573b704d173d4a",
+    "native-internal/mfp-internal-smoke/cleared-by-shortcut.png": "0f44ae52a4056a028d26333b371e2cd6a785f137e391e11e16a9c8cbe7d59517",
+    "native-internal/mfp-internal-smoke/paused-playlist.png": "9ec1be1abeff1da47b10ac0374591bb3ebff094f80371bf30f2d0af618b64262",
+    "native-internal/mfp-internal-smoke/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-internal/mfp-internal-smoke/first-playlist-item.png": "63a8cc7275f4f154ae6e0e9bef8478e310f234161ab81db5e5c5098adf176214",
+    "native-internal/mfp-internal-smoke/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-internal/mfp-internal-smoke/reopened.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-internal/mfp-internal-smoke/selected-file-only.png": "bd5e2efb479945cd2defd94f877a53a0b9cd6f975781c34e5d7e59b448a4fbef",
+    "native-internal/mfp-internal-smoke/reopened-before-serial.png": "1f1cba190b37b37672caee00518d2e9172d5ce1e508a5bcc4794197dc3974798",
+    "native-internal/mfp-internal-smoke/manual-script-halfway.png": "d0fbd2dc879604b79209a7de9ab577a4a3225418d4a341aa6c079a85abf2f6e8",
+    "native-internal/mfp-internal-smoke/serial-wire.jsonl": "9643e1e364854b4540061bb45a47e3764f47c2c695f1fbd9f530a3d07f6d4019",
+    "native-internal/mfp-internal-smoke/manual-script-hover.png": "8509322ed3be28ac2f03f10b9d1cd44a4a15a63db9ccbc1d1a3dd656ebb3fc02",
+    "native-internal/mfp-internal-smoke/empty-playlist.png": "0e08459427f5ea331739c1fb6209c60dcea7f079fa3f601804add6016b2ccb34",
+    "native-internal/mfp-internal-smoke/serial-wire.bin": "a4d634655cbbadf732a860578eae667b9cd7213e61789a446ada135b8123f84a",
+    "native-plugin-checkbox/mfp-plugin-checkbox/unchecked.png": "baff31ac8226871410efa4c398a4b6de3dda2d55c5533ab6e59ec9b33f1830b7",
+    "native-plugin-checkbox/mfp-plugin-checkbox/checked.png": "0472e2f49d3cf80e49540f00083978b092c0adc6d76873df869b5e88909303cc",
+    "native-plugin-checkbox/mfp-plugin-checkbox/app.log": "e549445f6fbd9ec220be70102b27d3ef204e67707a16543d324a812bfa16256d",
+    "native-plugin-checkbox/mfp-plugin-checkbox/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-plugin-checkbox/mfp-plugin-checkbox/cleared-by-managed-action.png": "e4d5ffbde453be52961fc190a79bf8bc61695dda4b2e06d833d4097b936da8ac",
+    "native-plugin-checkbox/mfp-plugin-checkbox/indeterminate.png": "4bb0700e4c425596a9e2e9a454cf925f762ee0ee5a238ceb8836f0d6a633c832"
+  },
+  "totalVerifiedCommands": 237792
+}

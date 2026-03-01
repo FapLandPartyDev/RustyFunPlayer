@@ -1,0 +1,194 @@
+{
+  "sizes": [
+    [
+      500,
+      275
+    ],
+    [
+      500,
+      275
+    ]
+  ],
+  "regions": {
+    "tab_general": {
+      "reference": [
+        27,
+        46,
+        73,
+        56
+      ],
+      "candidate": [
+        31,
+        47,
+        68,
+        54
+      ],
+      "reference_width": 47,
+      "candidate_width": 38,
+      "reference_height": 11,
+      "candidate_height": 8
+    },
+    "tab_device": {
+      "reference": [
+        130,
+        47,
+        170,
+        56
+      ],
+      "candidate": [
+        133,
+        48,
+        165,
+        55
+      ],
+      "reference_width": 41,
+      "candidate_width": 33,
+      "reference_height": 10,
+      "candidate_height": 8
+    },
+    "orientation_label": {
+      "reference": [
+        20,
+        151,
+        112,
+        162
+      ],
+      "candidate": [
+        21,
+        150,
+        111,
+        161
+      ],
+      "reference_width": 93,
+      "candidate_width": 91,
+      "reference_height": 12,
+      "candidate_height": 12
+    },
+    "orientation_value": {
+      "reference": [
+        124,
+        150,
+        166,
+        159
+      ],
+      "candidate": [
+        125,
+        151,
+        158,
+        157
+      ],
+      "reference_width": 43,
+      "candidate_width": 34,
+      "reference_height": 10,
+      "candidate_height": 7
+    },
+    "errors_label": {
+      "reference": [
+        20,
+        175,
+        108,
+        184
+      ],
+      "candidate": [
+        21,
+        173,
+        107,
+        182
+      ],
+      "reference_width": 89,
+      "candidate_width": 87,
+      "reference_height": 10,
+      "candidate_height": 10
+    },
+    "errors_value": {
+      "reference": [
+        120,
+        175,
+        173,
+        184
+      ],
+      "candidate": [
+        121,
+        174,
+        166,
+        181
+      ],
+      "reference_width": 54,
+      "candidate_width": 46,
+      "reference_height": 10,
+      "candidate_height": 8
+    },
+    "log_label": {
+      "reference": [
+        21,
+        200,
+        73,
+        212
+      ],
+      "candidate": [
+        21,
+        197,
+        72,
+        209
+      ],
+      "reference_width": 53,
+      "candidate_width": 52,
+      "reference_height": 13,
+      "candidate_height": 13
+    },
+    "log_value": {
+      "reference": [
+        86,
+        193,
+        119,
+        209
+      ],
+      "candidate": [
+        86,
+        198,
+        103,
+        205
+      ],
+      "reference_width": 34,
+      "candidate_width": 18,
+      "reference_height": 17,
+      "candidate_height": 8
+    },
+    "ui_label": {
+      "reference": [
+        21,
+        218,
+        129,
+        234
+      ],
+      "candidate": [
+        21,
+        218,
+        121,
+        230
+      ],
+      "reference_width": 109,
+      "candidate_width": 101,
+      "reference_height": 17,
+      "candidate_height": 13
+    },
+    "json_label": {
+      "reference": [
+        21,
+        240,
+        143,
+        252
+      ],
+      "candidate": [
+        21,
+        236,
+        142,
+        248
+      ],
+      "reference_width": 123,
+      "candidate_width": 122,
+      "reference_height": 13,
+      "candidate_height": 13
+    }
+  }
+}

@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts ../../parity/evidence/serial-cubic-95c8565-nixos/linear/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 36 serial commands; six axes reached exact targets

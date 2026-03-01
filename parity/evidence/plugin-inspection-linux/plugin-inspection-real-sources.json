@@ -1,0 +1,23 @@
+{
+  "SimplePluginLifecycle.cs": {
+    "name": "MyPlugin",
+    "version": "1.0.0",
+    "author": "Yoooi",
+    "description": "My plugin description",
+    "url": "https://github.com/Yoooi0/",
+    "references": [
+      "System.Net.WebSockets.Client"
+    ],
+    "viewPath": null
+  },
+  "ViewPlugin.cs": {
+    "name": "HelloWorld",
+    "version": null,
+    "author": null,
+    "description": null,
+    "url": null,
+    "references": [],
+    "viewPath": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/plugin-current-samples/ViewPlugin.xaml"
+  },
+  "ManagerBridge.cs": null
+}

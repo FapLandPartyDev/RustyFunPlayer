@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-layout.gyuq65fO/source/tools/gui/smoke_logging_x11.py", line 144, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-layout.gyuq65fO/source/tools/gui/smoke_logging_x11.py", line 123, in exercise
+    assert "Settings closed" not in off_log and "Wrote desktop settings" not in off_log
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

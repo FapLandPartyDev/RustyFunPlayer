@@ -1,0 +1,13 @@
+{
+  "Reason": "The application renders only embedded PNG and SVG assets. GPUI's own decoder code requires the GIF and WebP codecs; every other image format is disabled.",
+  "Patches": {
+    "gpui-pre": {
+      "File": "vendor/gpui-pre-image.patch",
+      "Sha256": "fbacd47089b9aa801588832f58ad1eba7b11d0267c07a87e76c686a6459f0586"
+    },
+    "gpui-pre-wgpu": {
+      "File": "vendor/gpui-pre-wgpu-image.patch",
+      "Sha256": "23ca36ccbd4b83e6544b20c5fa6bb24c069f96e7deeac8b79238d27a11060bb5"
+    }
+  }
+}

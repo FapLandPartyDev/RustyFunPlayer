@@ -1,0 +1,10 @@
+{
+  "candidate": "a740b69fba33e89bcad6a17ed111ce9e7a05cf6718bd1727fa129767aa4f5aca",
+  "hidden_seconds_before_restore_request": 11.000076900003478,
+  "restore_to_notification_seconds": 0.20928388205356896,
+  "restored_details": "Cannot load script /tmp/mfp-error-visible-review-h42px0o_/second-queued.funscript: invalid funscript: expected ':' at byte 10",
+  "one_dismiss_workspace": true,
+  "fresh_visible_seconds": 5.042391037917696,
+  "fresh_drop_to_expiry_seconds": 5.129913795972243,
+  "PASS": true
+}

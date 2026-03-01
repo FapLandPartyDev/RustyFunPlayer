@@ -1,0 +1,679 @@
+{
+  "schema": 1,
+  "theme": {
+    "primary": 7440274,
+    "dark": false,
+    "adjust_colors": false,
+    "contrast": "medium",
+    "contrast_ratio": 4.5
+  },
+  "orientation": "vertical",
+  "window_location": {
+    "remember": false,
+    "origin": null
+  },
+  "always_on_top": false,
+  "source_visible": false,
+  "devices": {
+    "selected": "TCode-0.3",
+    "custom": [],
+    "unavailable": [],
+    "enabled": {}
+  },
+  "source_expanded": false,
+  "axis_expanded": false,
+  "sync": {
+    "duration": 4.0,
+    "ignored_reasons": []
+  },
+  "media_expanded": false,
+  "global_offset": 0.0,
+  "auto_skip": {
+    "enabled": true,
+    "offset": -5.0
+  },
+  "media_path_modifiers": [],
+  "mpv_endpoint": "/tmp/mpv.sock",
+  "mpv_executable": null,
+  "mpv_arguments": "--keep-open --pause",
+  "mpv_auto_start": true,
+  "selected_source": "mpv",
+  "source_scan": {
+    "delay_ms": 2500,
+    "interval_ms": 5000
+  },
+  "output_scan": {
+    "delay_ms": 2500,
+    "interval_ms": 5000
+  },
+  "script_repository": {
+    "enabled": true,
+    "separate_multi_axis": true,
+    "group_by_basename": true,
+    "ignore_single_item_groups": true,
+    "libraries": []
+  },
+  "stash_repository": {
+    "enabled": false,
+    "endpoint": "http://127.0.0.1:9999",
+    "saved_key": false,
+    "match_local": true,
+    "match_hosted": true,
+    "axis": "L0"
+  },
+  "xbvr_repository": {
+    "enabled": false,
+    "endpoint": "http://127.0.0.1:9999",
+    "match_local": true,
+    "hosted": "all_use_first"
+  },
+  "ofs": {
+    "visible": false,
+    "endpoint": "ws://127.0.0.1:8080/ofs",
+    "force_seek": false,
+    "auto_connect": false
+  },
+  "vlc": {
+    "visible": false,
+    "endpoint": "127.0.0.1:8080",
+    "auto_connect": false,
+    "saved_password": false
+  },
+  "zoom": {
+    "visible": false,
+    "endpoint": "127.0.0.1:32999",
+    "auto_connect": false
+  },
+  "whirligig": {
+    "visible": false,
+    "endpoint": "127.0.0.1:2000",
+    "auto_connect": false
+  },
+  "internal": {
+    "visible": false,
+    "auto_connect": false,
+    "playlist": null,
+    "shuffle": false,
+    "looping": false
+  },
+  "emby": {
+    "visible": false,
+    "auto_connect": false,
+    "endpoint": "http://127.0.0.1:8096/",
+    "device_id": null,
+    "controller_id": null,
+    "saved_key": false
+  },
+  "jellyfin": {
+    "visible": false,
+    "auto_connect": false,
+    "endpoint": "http://127.0.0.1:8096/",
+    "device_id": null,
+    "controller_id": null,
+    "saved_key": false
+  },
+  "plex": {
+    "visible": false,
+    "auto_connect": false,
+    "endpoint": "http://127.0.0.1:32400/",
+    "device_id": null,
+    "controller_id": null,
+    "saved_key": false
+  },
+  "web": {
+    "visible": false,
+    "start_page": "",
+    "executable": "",
+    "private": false
+  },
+  "inverted_axes": [],
+  "motion": {
+    "L0": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    },
+    "L1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    },
+    "L2": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    },
+    "R0": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    },
+    "R1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    },
+    "R2": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": false,
+      "interpolation": "pchip",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": true,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    }
+  },
+  "serial": {
+    "visible": true,
+    "expanded": false,
+    "path": "/dev/pts/2",
+    "baud_rate": 115200,
+    "preserve_pins": true,
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "cubic_moves": false,
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": false,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      }
+    }
+  },
+  "udp": {
+    "visible": false,
+    "expanded": false,
+    "auto_connect": false,
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "host": "tcode.local",
+    "port": 8000,
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "tcp": {
+    "visible": false,
+    "expanded": false,
+    "auto_connect": false,
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "host": "127.0.0.1",
+    "port": 8080,
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "websocket": {
+    "visible": false,
+    "expanded": false,
+    "auto_connect": false,
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "uri": "ws://127.0.0.1/ws",
+    "interval_ms": 16,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "pipe": {
+    "visible": false,
+    "expanded": false,
+    "auto_connect": false,
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "pipe_name": "mfp-pipe",
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "recording": {
+    "visible": false,
+    "expanded": false,
+    "directory": "",
+    "format": "funscript",
+    "interval_ms": 20,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "buttplug": {
+    "visible": false,
+    "expanded": false,
+    "map_expanded": false,
+    "auto_connect": false,
+    "endpoint": "ws://127.0.0.1:12345",
+    "interval_ms": 50,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "mappings": []
+  },
+  "handy": {
+    "visible": false,
+    "expanded": false,
+    "auto_connect": false,
+    "axis": null,
+    "mode": "hdsp",
+    "range": {
+      "enabled": true,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "saved_key": false,
+    "interval_ms": 20
+  },
+  "selected_output": "serial",
+  "heatmap": {
+    "split_axes": false,
+    "hide_unused_axes": false,
+    "show_range": true,
+    "enable_preview": true,
+    "combine_heat": true,
+    "normalize_heat": false,
+    "invert_y": false,
+    "max_heat": 500.0,
+    "quality": 333
+  },
+  "shortcuts": {
+    "buttons": [
+      {
+        "button": "REVIEW",
+        "trigger": {
+          "kind": "axis_drive",
+          "mode": "absolute",
+          "invert": true
+        },
+        "name": null,
+        "enabled": true,
+        "handle_repeating": false,
+        "actions": [
+          {
+            "name": "DriveReview::B0_Any",
+            "value": null,
+            "enabled": true
+          },
+          {
+            "name": "DriveReview::B1_Axis",
+            "value": 0.125,
+            "enabled": true
+          }
+        ]
+      }
+    ]
+  },
+  "plugin_views_expanded": false
+}

@@ -1,0 +1,15 @@
+{
+  "containers": {},
+  "enable_ssh_backdoor": false,
+  "global_timeout": 4200,
+  "test_script": "/nix/store/y6znx6vl6zhn82y6jzf04k2vqglizsqh-test-script",
+  "vlans": [
+    1
+  ],
+  "vms": {
+    "machine": {
+      "name": "machine",
+      "start_script": "/nix/store/x92xjb4vbfi9kgfqh4yxg9v9s6f8lncx-nixos-vm/bin/run-machine-vm"
+    }
+  }
+}

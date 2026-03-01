@@ -1,0 +1,158 @@
+{
+  "v04": {
+    "captured_frames": 7,
+    "motion_commands": 6,
+    "version_queries": 1,
+    "gradients": [
+      46,
+      0,
+      -38,
+      -38,
+      0
+    ],
+    "raw_bytes": 90,
+    "raw_jsonl_exact": true,
+    "latest_source_alignment": [
+      {
+        "segment": 0,
+        "segment_start": 0,
+        "latest_mpv_position": 0.0,
+        "latest_mpv_observation_time": 373.162495215,
+        "pty_frame_time": 379.569848942,
+        "observation_to_capture_ms": 6407.353727000043,
+        "command": "L04220I2050\n"
+      },
+      {
+        "segment": 1,
+        "segment_start": 2,
+        "latest_mpv_position": 2.041907,
+        "latest_mpv_observation_time": 385.824519018,
+        "pty_frame_time": 385.829718003,
+        "observation_to_capture_ms": 5.198984999992717,
+        "command": "L05419I2050G46\n"
+      },
+      {
+        "segment": 2,
+        "segment_start": 4,
+        "latest_mpv_position": 4.003992,
+        "latest_mpv_observation_time": 387.785792029,
+        "pty_frame_time": 387.789607318,
+        "observation_to_capture_ms": 3.8152889999878425,
+        "command": "L06199I2050G0\n"
+      },
+      {
+        "segment": 3,
+        "segment_start": 6,
+        "latest_mpv_position": 6.028766,
+        "latest_mpv_observation_time": 389.812431727,
+        "pty_frame_time": 389.816649023,
+        "observation_to_capture_ms": 4.217296000035731,
+        "command": "L05239I2050G-38\n"
+      },
+      {
+        "segment": 4,
+        "segment_start": 8,
+        "latest_mpv_position": 8.003755,
+        "latest_mpv_observation_time": 391.789416511,
+        "pty_frame_time": 391.79268201,
+        "observation_to_capture_ms": 3.265499000008276,
+        "command": "L04580I2050G-38\n"
+      },
+      {
+        "segment": 5,
+        "segment_start": 10,
+        "latest_mpv_position": 10.023968,
+        "latest_mpv_observation_time": 393.805509059,
+        "pty_frame_time": 393.808598837,
+        "observation_to_capture_ms": 3.089778000003207,
+        "command": "L03620I2050G0\n"
+      }
+    ],
+    "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 6 commands, 5 gradients, 34474 samples\n"
+  },
+  "v03": {
+    "captured_frames": 7,
+    "motion_commands": 6,
+    "version_queries": 1,
+    "gradients": [],
+    "raw_bytes": 75,
+    "raw_jsonl_exact": true,
+    "latest_source_alignment": [
+      {
+        "segment": 0,
+        "segment_start": 0,
+        "latest_mpv_position": 0.0,
+        "latest_mpv_observation_time": 451.262700679,
+        "pty_frame_time": 454.539046694,
+        "observation_to_capture_ms": 3276.3460150000014,
+        "command": "L04220I2050\n"
+      },
+      {
+        "segment": 1,
+        "segment_start": 2,
+        "latest_mpv_position": 2.061947,
+        "latest_mpv_observation_time": 460.982948642,
+        "pty_frame_time": 460.98688769,
+        "observation_to_capture_ms": 3.939048000006551,
+        "command": "L05419I2050\n"
+      },
+      {
+        "segment": 2,
+        "segment_start": 4,
+        "latest_mpv_position": 4.037459,
+        "latest_mpv_observation_time": 462.956513718,
+        "pty_frame_time": 462.961856296,
+        "observation_to_capture_ms": 5.3425780000111445,
+        "command": "L06199I2050\n"
+      },
+      {
+        "segment": 3,
+        "segment_start": 6,
+        "latest_mpv_position": 6.046862,
+        "latest_mpv_observation_time": 464.965017033,
+        "pty_frame_time": 464.968944348,
+        "observation_to_capture_ms": 3.9273149999985435,
+        "command": "L05239I2050\n"
+      },
+      {
+        "segment": 4,
+        "segment_start": 8,
+        "latest_mpv_position": 8.003722,
+        "latest_mpv_observation_time": 466.923011974,
+        "pty_frame_time": 466.9273832,
+        "observation_to_capture_ms": 4.371225999989292,
+        "command": "L04580I2050\n"
+      },
+      {
+        "segment": 5,
+        "segment_start": 10,
+        "latest_mpv_position": 10.063021,
+        "latest_mpv_observation_time": 468.984645505,
+        "pty_frame_time": 468.986817289,
+        "observation_to_capture_ms": 2.171783999983745,
+        "command": "L03620I2050\n"
+      }
+    ],
+    "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 6 commands, 0 gradients, 28329 samples\n"
+  },
+  "tcp": {
+    "commands": 3,
+    "payloads": [
+      "L06799I2050\n",
+      "L03200I2050\n",
+      "L06799I2050\n"
+    ],
+    "time_span_seconds": 27.34652644099998,
+    "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 3 commands, 0 gradients, 31398 samples\n"
+  },
+  "pipe": {
+    "commands": 3,
+    "payloads": [
+      "L06799I2050\n",
+      "L03200I2050\n",
+      "L06799I2050\n"
+    ],
+    "time_span_seconds": 20.877774407999993,
+    "firmware_log": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 3 commands, 0 gradients, 24929 samples\n"
+  }
+}

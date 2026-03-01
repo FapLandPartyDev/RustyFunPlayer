@@ -1,0 +1,5 @@
+2026-11-20T02:23:34.031Z Info  multifunplayer MultiFunPlayer 0.1.0 started
+2026-11-20T02:23:34.557Z Info  mfp::ui Settings closed
+2026-11-20T02:23:34.585Z Info  mfp::ui Main window closed
+2026-11-20T02:23:34.634Z Info  mfp::json Wrote desktop settings
+2026-11-20T02:23:34.634Z Info  multifunplayer MultiFunPlayer stopped

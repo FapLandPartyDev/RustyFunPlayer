@@ -1,0 +1,8 @@
+{
+  "crates/mfp-adapters/src/ofs.rs": "c0c3697b9742ab23105bb6756125093a85b05435b256517aa9197a65f7a8ec9b",
+  "crates/mfp-adapters/src/ofs/tests.rs": "eb947e7cd5d20b4121d3adf3c981c33fc5f8ee54510a5b76e21ba090d011df8c",
+  "crates/mfp-adapters/tests/native_ofs.rs": "608f10b331d4d641e056b66628696ab9a952780c548feb0e7c3b0b279b662dd7",
+  "Cargo.toml": "481ee3842715cc60825027186ce443e61fb478b9f992d90e4a072bae76f40eeb",
+  "Cargo.lock": "af8e1670d57d4c5e42ea09237b1f3f85cc87cb66a0738704cc2bca6be89dd815",
+  "crates/mfp-adapters/Cargo.toml": "ee126f686b45b4e9885a4b6464aa702e0b263006f10366a14359c75337f323ff"
+}

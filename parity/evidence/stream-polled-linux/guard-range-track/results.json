@@ -1,0 +1,14 @@
+{
+  "mode": "range",
+  "pass": true,
+  "seconds_to_confirm_and_release": 0.09570806799456477,
+  "frames_before_fresh_move": [],
+  "all_frames": [
+    "L02642I2050\n"
+  ],
+  "final_axis_settings": {
+    "enabled": true,
+    "minimum": 0.2,
+    "maximum": 0.5211
+  }
+}

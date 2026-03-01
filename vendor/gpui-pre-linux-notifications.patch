@@ -1,0 +1,71 @@
+diff --git a/src/linux/platform.rs b/src/linux/platform.rs
+index 2fd8cb0..81d11c1 100644
+--- a/src/linux/platform.rs
++++ b/src/linux/platform.rs
+@@ -96,6 +96,7 @@ pub(crate) struct LinuxCommon {
+     pub(crate) signal: LoopSignal,
+     pub(crate) menus: Vec<OwnedMenu>,
+     app_name: Option<String>,
++    app_id: Option<String>,
+     system_notifications: crate::linux::system_notifications::SystemNotificationState,
+     #[cfg_attr(
+         not(all(target_os = "linux", any(feature = "wayland", feature = "x11"))),
+@@ -146,6 +147,7 @@ impl LinuxCommon {
+             signal,
+             menus: Vec::new(),
+             app_name: None,
++            app_id: None,
+             system_notifications: crate::linux::system_notifications::SystemNotificationState::new(
+             ),
+             power_sender,
+@@ -991,15 +993,18 @@ impl Platform for LinuxPlatform {
+         });
+     }
+ 
+-    fn set_app_identity(&self, _identifier: &str, name: &str) {
+-        self.with_common(|common| common.app_name = Some(name.to_string()));
++    fn set_app_identity(&self, identifier: &str, name: &str) {
++        self.with_common(|common| {
++            common.app_name = Some(name.to_string());
++            common.app_id = Some(identifier.to_string());
++        });
+     }
+ 
+     fn show_system_notification(&self, notification: gpui::SystemNotification) {
+         self.with_common(|common| {
+             common
+                 .system_notifications
+-                .show(common.app_name.as_deref(), notification)
++                .show(common.app_name.as_deref(), common.app_id.as_deref(), notification)
+         });
+     }
+ 
+diff --git a/src/linux/system_notifications.rs b/src/linux/system_notifications.rs
+index 3530c6f..a7a663b 100644
+--- a/src/linux/system_notifications.rs
++++ b/src/linux/system_notifications.rs
+@@ -35,11 +35,23 @@ impl SystemNotificationState {
+         }
+     }
+ 
+-    pub(crate) fn show(&self, app_name: Option<&str>, notification: SystemNotification) {
++    pub(crate) fn show(
++        &self,
++        app_name: Option<&str>,
++        app_id: Option<&str>,
++        notification: SystemNotification,
++    ) {
+         let mut builder = notify_rust::Notification::new();
+         if let Some(app_name) = app_name {
+             builder.appname(app_name);
+         }
++        // RustyFunPlayer patch: the desktop entry and icon theme name follow
++        // the application ID, so notification servers show the app's icon.
++        if let Some(app_id) = app_id {
++            builder
++                .icon(app_id)
++                .hint(notify_rust::Hint::DesktopEntry(app_id.to_string()));
++        }
+         builder
+             .summary(&notification.title)
+             .body(&notification.body)

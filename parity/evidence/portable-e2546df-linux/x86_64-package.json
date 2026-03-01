@@ -1,0 +1,24 @@
+{
+  "archive": {
+    "path": ".artifacts/delivery/multifunplayer-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "b591831d57c88bc5f704862753f9cbb55953dce946355d7575f88d6123980d82"
+  },
+  "artifact": {
+    "mode": "100755",
+    "path": "dist/multifunplayer",
+    "sha256": "fa2a808104ff741d819a98f6e9fda9420d18d60978d7b2a5b3d53206e682792f"
+  },
+  "bom_sha256": "5fe042eca350962aa55d24a73a55172053ab611f81107cf2ddf21509c25359c0",
+  "build_kind": "local native Ubuntu 24.04 milestone",
+  "bundle_digest": "1fb06c6beb1c109cb5b1c03b84619c692752e4df122047a313cc6c0a3aabdae2",
+  "bundle_files": 1270,
+  "cargo_packages": 569,
+  "profile": "release",
+  "source_archive": {
+    "mode": "100644",
+    "sha256": "c39f9adcc125b182bc54dd531768482b37454d712d3cff7e0030adf0f5e42b4d"
+  },
+  "source_commit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "source_subject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "target": "x86_64-unknown-linux-gnu"
+}

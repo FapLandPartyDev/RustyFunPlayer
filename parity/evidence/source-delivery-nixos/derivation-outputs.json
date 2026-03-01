@@ -1,0 +1,27 @@
+{
+  "y29jw1j5ma53i7bqbsbj3yb73p36crxn-multifunplayer-0.1.0": {
+    "outputs": [
+      "/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0"
+    ]
+  },
+  "kgxmkglsd1lrr4lccwr5x9k9ij7ffsd8-system-path": {
+    "outputs": [
+      "/nix/store/401jz1j5whbl3q9hkmzvn94j6q7mjdwf-system-path"
+    ]
+  },
+  "sb317fdqydawjk3wlhd0mrdkxyazsq56-nixos-system-machine-test": {
+    "outputs": [
+      "/nix/store/vxzmjps59953vp7jypdjxn4hvgrhbgai-nixos-system-machine-test"
+    ]
+  },
+  "90j50ff3p9s42k935c4qklwy9d3xsm4c-test-script": {
+    "outputs": [
+      "/nix/store/ch2azzfg27hhcj4p8k6ff7yfxs6dxma4-test-script"
+    ]
+  },
+  "rspvpsnisclj3xq0n8kwb93wymssa2p6-vm-test-run-multifunplayer-native": {
+    "outputs": [
+      "/nix/store/y27386wjipyxh947j42sb0mfa71c0qrc-vm-test-run-multifunplayer-native"
+    ]
+  }
+}

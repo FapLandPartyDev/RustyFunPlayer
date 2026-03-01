@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "description": "Review records are immutable point-in-time reports. tools/parity/review_pins.py requires every record whose pinned repository files changed to be listed under historical with a reason; 'superseded' additionally requires notes linking the replacing review. aliases map a pinned hash to the repository file a record pins under a non-path key.",
+  "historical": {
+    "configured-json-model-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "configured-json-resources-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "csv-stream-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "delivery-gate-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "desktop-playback-wiring-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "device-definitions-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "device-selection-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "engine-kernel-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "engine-nan-final-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "engine-oracle-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "extension-cache-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "extension-cache-sort-refactor-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "font-namespace-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review whose pinned files matched commit d1ae37a. The maintenance pass after d1ae37a changed them; the linked note describes the change. Not re-reviewed.",
+      "notes": [
+        "parity/reviews/maintenance-d1ae37a-linux.md"
+      ]
+    },
+    "foundation-components-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "generated-nan-x64.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "gpui-xinput-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "gui-native-reference-planning.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "gui-wire-complete-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "hermite-nan-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "json-dates-utc.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "json-keywords-comments-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "json-reader-acquisition-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "json-release-dependencies-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "media-identity-utf16-audit-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "media-identity-utf16-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "media-lifecycle-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "motion-providers-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-commands-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-ordered-barrier-audit-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-ordered-eof-audit-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-ordered-single-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-properties-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "mpv-source-ui-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "name-matching-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed. The maintenance pass after d1ae37a also changed the ordinal files it pins; see the linked note.",
+      "notes": [
+        "parity/reviews/maintenance-d1ae37a-linux.md"
+      ]
+    },
+    "nan-observations-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "native-path-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "ordinal-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review whose pinned files matched commit d1ae37a. The maintenance pass after d1ae37a changed them; the linked note describes the change. Not re-reviewed.",
+      "notes": [
+        "parity/reviews/maintenance-d1ae37a-linux.md"
+      ]
+    },
+    "output-state-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "output-stats-serial-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "plugin-runtime-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "quality-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "readers-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "repository-selection-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "script-directory-ordering-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "script-writers-final-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "script-writers-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "serial-connection-owned-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "serial-owner-design-live-values-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "source-membership-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "tcode-input-interim.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "timezone-original-research-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-authority-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-compression-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-host-text-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-host-text-research-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-ipv4-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-ipv6-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review whose pinned files matched commit d1ae37a. The maintenance pass after d1ae37a changed them; the linked note describes the change. Not re-reviewed.",
+      "notes": [
+        "parity/reviews/maintenance-d1ae37a-linux.md"
+      ]
+    },
+    "uri-ipv6-research-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-minimal-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "uri-scheme-linux.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "windows-capture-initial-audit.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    },
+    "windows-capture-managed.json": {
+      "status": "historical",
+      "reason": "Point-in-time review. Repository files it pins had already changed by commit d1ae37a; the record describes only the revision it reviewed."
+    }
+  },
+  "aliases": {
+    "core-gnu-arm-linux-current.json": {
+      "ce7ae8b851feaee3e0a9fa4de6804f406484335b2e67c9d251b1eb21c864faac": "parity/fixtures/upstream-devices.json"
+    },
+    "file-pattern-linux.json": {
+      "efbaf556de42e76967e21012897386af797efb3d1e84e11d831b462433e83bf6": "crates/rfp-core/src/script/file_pattern.rs"
+    },
+    "font-namespace-linux.json": {
+      "532db84d26c01b65167838734f18ce83212ca0b33cfa64c8f7fa9af992dc7d36": "assets/fonts/provenance.json"
+    },
+    "generated-nan-x64.json": {
+      "b290787d7f87b1d99d15598551e56044d880ac5cf7f4bd0022dc3dfd2f3fbd17": "crates/rfp-core/src/math/nan.rs"
+    },
+    "gpui-xinput-linux.json": {
+      "12e726f826648697526a095a845d44c5255ea68ec835ff2140544e14ce0a9896": "vendor/gpui-pre-linux/src/linux/x11/client.rs",
+      "1645dc1e70fe9bb766ee65ab78fa6590538a7a52125de4d86dde18a26004c821": "vendor/gpui-pre-linux/src/linux/wayland/cursor.rs",
+      "2e3a8eb44718dbd31b21fc368ad2f5c2105b340ef04f7e002ee0029adb9f3cc1": "vendor/gpui-pre-linux/src/linux/xdg_desktop_portal.rs",
+      "49030ee41edb842c996d32870c4d9846f12bd8a50f4a6db0bea9dc658329f1b5": "vendor/gpui-pre-linux/src/linux/system_notifications.rs",
+      "580eb2519d8c38422b3e5baba24a11e6fa5e942392c9a9e74abedfa3fa84c0f3": "vendor/gpui-pre-linux/src/linux/x11/clipboard.rs",
+      "5a1f5b1a6a436a82c6bbbf9222a7470d537c5fac6b06da4e898aca497ee2adf2": "vendor/gpui-pre-linux/src/linux/x11/xim_handler.rs",
+      "6303b0fd823f7fd7bcdab70ec085b31705f1e82fc254c385a523df309462e5b5": "vendor/gpui-pre-linux/src/linux/x11/event.rs",
+      "79253d4d1860ea5e36e733e35f820600e51a288c7504c2e731d4b86866dc1113": "vendor/gpui-pre-linux/src/linux/wayland/display.rs",
+      "7dab6bf97638ed62a6f6ebb7d6f435c6663631ee759a48b69ca4037cbda54df1": "vendor/gpui-pre-linux/src/linux/wayland/clipboard.rs",
+      "9d25b21ec5530c3e66e40196a924f12aa89cfe6075b5a769feff65dfcfde0a88": "vendor/gpui-pre-linux/src/linux/keyboard.rs",
+      "ad54b0169239a2e8fef273a2eff73b50fe565b954fc423b8a1b430b302822363": "vendor/gpui-pre-linux/src/linux/dispatcher.rs",
+      "afc6712696eed6749cc277b800cfb62690af9cbfe275961ad1df1c8d190d4028": "vendor/gpui-pre-linux/src/linux/text_system.rs",
+      "b2c15ac54c42a8943a20be86df26e508411f2690aeb3a36f4a88506163dd1503": "vendor/gpui-pre-linux/src/linux/headless/window.rs",
+      "d3b341e348e5f871e6ec0bdb03ea69601f9755a1843cadf46bc07426aee0f9cc": "vendor/gpui-pre-linux/src/linux/wayland/layer_shell.rs",
+      "d625c6aa288b8d302cd86f704a507c947d4b09d3d746d3004ea917fd6dbaaa35": "vendor/gpui-pre-linux/src/linux/x11/display.rs",
+      "d8afee747e08fb9166923d996597627a1d1fe3b502656f7dbd4453d7572f1011": "vendor/gpui-pre-linux/src/linux/wayland/popup.rs",
+      "d8b52fcd37912d441ad1c9be3687422ccda2765e41ddc942b25400c89fd3cfe7": "vendor/gpui-pre-linux/src/linux/wayland.rs",
+      "df1e4f889ecaccf9ea9d7cc9f539fa4cdaac463998bbbd8367ff919f49e4ddf3": "vendor/gpui-pre-linux/src/linux/x11.rs",
+      "eff630b013ffbf984f050970dc3c6c686bb2d85680bc364934be750a46b15666": "vendor/gpui-pre-linux/src/linux/headless.rs",
+      "f42775d55eb9410f9e9d8ba0285fca4e7c4ea6669c7949910fb768b1d19ad189": "vendor/gpui-pre-linux/src/linux/display_connection.rs",
+      "fc066f931a7dd7ce91acedbed0756161f7a9917b9c67c2f4e722fb9f9551331c": "vendor/gpui-pre-linux/src/linux/wayland/serial.rs"
+    },
+    "json-buffer-linux.json": {
+      "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c": "crates/rfp-core/src/script/text_reader/decoder.rs",
+      "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e": "crates/rfp-core/src/script/text_reader.rs"
+    },
+    "json-reader-acquisition-linux.json": {
+      "4e5a378bd843986b19f32fe2e536f97ffb0cdde70133c1ceb3acee993a0df585": "crates/rfp-core/src/script/json_state.rs"
+    },
+    "json-scanners-linux.json": {
+      "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c": "crates/rfp-core/src/script/text_reader/decoder.rs",
+      "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e": "crates/rfp-core/src/script/text_reader.rs",
+      "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd": "crates/rfp-core/src/script/json_number.rs"
+    },
+    "media-builder-builtin-linux.json": {
+      "6fd7b4c34a26fd5e5a993123c48a66ba73c652ca97a0a8ae5788d1d724e239bd": "crates/rfp-core/src/media/uri/components.rs",
+      "a8c8496f02a6e0e0eeb413ab86a44c465f24662064849670e9d2beffc8179009": "crates/rfp-core/src/media/uri/resource.rs"
+    },
+    "media-identity-utf16-linux.json": {
+      "a731484616771f785b88e76251227a4af6deeae25173a953112cb7b70f314c52": "parity/fixtures/upstream-media-identity.json"
+    },
+    "media-lifecycle-linux.json": {
+      "538ee5c38a92dd3cab4cbcc10a7e6e46b35f887354d57251f6bf166859e7d0bc": "tools/oracle/LifecycleSource.cs",
+      "bc618e3a0477aea6e7e3e89928aa12c4314578c8f3bb703704ff053781fe8ba3": "parity/fixtures/upstream-engine.json"
+    },
+    "mpv-ordered-single-linux.json": {
+      "fb9d194edaec0c7c9e7e62c7406b9d64c45e251ecbd91c446da320189d3d6754": "crates/rfp-core/src/time.rs"
+    },
+    "mpv-source-ui-linux.json": {
+      "7d9ebe5181b7e79a58734f80670914240e81bee492723395d662e76fc7e8fe4a": "crates/rfp-adapters/src/mpv/source/arguments.rs"
+    },
+    "name-matching-linux.json": {
+      "14eccdbb9f4352f9980d67b84fc3e770dae76ed1d7ee310789cd7471da1351b5": "crates/rfp-core/src/axis.rs"
+    },
+    "oracle-build-linux.json": {
+      "bdf9c9263255d9bcd268b97ed1c9ec7019a24e96392303304879fb00cc369ef8": "tools/oracle/oracle_build.py"
+    },
+    "ordinal-linux.json": {
+      "e0a6e7a7fec73ad750bd71c47c52d26135b405fa3b7bda5b8d2fff4fec7677c2": "crates/rfp-core/src/text/ordinal.rs"
+    },
+    "script-writers-final-linux.json": {
+      "14336580eeb69ffd29dcd22f5fabdaf22953b57a4a25c7a067e208c75629a301": "crates/rfp-core/src/formatting.rs"
+    },
+    "text-reader-linux.json": {
+      "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c": "crates/rfp-core/src/script/text_reader/decoder.rs"
+    },
+    "uri-components-initial-audit-linux.json": {
+      "aabb188b111b8d0110c50bd7f3b00d21e9f1a1118849ce8b6e8225f9e1e5ab52": "crates/rfp-core/src/media/uri/canonical.rs"
+    },
+    "uri-components-linux.json": {
+      "aabb188b111b8d0110c50bd7f3b00d21e9f1a1118849ce8b6e8225f9e1e5ab52": "crates/rfp-core/src/media/uri/canonical.rs"
+    },
+    "uri-ipv6-linux.json": {
+      "6c0f38370cd74bf1f12809eec40d8972277a1bdfbc31354e328f2d5613130565": "crates/rfp-core/src/media/uri/ipv6.rs"
+    },
+    "uri-normalization-linux.json": {
+      "43c9c73ea833697035649b31ed2bab3da2e528afd130a435a4868f992dced635": "crates/rfp-core/src/text/normalization.rs"
+    },
+    "uri-scheme-linux.json": {
+      "4a8239d215a722830e9a81f7308ed8643581e82a1c64077fca31c63ae9b784a6": "crates/rfp-core/examples/uri_scheme_probe.rs",
+      "5e361a96891aaf94224a792d6ff5d49179cce3f259e7bbdea4da393d9805755a": "crates/rfp-core/src/media/uri/syntax.rs"
+    },
+    "windows-capture-initial-audit.json": {
+      "04311f831d71befedc72f7080c39274d1aef5b49e440bc372977161f1800496d": "tools/windows-reference/packages.lock.json"
+    },
+    "windows-capture-managed.json": {
+      "02460ffa9b87f88ae3486824d6bec9ab11e14163800554a4097bbefbb1dd60f0": "tools/windows-reference/Program.cs",
+      "04311f831d71befedc72f7080c39274d1aef5b49e440bc372977161f1800496d": "tools/windows-reference/packages.lock.json"
+    }
+  }
+}

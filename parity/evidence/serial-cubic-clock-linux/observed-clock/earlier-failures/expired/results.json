@@ -1,0 +1,11 @@
+{
+  "pass": false,
+  "frames_after_worker_resumed": [
+    "L05399I250\n"
+  ],
+  "all_frames": [
+    "D1\n",
+    "L05399I250\n",
+    "L03800I1000G0\n"
+  ]
+}

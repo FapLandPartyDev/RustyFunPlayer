@@ -1,0 +1,25 @@
+{
+  "OriginalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "observations": [
+    {
+      "Requested": "SkipForward",
+      "EnumValue": 5946,
+      "Path": "M4,5V19L11,12M18,5V19H20V5M11,5V19L18,12"
+    },
+    {
+      "Requested": "Contain",
+      "EnumValue": 2054,
+      "Path": "M2,3H8V5H4V19H8V21H2V3M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15M22,3V21H16V19H20V5H16V3H22Z"
+    },
+    {
+      "Requested": "ContainStart",
+      "EnumValue": 2056,
+      "Path": "M2,3H8V5H4V19H8V21H2V3M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15Z"
+    },
+    {
+      "Requested": "ContainEnd",
+      "EnumValue": 2055,
+      "Path": "M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15M22,3V21H16V19H20V5H16V3H22Z"
+    }
+  ]
+}

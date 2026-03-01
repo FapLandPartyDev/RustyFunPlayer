@@ -1,0 +1,88 @@
+{
+  "commands": [
+    {
+      "at": 858142.257156439,
+      "request": {
+        "command": [
+          "observe_property_string",
+          1,
+          "pause"
+        ]
+      }
+    },
+    {
+      "at": 858142.257197157,
+      "request": {
+        "command": [
+          "observe_property_string",
+          2,
+          "duration"
+        ]
+      }
+    },
+    {
+      "at": 858142.257209869,
+      "request": {
+        "command": [
+          "observe_property_string",
+          3,
+          "time-pos"
+        ]
+      }
+    },
+    {
+      "at": 858142.25721797,
+      "request": {
+        "command": [
+          "observe_property_string",
+          4,
+          "path"
+        ]
+      }
+    },
+    {
+      "at": 858142.257225234,
+      "request": {
+        "command": [
+          "observe_property_string",
+          5,
+          "speed"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "at": 858142.33291996,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "yes"
+      }
+    },
+    {
+      "at": 858142.332922335,
+      "response": {
+        "event": "property-change",
+        "name": "path",
+        "data": "/tmp/mfp-stream-first-ko8rmksv/first write guard.wav"
+      }
+    },
+    {
+      "at": 858142.332924709,
+      "response": {
+        "event": "property-change",
+        "name": "duration",
+        "data": 30.0
+      }
+    },
+    {
+      "at": 858142.332926106,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.0
+      }
+    }
+  ]
+}

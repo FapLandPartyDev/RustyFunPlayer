@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_keyboard_x11.py", line 226, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_keyboard_x11.py", line 209, in exercise
+    verify_session(args, environment, attempt)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_keyboard_x11.py", line 139, in verify_session
+    assert observations().count("repeat") == count, "keyboard repeated after release"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: keyboard repeated after release

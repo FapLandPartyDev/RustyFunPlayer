@@ -1,0 +1,33 @@
+{
+  "scope_result": "PASS_TESTED_AUTHORITY_STAGE_AND_NONNULL_CONCAT",
+  "full_uri": "FAIL_NOT_APPROVED",
+  "full_product": "FAIL",
+  "source_hashes": {
+    "crates/rfp-core/src/media/uri/authority.rs": "145fef719268267a4263b7a7d157de2ef4a4275f8fb369094427ce51aa66d30c",
+    "crates/rfp-core/src/text.rs": "85b469bfe659a4f0283e9376def55d673aad05fa98c566cbe77271adea5db84f"
+  },
+  "main_authority_cases_per_profile": 839192,
+  "additional_authority_cases_per_profile": 920,
+  "concat_cases_per_profile": 470,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "mismatches": 0,
+  "observed_native_partial_exceptions": 120,
+  "native_end_before_start_returns": 114,
+  "clean_initial_error": true,
+  "original_unicode_string_is_input": true,
+  "trusted_bounds_only": true,
+  "production_edits": false,
+  "comparison_allowances": false,
+  "open": [
+    "other globalization modes",
+    "complete constructor and relative promotion",
+    "canonical host/getters/LocalPath",
+    "full managed exception/identity integration",
+    "full URI/application parity"
+  ],
+  "unc_caller_limit_cases_per_profile": 1080,
+  "total_authority_cases_per_profile": 841192
+}

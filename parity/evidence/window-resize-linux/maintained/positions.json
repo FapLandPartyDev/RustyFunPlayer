@@ -1,0 +1,29 @@
+{
+  "initial": [
+    340,
+    315
+  ],
+  "saved": [
+    121,
+    175
+  ],
+  "first_settings": {
+    "remember": true,
+    "origin": [
+      121.0,
+      175.0
+    ]
+  },
+  "disabled_settings": {
+    "remember": false,
+    "origin": null
+  },
+  "default_size": [
+    600,
+    408
+  ],
+  "resized": [
+    600,
+    504
+  ]
+}

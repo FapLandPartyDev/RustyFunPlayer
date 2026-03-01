@@ -1,0 +1,39 @@
+{
+  "final_sha256": "2daf4b36957b33510b69253ca3b3b2185a3f11eda38a29cc742a684546a93ff9",
+  "width_height": [
+    600,
+    760
+  ],
+  "brittle_test_pixel_rgb": [
+    10,
+    40,
+    128
+  ],
+  "background_rgb_before": [
+    250,
+    250,
+    250
+  ],
+  "background_rgb_after": [
+    237,
+    237,
+    237
+  ],
+  "blank_header_roi": [
+    311,
+    338,
+    396,
+    363
+  ],
+  "bright_before": 85,
+  "bright_after": 2125,
+  "title_roi": [
+    176,
+    345,
+    307,
+    361
+  ],
+  "dark_pixels_in_title": 286,
+  "delay_value_dark_pixels": 26,
+  "interval_value_dark_pixels": 16
+}

@@ -1,0 +1,18 @@
+vm-test-run-multifunplayer-native> [373.77s] subtest: Native GPUI Serial TCode v0.4 with real mpv
+vm-test-run-multifunplayer-native> machine # [   46.071023] runuser[970]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  168.864457] runuser[970]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native Serial v04/pchip negotiation and motion
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [497.45s] machine: must succeed: mkdir -p /tmp/shared/native-serial-cubic
+vm-test-run-multifunplayer-native> [497.68s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-serial-cubic, in 0.23 seconds)
+vm-test-run-multifunplayer-native> [497.68s] machine: must succeed: cp -r /tmp/mfp-serial-cubic-smoke /tmp/shared/native-serial-cubic/mfp-serial-cubic-smoke
+vm-test-run-multifunplayer-native> [498.04s] machine: (finished: must succeed: cp -r /tmp/mfp-serial-cubic-smoke /tmp/shared/native-serial-cubic/mfp-serial-cubic-smoke, in 0.36 seconds)
+vm-test-run-multifunplayer-native> [498.14s] (finished: subtest: Native GPUI Serial TCode v0.4 with real mpv, in 124.37 seconds)
+vm-test-run-multifunplayer-native> [498.17s] (finished: run the VM test script, in 498.16 seconds)
+vm-test-run-multifunplayer-native> [498.60s] test script finished in 498.59s
+vm-test-run-multifunplayer-native> [498.60s] cleanup
+vm-test-run-multifunplayer-native> [498.60s] kill QemuMachine (pid 1463413)
+vm-test-run-multifunplayer-native> machine # qemu-system-x86_64: terminating on signal 15 from pid 1463413 (/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/bin/python3.14)
+vm-test-run-multifunplayer-native> machine # [2026-11-19T09:21:09Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> machine # [2026-11-19T09:21:09Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> [499.65s] (finished: cleanup, in 1.05 seconds)

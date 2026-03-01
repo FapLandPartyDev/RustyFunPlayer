@@ -1,0 +1,10 @@
+# Installed EroScripts script-link workflow
+
+The external AutoConfigureL1 source ran unchanged in the installed `ea8d496` package and .NET helper as UID 1000 on booted NixOS. The application and helper sources, guest package, fixtures, and original 654-byte plugin were independently bound by hash. Both native workflows used real mpv and a kernel Serial PTY. [Independent review](independent-review.json) · [Original EroScripts source](https://discuss.eroscripts.com/t/23006/1942)
+
+- Starting from a configured link, `L03750` and `L14250` held together for 27.546 seconds. The linked settings showed 50% scale and −1.00 seconds. Xdnd replacement switched to the direct script and restored 100% and 0.00 seconds. [Linked state](drop-linked.png) · [SR6 replay](drop-sr6.txt)
+- The link editor kept the direct script with Priority enabled and no target. After assigning L0, `L03875` and `L14343` held together for 4.050 seconds at paused 3.5 seconds. Clearing the target restored the direct script and saved the priority preference. The open-panel capture painted the prior scale and offset. The recorded wire plateaus provide the callback evidence for that stage. [Wire plateaus](controls-longest-runs.json) · [Early paint](controls-early-paint.png) · [SR6 replay](controls-sr6.txt)
+
+The emulator accepted 64,818 commands across the two modes. Raw serial bytes matched the JSONL, and every command met the configured axis limits. The initial guest omitted the Python driver and failed before launching the workflow. That run is retained. [Initial failure](initial-missing-driver.json)
+
+The focused installed rerun used the same application and helper. It held `L03750` and `L14250` for 3.779 seconds and captured the painted 50% scale. The pixel check also rejected the historical 100% capture. Independent SR6 replay accepted all 41,232 commands. The open popup partially covers the offset field. Matched original 1.34.6 visuals, broader plugin contracts and physical Serial remain open. [Focused review](paint-independent-review.json) · [Painted scale](controls-painted-scale.png) · [SR6 replay](paint-sr6.txt)

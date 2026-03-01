@@ -1,0 +1,133 @@
+{
+  "scope": "Independent read-only re-review of full URI unescape values, string identity and logical append behavior after fixed-lookahead shared-percent refactor; includes nonClone owned iterator complexity.",
+  "scoped_verdict": "PASS for frozen current full-unescape and decoder paths used by it: no native functional/identity/prefix/capacity mismatch or unbounded owned-input work found.",
+  "overall_product_verdict": "FAIL; this report authorizes neither full URI/LocalPath/IRI/product compatibility nor the required first commit.",
+  "reviewed_production_hashes": {
+    "unescape.rs": "dc414687edc5972669b09ac6e9e165447d0b816f43321adfa421030916f181db",
+    "percent.rs": "2ccda0d0e4cb67d4904dc9fa84dfc9a51a0f5da3786ab912d31e6e8404125020",
+    "text.rs": "85b469bfe659a4f0283e9376def55d673aad05fa98c566cbe77271adea5db84f",
+    "casing.rs": "f5a9c8dab4231f06d76caae4fbf1153bebf37a1f1ca39f6edc7a96caccddc89a",
+    "normalization.rs": "43c9c73ea833697035649b31ed2bab3da2e528afd130a435a4868f992dced635"
+  },
+  "runtime": {
+    "Runtime": "9.0.0",
+    "Invariant": false,
+    "Compare": 30873,
+    "Maps": [
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+    ]
+  },
+  "launch": "Fresh native transcript from dotnet --fx-version9.0.0 --roll-forward Disable, globalization invariant=false, Linux x86_64; Rust1.100 debug and release.",
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "05504d758ed8737df66f46581d30dfbb08d43a01d8a9abf05a0e6e52d9488058",
+    "previous_report": "/tmp/mfp-uri-unescape-review/report.json",
+    "previous_report_sha256": "f01963e6af8df3165a581130e3da28ccf7f7d6c7ca9f72d2ffb218e2271b8357",
+    "history": "Original report and source16841035 snapshot remain untouched in their previous directory; copies of its report/manifest also retained here. This new report replaces acceptance only for the newly frozen subjects.",
+    "native_methods": "Actual Uri.UnescapeDataString(string) called directly; actual private UriHelper.UnescapeString(string,int,int,char[],ref int,char,char,char,UnescapeMode,UriParser,bool) invoked via reflection. No copied helper or prefix.Concat public-result stand-in.",
+    "native_mode": "Enum.Parse actual private UnescapeMode Unescape|UnescapeAll =10, three reserved charsFFFF, syntax=null, isQuery=false. Source mode prevents IRI filtering.",
+    "range_safety": "Managed string/array overload; every start/end range and destination prefix/capacity validated before reflection invocation. No unsafe pointer probe.",
+    "text": "Raw numeric UTF16 units throughout; distinct empty constructed with native FastAllocateString(0).",
+    "fresh_native": "Fresh actual native public/private-helper transcript is byte-identical to earlier immutable transcript. No prefix.Concat expected-result substitute.",
+    "rust_snapshot": "Harness compiles frozen unescape.rs, percent.rs and exact current ClrString dependencies, not a copied test decoder. Only reached methods are accepted."
+  },
+  "source_urls": {
+    "UriExt.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UriExt.cs",
+    "UriHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UriHelper.cs",
+    "PercentEncodingHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/PercentEncodingHelper.cs"
+  },
+  "source_license": "dotnet/runtime v9.0.0 MIT",
+  "native_differential": {
+    "summary": {
+      "Cases": 613907,
+      "Compared": [
+        "cases.jsonl",
+        "original.jsonl",
+        "rust-release.jsonl",
+        "rust-debug.jsonl"
+      ],
+      "Differences": 0,
+      "InvariantFailures": 0,
+      "IdentityGroups": {
+        "(False, False, False)": 542386,
+        "(True, False, True)": 71330,
+        "(True, True, True)": 191
+      }
+    },
+    "families": {
+      "all_two_bytes": 65536,
+      "three_byte_boundaries": 90112,
+      "four_byte_boundaries": 85184,
+      "all_raw_units": 327680,
+      "short_percent_grammar": 9331,
+      "edge": 29,
+      "edge_ranges": 29,
+      "distinct_empty": 1,
+      "random_raw_ranges": 12000,
+      "random_byte_runs": 12000,
+      "valid_scalars": 11981,
+      "large_append_prefix": 12,
+      "large_input_prefix": 12
+    },
+    "profiles": [
+      "debug with overflow/bounds checks",
+      "optimized release"
+    ],
+    "per_case_iterators": [
+      "borrowed raw u16 slice",
+      "ClrString UTF16 iterator with skip/take",
+      "owned Vec<u16>::IntoIter"
+    ],
+    "owned_checks": "Every613907 case compares owned output directly with borrowed output, then compares public values/identity and actual private append values/position with native oracle. Owned input moved into helper; no Clone requirement exists.",
+    "checked": [
+      "Public raw values, original-input pointer identity, global-empty identity and repeated-result identity.",
+      "Actual private char[] append overload with existing prefix and varied capacity, UTF16 start/end ranges and written position.",
+      "Prefix preservation, no logical output longer than prefix+source units, decoder modes exactly10.",
+      "Every raw u16, exhaustive two-byte sequences, dense invalid3/4-byte boundaries, malformed percent spelling/case, partial valid chunks, nonrecursive percent, raw surrogates and large append/input prefixes."
+    ]
+  },
+  "owned_linearity": {
+    "summary": {
+      "CasesPerProfile": 144,
+      "NonCloneCasesPerProfile": 144,
+      "MaxSourceUnits": 983040,
+      "MaxExtraReads": 4,
+      "NonFusedMaxExtraReads": 1,
+      "FusedMaxExtraReads": 4,
+      "AllEqualBorrowed": true,
+      "DebugReleaseEqual": true
+    },
+    "types": "Custom owned iterator intentionally does not implement Clone; repeated with wrapper that additionally implements FusedIterator. Both own Vec::IntoIter and use an external read counter.",
+    "coverage": "9 patterns\u00d78 repetition counts\u00d72 fused-trait choices=144 cases/profile; repetitions0/1/2/3/16/256/4096/65536. Maximum983040 UTF16 units. Valid2/3/4-byte scalars, invalid bytes, truncated sequences, raw supplementary text, encoded ASCII and percent.",
+    "observed_bounds": "NonFused counters\u2264n+1 underlying next calls. Already-Fused counters\u2264n+4 in this corpus. Do not claim universal n+1: std::Fuse specialization for FusedIterator can re-poll EOF without buffering None.",
+    "asserted_bounds": "NonFused n+1; Fused n+12 (one scalar lookahead bound). Every case also asserts owned==borrowed output and original prefix unchanged.",
+    "complexity_reasoning": [
+      "Lookahead owns Fuse<I> and fixed[u16;11]; it never clones input or allocates a replay queue.",
+      "UTF8 width\u22644 reaches offsets0..10 after first percent. Source values buffered once, then consumed/replayed from fixed buffer; discard uses at most11-unit memmove.",
+      "Each loop emits or commits source units; byte/UTF8 checks have fixed maximum work. EOF polling is bounded constant near terminal lookahead, so owned input decoding remains O(n) with ordinary amortized Vec growth.",
+      "Old generic Clone API could copy remaining Vec::IntoIter storage at each candidate; that historical owned-input complexity is absent in this current source."
+    ]
+  },
+  "source_mapping": [
+    "Percent byte/decode helpers recognize ASCII hex only. UTF8 helper accepts only complete strict scalar sequences and returns exact buffered count to discard.",
+    "ASCII escape success discards two buffered hex units; valid multi-byte success discards width*3-1 buffered units after initial percent.",
+    "Invalid byte/UTF8 lookahead remains buffered and replays original spelling in order. Failure cannot skip a later valid sequence or rewrite hex case.",
+    "Maximum UTF8 lookahead is11 UTF16 units; all called offsets fit the fixed array. Sliced ranges and split surrogate units preserve original raw text.",
+    "Public no-percent input reference, distinct-empty reference, fresh percent-result allocation and private logical prefix behavior remain unchanged.",
+    "Shared encode function and IRI consumer are not executed by this full-unescape scope; their hash presence does not approve those paths.",
+    "Current ClrString added concat/normalization methods are compiled as dependencies but are outside this report; reviewed use remains UTF16 storage/iteration/from_utf16/empty/ptr_eq."
+  ],
+  "production_defects_found": [],
+  "remaining_open": [
+    "Full IRI/safe-unescape/reserved-character filtering and other UnescapeMode flags.",
+    "Escape APIs, TryUnescapeDataString span/overlap/capacity contract and pointer/array identity outside logical append API.",
+    "Actual LocalPath caller dispatch/compression/prefix selection and full URI exception ordering.",
+    "CLR null argument interop, since current Rust API takes nonnull typed text.",
+    "Native Windows/macOS execution and full application/plugin/visual/Linux compatibility.",
+    "Shared encode/IRI paths belong to their separate review; this report only accepts shared code reached by full-unescape.",
+    "Native Windows/macOS and allocation-count/OOM exception parity remain unexecuted/outside scoped acceptance."
+  ],
+  "repository_files_modified_by_reviewer": []
+}

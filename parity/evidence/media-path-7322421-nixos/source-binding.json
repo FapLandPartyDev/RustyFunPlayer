@@ -1,0 +1,112 @@
+{
+  "manifest_base": "51cc25e9d278ebaa78a7ae74bf1997eae3cb3626",
+  "manifest_files": 2340,
+  "manifest_differences": [
+    "nix/integration-test.nix",
+    "tools/gui/smoke_media_navigation_x11.py",
+    "tools/gui/smoke_media_path_x11.py"
+  ],
+  "application_ref": "7322421dce6c8a30c9c3e5544df5595f47f85234",
+  "application_files": 921,
+  "application_differences": [
+    "assets/icons/README.md"
+  ],
+  "all_tracked_differences": [
+    {
+      "path": "assets/icons/README.md",
+      "frozen_present": true
+    },
+    {
+      "path": "docs/MILESTONES.md",
+      "frozen_present": true
+    },
+    {
+      "path": "nix/integration-test.nix",
+      "frozen_present": true
+    },
+    {
+      "path": "parity/evidence/media-navigation-linux/README.md",
+      "frozen_present": true
+    },
+    {
+      "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure-wire.jsonl",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure.png",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure.txt",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/README.md",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/auto-skip-review.json",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/chooser-review.json",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/dependency-audit.txt",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/desktop.txt",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/dotnet-regex-open.json",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/emulator.txt",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/map-file.png",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/modifiers-ordered.png",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/navigation-regression.jsonl",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/oracle/Probe.csproj",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/oracle/Program.cs",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/order-review.json",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/restored.png",
+      "frozen_present": false
+    },
+    {
+      "path": "parity/evidence/media-path-linux/serial-wire.jsonl.gz",
+      "frozen_present": false
+    },
+    {
+      "path": "tools/gui/smoke_media_navigation_x11.py",
+      "frozen_present": true
+    },
+    {
+      "path": "tools/gui/smoke_media_path_x11.py",
+      "frozen_present": true
+    }
+  ]
+}

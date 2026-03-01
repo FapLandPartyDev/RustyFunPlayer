@@ -1,0 +1,43 @@
+{
+  "archiveSha256": "b591831d57c88bc5f704862753f9cbb55953dce946355d7575f88d6123980d82",
+  "completedPhases": [
+    [
+      "compact",
+      "646",
+      "0"
+    ],
+    [
+      "settings",
+      "647",
+      "0"
+    ],
+    [
+      "axis-retry",
+      "648",
+      "0"
+    ],
+    [
+      "orientation-retry",
+      "649",
+      "0"
+    ],
+    [
+      "serial",
+      "650",
+      "0"
+    ]
+  ],
+  "dpi": 96,
+  "elfSha256": "fa2a808104ff741d819a98f6e9fda9420d18d60978d7b2a5b3d53206e682792f",
+  "equalFullOrMeasuredDimensions": 13,
+  "majorVisualDeviationsObserved": 0,
+  "nativePngsByteIdenticalTo09": 12,
+  "pairs": 14,
+  "serialRetainedViewport": [
+    175,
+    243
+  ],
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "verdict": "PASS scoped to the 14 native x86-64 96-DPI pairs",
+  "windowsRelease": "1.32.1.0"
+}

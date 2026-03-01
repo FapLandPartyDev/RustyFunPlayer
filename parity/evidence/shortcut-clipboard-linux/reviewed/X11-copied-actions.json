@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Media::Position::Percent::Set",
+    "value": 0.75,
+    "enabled": true
+  },
+  {
+    "name": "Independent::Unavailable",
+    "value": -0.0,
+    "enabled": false
+  }
+]

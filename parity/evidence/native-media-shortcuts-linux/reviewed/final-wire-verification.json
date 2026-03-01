@@ -1,0 +1,58 @@
+{
+  "catalog-final-config-valid": {
+    "raw_matches_timed_frames": true,
+    "samples": 947,
+    "lower_l0": 3200,
+    "upper_l0": 6799,
+    "commands": [
+      [
+        "set_property",
+        "time-pos",
+        "5.0000"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "22.5000"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "6.2500"
+      ],
+      [
+        "set_property",
+        "pause",
+        "no"
+      ],
+      [
+        "set_property",
+        "pause",
+        "yes"
+      ]
+    ]
+  },
+  "loop-final": {
+    "raw_matches_timed_frames": true,
+    "samples": 727,
+    "lower_l0": 3200,
+    "upper_l0": 4927,
+    "commands": [
+      [
+        "set_property",
+        "time-pos",
+        "5.0000"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "6.2500"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "10.5000"
+      ]
+    ]
+  }
+}

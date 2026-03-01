@@ -1,0 +1,30 @@
+{
+  "scope": "Native plugin runtime-control helper migration from .NET 9 to .NET 10 only",
+  "verdict": "PASS_SCOPED",
+  "overall_product": "FAIL",
+  "production_edits": false,
+  "platform": "native Linux x86_64 GNU/glibc",
+  "managed_sdk": "10.0.404",
+  "actual_runtime": "10.0.15",
+  "reference_sdk": "9.0.100",
+  "reference_runtime": "9.0.0",
+  "protocol_differential_cases": 58,
+  "protocol_differences": 0,
+  "rust_unit_tests_each_profile": 5,
+  "native_host_tests_each_profile": 1,
+  "independent_runtime_rejection_tests_each_profile": 1,
+  "rejected_actual_runtime_versions": [
+    "10.0.14",
+    "11.0.0"
+  ],
+  "admission_policy": "10.0 patch >=15; LatestPatch only",
+  "root_oracle_builds_executed": false,
+  "limits": [
+    "No plugin loading/compilation/API/object identity/view/reentry acceptance",
+    "No Windows/macOS/ARM/Nix runtime execution in this review",
+    "Hosted CI has not run",
+    "No app-integrated helper packaging/installation claim",
+    "Future genuine patch >15 not available or executed; LatestPatch policy statically verified"
+  ],
+  "manifest_sha256": "a21f42bf42f6c8349410435f56623ad32f1d0bc54e46f1c36c142462f7179bde"
+}

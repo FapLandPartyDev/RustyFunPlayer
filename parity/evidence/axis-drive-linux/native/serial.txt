@@ -1,0 +1,1 @@
+PASS native serial TCode threshold, release, double click, hold, typed axis drive through the C# helper and restart

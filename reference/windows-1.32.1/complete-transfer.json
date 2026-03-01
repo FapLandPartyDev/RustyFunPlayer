@@ -1,0 +1,25 @@
+{
+  "captureTask": "881ebd91",
+  "archives": [
+    {
+      "file": ".artifacts/windows-reference-transfer-881/mfp-additional-native-evidence.tar.xz",
+      "bytes": 606400,
+      "sha256": "a22b15de6bf9e8a50ce2617c069d201472dea6ec5ddc75c610d8be7ab39ceb69"
+    },
+    {
+      "file": ".artifacts/windows-reference-transfer-881/mfp-prior32-complete.tar.xz",
+      "bytes": 938156,
+      "sha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6"
+    },
+    {
+      "file": ".artifacts/windows-reference-transfer-881/mfp-wpf9-typography.tar.xz",
+      "bytes": 22028,
+      "sha256": "124f1db69155b4f088f9ed6f65d5486ad8cc912be4fade47c0154121f1845528"
+    }
+  ],
+  "scope": "Original Windows reference evidence only; not Rust functional acceptance",
+  "captures": "Prior32 plus19 additional bundles,15 intended and4 preserved failed attempts",
+  "typography": "Historical exact WPF9 metrics, minor font differences now allowed",
+  "provenance": "All22unchanged release files and4runtime pins verified by remote capture task",
+  "runtimeState": "Owned Windows guest shut down, DPI restored, owned ports closed; personal guest untouched"
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "mfp-independent-installed-external-plugin-paint-review-v1",
+  "scope": "Focused controls-only installed NixOS EroScripts AutoConfigureL1 rerun: sustained exact linked output and applied50% scale paint",
+  "verdict": {
+    "focused_scale_paint_and_stable_exact_output": "SCOPED PASS",
+    "general_plugin_visual_hardware_release_parity": "NOT APPROVED"
+  },
+  "origin": {
+    "frozen_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/eroscripts-nixos-paint.evLaMi",
+    "result_root": "/home/node/.nix-portable/nix/store/i98j1pybag6f32dibxbf28xfvi6xvviv-vm-test-run-multifunplayer-native",
+    "earlier_core_review": "/tmp/mfp-eroscripts-installed-retest-review-_l7_x1nm/report.json"
+  },
+  "binding": {
+    "baseline_commit": "ea8d496",
+    "baseline_tree": "ad518520830674c09a42bc0f4e14b8448082e3b5",
+    "source_files_checked": 3044,
+    "application_files_checked": 953,
+    "helper_files_checked": 34,
+    "only_changes_since_prior_core_receipt": [
+      "./nix/integration-test.nix",
+      "./tools/gui/smoke_eroscripts_link_x11.py"
+    ],
+    "app_and_helper_unchanged": true,
+    "application": "/nix/store/y8bw3k1n26hrq1xbg6x9fh5l6q8lq5vw-multifunplayer-0.1.0",
+    "ELF_SHA256": "2b675dc188de6d362bd96abad5f6098508f3d0e991b2c68d0d21dc3cdd25986b",
+    "helper": "/nix/store/l2nywv5s02mpawfr05rmwkqr48bg9hii-mfp-plugin-host-0.1.0",
+    "helper_DLL_SHA256": "6fa1d0a806aea3c6279e28aca4ab0e878ba9858cc1bb84858f0c2b0bef8872a2",
+    "external_source_SHA256": "2c1ea36c5575c869ee7e8354a16892b6f242f703e6d1ba90ebdc9fc44329a90a",
+    "installed_gui_source": "/nix/store/kzqxzpr6lrh0rgdf82lhgh08q70xiayr-source",
+    "GUI_files_checked": 26,
+    "derivation_outputs": {
+      "fv0qqrfzghvnkwkir1nziwq1i6vg62ix-vm-test-run-multifunplayer-native": "/nix/store/i98j1pybag6f32dibxbf28xfvi6xvviv-vm-test-run-multifunplayer-native",
+      "7lwhdj2vrggc3i8dd7s68lv2dxmzi8g0-test-script": "/nix/store/fqcrdidcg51q504nddgmw6gxx7krwif6-test-script",
+      "xqqiwynd095vdh7pilxwllxv0ivyik60-driverConfiguration.json": "/nix/store/qyzq03vnqxdvysnwz6gvnb90sja232d6-driverConfiguration.json"
+    },
+    "database_receipt": "nix-db-binding.json"
+  },
+  "installed_run": {
+    "UID": 1000,
+    "user": "mfp-test",
+    "native": "Booted x86_64 NixOS, X11/Xvfb/Openbox, realmpv and kernelPTY, installed wrapper/helper",
+    "selected_modes": [
+      "controls"
+    ],
+    "subtest_seconds": 177.54,
+    "test_script_seconds": 437.22,
+    "cleanup": "completed437.98s",
+    "result": "PASS unchanged EroScripts AutoConfigureL1, real mpv, native Serial and exact script parameters",
+    "guards": "Hash-bound Python fixture requires normal app exit0, native Serial session EOF and saved settings; raw output and screenshots were copied by guest test before cleanup."
+  },
+  "independent_output_checks": {
+    "frames": 6872,
+    "commands": 41232,
+    "trace_seconds": 72.821656934,
+    "raw_reconstructs_JSONL": true,
+    "timestamps": "finite, monotonic; original relative gaps retained in emulator",
+    "axis_order": [
+      "L0",
+      "L1",
+      "L2",
+      "R0",
+      "R1",
+      "R2"
+    ],
+    "wire": "Exact four-digit position plus I integer duration; newline termination; shared per-frame duration <=i32MAX",
+    "strict_bounds": "Every L0=3000..6999; every other axis=2000..7999",
+    "stable_3750_4250": {
+      "pair": [
+        3750,
+        4250
+      ],
+      "first": 292.729602014,
+      "last": 296.509066164,
+      "frames": 356,
+      "seconds": 3.779464149999967
+    },
+    "expectation": "At paused3s, linear16s master and outputrange.3..7 yieldsL0=3750; linkedL1 offset-1s and scale.5 about.5 withrange.2..8 yields4250. Plateau is continuous356frames over3.77946415s, exceeding .65s gate and configured .5s soft sync.",
+    "direct_after_clear": "Longest final3875/6499 plateau3.622743672s,355frames; saved L1 targetNone/scale1/offset0/priorityTrue.",
+    "details": "checks.json"
+  },
+  "paint": {
+    "screenshot": "guest/native-eroscripts-controls/mfp-eroscripts-controls/link-target-and-priority.png",
+    "observed": "Actual capture visibly shows scale50% label and thumb, targetL0 and Priority checked.",
+    "guard": "Driver waits continuous exact3750/4250 for>=.65s, then thumb pixelRGB113/135/146 at(282,388) before capture.",
+    "negative_control": "Historical stale100% image has white at same point and fails. Historical correct50% image and new50% image both pass. Images/pixel results preserved.",
+    "qualification": "Position hold is historical scan from seek; paint gate follows. Independent whole-trace plateau analysis confirms sustained effect, not a single crossing. Offset text is partly covered by popup; this receipt does not certify its entire field paint."
+  },
+  "emulator": {
+    "source": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "command": "npm run verify -- /tmp/mfp-eroscripts-installed-paint-review-ui6cc657/guest/native-eroscripts-controls/mfp-eroscripts-controls/serial-wire.jsonl --live",
+    "cwd": "/home/node/.t3/projects/multifunplayer-linux/tools/emulator",
+    "result": "PASS independent SR6 emulator:41232commands;six axes reached exact final targets",
+    "log": "sr6.log",
+    "provenance": "emulator/package.json,package-lock.json,verify.ts retained",
+    "limit": "I-command parser/interpolation/final-target verification; not hardware dynamics or G-mode."
+  },
+  "historical_evidence": {
+    "prior_core_report": "prior-report.json",
+    "prior_core_report_SHA256": "18d3bcdfb5a6e6cf369ef88f53f97625d8b9b99cb7936fd3174f24b76ea62407",
+    "status": "Prior core functionalPASS remains. Its controls100% stale screenshot remains historical and has not been retagged. This controls-only rerun closes scale-paint qualification using same compiled app/helper.",
+    "initial_missing_driver_report": {
+      "report": "/tmp/mfp-eroscripts-installed-missing-driver-e81o0pl7/report.json",
+      "SHA256": "aacfab3627ec8e0edb30266dff11bf5f642e8f586f00d5384e1e7ab1ec6b764a",
+      "status": "First missing-driver attempt remainsFAIL-before-execution, unchanged; corrected rerun only fixes fixture packaging."
+    }
+  },
+  "limits": [
+    "Only one unchanged654-byte external public AutoConfigureL1 plugin, typed script classification and two axis actions; not arbitrary plugin or WPF view/API compatibility.",
+    "No matched1.34.6 Windows application/UI proof, full visual parity, native hardware, Windows/macOS, load/performance or release approval.",
+    "Installed executable/helper hashes checked from immutable registered store outputs and source/derivation/boot binding. Guest does not separately emit a runningELF hash.",
+    "Native guest was observed read-only; reviewer did not launch, alter or interact with guest or production.",
+    "Nonfatal app log reports noXInputmousepointers in thisXvfb; focused GUI operations and fixture nevertheless passed."
+  ],
+  "reviewed_at_UTC": "2026-11-19T14:23:28.739397+00:00"
+}

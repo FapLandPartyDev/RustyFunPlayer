@@ -1,0 +1,9 @@
+# Configurable TCode command duration
+
+Serial and UDP FixedUpdate now add the configured duration to the measured interval before TCode rounding. The setting operates on duration alone. The original axis mapping, range constraints, dirty cache and worker pacing remain responsible for their respective behavior. Offloading omits duration suffixes. A saved amount stays available when offloading is enabled, and the editor restores the last valid value after invalid input. The original zero-stretch wire fixtures still pass. [Author release notes and popup reference](https://www.patreon.com/yoooi/posts/multifunplayer-122740969)
+
+The native UDP test entered `24.375 ms` through the compact timing popup. The captured sequence had 438 frames without suffixes, 17 `I10` frames with local timing, 14 `I35` frames with stretching, then six frames without suffixes after offloading was restored. The timed frames retained exact `L0=6799` and omitted disabled R1. An invalid value left the valid configuration and output intact. The independent SR6 emulator accepted 2,795 commands. Trace SHA-256 `f687941e1d8b3e14b2bc48ae4ad84b4b391c1635e4feb2a707e9ad4caadd4dfd`.
+
+The native serial test independently entered the same amount and saved it exactly. The first frames after connection, reconnection and application restart each carried six `I25` suffixes. The independent reviewer reconstructed the raw trace from all 8,038 frames and 48,158 commands. Trace SHA-256 `3221931c31ab78beb78bc263063de737842b823c940857911a6590b4816bd00b`.
+
+The independent visual review passed the compact FixedUpdate popup at 96 DPI, with minor differences in height and control styling. The actual factory amount for final-version new outputs, PolledUpdate timing, current installed NixOS evidence, and measurements with physical firmware remain open.

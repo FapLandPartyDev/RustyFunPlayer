@@ -1,0 +1,49 @@
+{
+  "frames": 43897,
+  "commands": 263382,
+  "duration_seconds": 517.067102603,
+  "raw_wire_bytes": 2633838,
+  "raw_wire_sha256": "a6d1744e1d616cf9bcffffdcf6c69c7d274efd853d0cc89292760abf75fa8206",
+  "ranges": {
+    "L0": [
+      3000,
+      6714
+    ],
+    "L1": [
+      5000,
+      5599
+    ],
+    "L2": [
+      5000,
+      5000
+    ],
+    "R0": [
+      3413,
+      6914
+    ],
+    "R1": [
+      3522,
+      6928
+    ],
+    "R2": [
+      3703,
+      5138
+    ]
+  },
+  "speed_limit_zero_frozen_samples": 553,
+  "speed_limit_zero_frozen_code": 3323,
+  "smart_limit_frozen_samples": 21,
+  "gui_ipc_bytes": 837,
+  "gui_ipc_frames": 16,
+  "gui_ipc_sha256": "f86d34e1502c9bf0c15ce6d5f84e52338dbb6f159cf985a860883db41d866218",
+  "gui_ipc_matches_historical_nixos_trace": true,
+  "home_observation": {
+    "pauseToObservedHomeSeconds": 9.621065246,
+    "targetCode": 5000,
+    "configuredDelaySeconds": 0.5,
+    "configuredDurationSeconds": 0.5
+  },
+  "settings_sha256": "29d6ce6c4f425f56c1a02f435db0f6cbe64eaf3638f1f8507a0d9c7ad965d5ab",
+  "system_binary_symlink": "/nix/store/325zl54mx7m687i1z8v3250a7vlba5fh-multifunplayer-0.1.0/bin/multifunplayer",
+  "unwrapped_binary_sha256": "2c0bb12fe8e2626c668280aadfba6856343a3aed72fc67a6a9ac2f86f9492d0a"
+}

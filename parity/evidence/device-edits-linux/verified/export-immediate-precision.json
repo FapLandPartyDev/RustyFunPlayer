@@ -1,0 +1,15 @@
+{
+  "Name": "CRUD seed",
+  "Axes": [
+    {
+      "Name": "L0",
+      "FriendlyName": " Seed stroke ",
+      "FunscriptNames": [
+        "seed"
+      ],
+      "DefaultValue": 0.3333333333333333,
+      "Enabled": true
+    }
+  ],
+  "OutputPrecision": 4
+}

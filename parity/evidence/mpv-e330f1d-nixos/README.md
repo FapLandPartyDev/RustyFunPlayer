@@ -1,0 +1,7 @@
+# Booted NixOS mpv and serial checkpoint
+
+The installed package from `e330f1d` ran in a booted x86-64 NixOS guest as `mfp-test`, UID 1000. The test confirmed the configured user's `dialout` membership and the unrelated user's exclusion. It exercised native GPUI, mpv IPC, script loading and alternate filename discovery, configured motion limits, serial disconnect and reconnect, settings restoration and normal shutdown. The independent audit matched 877 immutable package inputs and all three guest smoke-driver files to Git, including executable modes.
+
+The guest recorded 43,897 kernel PTY frames and 263,382 TCode commands. Frame data matched the raw serial bytes. Independent replay over the original 517 seconds reached all six final targets exactly. The guest completed its test in about 795 seconds using three software-emulated CPU cores and Mesa lavapipe. It observed the correct home code 5000 after 9.621 seconds with a 0.5-second delay and 0.5-second duration. This establishes the eventual target in that environment. Real-time timing and access to a physical serial device remain open.
+
+The prior one-core guest reached motion and timed out before completing the suite. Its raw failure log and partial artifacts remain available. The ordinary-user retry used the same production test entry point on newer source and completed. [Earlier attempt](../ofs-ab7c7f3-nixos/README.md) · [Independent audit](../../reviews/mpv-e330f1d-nixos.md)

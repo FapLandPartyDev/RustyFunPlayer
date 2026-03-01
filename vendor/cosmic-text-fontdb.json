@@ -1,0 +1,26 @@
+{
+  "Crate": "cosmic-text",
+  "Version": "0.19.0",
+  "Archive": "reference/vendor/cosmic-text-0.19.0.crate",
+  "Sha256": "be17b688510d934ce13f48a2beba700e11583e281e0fda99c22bb256a14eda73",
+  "Revision": "c24886c2471e5606587c46090cd25dbbf209186b",
+  "Upstream": "https://github.com/pop-os/cosmic-text/commit/59089955e1c8698c6b83b2e6ab6ebceff825ff96",
+  "Modification": "Backport the fontdb 0.24 library manifest change, retaining existing Cargo features and shaping code",
+  "Notices": [
+    {
+      "File": "licenses/fontdb-MIT.txt",
+      "Source": "https://raw.githubusercontent.com/RazrFalcon/fontdb/ecb707e6096b59146b750f66a32c125a43515192/LICENSE",
+      "Sha256": "59a1fdac3bd550043599bd159fd70f09a1108c2b09e3751d39b11e1ff8e51f00"
+    },
+    {
+      "File": "licenses/ttf-parser-MIT.txt",
+      "Source": "https://raw.githubusercontent.com/harfbuzz/ttf-parser/56c33b910b03ca152f78363ec471c5dfd97c3069/LICENSE-MIT",
+      "Sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814"
+    },
+    {
+      "File": "licenses/ttf-parser-Apache-2.0.txt",
+      "Source": "https://raw.githubusercontent.com/harfbuzz/ttf-parser/56c33b910b03ca152f78363ec471c5dfd97c3069/LICENSE-APACHE",
+      "Sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  ]
+}

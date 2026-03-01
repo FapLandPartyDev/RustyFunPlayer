@@ -1,0 +1,13 @@
+# Native Linux integration checkpoint
+
+The consolidated Linux candidate `0360be6e7b242d91f08cf4c94e5a43facbec2dcf` built with the locked Rust toolchain. The workspace passed 342 tests, with 16 opt-in cases ignored. The follow-up `6bc71ab` fixed lint violations in the Handy test assertions and updated the Wayland test to the new Shortcut Settings layout. Clippy then passed across the whole workspace with warnings denied. [Workspace tests](workspace-test.log) · [Clippy](clippy-test-fix.log) · [Runtime digests](runtime.sha256)
+
+- An original profile imported native library paths and a filename rewrite. Real mpv selected the script from a recursive library and drove bounded Serial at both expected seek positions. The independent SR6 emulator accepted 2,028 timed commands.
+- Original media server settings restored the public profile. The native Plex account picker sent the original controller identifier, restored the selected account on restart and kept credentials out of the native JSON and application logs. The original backup remained private and byte-identical.
+- Four indexed output destination tests passed with real mpv and local TCP, UDP, Unix socket and WebSocket peers. They covered reconnect, persistence, invalid destinations and live-peer isolation. The TCP test also exercised queued action isolation after removal and index reuse.
+- The combined Shortcut Settings layout passed Wayland Apply and Configure, distinct focus, one-shot press and release, denial, and restart with a native Weston session and an independent portal peer. The previously tested real KDE portal receipt is preserved separately. [Real KDE checkpoint](../wayland-global-shortcuts-linux/kde/receipt.json)
+- The independent indexed motion review reproduced the old Handy and Buttplug failures and passed both fixes on the consolidated binary. It also confirmed that tightening a mapped range retires an incompatible queued move. Real mpv, two local Handy HTTPS peers, two published Intiface engines, and Serial plus two TCP targets were exercised. The independent SR6 replay accepted 59,634 timed commands. [Indexed motion archive](native-indexed-motion-0360be6.tar.gz)
+
+The matched visual review exercised the retained controls across 14 original Windows states. Twelve content sizes match. The Input logging row and Serial Advanced height difference remain documented findings in this revision. [Independent review](REVIEW.md) · [Matched state index](matched-index.json) · [Raw and paired captures](matched-captures.tar.xz)
+
+The installed NixOS and ARM64 tests of this revision are separate checkpoints. The complete native delivery gate remains open.

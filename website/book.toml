@@ -1,0 +1,26 @@
+[book]
+title = "RustyFunPlayer"
+description = "User guide for RustyFunPlayer, a native Linux player that syncs multi-axis funscripts with videos and games."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+site-url = "/RustyFunPlayer/"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/FapLandPartyDev/RustyFunPlayer"
+edit-url-template = "https://github.com/FapLandPartyDev/RustyFunPlayer/edit/main/website/{path}"
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/ui-tabs.js"]
+no-section-label = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+limit-results = 20

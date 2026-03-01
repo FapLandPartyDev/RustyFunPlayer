@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /tmp/mfp-whirligig-installed-independent-p7n0jnao/zoom/mfp-zoom-smoke/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 17394 serial commands; six axes reached exact targets

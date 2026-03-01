@@ -1,0 +1,78 @@
+{
+  "F102.1": {
+    "presses": 37,
+    "releases": 37,
+    "actions": 1,
+    "raw": [
+      [
+        13,
+        5,
+        0
+      ],
+      [
+        14,
+        5,
+        0
+      ]
+    ],
+    "x_autorepeat": true,
+    "x_key_autorepeat": true
+  },
+  "F112.1": {
+    "presses": 37,
+    "releases": 37,
+    "actions": 1,
+    "raw": [
+      [
+        13,
+        5,
+        0
+      ],
+      [
+        14,
+        5,
+        0
+      ]
+    ],
+    "x_autorepeat": true,
+    "x_key_autorepeat": true
+  },
+  "F120.2": {
+    "presses": 1,
+    "releases": 1,
+    "actions": 0,
+    "raw": [
+      [
+        13,
+        5,
+        0
+      ],
+      [
+        14,
+        5,
+        0
+      ]
+    ],
+    "x_autorepeat": true,
+    "x_key_autorepeat": true
+  },
+  "F121.35": {
+    "presses": 19,
+    "releases": 19,
+    "actions": 1,
+    "raw": [
+      [
+        13,
+        5,
+        0
+      ],
+      [
+        14,
+        5,
+        0
+      ]
+    ],
+    "x_autorepeat": true,
+    "x_key_autorepeat": true
+  }
+}

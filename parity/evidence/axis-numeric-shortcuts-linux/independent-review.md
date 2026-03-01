@@ -1,0 +1,25 @@
+# Independent review of per-axis numeric shortcuts
+
+**Result: PASS for the twenty per-axis numeric Set and Offset actions.** Reviewed source based on `afda607 Port native axis setting switches and all-axis lock actions`. Retested the exact Linux executable SHA-256 `2b9fe560f43dab193ba3a3407098048970aafaa8778fea7c980cf685731c75ba`, launched by the candidate's frozen wrapper. Native tests used GPUI on X11 at 96 DPI with the portable Nix userspace, genuine mpv, and kernel PTYs. No production files or installed NixOS guest were modified.
+
+## Source and workflow
+
+- Cross-checked all 20 registrations against the public 1.32.1 `ScriptViewModel.cs` and the original shortcut setting builder. Target and value labels, percent or duration units, numeric bounds and increments, speed rounding, and reciprocal conversion agree. A new ScriptScale Set starts at the original coerced 1% minimum.
+- The three candidate findings were the initial catalog assignment inadvertently entering the legacy scalar route, a zero default for new ScriptScale Set, and stale clamped text in formatted fields. The exact candidate passed actual catalog search and assign, native Configure, an untouched field showing 1%, selecting L0 before entering a number, and shutdown persistence of `{"axis":"L0","value":0.01}`. The archived initial candidate demonstrated the struck-through assignment and typed scalar. The previous candidate displayed 999 after committing 999% even though the action had correctly stored 400%. The final build displays 400% immediately, with the same glyphs after reopening. The 51% step displays and saves correctly.
+- Actual Settings edits also retained 250% after invalid text, clamped scale to both 400% and 1%, and saved a negative offset with its seconds unit. The target was updated through the actual dropdown and the saved typed values matched. These cases ran against the same exact executable.
+- Six complete desktop sessions exercised every new identifier via real TCode input buttons and the playback owner. Independent L0/L1 scripts confirmed exact output codes `3200/4100` after L1 offset and 50% scale and `3200/6799` after accumulating repeated relative changes. Missing and unavailable targets were harmless, and a subsequent mpv seek completed in the same ordered action sequence. The unchanged axes remained in their expected ranges. Typed `-0.0` was preserved in the shortcut profile.
+- Shutdown receipts checked the stored numeric values for every property. Speed verified two-decimal rounding, a seconds-per-unit reciprocal offset, enabled speed limit with an explicit `"Infinity"` profile value after zero seconds per unit, and an offset after restart that restored finite speed to 2.0. After restart the enabled Infinity case still produced exact plateau TCode.
+- The native .NET helper preserved all 20 same-name legacy scalar callbacks against both the predecessor and the final build. Callback sequence and persisted binary64 bits matched, including positive zero and negative zero. Native typed values route to the owner, so they do not displace prior scalar handlers.
+- The independent raw-wire check matched all 724 decoded frames to their exact PTY bytes, with 4,344 commands inside the fixture's configured serial limits. The four inactive axes each stayed at 5000. The pinned `@eroscripts/osr-emu` 1.0.0 SR6 gate replayed the complete actual capture and all six firmware axes settled at the expected final targets. Package source revision `15a0c58793ebecba599a2c2cd9e2a12166ce6353` is pinned by the repository lockfile and its hash is included here.
+
+## Scope limits
+
+The real trajectory assertions cover script offset, script scale, enabled speed and limits, and continued bounded TCode. Smart-limit, auto-home and provider blend/gap members were verified through exercised owner actions and persisted settings. This review did not run active trajectories for each of those members, test the polled serial variant or physical hardware, certify a matched new Windows capture, or repeat the separate installed NixOS and full-release gates. The review covered synthetic managed collisions and did not rerun external Eroscripts plugins. Overflowing non-speed arithmetic was inspected and left guarded for safe settings and playback, with the existing controlled unit coverage.
+
+## Evidence
+
+- Exact candidate pin and input/workflow transcripts in `formatted-exact.sha256`, `formatted-pin.log`, and the `*-formatted.log` files.
+- Final screenshots and profile receipts in `fresh-assignment-formatted/`, `dialog-formatted/`, `render-formatted/`, and `native-formatted/`.
+- Ordered callback and persistence receipts in `legacy-formatted/receipt.json`.
+- Raw capture in `native-formatted/serial-wire.bin` and `native-formatted/serial-wire.jsonl`, with independent summary `wire-formatted.json` and replay transcript `sr6-formatted.log`.
+- Initial failures and fixture setup corrections remain in separate directories. Earlier evidence does not substitute for any final retest.

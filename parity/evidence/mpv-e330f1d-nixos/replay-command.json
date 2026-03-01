@@ -1,0 +1,24 @@
+{
+  "cwd": "/home/node/.t3/projects/multifunplayer-linux/tools/emulator",
+  "argv": [
+    "npm",
+    "run",
+    "verify",
+    "--",
+    "/home/node/.nix-portable/nix/store/6j4mp6hsv99shxysmliywhpdylvpjzjw-vm-test-run-multifunplayer-mpv-native-user/native-gui/mfp-gui-smoke/serial-wire.jsonl",
+    "--live"
+  ],
+  "launch_cwd": "/home/node/.t3/projects/multifunplayer-linux",
+  "launch_argv": [
+    "npm",
+    "--prefix",
+    "tools/emulator",
+    "run",
+    "verify",
+    "--",
+    "/home/node/.nix-portable/nix/store/6j4mp6hsv99shxysmliywhpdylvpjzjw-vm-test-run-multifunplayer-mpv-native-user/native-gui/mfp-gui-smoke/serial-wire.jsonl",
+    "--live"
+  ],
+  "exit_code": 0,
+  "completion_observed_utc": "2026-11-18T16:44:05Z"
+}

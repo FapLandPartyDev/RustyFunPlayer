@@ -1,0 +1,586 @@
+[
+  {
+    "state": "main-idle",
+    "originalFile": "original-verified/main-idle/client.png",
+    "originalPngSha256": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f",
+    "originalRawSize": [
+      600,
+      408
+    ],
+    "nativeFile": "compact/idle.png",
+    "nativePngSha256": "86d2a8f8a059aa922beb55ab4513c9f34de154da60cf44930612b67d6cd429ac",
+    "nativeMeasuredSize": [
+      600,
+      408
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Default idle at natural 600x408, 96 DPI; original TCode-0.3 preset and light theme",
+    "baselineWorkflowIds": [
+      "baseline.367e17902a7b",
+      "baseline.362fcd4f07ef"
+    ],
+    "inventoryViews": [
+      "RootView.xaml",
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "originalMeasuredSize": [
+      600,
+      408
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/main-idle/windows-linux.png",
+    "comparisonSha256": "dfb549b37c265845677c7f6f83115e84372e9fec393d4c0876a6c53bca66fec3"
+  },
+  {
+    "state": "main-horizontal",
+    "originalFile": "original-verified/main-horizontal/client.png",
+    "originalPngSha256": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50",
+    "originalRawSize": [
+      1200,
+      410
+    ],
+    "nativeFile": "orientation/horizontal-mpv-and-l0.png",
+    "nativePngSha256": "eea6348a7c60b84118ee67608bf2ff48cf7f40fd980193d257a78f44357882ef",
+    "nativeMeasuredSize": [
+      1200,
+      410
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Horizontal selected in original General App Orientation; MPV disconnected, L0 expanded with inversion restored false, light TCode-0.3; natural dimensions",
+    "baselineWorkflowIds": [
+      "baseline.367e17902a7b",
+      "baseline.362fcd4f07ef"
+    ],
+    "inventoryViews": [
+      "RootView.xaml",
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "originalMeasuredSize": [
+      1200,
+      410
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/main-horizontal/windows-linux.png",
+    "comparisonSha256": "edba776a97003c081e848b0276044c82e63d6d2a63364b60434e834dac4cbf61"
+  },
+  {
+    "state": "mpv-source-expanded",
+    "originalFile": "original-verified/mpv-source-expanded/client.png",
+    "originalPngSha256": "e354616173287a855851792e42927b07d03c29c5ed4c9cd52b7265bd9ca97f77",
+    "originalRawSize": [
+      600,
+      545
+    ],
+    "nativeFile": "compact/mpv-expanded.png",
+    "nativePngSha256": "9ecba5d7f61a07644c4f6724ee5dbdde31e94828f905879dd99047a88b9c81af",
+    "nativeMeasuredSize": [
+      600,
+      545
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "MPV selected and Disconnected; per-source connection options expanded, executable unset; no connect action; light TCode-0.3 vertical",
+    "baselineWorkflowIds": [
+      "baseline.1fa8a0634b7e",
+      "baseline.362fcd4f07ef"
+    ],
+    "inventoryViews": [
+      "MediaSource/Views/MpvMediaSource.xaml"
+    ],
+    "originalMeasuredSize": [
+      600,
+      545
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/mpv-source-expanded/windows-linux.png",
+    "comparisonSha256": "7b9f52efe499696e4b9637df961572f64c233679e3884f3d57bed8c5ec863766"
+  },
+  {
+    "state": "loaded-script-axis",
+    "originalFile": "original-verified/loaded-script-axis/client.png",
+    "originalPngSha256": "10c3142edd0b1c432a042a983254f0fa8d8b5938c3af7f297d708ca222015f9a",
+    "originalRawSize": [
+      600,
+      601
+    ],
+    "nativeFile": "axis-readouts/loaded-script-axis.png",
+    "nativePngSha256": "1c97344fb299ed81a5726223d5ae8fdd01f8cd4351579eb94fd5014bd2a46914",
+    "nativeMeasuredSize": [
+      600,
+      601
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original normal script through original OLE Link-effect handler; task-owned fixture only, outputs and MPV disconnected",
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.71d5d36cd208"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "originalMeasuredSize": [
+      600,
+      601
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/loaded-script-axis/windows-linux.png",
+    "comparisonSha256": "1afcdc4c8dcd2b2c4f28fa231d3d36f9b91ad9e3e6aa329992318d1f7947481f"
+  },
+  {
+    "state": "axis-controls-expanded",
+    "originalFile": "original-verified/axis-controls-expanded/client.png",
+    "originalPngSha256": "74335d9cf116af532a99f3d8eb56ffec9d8a9fc0e49b950b74def087e5fde093",
+    "originalRawSize": [
+      600,
+      538
+    ],
+    "nativeFile": "axis-readouts/axis-controls-expanded.png",
+    "nativePngSha256": "39e93b9059ce23db3fde1e14afe640c06d29a83a3d7e2cfa619558d78b93c6e8",
+    "nativeMeasuredSize": [
+      600,
+      538
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "L0 axis settings expanded at natural dimensions; MPV selected disconnected, source settings collapsed; light TCode-0.3 vertical",
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.019ec8057fc8"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "originalMeasuredSize": [
+      600,
+      538
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/axis-controls-expanded/windows-linux.png",
+    "comparisonSha256": "062c96bdb6fb8b3a98797bf477f4661c6b9907655182e4588624edcf73a2f44f"
+  },
+  {
+    "state": "axis-smart-limit",
+    "originalFile": "original-verified/axis-smart-limit/client.png",
+    "originalPngSha256": "2fc761b43201c6a09e79d8a6bd542ce10c8dfb1c820a4476866f35866f6d5b23",
+    "originalRawSize": [
+      225,
+      423
+    ],
+    "nativeFile": "axis-readouts/axis-smart-limit-native.png",
+    "nativePngSha256": "87bde3b649d477b0634b7a04e075cc48181144fcefeebb54e5e77e3a8b694141",
+    "nativeMeasuredSize": [
+      215,
+      413
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original L0 smart-limit toolbar popup; original axis values restored; MPV disconnected; light TCode-0.3",
+    "baselineWorkflowIds": [
+      "baseline.e11b36ede596",
+      "baseline.c3592a6bbace"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "nativeRawFile": "axis-readouts/axis-smart-limit-full.png",
+    "nativeRawSha256": "6b5955104181c2f950730a6d1bb2d7f36688f5f71c7b3d762e639c1947538f49",
+    "nativeCrop": [
+      191,
+      117,
+      406,
+      530
+    ],
+    "originalOpaqueBounds": [
+      5,
+      5,
+      220,
+      418
+    ],
+    "originalContentFile": "pairs/axis-smart-limit/original-content.png",
+    "originalContentSha256": "7853206aea21cd990f73db614852d01e84bfa557a175eabdf5a625408eb5f7fa",
+    "originalMeasuredSize": [
+      215,
+      413
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/axis-smart-limit/windows-linux.png",
+    "comparisonSha256": "ff047854e20f72b3754d2999f4a7d100302ba017fac9289d77a6875921d2c4cb"
+  },
+  {
+    "state": "axis-speed-limit",
+    "originalFile": "original-verified/axis-speed-limit/client.png",
+    "originalPngSha256": "4838c8278ad2f5234821a8679e8f6c0fb03adce42d13a3091032ff6960929561",
+    "originalRawSize": [
+      230,
+      123
+    ],
+    "nativeFile": "axis-readouts/axis-speed-limit-native.png",
+    "nativePngSha256": "ccdbc8da46b8f9bb54c7fbccd49738b52982798c17e499e811b290da32d6ce89",
+    "nativeMeasuredSize": [
+      220,
+      113
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original L0 speed popup with explicit owned HWND; inversion restored false; MPV disconnected; light TCode-0.3 vertical; no values edited",
+    "baselineWorkflowIds": [
+      "baseline.e11b36ede596",
+      "baseline.c3592a6bbace"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "nativeRawFile": "axis-readouts/axis-speed-limit-full.png",
+    "nativeRawSha256": "fc85fdb641068ca4a0d342cf01ac26c270534d151ac7650c92a4bd03f0e3f764",
+    "nativeCrop": [
+      227,
+      334,
+      447,
+      447
+    ],
+    "originalOpaqueBounds": [
+      5,
+      5,
+      225,
+      118
+    ],
+    "originalContentFile": "pairs/axis-speed-limit/original-content.png",
+    "originalContentSha256": "2a2dbf461bea0a7c1a5b8a35a3617fe6b14b088bea6c3bf1168cbd838aa8c3ab",
+    "originalMeasuredSize": [
+      220,
+      113
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/axis-speed-limit/windows-linux.png",
+    "comparisonSha256": "000ba7bc480a4dd075d9212e3c5a96c786fc9e6d19c68dea356f18eb677a7d97"
+  },
+  {
+    "state": "axis-auto-home",
+    "originalFile": "original-verified/axis-auto-home/client.png",
+    "originalPngSha256": "920c1b92703262b862a8fec40c8b2d4a0c0d20dca7b86c13ba5929d04ef5a2a3",
+    "originalRawSize": [
+      230,
+      186
+    ],
+    "nativeFile": "axis-readouts/axis-auto-home-native.png",
+    "nativePngSha256": "a61935e98ce9969db5c4d16a3255625e67e8ed14fa66e33b4c6fb637119b7c56",
+    "nativeMeasuredSize": [
+      220,
+      176
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original L0 auto-home popup top; light TCode-0.3; MPV disconnected; no value changes",
+    "baselineWorkflowIds": [
+      "baseline.2a77b7a1a369",
+      "baseline.c3592a6bbace"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "nativeRawFile": "axis-readouts/axis-auto-home-full.png",
+    "nativeRawSha256": "38a17e4219c774fa5266bcc7f86ea9af0f353ac5224c95b70b41bd138297efe2",
+    "nativeCrop": [
+      299,
+      334,
+      519,
+      510
+    ],
+    "originalOpaqueBounds": [
+      5,
+      5,
+      225,
+      181
+    ],
+    "originalContentFile": "pairs/axis-auto-home/original-content.png",
+    "originalContentSha256": "273968050b17729344fbf564950c99ca6f2744297cad59363bb1f744e00917dc",
+    "originalMeasuredSize": [
+      220,
+      176
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/axis-auto-home/windows-linux.png",
+    "comparisonSha256": "df4894f4591c7d3676eaee2b18810b04f5479efa54628bcec9f25e3d2095c6c0"
+  },
+  {
+    "state": "axis-values-expanded",
+    "originalFile": "original-verified/axis-values-expanded/client.png",
+    "originalPngSha256": "58392726a9472e7fea3bdcb3d8721544dd264e3313c99e0ea1128e2c32b2d69e",
+    "originalRawSize": [
+      600,
+      601
+    ],
+    "nativeFile": "axis-readouts/axis-values-expanded.png",
+    "nativePngSha256": "2eb1cd43ca0ea6773ff9b23320a2cd40e3404772ad6fa187dcbdcf0fa885c5cd",
+    "nativeMeasuredSize": [
+      600,
+      601
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original Axis Values expander; L0 expanded, MPV disconnected, original light TCode-0.3",
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.28f8e7f84546"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "originalMeasuredSize": [
+      600,
+      601
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/axis-values-expanded/windows-linux.png",
+    "comparisonSha256": "12f986efba6bee5c4fe82c83ed119d34d86aa30eb46db3bf13a95e5316cbb859"
+  },
+  {
+    "state": "serial-settings",
+    "originalFile": "original-verified/serial-settings/client.png",
+    "originalPngSha256": "cc2568d10a3728086991c14d3d9bc655b3e7338f47042d7fd76b8555a57121b2",
+    "originalRawSize": [
+      175,
+      318
+    ],
+    "nativeFile": "serial/primary-advanced.png",
+    "nativePngSha256": "0876d570af8de8b70659ae16081fc2ce6536ae42374943d45c8fef0cfad53a9e",
+    "nativeMeasuredSize": [
+      175,
+      276
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Serial/0 selected; original advanced field values 9600 baud and Even parity.",
+    "baselineWorkflowIds": [
+      "baseline.a64c0b7a3039",
+      "baseline.ce225e3e191c"
+    ],
+    "inventoryViews": [
+      "OutputTarget/Views/SerialOutputTarget.xaml"
+    ],
+    "originalMeasuredSize": [
+      175,
+      318
+    ],
+    "literalGeometryMatches": false,
+    "comparisonImage": "pairs/serial-settings/windows-linux.png",
+    "comparisonSha256": "b2639e8dd10af37c0cc423f1a6916aafb7cebc65b8f95904c5da13cb360660a0",
+    "retainedViewport": {
+      "comparison": "pairs/serial-settings/windows-linux-retained-viewport.png",
+      "comparisonSha256": "24daf8878fc350d87e357f4351bf8a6266e80db4e9577d0c4e1ecd0d56ef3b19",
+      "completeFullCapturePair": "pairs/serial-settings/windows-linux.png",
+      "viewports": [
+        {
+          "platform": "windows",
+          "fullSource": "original-verified/serial-settings/client.png",
+          "fullSourceSha256": "cc2568d10a3728086991c14d3d9bc655b3e7338f47042d7fd76b8555a57121b2",
+          "fullSize": [
+            175,
+            318
+          ],
+          "sourceCropBounds": [
+            0,
+            6,
+            175,
+            249
+          ],
+          "viewport": "pairs/serial-settings/windows-retained-viewport.png",
+          "viewportSha256": "26b6e3122a0b0ea9ccc68218e212da80f9f64c254e131de3a7fec9560e3c2706",
+          "viewportSize": [
+            175,
+            243
+          ],
+          "includedWriteTimeoutUnderlineY": 248
+        },
+        {
+          "platform": "linux",
+          "fullSource": "serial/primary-advanced.png",
+          "fullSourceSha256": "0876d570af8de8b70659ae16081fc2ce6536ae42374943d45c8fef0cfad53a9e",
+          "fullSize": [
+            175,
+            276
+          ],
+          "sourceCropBounds": [
+            0,
+            0,
+            175,
+            243
+          ],
+          "viewport": "pairs/serial-settings/linux-retained-viewport.png",
+          "viewportSha256": "47b5746a05f2b6099b3d0291912e031c9a53cc410ad3092bc766da178d25d825",
+          "viewportSize": [
+            175,
+            243
+          ],
+          "includedWriteTimeoutUnderlineY": 238
+        }
+      ]
+    }
+  },
+  {
+    "state": "settings-general",
+    "originalFile": "original-verified/settings-general/client.png",
+    "originalPngSha256": "6f35499bb138eaf64b868b96910c542ecef794ae9a377cd5861a25404d8943db",
+    "originalRawSize": [
+      570,
+      345
+    ],
+    "nativeFile": "settings/settings-general.png",
+    "nativePngSha256": "0afe2687c323f5515395b8bf9ad1afa7d324b665ab453c6f78b835d985494090",
+    "nativeMeasuredSize": [
+      500,
+      275
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original Settings General tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "baselineWorkflowIds": [
+      "baseline.d67ed53b1d62"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/GeneralSettingsView.xaml"
+    ],
+    "originalOpaqueBounds": [
+      35,
+      35,
+      535,
+      310
+    ],
+    "originalContentFile": "pairs/settings-general/original-content.png",
+    "originalContentSha256": "3a877583ba2782eb6cf21c4daaa135d639f2e3558a4b7625d7c0027887b2d0d2",
+    "originalMeasuredSize": [
+      500,
+      275
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/settings-general/windows-linux.png",
+    "comparisonSha256": "6b75ff357f4466673f67bc518f4cadfcf065d61acc29e27b058a337985257e13"
+  },
+  {
+    "state": "settings-device",
+    "originalFile": "original-verified/settings-device/client.png",
+    "originalPngSha256": "ffc9c37e38567933c66a447b99744ee6239f80a4859357f00cce57846b4319b1",
+    "originalRawSize": [
+      697,
+      800
+    ],
+    "nativeFile": "settings/settings-device.png",
+    "nativePngSha256": "c36ef872ddd69f1cea2bf7ba7a2d878e1b907d6f5ac39c0f35b178d2e1304528",
+    "nativeMeasuredSize": [
+      627,
+      730
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Correct original owned Settings Device tab, moved without resize so opaque content fits above guest taskbar; light TCode-0.3; outputs and MPV disconnected",
+    "baselineWorkflowIds": [
+      "baseline.28f8e7f84546",
+      "baseline.d67ed53b1d62"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/DeviceSettingsView.xaml"
+    ],
+    "originalOpaqueBounds": [
+      35,
+      35,
+      662,
+      765
+    ],
+    "originalContentFile": "pairs/settings-device/original-content.png",
+    "originalContentSha256": "d55774f09c3aee83930e877056f26e96ab17abb63e237e2a5bb05c52be6a9a70",
+    "originalMeasuredSize": [
+      627,
+      730
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/settings-device/windows-linux.png",
+    "comparisonSha256": "53fb3b7baa27033f2e7b4a3c10f1fefa9470fa97dee469f364abcd78a0e1b8f9"
+  },
+  {
+    "state": "settings-input",
+    "originalFile": "original-verified/settings-input/client.png",
+    "originalPngSha256": "bebd852fa8856813b80394a8d5184ba7b6f687bb787ca4fbff45e62a475157d0",
+    "originalRawSize": [
+      570,
+      350
+    ],
+    "nativeFile": "settings/settings-input.png",
+    "nativePngSha256": "f171c4b4323123ab484b86fc94205d985c6dc1772da923ab1a14b44ac74edd4f",
+    "nativeMeasuredSize": [
+      500,
+      280
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original Settings Input tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "baselineWorkflowIds": [
+      "baseline.487b092193e3",
+      "baseline.d67ed53b1d62"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/InputSettingsView.xaml"
+    ],
+    "originalOpaqueBounds": [
+      35,
+      35,
+      535,
+      315
+    ],
+    "originalContentFile": "pairs/settings-input/original-content.png",
+    "originalContentSha256": "6de5e824e94e33b2f3036aab30982ebfc3136e99d3e64040e2cec01146d86d38",
+    "originalMeasuredSize": [
+      500,
+      280
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/settings-input/windows-linux.png",
+    "comparisonSha256": "0b8efeb5376bb748b2afe7e883acb5c38b8e31fe26a9e091ff135def092511a6"
+  },
+  {
+    "state": "settings-shortcuts",
+    "originalFile": "original-verified/settings-shortcuts/client.png",
+    "originalPngSha256": "d2e985801b4347974c5ffdd76f8f9c6bdf18e4052f1c83d9b4f3a1a7bf658ac7",
+    "originalRawSize": [
+      660,
+      566
+    ],
+    "nativeFile": "settings/settings-shortcuts.png",
+    "nativePngSha256": "0a30dcdf49d867965028ba91425d3d2fe920f91b6b66243d3483bdc5d4cb2a5e",
+    "nativeMeasuredSize": [
+      590,
+      496
+    ],
+    "dpi": 96,
+    "theme": "light",
+    "content": "Original Settings Shortcut tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "baselineWorkflowIds": [
+      "baseline.e56ba6b0bccb",
+      "baseline.04368b63e860"
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/ShortcutSettingsView.xaml"
+    ],
+    "originalOpaqueBounds": [
+      35,
+      35,
+      625,
+      531
+    ],
+    "originalContentFile": "pairs/settings-shortcuts/original-content.png",
+    "originalContentSha256": "2e03fd38aaa5eea3053da2d23f4594c175601d683f2c54785c0c2429c89ff2f7",
+    "originalMeasuredSize": [
+      590,
+      496
+    ],
+    "literalGeometryMatches": true,
+    "comparisonImage": "pairs/settings-shortcuts/windows-linux.png",
+    "comparisonSha256": "f359aabe19b7455d2540970da7dda34180c0ba0b869bf09835b74bf982950d57"
+  }
+]

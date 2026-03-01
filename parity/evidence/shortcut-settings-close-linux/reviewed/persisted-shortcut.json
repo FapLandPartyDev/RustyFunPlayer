@@ -1,0 +1,18 @@
+[
+  {
+    "button": "SAME",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": "Close timing probe",
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

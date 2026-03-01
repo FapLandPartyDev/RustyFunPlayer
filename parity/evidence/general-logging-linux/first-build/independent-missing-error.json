@@ -1,0 +1,22 @@
+{
+  "candidate": "d2ab40492dc1ebdc7602d346ca1823add81f15856636b4463a87dbff73056954",
+  "malformed_error_shown": true,
+  "error_level_selected_live": true,
+  "application_log_changed_for_error": false,
+  "missing_reader_error_confirmed": true,
+  "json_enabled_during_private_read": true,
+  "private_value_in_log": false,
+  "info_resume_positive_control": true,
+  "private_value_retained_and_serialize_trace_enabled": true,
+  "no_raw_private_json_in_log": true,
+  "files": {
+    "negative-state/multifunplayer/.application.lock": {
+      "mode": "0o600",
+      "bytes": 0
+    },
+    "negative-state/multifunplayer/application.log": {
+      "mode": "0o600",
+      "bytes": 662
+    }
+  }
+}

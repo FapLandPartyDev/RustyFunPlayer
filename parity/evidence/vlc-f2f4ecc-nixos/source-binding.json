@@ -1,0 +1,31 @@
+{
+  "git_reference": "f2f4eccb415979599d4781cc767c5b333c8bdfe9",
+  "frozen_source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/vlc-source/nixos-long-fixture.A5LvNWXJ",
+  "tracked_differences": [
+    {
+      "path": "nix/integration-test.nix",
+      "git_blob": "fa584a18357177308f6b0565a7588091bb34c84f",
+      "frozen_blob": "897f16282ba7a82b7e880bf68472fb79ae1ec344"
+    },
+    {
+      "path": "tools/gui/smoke_vlc_x11.py",
+      "git_blob": "bd7bc164f8c6126e91850a40b89eea82454ed890",
+      "frozen_blob": "bbdc7e80579f08e4b207a9dd6fd39cf87993e417"
+    },
+    {
+      "path": "tools/gui/smoke_x11.py",
+      "git_blob": "7e61bf20124b129ab8704bb8bfcd19e61d12e71a",
+      "frozen_blob": "d3ee4c94fbb43bd8d4a4f88aa3ff94a4830dab0a"
+    }
+  ],
+  "application_inputs_compared": 930,
+  "application_input_differences": [],
+  "package_source": "/nix/store/6100rc0wwi186z9643ps4z61lb79f5f6-source",
+  "package_source_files": 909,
+  "package_source_frozen_differences": [],
+  "package": "/nix/store/h7nxrsijv0gjbrm37myq16lqbxnlfzam-multifunplayer-0.1.0",
+  "package_derivation": "/nix/store/l7hm5hb01pl76jl92jcl6gq36rz0czfq-multifunplayer-0.1.0.drv",
+  "output": "/nix/store/s0x3fdhdn12z4jbq2zaij5kdjvz78qga-vm-test-run-multifunplayer-native",
+  "app_wrapper_sha256": "8142f4c62216b19fcabed2230bfa3d938c11bbe0dac297fb2a44ecfbbf58d288",
+  "app_unwrapped_sha256": "ffb3a748836efc9a4a80890a93d5d12d487cef127863d9c371f6ccc997bbd960"
+}

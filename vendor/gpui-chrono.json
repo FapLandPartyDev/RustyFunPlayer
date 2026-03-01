@@ -1,0 +1,40 @@
+{
+  "KitUpstream": "https://github.com/longbridge/gpui-kit/commit/69dab1accf3570bf3c0974bc32241bb031cc0b1b",
+  "ZedBaseRevision": "d2a4fb6ded7c470be25d1541281da3882495b65b",
+  "ZedPatchReferences": [
+    "https://github.com/zed-industries/zed/pull/67089/commits/63f3cdce90a8f1ce65df69becaff1b8bb0d0bfdc",
+    "https://github.com/zed-industries/zed/pull/67089/commits/afff785b8f91463f55c4b9a4f6e864478b9bba27"
+  ],
+  "KitPatches": {
+    "gpui-base": {
+      "File": "vendor/gpui-base-chrono.patch",
+      "Sha256": "8c2a7bd0e0f6fccd427b0411c980e56e4088514a073bc6f419babbd35866878c"
+    },
+    "gpui-component": {
+      "File": "vendor/gpui-component-chrono.patch",
+      "Sha256": "6875fca05f085b6b118bc7761164ad1fad1ac70350e241bfe2693bff08d701d6"
+    }
+  },
+  "Packages": [
+    {
+      "Crate": "gpui-pre",
+      "Version": "0.3.12",
+      "Archive": "reference/vendor/gpui-pre-0.3.12.crate",
+      "Sha256": "29db89613527079737f53752eab27fb65c9a7dd94979256c65a0e590c9fd34d8",
+      "Patch": {
+        "File": "vendor/gpui-pre-chrono.patch",
+        "Sha256": "43541910e24aaf2e4aee0c333a5c020e0b37c82d8a76a2281511b0f89f4296af"
+      }
+    },
+    {
+      "Crate": "gpui-pre-scheduler",
+      "Version": "0.3.12",
+      "Archive": "reference/vendor/gpui-pre-scheduler-0.3.12.crate",
+      "Sha256": "b1d3fa97eeb4ea233635b756684affe96db9e29fc2af8cdc269268bd7ff649fc",
+      "Patch": {
+        "File": "vendor/gpui-pre-scheduler-chrono.patch",
+        "Sha256": "3e7d37c60bb4c7c1692c46c2fea1b34be7e79e6348673cedd8d237cc18dd7be3"
+      }
+    }
+  ]
+}

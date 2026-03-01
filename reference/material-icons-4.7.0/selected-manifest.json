@@ -1,0 +1,576 @@
+{
+  "SourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "ToolkitCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "Names": 51,
+  "UniqueGeometryKeys": 50,
+  "Icons": [
+    {
+      "Group": "first-frame",
+      "Requested": "Play",
+      "Canonical": "Play",
+      "EnumValue": 5142,
+      "Path": "M8,5.14V19.14L19,12.14L8,5.14Z",
+      "PathSHA256": "f74cf74304f2898aa7404f1c6818ed85eb1b197e7dfaafea08d0157c433545ea"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Pause",
+      "Canonical": "Pause",
+      "EnumValue": 4985,
+      "Path": "M14,19H18V5H14M6,19H10V5H6V19Z",
+      "PathSHA256": "67ededb471f5183767fa6e37f35e7004fc8f547e2cc151e13f2f45bc973d440d"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Stop",
+      "Canonical": "Stop",
+      "EnumValue": 6214,
+      "Path": "M18,18H6V6H18V18Z",
+      "PathSHA256": "47798cee3fb923bad736f4eb65d2eb5c1f32fe144c90fe1f6dc9e09afe9a1438"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "PowerPlug",
+      "Canonical": "PowerPlug",
+      "EnumValue": 5225,
+      "Path": "M16,7V3H14V7H10V3H8V7H8C7,7 6,8 6,9V14.5L9.5,18V21H14.5V18L18,14.5V9C18,8 17,7 16,7Z",
+      "PathSHA256": "39c4bcdd9b4c4fad0a79b54603ba59739be92d2c021eb125868472e535382798"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Cog",
+      "Canonical": "Cog",
+      "EnumValue": 1960,
+      "Path": "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z",
+      "PathSHA256": "648d853f197dc8326fa5beef414aa40f1af4cfd34aee9ec53869da9ed32019ba"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "HelpCircleOutline",
+      "Canonical": "HelpCircleOutline",
+      "EnumValue": 3671,
+      "Path": "M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z",
+      "PathSHA256": "d66562bf3716d8b48067b8ba2a1a6aae02e3eb4f94748b13c0fd17508840838e"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Plus",
+      "Canonical": "Plus",
+      "EnumValue": 5171,
+      "Path": "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
+      "PathSHA256": "43cc874a5393e4bf7b47ff21c6c0f1e289c17a63d21897853d1766a108eb0a71"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "ChevronDown",
+      "Canonical": "ChevronDown",
+      "EnumValue": 1681,
+      "Path": "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z",
+      "PathSHA256": "31a3c6800cff222aea61633e4468510f247ae77b2112e8c75abc7964491ab188"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "ChevronUp",
+      "Canonical": "ChevronUp",
+      "EnumValue": 1700,
+      "Path": "M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z",
+      "PathSHA256": "6be0df7b966626d5b88ddc9d6caaf8d45a8bbe61d5b9a5ba7bf3ddc3b3c65c2b"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "MotionPlayOutline",
+      "Canonical": "MotionPlayOutline",
+      "EnumValue": 4529,
+      "Path": "M10 16.5L16 12L10 7.5M22 12C22 6.46 17.54 2 12 2C10.83 2 9.7 2.19 8.62 2.56L9.32 4.5C10.17 4.16 11.06 3.97 12 3.97C16.41 3.97 20.03 7.59 20.03 12C20.03 16.41 16.41 20.03 12 20.03C7.59 20.03 3.97 16.41 3.97 12C3.97 11.06 4.16 10.12 4.5 9.28L2.56 8.62C2.19 9.7 2 10.83 2 12C2 17.54 6.46 22 12 22C17.54 22 22 17.54 22 12M5.47 3.97C6.32 3.97 7 4.68 7 5.47C7 6.32 6.32 7 5.47 7C4.68 7 3.97 6.32 3.97 5.47C3.97 4.68 4.68 3.97 5.47 3.97Z",
+      "PathSHA256": "abbb7f8ac888981a5fed6efcaf07f7f2e260cd574122ca6c534227c4d05a669f"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "AutoStart",
+      "Canonical": "RefreshAuto",
+      "EnumValue": 5451,
+      "Path": "M12.68 6H11.32L7 16H9L9.73 14H14.27L15 16H17L12.68 6M10.3 12.5L12 8L13.7 12.5H10.3M17.4 20.4L19 22H14V17L16 19C18.39 17.61 20 14.95 20 12C20 7.59 16.41 4 12 4S4 7.59 4 12C4 14.95 5.61 17.53 8 18.92V21.16C4.47 19.61 2 16.1 2 12C2 6.5 6.5 2 12 2S22 6.5 22 12C22 15.53 20.17 18.62 17.4 20.4Z",
+      "PathSHA256": "87254ab8bcff934475e12343ca2157d0cf4202760997eb8e176474bc37ac2282"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "FileDownload",
+      "Canonical": "FileDownload",
+      "EnumValue": 2805,
+      "Path": "M14,2H6C4.89,2 4,2.89 4,4V20C4,21.11 4.89,22 6,22H18C19.11,22 20,21.11 20,20V8L14,2M12,19L8,15H10.5V12H13.5V15H16L12,19M13,9V3.5L18.5,9H13Z",
+      "PathSHA256": "8fa274f7536c68d716e802182e5d37c435a405be2fadf07b718f1b402cb608d3"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Download",
+      "Canonical": "Download",
+      "EnumValue": 2472,
+      "Path": "M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",
+      "PathSHA256": "0de005fc9dbf8704922755249f8ea5337cb23434141132d45408fff5a3e17568"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "FolderOpen",
+      "Canonical": "FolderOpen",
+      "EnumValue": 3124,
+      "Path": "M19,20H4C2.89,20 2,19.1 2,18V6C2,4.89 2.89,4 4,4H10L12,6H19A2,2 0 0,1 21,8H21L4,8V18L6.14,10H23.21L20.93,18.5C20.7,19.37 19.92,20 19,20Z",
+      "PathSHA256": "07c26d289640bd059ced6937ddbecaf2849fd0d4c4f6b9feb20dc76afd426751"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "DatabaseSearch",
+      "Canonical": "DatabaseSearch",
+      "EnumValue": 2302,
+      "Path": "M18.68,12.32C16.92,10.56 14.07,10.57 12.32,12.33C10.56,14.09 10.56,16.94 12.32,18.69C13.81,20.17 16.11,20.43 17.89,19.32L21,22.39L22.39,21L19.3,17.89C20.43,16.12 20.17,13.8 18.68,12.32M17.27,17.27C16.29,18.25 14.71,18.24 13.73,17.27C12.76,16.29 12.76,14.71 13.74,13.73C14.71,12.76 16.29,12.76 17.27,13.73C18.24,14.71 18.24,16.29 17.27,17.27M10.9,20.1C10.25,19.44 9.74,18.65 9.42,17.78C6.27,17.25 4,15.76 4,14V17C4,19.21 7.58,21 12,21V21C11.6,20.74 11.23,20.44 10.9,20.1M4,9V12C4,13.68 6.07,15.12 9,15.7C9,15.63 9,15.57 9,15.5C9,14.57 9.2,13.65 9.58,12.81C6.34,12.3 4,10.79 4,9M12,3C7.58,3 4,4.79 4,7C4,9 7,10.68 10.85,11H10.9C12.1,9.74 13.76,9 15.5,9C16.41,9 17.31,9.19 18.14,9.56C19.17,9.09 19.87,8.12 20,7C20,4.79 16.42,3 12,3Z",
+      "PathSHA256": "57429001f73d7eced7d967b7f765e1c9aa26fc9596bb6c59edd3af8866178682"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "FileReplaceOutline",
+      "Canonical": "FileReplaceOutline",
+      "EnumValue": 2873,
+      "Path": "M14,3L12,1H4A2,2 0 0,0 2,3V15A2,2 0 0,0 4,17H11V19L15,16L11,13V15H4V3H14M21,10V21A2,2 0 0,1 19,23H8A2,2 0 0,1 6,21V19H8V21H19V12H14V7H8V13H6V7A2,2 0 0,1 8,5H16L21,10Z",
+      "PathSHA256": "300eb7dc8ba5b8bf30ae5d33b20f123603d8bf174b7a49df1ee48eb22ebcec23"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "LinkPlus",
+      "Canonical": "LinkPlus",
+      "EnumValue": 4160,
+      "Path": "M7,7H11V9H7A3,3 0 0,0 4,12A3,3 0 0,0 7,15H11V17H7A5,5 0 0,1 2,12A5,5 0 0,1 7,7M17,7A5,5 0 0,1 22,12H20A3,3 0 0,0 17,9H13V7H17M8,11H16V13H8V11M17,12H19V15H22V17H19V20H17V17H14V15H17V12Z",
+      "PathSHA256": "3b7ab7e754375439fba071ea20fe16f18c804272dd4da1ec2b3d6de725b5cbb2"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "SkipForward",
+      "Canonical": "SkipForward",
+      "EnumValue": 5946,
+      "Path": "M4,5V19L11,12M18,5V19H20V5M11,5V19L18,12",
+      "PathSHA256": "f735daa8181942e9174544f49321ed8577e3a5c6a78afa9267ec5fd54f12e218"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "FastForward",
+      "Canonical": "FastForward",
+      "EnumValue": 2734,
+      "Path": "M13,6V18L21.5,12M4,18L12.5,12L4,6V18Z",
+      "PathSHA256": "c4e207c927b87d80bff877a90bdc3c3f0e6cc94fc7a67ff603f42bdcb15d5e5c"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "File",
+      "Canonical": "File",
+      "EnumValue": 2754,
+      "Path": "M13,9V3.5L18.5,9M6,2C4.89,2 4,2.89 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6Z",
+      "PathSHA256": "bafdbceb42eebc4bce7bd31cdd887f2a2797c43bc6a95ae84b682b6156a90975"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "FlipVertical",
+      "Canonical": "FlipVertical",
+      "EnumValue": 3034,
+      "Path": "M3 15V17H5V15M15 19V21H17V19M19 3H5C3.9 3 3 3.9 3 5V9H5V5H19V9H21V5C21 3.9 20.1 3 19 3M21 19H19V21C20.1 21 21 20.1 21 19M1 11V13H23V11M7 19V21H9V19M19 15V17H21V15M11 19V21H13V19M3 19C3 20.1 3.9 21 5 21V19Z",
+      "PathSHA256": "1ffd2e4833c14b85407e41d3ba64ca2efe88091090152dac86f822d2d0b7c907"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "MotionPauseOutline",
+      "Canonical": "MotionPauseOutline",
+      "EnumValue": 4527,
+      "Path": "M22 12C22 6.46 17.54 2 12 2C10.83 2 9.7 2.19 8.62 2.56L9.32 4.5C10.17 4.16 11.06 3.97 12 3.97C16.41 3.97 20.03 7.59 20.03 12C20.03 16.41 16.41 20.03 12 20.03C7.59 20.03 3.97 16.41 3.97 12C3.97 11.06 4.16 10.12 4.5 9.28L2.56 8.62C2.19 9.7 2 10.83 2 12C2 17.54 6.46 22 12 22C17.54 22 22 17.54 22 12M5.47 7C4.68 7 3.97 6.32 3.97 5.47C3.97 4.68 4.68 3.97 5.47 3.97C6.32 3.97 7 4.68 7 5.47C7 6.32 6.32 7 5.47 7M9 9H11V15H9M13 9H15V15H13",
+      "PathSHA256": "6dee5b4cf1c408bfee9c2d98492f65c92e40088d62cf289406ada51f1fa95ed4"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "LinkVariant",
+      "Canonical": "LinkVariant",
+      "EnumValue": 4161,
+      "Path": "M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z",
+      "PathSHA256": "b0cb3f13bfa0322ad265d7b2e9edd649729d1338fed8f6503d2d9776dec45c3d"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Motion",
+      "Canonical": "Motion",
+      "EnumValue": 4524,
+      "Path": "M7 13H3C2.45 13 2 12.55 2 12S2.45 11 3 11H7C7.55 11 8 11.45 8 12S7.55 13 7 13M6 8C6 7.45 5.55 7 5 7H4C3.45 7 3 7.45 3 8S3.45 9 4 9H5C5.55 9 6 8.55 6 8M22 12C22 14.76 19.76 17 17 17H4C3.45 17 3 16.55 3 16S3.45 15 4 15H13C12.58 14.42 12.25 13.74 12.1 13H10C9.45 13 9 12.55 9 12S9.45 11 10 11H12.1C12.25 10.26 12.58 9.58 13 9H8C7.45 9 7 8.55 7 8S7.45 7 8 7H17C19.76 7 22 9.24 22 12Z",
+      "PathSHA256": "1d599a03763c04845bae19b42d2a1c1d85bcb71e027f7e81cd333b984665ab24"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "ChartSnakeyVariant",
+      "Canonical": "ChartSankeyVariant",
+      "EnumValue": 1598,
+      "Path": "M20 4V6H4V4H2V12H4V10C8.16 10 9.92 12.11 11.77 14.34S15.65 19 20 19V21H22V15H20V17C16.59 17 15.07 15.17 13.31 13.06C11.34 10.69 9.1 8 4 8H20V10H22V4Z",
+      "PathSHA256": "549bc719a221636ccea94d0e6ae9f0efeeeb19f8867bac18a88c46d307e393c3"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "CarSpeedLimiter",
+      "Canonical": "CarSpeedLimiter",
+      "EnumValue": 1484,
+      "Path": "M18 15C18 17.6 16.8 19.9 14.9 21.3L14.4 20.8L12.3 18.7L13.7 17.3L14.9 18.5C15.4 17.8 15.8 16.9 15.9 16H14V14H15.9C15.7 13.1 15.4 12.3 14.9 11.5L13.7 12.7L12.3 11.3L13.5 10.1C12.8 9.6 11.9 9.2 11 9.1V11H9V9.1C8.1 9.3 7.3 9.6 6.5 10.1L9.5 13.1C9.7 13.1 9.8 13 10 13C11.11 13 12 13.9 12 15S11.11 17 10 17 8 16.11 8 15C8 14.8 8 14.7 8.1 14.5L5.1 11.5C4.6 12.2 4.2 13.1 4.1 14H6V16H4.1C4.3 16.9 4.6 17.7 5.1 18.5L6.3 17.3L7.7 18.7L5.1 21.3C3.2 19.9 2 17.6 2 15C2 10.58 5.58 7 10 7S18 10.58 18 15M23 5C23 3.34 21.66 2 20 2S17 3.34 17 5C17 6.3 17.84 7.4 19 7.82V11H21V7.82C22.16 7.4 23 6.3 23 5M20 6C19.45 6 19 5.55 19 5S19.45 4 20 4 21 4.45 21 5 20.55 6 20 6Z",
+      "PathSHA256": "da4f798c2486a12aafd55cddc0b8da2932aed3b3ff4c202b3c95b1c8757ad912"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "ChartBellCurve",
+      "Canonical": "ChartBellCurve",
+      "EnumValue": 1579,
+      "Path": "M9.96,11.31C10.82,8.1 11.5,6 13,6C14.5,6 15.18,8.1 16.04,11.31C17,14.92 18.1,19 22,19V17C19.8,17 19,14.54 17.97,10.8C17.08,7.46 16.15,4 13,4C9.85,4 8.92,7.46 8.03,10.8C7.03,14.54 6.2,17 4,17V2H2V22H22V20H4V19C7.9,19 9,14.92 9.96,11.31Z",
+      "PathSHA256": "adbf7a32c8cec399a2281b8c7da550a4ac8cd0a0fada9aafb4e1cdd8a4a0e2c8"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Home",
+      "Canonical": "Home",
+      "EnumValue": 3697,
+      "Path": "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z",
+      "PathSHA256": "8f7f1862566906fe430ed4ade3f4662d3cccdf4d527b97507a87c9ac4d5bceb2"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Circle",
+      "Canonical": "Circle",
+      "EnumValue": 1720,
+      "Path": "M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z",
+      "PathSHA256": "8f6c3b95a144a5514bbdce4d03cf967b734ddba15ac265dae0276fb7a8aa049a"
+    },
+    {
+      "Group": "first-frame",
+      "Requested": "Settings",
+      "Canonical": "Cog",
+      "EnumValue": 1960,
+      "Path": "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z",
+      "PathSHA256": "648d853f197dc8326fa5beef414aa40f1af4cfd34aee9ec53869da9ed32019ba"
+    },
+    {
+      "Group": "existing-script-menu-and-clear",
+      "Requested": "Close",
+      "Canonical": "Close",
+      "EnumValue": 1853,
+      "Path": "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",
+      "PathSHA256": "791ca9dd07f35877ab666c9f7384aab504f227a30d7b7cad2d5cbf6bc7cda26b"
+    },
+    {
+      "Group": "existing-script-menu-and-clear",
+      "Requested": "Reload",
+      "Canonical": "Reload",
+      "EnumValue": 5493,
+      "Path": "M2 12C2 16.97 6.03 21 11 21C13.39 21 15.68 20.06 17.4 18.4L15.9 16.9C14.63 18.25 12.86 19 11 19C4.76 19 1.64 11.46 6.05 7.05C10.46 2.64 18 5.77 18 12H15L19 16H19.1L23 12H20C20 7.03 15.97 3 11 3C6.03 3 2 7.03 2 12Z",
+      "PathSHA256": "4da2cc255315aa5c688cd0d17ea3db99cb2bd9f6aee81d5f1133165006445a58"
+    },
+    {
+      "Group": "existing-script-menu-and-clear",
+      "Requested": "LockOpenVariantOutline",
+      "Canonical": "LockOpenVariantOutline",
+      "EnumValue": 4203,
+      "Path": "M10 13C11.1 13 12 13.89 12 15C12 16.11 11.11 17 10 17S8 16.11 8 15 8.9 13 10 13M18 1C15.24 1 13 3.24 13 6V8H4C2.9 8 2 8.9 2 10V20C2 21.1 2.9 22 4 22H16C17.1 22 18 21.1 18 20V10C18 8.9 17.1 8 16 8H15V6C15 4.34 16.34 3 18 3S21 4.34 21 6V8H23V6C23 3.24 20.76 1 18 1M16 10V20H4V10H16Z",
+      "PathSHA256": "4d8d9fb523192ea0fe04bfe65a7282add6436fe1630a1f311e947858f17f361b"
+    },
+    {
+      "Group": "existing-script-menu-and-clear",
+      "Requested": "Lock",
+      "Canonical": "Lock",
+      "EnumValue": 4178,
+      "Path": "M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z",
+      "PathSHA256": "772cc50bf5e67103358734b60a744b2a4b7c92b8d0fe74164a0f1b1b0bf21783"
+    },
+    {
+      "Group": "motion-speed-help",
+      "Requested": "Help",
+      "Canonical": "Help",
+      "EnumValue": 3665,
+      "Path": "M10,19H13V22H10V19M12,2C17.35,2.22 19.68,7.62 16.5,11.67C15.67,12.67 14.33,13.33 13.67,14.17C13,15 13,16 13,17H10C10,15.33 10,13.92 10.67,12.92C11.33,11.92 12.67,11.33 13.5,10.67C15.92,8.43 15.32,5.26 12,5A3,3 0 0,0 9,8H6A6,6 0 0,1 12,2Z",
+      "PathSHA256": "c2791d6d6d44045cf856c21dd6509fd9d1e836723588cecd55c222627e32165c"
+    },
+    {
+      "Requested": "Wrench",
+      "EnumValue": 7203,
+      "Path": "M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z",
+      "Canonical": "Wrench",
+      "PathSHA256": "b72a5d0bab405db5651aedef08d6e5d0f634a27a618612e99092f97c9a441500"
+    },
+    {
+      "Requested": "ExclamationBold",
+      "EnumValue": 2658,
+      "Path": "M10 3H14V14H10V3M10 21V17H14V21H10Z",
+      "Canonical": "ExclamationThick",
+      "PathSHA256": "6684129a2a39cfaf60612ef9e18c6f3499fed3dba639068d9b99c7f72f9f9c5c"
+    },
+    {
+      "Requested": "Replay",
+      "EnumValue": 5511,
+      "Path": "M12,5V1L7,6L12,11V7A6,6 0 0,1 18,13A6,6 0 0,1 12,19A6,6 0 0,1 6,13H4A8,8 0 0,0 12,21A8,8 0 0,0 20,13A8,8 0 0,0 12,5Z",
+      "Canonical": "Replay",
+      "PathSHA256": "88bfa6d976a10e43e6ed3f1c7da6f1b43811a9d590e221a6d9e959c4f9fdc1a3"
+    },
+    {
+      "Group": "shortcut",
+      "Requested": "Input",
+      "Canonical": "Import",
+      "EnumValue": 3879,
+      "PathSHA256": "8c68edb5ecaf2dd9a931c81cb421630e3602be2fb52d6ba8359f8b09d0f40728",
+      "Path": "M14,12L10,8V11H2V13H10V16M20,18V6C20,4.89 19.1,4 18,4H6A2,2 0 0,0 4,6V9H6V6H18V18H6V15H4V18A2,2 0 0,0 6,20H18A2,2 0 0,0 20,18Z"
+    },
+    {
+      "Group": "shortcut",
+      "Requested": "Delete",
+      "Canonical": "Delete",
+      "EnumValue": 2329,
+      "PathSHA256": "40294d6c339e9c486c29de712f7fbf445ac37663220ad3ab122567c60f945d3a",
+      "Path": "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"
+    },
+    {
+      "Group": "shortcut",
+      "Requested": "ArrowUp",
+      "Canonical": "ArrowUp",
+      "EnumValue": 598,
+      "PathSHA256": "c33acee9917d1ec430b3ca4b800267a9b11583adbefaaeb867fd51014aab9040",
+      "Path": "M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z"
+    },
+    {
+      "Group": "shortcut",
+      "Requested": "ArrowDown",
+      "Canonical": "ArrowDown",
+      "EnumValue": 496,
+      "PathSHA256": "7cf6193123665330abac031ea637d1ac37ba0e7ef6e5104a4e38e13fdef90911",
+      "Path": "M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z"
+    },
+    {
+      "Group": "file-output",
+      "Requested": "Folder",
+      "Canonical": "Folder",
+      "EnumValue": 3057,
+      "PathSHA256": "6ca876c9b1fd39d72259deaa403ff87ca3f8846a84e8e68852961f7ae4ef2e44",
+      "Path": "M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"
+    },
+    {
+      "Group": "file-output",
+      "Requested": "TimerCogOutline",
+      "Canonical": "TimerCogOutline",
+      "EnumValue": 6556,
+      "PathSHA256": "50bfb42859d454c33c6ed88e739647e18389cf236fa8761cfbf0467ac3f29585",
+      "Path": "M22.8 19.4C22.9 19.4 22.9 19.5 22.8 19.6L21.8 21.3C21.7 21.4 21.6 21.4 21.5 21.4L20.3 21C20 21.2 19.8 21.3 19.5 21.5L19.3 22.8C19.3 22.9 19.2 23 19.1 23H17.1C17 23 16.9 22.9 16.8 22.8L16.6 21.5C16.3 21.4 16 21.2 15.8 21L14.6 21.5C14.5 21.5 14.4 21.5 14.3 21.4L13.3 19.7C13.2 19.6 13.3 19.5 13.4 19.4L14.5 18.6V17.6L13.4 16.8C13.3 16.7 13.3 16.6 13.3 16.5L14.3 14.8C14.4 14.7 14.5 14.7 14.6 14.7L15.8 15.2C16.1 15 16.3 14.9 16.6 14.7L16.8 13.4C16.8 13.3 16.9 13.2 17.1 13.2H19.1C19.2 13.2 19.3 13.3 19.3 13.4L19.5 14.7C19.8 14.8 20.1 15 20.4 15.2L21.6 14.7C21.7 14.7 21.9 14.7 21.9 14.8L22.9 16.5C23 16.6 22.9 16.7 22.8 16.8L21.7 17.6V18.6L22.8 19.4M19.5 18C19.5 17.2 18.8 16.5 18 16.5S16.5 17.2 16.5 18 17.2 19.5 18 19.5 19.5 18.8 19.5 18M13 14V8H11V14M15 1H9V3H15V1M11.3 20C7.8 19.6 5 16.6 5 13C5 9.1 8.1 6 12 6C15.2 6 17.9 8.1 18.7 11C19.5 11.1 20.2 11.3 20.9 11.6C20.6 10 20 8.6 19 7.4L20.5 6C20 5.5 19.5 5 19 4.6L17.6 6C16.1 4.7 14.1 4 12 4C7 4 3 8 3 13S7 22 12 22H12.3C11.8 21.4 11.5 20.7 11.3 20Z"
+    },
+    {
+      "Group": "sync-settings",
+      "Requested": "ClipboardListOutline",
+      "Canonical": "ClipboardListOutline",
+      "EnumValue": 1774,
+      "Path": "M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M12 3C12.55 3 13 3.45 13 4S12.55 5 12 5 11 4.55 11 4 11.45 3 12 3M7 7H17V5H19V19H5V5H7V7M12 17V15H17V17H12M12 11V9H17V11H12M8 12V9H7V8H9V12H8M9.25 14C9.66 14 10 14.34 10 14.75C10 14.95 9.92 15.14 9.79 15.27L8.12 17H10V18H7V17.08L9 15H7V14H9.25",
+      "PathSHA256": "f7623d80f51d561ef1ced550f091fd4ce502a1618875079aff7bcfe819c15c67"
+    },
+    {
+      "Group": "sync-settings",
+      "Requested": "FormatListBulletedSquare",
+      "Canonical": "FormatListBulletedSquare",
+      "EnumValue": 3242,
+      "Path": "M3,4H7V8H3V4M9,5V7H21V5H9M3,10H7V14H3V10M9,11V13H21V11H9M3,16H7V20H3V16M9,17V19H21V17H9",
+      "PathSHA256": "e11a0dd9623fed4c485759f4d7e19aff8102048572e8afa9a9678947f932b23f"
+    },
+    {
+      "Group": "media-navigation",
+      "Requested": "Contain",
+      "Canonical": "Contain",
+      "EnumValue": 2054,
+      "PathSHA256": "b01197c28cc0e94c2ecb2d49a39b591ca699bb29ce7723fa3e757c824b92b1ae",
+      "Path": "M2,3H8V5H4V19H8V21H2V3M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15M22,3V21H16V19H20V5H16V3H22Z"
+    },
+    {
+      "Group": "media-navigation",
+      "Requested": "ContainStart",
+      "Canonical": "ContainStart",
+      "EnumValue": 2056,
+      "PathSHA256": "9131b42fe7d9a9b9978ec4d0f89ddb8fd608a91c45950638ebeab1a13b113ed9",
+      "Path": "M2,3H8V5H4V19H8V21H2V3M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15Z"
+    },
+    {
+      "Group": "media-navigation",
+      "Requested": "ContainEnd",
+      "Canonical": "ContainEnd",
+      "EnumValue": 2055,
+      "PathSHA256": "dd437d786cc78865a38f90e92260c51eba1624afe53bc6bef32544ef9d79523f",
+      "Path": "M7,17V15H9V17H7M11,17V15H13V17H11M15,17V15H17V17H15M22,3V21H16V19H20V5H16V3H22Z"
+    },
+    {
+      "Group": "window-information",
+      "Requested": "FileDocument",
+      "Canonical": "FileDocument",
+      "EnumValue": 2787,
+      "Path": "M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z",
+      "PathSHA256": "94a2427a48c79bbaf66e58798b52ed5df7e63aaf259037062f47fd45adb8275a"
+    },
+    {
+      "Group": "window-information",
+      "Requested": "Patreon",
+      "Canonical": "Patreon",
+      "EnumValue": 4984,
+      "Path": "M14.82 2.41C18.78 2.41 22 5.65 22 9.62C22 13.58 18.78 16.8 14.82 16.8C10.85 16.8 7.61 13.58 7.61 9.62C7.61 5.65 10.85 2.41 14.82 2.41M2 21.6H5.5V2.41H2V21.6Z",
+      "PathSHA256": "c126590e0e2af9044d73c290168740076fa3f4024b983db8b6caa467dae93013"
+    },
+    {
+      "Group": "window-information",
+      "Requested": "Github",
+      "Canonical": "Github",
+      "EnumValue": 3452,
+      "Path": "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z",
+      "PathSHA256": "36ed4f0a17aa689e8e9298f009a0b05185b709cb83b044d87c443d80abc9fded"
+    },
+    {
+      "Group": "window-information",
+      "Canonical": "HandClap",
+      "Requested": "HandClap",
+      "EnumValue": 3557,
+      "Path": "M7.9 21.47C6 19.81 5.35 17.17 6.18 14.84L8.31 8.91C8.53 8.3 9.36 8.22 9.69 8.78L10 9.33C10.24 9.72 10.29 10.2 10.14 10.63L9.16 13.37L9.59 13.75L15.55 7C15.9 6.6 16.5 6.56 16.91 6.91C17.3 7.26 17.34 7.87 17 8.26L12.55 13.29L13.13 13.8L18.58 7.62C18.93 7.22 19.54 7.18 19.93 7.53C20.33 7.88 20.37 8.5 20 8.89L14.56 15.07L15.14 15.58L19.83 10.26C20.18 9.86 20.79 9.82 21.18 10.17S21.62 11.13 21.27 11.5L16.58 16.84L17.15 17.35L20.32 13.76C20.67 13.36 21.28 13.32 21.68 13.67S22.11 14.63 21.76 15L16.56 20.92C14.32 23.47 10.44 23.71 7.9 21.47M11.59 9.22L14.43 6C14.67 5.73 14.97 5.5 15.3 5.37L15.68 4.59C15.92 4.12 15.72 3.54 15.24 3.31C14.77 3.08 14.19 3.28 13.96 3.75L11.45 8.89C11.5 9 11.56 9.11 11.59 9.22M11 8L11 8.05L13.78 2.38C14 1.9 13.81 1.33 13.33 1.1C12.86 .865 12.28 1.06 12.05 1.54L9.41 6.95C10.06 7.06 10.63 7.43 11 8M4.77 14.33L6.9 8.4C7.17 7.65 7.8 7.14 8.55 6.97L10.69 2.58C10.92 2.1 10.72 1.53 10.25 1.3C9.77 1.07 9.2 1.26 8.97 1.74L5 9.84L4.5 9.59L4.71 6.68C4.75 6.23 4.57 5.78 4.25 5.46L3.79 5C3.32 4.57 2.55 4.86 2.5 5.5L2 11.79C1.87 13.83 2.77 15.78 4.35 17C4.33 16.12 4.46 15.21 4.77 14.33Z",
+      "PathSHA256": "b3494ac530ecf29e5313db174233d75dba1f9c52776fb53499c7263fdf5e86fe"
+    },
+    {
+      "Group": "script-link",
+      "Requested": "LinkVariant",
+      "EnumValue": 4161,
+      "Path": "M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z",
+      "Canonical": "LinkVariant",
+      "PathSHA256": "b0cb3f13bfa0322ad265d7b2e9edd649729d1338fed8f6503d2d9776dec45c3d"
+    },
+    {
+      "Group": "static-index",
+      "Requested": "DatabaseOutline",
+      "EnumValue": 2295,
+      "Path": "M12 3C7.58 3 4 4.79 4 7V17C4 19.21 7.59 21 12 21S20 19.21 20 17V7C20 4.79 16.42 3 12 3M18 17C18 17.5 15.87 19 12 19S6 17.5 6 17V14.77C7.61 15.55 9.72 16 12 16S16.39 15.55 18 14.77V17M18 12.45C16.7 13.4 14.42 14 12 14C9.58 14 7.3 13.4 6 12.45V9.64C7.47 10.47 9.61 11 12 11C14.39 11 16.53 10.47 18 9.64V12.45M12 9C8.13 9 6 7.5 6 7S8.13 5 12 5C15.87 5 18 6.5 18 7S15.87 9 12 9Z",
+      "Canonical": "DatabaseOutline",
+      "PathSHA256": "651bbba70d829ae4e6f8cd4457a1c335b4bfa6043bb3d8be6bc1798c343244f3"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "ShuffleVariant",
+      "EnumValue": 5875,
+      "Path": "M17,3L22.25,7.5L17,12L22.25,16.5L17,21V18H14.26L11.44,15.18L13.56,13.06L15.5,15H17V12L17,9H15.5L6.5,18H2V15H5.26L14.26,6H17V3M2,6H6.5L9.32,8.82L7.2,10.94L5.26,9H2V6Z",
+      "Canonical": "ShuffleVariant",
+      "PathSHA256": "70d127e0acd30c833ad42f0fdacfedd1ad4f6cc4179665849086848fc5f063bf"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "InboxArrowDown",
+      "EnumValue": 3881,
+      "Path": "M16,10H14V7H10V10H8L12,14M19,15H15A3,3 0 0,1 12,18A3,3 0 0,1 9,15H5V5H19M19,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z",
+      "Canonical": "InboxArrowDown",
+      "PathSHA256": "b4b4624bb24f8b76780db199a0f47e7dd0cb9773a97db03f6e170fad61fa674d"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "SkipNext",
+      "EnumValue": 5948,
+      "Path": "M16,18H18V6H16M6,18L14.5,12L6,6V18Z",
+      "Canonical": "SkipNext",
+      "PathSHA256": "81bff6d05647560167f565916d325dd20e3de9d193cce0ba4e19e14887e2a7cc"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "SkipPrevious",
+      "EnumValue": 5952,
+      "Path": "M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z",
+      "Canonical": "SkipPrevious",
+      "PathSHA256": "29ee8fafdf5e820879f74ebee5ec1a8632c5214ec56230adc7c3edcf629ac3e9"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "Broom",
+      "EnumValue": 1169,
+      "Path": "M19.36,2.72L20.78,4.14L15.06,9.85C16.13,11.39 16.28,13.24 15.38,14.44L9.06,8.12C10.26,7.22 12.11,7.37 13.65,8.44L19.36,2.72M5.93,17.57C3.92,15.56 2.69,13.16 2.35,10.92L7.23,8.83L14.67,16.27L12.58,21.15C10.34,20.81 7.94,19.58 5.93,17.57Z",
+      "Canonical": "Broom",
+      "PathSHA256": "b59c88f1ee832f10ad1316f1d9e572c53ddd3e73ca8ceb941b62479200fac7e5"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "TrashCanOutline",
+      "EnumValue": 6715,
+      "Path": "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z",
+      "Canonical": "TrashCanOutline",
+      "PathSHA256": "3aea284409e4ec43b5571d13f72f2debb2b858d77000908d455cef7b43754de3"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "Refresh",
+      "EnumValue": 5450,
+      "Path": "M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z",
+      "Canonical": "Refresh",
+      "PathSHA256": "5ca53023e69dc96149d0996569f2fbbe7017ffa127bcce7e5a54c03d0a0f2d17"
+    },
+    {
+      "Group": "buttplug-scan",
+      "Requested": "MagnifyScan",
+      "EnumValue": 4249,
+      "Path": "M17 22V20H20V17H22V20.5C22 20.89 21.84 21.24 21.54 21.54C21.24 21.84 20.89 22 20.5 22H17M7 22H3.5C3.11 22 2.76 21.84 2.46 21.54C2.16 21.24 2 20.89 2 20.5V17H4V20H7V22M17 2H20.5C20.89 2 21.24 2.16 21.54 2.46C21.84 2.76 22 3.11 22 3.5V7H20V4H17V2M7 2V4H4V7H2V3.5C2 3.11 2.16 2.76 2.46 2.46C2.76 2.16 3.11 2 3.5 2H7M10.5 6C13 6 15 8 15 10.5C15 11.38 14.75 12.2 14.31 12.9L17.57 16.16L16.16 17.57L12.9 14.31C12.2 14.75 11.38 15 10.5 15C8 15 6 13 6 10.5C6 8 8 6 10.5 6M10.5 8C9.12 8 8 9.12 8 10.5C8 11.88 9.12 13 10.5 13C11.88 13 13 11.88 13 10.5C13 9.12 11.88 8 10.5 8Z",
+      "Canonical": "MagnifyScan",
+      "PathSHA256": "26fce025f0124ac337be2825aff591110bb517d89316499f9adbd763d7f213ce"
+    },
+    {
+      "Group": "buttplug-mapping",
+      "Requested": "PowerPlugOff",
+      "EnumValue": 5228,
+      "Path": "M20.84 22.73L15.31 17.2L14.5 18V21H9.5V18L6 14.5V9C6 8.7 6.1 8.41 6.25 8.14L1.11 3L2.39 1.73L22.11 21.46L20.84 22.73M18 14.5V9C18 8 17 7 16 7V3H14V7H10.2L17.85 14.65L18 14.5M10 3H8V4.8L10 6.8V3Z",
+      "Canonical": "PowerPlugOff",
+      "PathSHA256": "59e1409d4454cd97170b77c1d10f9055bcc4d11148caf1e21e7a870b4b511a90"
+    },
+    {
+      "Group": "buttplug-mapping",
+      "Requested": "TransferRight",
+      "EnumValue": 6697,
+      "Path": "M3,8H5V16H3V8M7,8H9V16H7V8M11,8H13V16H11V8M15,19.25V4.75L22.25,12L15,19.25Z",
+      "Canonical": "TransferRight",
+      "PathSHA256": "6351861a42542798740fd9bcebed4f9c0b5e24b8ca219a55145d21202153fce1"
+    },
+    {
+      "Group": "axis-bypass",
+      "Requested": "ToggleSwitchOffOutline",
+      "Canonical": "ToggleSwitchOffOutline",
+      "EnumValue": 6602,
+      "Path": "M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6zm0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4zM7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",
+      "PathSHA256": "881a71235fff75cb31d4db15a9bff31e25d2832360e132da0e3958f9386d6bff"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "FileMultipleOutline",
+      "Canonical": "FileMultipleOutline",
+      "EnumValue": 2849,
+      "Path": "M16 0H8C6.9 0 6 .9 6 2V18C6 19.1 6.9 20 8 20H20C21.1 20 22 19.1 22 18V6L16 0M20 18H8V2H15V7H20V18M4 4V22H20V24H4C2.9 24 2 23.1 2 22V4H4Z",
+      "PathSHA256": "13b8fe7aad8d61d311c974f9c350029db5c7a6dd8792970381bdc9f7f916f5b2"
+    },
+    {
+      "Requested": "AlphaTBoxOutline",
+      "Canonical": "AlphaTBoxOutline",
+      "EnumValue": 325,
+      "PathSHA256": "ef383538afc08da17787cf40205c32a2bb300704fef74c10e7efa2a54aafd3b7",
+      "Path": "M9,7H15V9H13V17H11V9H9V7M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M5,5V19H19V5H5Z"
+    },
+    {
+      "Requested": "KeyboardOutline",
+      "Canonical": "KeyboardOutline",
+      "EnumValue": 3966,
+      "PathSHA256": "f26ff631b8adb406c72edf668c41b5bc2a82f863f0cf28582f43c1a4ac992566",
+      "Path": "M4,5A2,2 0 0,0 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7A2,2 0 0,0 20,5H4M4,7H20V17H4V7M5,8V10H7V8H5M8,8V10H10V8H8M11,8V10H13V8H11M14,8V10H16V8H14M17,8V10H19V8H17M5,11V13H7V11H5M8,11V13H10V11H8M11,11V13H13V11H11M14,11V13H16V11H14M17,11V13H19V11H17M8,14V16H16V14H8Z"
+    },
+    {
+      "Requested": "MicrosoftXboxController",
+      "Canonical": "MicrosoftXboxController",
+      "EnumValue": 4443,
+      "PathSHA256": "07fac4a4a89c74461d4bd0f2e6e7727961999b20250b64a0063d93cf3db28d68",
+      "Path": "M8.75,15.75C6.75,15.75 6,18 4,19C2,19 0.5,16 4.5,7.5H4.75L5.19,6.67C5.19,6.67 8,5 9.33,6.23H14.67C16,5 18.81,6.67 18.81,6.67L19.25,7.5H19.5C23.5,16 22,19 20,19C18,18 17.25,15.75 15.25,15.75H8.75M12,7A1,1 0 0,0 11,8A1,1 0 0,0 12,9A1,1 0 0,0 13,8A1,1 0 0,0 12,7Z"
+    },
+    {
+      "Requested": "Mouse",
+      "Canonical": "Mouse",
+      "EnumValue": 4535,
+      "PathSHA256": "526eff521f2f192e323d2b4db59a7a69691abcd404924171bd92a84fc2c2b583",
+      "Path": "M11,1.07C7.05,1.56 4,4.92 4,9H11M4,15A8,8 0 0,0 12,23A8,8 0 0,0 20,15V11H4M13,1.07V9H20C20,4.92 16.94,1.56 13,1.07Z"
+    },
+    {
+      "Requested": "MouseMoveVertical",
+      "Canonical": "MouseMoveVertical",
+      "EnumValue": 4539,
+      "PathSHA256": "53cf1e1833f87ceaf5f528706597ff257128ab5b893d6a3a4d5b4f3a502821c1",
+      "Path": "M20 6H23L19 2L15 6H18V18H15L19 22L23 18H20V6M9 3.09C11.83 3.57 14 6.04 14 9H9V3.09M14 11V15C14 18.3 11.3 21 8 21S2 18.3 2 15V11H14M7 9H2C2 6.04 4.17 3.57 7 3.09V9Z"
+    }
+  ]
+}

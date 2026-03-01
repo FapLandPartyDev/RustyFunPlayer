@@ -1,0 +1,28 @@
+{
+  "verdict": "FAIL on initial source: ordinary input causes a Rust panic rather than a typed native-compatible exception; initial oracle also fails to classify the original unexpected exception.",
+  "components_source_sha256": "ed9ee84dd72df81905a37e6bbf545f848b315078d43c7264e070847063b453a0",
+  "canonical_source_sha256": "aabb188b111b8d0110c50bd7f3b00d21e9f1a1118849ce8b6e8225f9e1e5ab52",
+  "input": "file://U+200E (literal LEFT-TO-RIGHTMARK)",
+  "units": [
+    102,
+    105,
+    108,
+    101,
+    58,
+    47,
+    47,
+    8206
+  ],
+  "original": "Actual Uri.TryCreate(...Absolute...) throws System.IndexOutOfRangeException in Uri.CreateUriInfo during constructor-triggered ParseRemaining.",
+  "rust": "Panics at components.rs107: normalized workinglength7, attempted index7, original hostend8, retainedUNC flag. Both debug/release old binaries exit101.",
+  "initial_full_corpus_stop_index": 1027872,
+  "evidence": [
+    "crash-case.jsonl",
+    "initial-failure/crash-runs.json",
+    "initial-failure/crash-debug.stderr",
+    "initial-failure/crash-release.stderr",
+    "initial-failure/original.jsonl",
+    "initial-failure/rust-debug.jsonl"
+  ],
+  "resolution": "ComponentError::IndexOutOfRange and checked working-string accesses preserve native exceptioncategory without panicking. Native/Rust probe schema distinguishes exceptions from normal rejection."
+}

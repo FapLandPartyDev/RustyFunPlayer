@@ -1,0 +1,9 @@
+{"paused_first_segment_published": true, "future_segments_sent_before_any_source_observation": [], "first_eligible_segment_after_stall": [], "second_eligible_segment_after_stall": [], "first_eligible_segment_published": false, "second_eligible_segment_published": false, "genuine_seek_frames": ["L03800I1000G0\n", "L04400I250G0\n"], "pass": false}
+Traceback (most recent call last):
+  File "/tmp/mfp-sourceclock-review.5sDn2p/stalled_source.py", line 126, in <module>
+    check(binary, Path(directory))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfp-sourceclock-review.5sDn2p/stalled_source.py", line 121, in check
+    assert result["pass"], result
+           ~~~~~~^^^^^^^^
+AssertionError: {'paused_first_segment_published': True, 'future_segments_sent_before_any_source_observation': [], 'first_eligible_segment_after_stall': [], 'second_eligible_segment_after_stall': [], 'first_eligible_segment_published': False, 'second_eligible_segment_published': False, 'genuine_seek_frames': ['L03800I1000G0\n', 'L04400I250G0\n'], 'pass': False}

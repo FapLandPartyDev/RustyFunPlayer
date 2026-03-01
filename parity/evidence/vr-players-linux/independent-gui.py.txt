@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Exercise the DeoVR and HereSphere source cards against their TCP protocol."""
+
+import argparse
+import json
+import os
+import select
+import socket
+import socketserver
+import struct
+import tempfile
+from contextlib import ExitStack
+from pathlib import Path, PureWindowsPath
+from threading import Lock, Thread
+from time import monotonic
+
+from serial_probe import SerialProbe
+from smoke_shortcut_x11 import process
+from smoke_vlc_x11 import create_media
+from smoke_x11 import Controls, wait_for_window_manager
+
+
+def packet(fields):
+    if fields and os.getenv('REVIEW_NUMERIC_STRINGS'):
+        fields = {key: str(value) if key in {'playerState','duration','currentTime','playbackSpeed'} else value for key,value in fields.items()}
+    data = json.dumps(fields, ensure_ascii=False).encode() if fields else b""
+    return struct.pack("<i", len(data)) + data
+
+
+class VrPeer(socketserver.ThreadingTCPServer):
+    daemon_threads = True
+
+    def __init__(self, player, media):
+        super().__init__(("127.0.0.1", 0), VrConnection)
+        self.identity = (
+            {"resource": media.as_uri(), "identifier": "https://example.org/scene/18", "path": "other.mp4"}
+            if player == "here_sphere"
+            else {"path": str(PureWindowsPath("Z:/Remote/Series", media.name))}
+        )
+        if os.getenv('REVIEW_NULL_RESOURCE') and player == 'here_sphere': self.identity.update(resource=None,path=str(media))
+        self.lock = Lock()
+        self.session_count = self.closed_sessions = self.pings = 0
+        self.commands = []; self.traffic = []; self.active = []; self.blank_resource = False; self.omit_paths = False
+        self.worker = Thread(target=self.serve_forever, name="fixture-vr-player")
+
+    def __enter__(self):
+        self.worker.start()
+        return self
+
+    def __exit__(self, *exception):
+        self.shutdown()
+        self.worker.join()
+        self.server_close()
+
+    def command(self, key, condition):
+        with self.lock:
+            return any(condition(fields[key]) for fields in self.commands if fields.get(key) is not None)
+
+
+class VrConnection(socketserver.StreamRequestHandler):
+    def handle(self):
+        peer = self.server
+        with peer.lock:
+            peer.session_count += 1
+            session = peer.session_count
+            peer.active.append(self.request)
+        state = {
+            **peer.identity,
+            "playerState": 1,
+            "duration": 30.0,
+            "currentTime": 0.0,
+            "playbackSpeed": 1.0,
+        }
+        last = monotonic()
+        held = bytearray()
+        try:
+            first = packet(state)
+            with peer.lock: peer.traffic.append({'time': monotonic(), 'session':session, 'direction':'to_app', 'bytes_hex':first.hex()})
+            self.request.sendall(first[:2])
+            self.request.sendall(first[2:])
+            while True:
+                readable, _, _ = select.select([self.request], [], [], 1.0)
+                now = monotonic()
+                if state["playerState"] == 0:
+                    state["currentTime"] = min(30.0, state["currentTime"] + now - last)
+                last = now
+                if readable:
+                    data = self.request.recv(65536)
+                    if not data:
+                        return
+                    with peer.lock: peer.traffic.append({'time': monotonic(), 'session':session, 'direction':'from_app', 'bytes_hex':data.hex()})
+                    held.extend(data)
+                    while len(held) >= 4:
+                        size = struct.unpack_from("<i", held)[0]
+                        assert 0 <= size < 2048
+                        if len(held) < 4 + size:
+                            break
+                        fields = json.loads(held[4 : 4 + size]) if size else None
+                        del held[: 4 + size]
+                        with peer.lock:
+                            if fields:
+                                peer.commands.append(fields)
+                            else:
+                                peer.pings += 1
+                        if fields:
+                            state.update({key: value for key, value in fields.items() if value is not None})
+                outfields = state.copy()
+                if peer.blank_resource: outfields['resource'] = ' \t'
+                if peer.omit_paths:
+                    outfields.pop('path',None); outfields.pop('resource',None)
+                outgoing=packet(outfields)
+                with peer.lock: peer.traffic.append({'time': monotonic(), 'session':session, 'direction':'to_app', 'bytes_hex':outgoing.hex()})
+                self.request.sendall(outgoing)
+        except (BrokenPipeError, ConnectionResetError):
+            return
+        finally:
+            with peer.lock:
+                peer.closed_sessions += 1
+                peer.active.remove(self.request)
+
+
+def drive(controls, peer, serial, output):
+    wait = controls.wait
+    wait(controls.painted, "painted native application")
+    controls.window.configure(height=700)
+    controls.display.sync()
+    wait(lambda: controls.window.get_geometry().height == 700, "resized native viewport")
+    wait(lambda: min(controls.screenshot().getpixel((500, 680))) > 225, "painted viewport")
+    wait(controls.locate_strips, "source and endpoint controls")
+    controls.click(176, 149)
+    controls.replace_text(str(peer.server_address[1]), focus_point=(115, 159), focus_color=(113, 135, 146))
+    controls.click(25, 99)
+    wait(lambda: controls.connected() and peer.session_count == 1, "native VR player connected")
+    wait(lambda: peer.pings >= 1, "idle four-byte keepalive")
+    wait(
+        lambda: controls.screenshot().getpixel((155, controls.marker_y)) == (217, 68, 82),
+        "local library script and chapters loaded for remote media",
+    )
+    header = controls.output_y
+    wait(lambda: serial.status(controls, header, False), "disconnected Serial output")
+    controls.click(25, header + 36)
+    wait(lambda: serial.status(controls, header, True), "Serial output connected")
+    start = serial.count()
+    controls.click(controls.play_x, controls.play_y)
+    wait(lambda: peer.command("playerState", lambda value: value == 0), "sent playback resume")
+    wait(lambda: serial.has_codes(start, {"L0": 3200}), "exact low TCode target")
+    start = serial.count()
+    controls.click(400, controls.heatmap_y)
+    wait(lambda: peer.command("currentTime", lambda value: 20 <= value < 21), "sent the timeline seek")
+    wait(lambda: serial.has_codes(start, {"L0": 6799}), "exact high TCode target")
+    controls.screenshot().save(output / "playing-serial.png")
+    controls.click(controls.play_x, controls.play_y)
+    wait(lambda: peer.command("playerState", lambda value: value == 1), "sent playback pause")
+    start = serial.count()
+    if 'resource' in peer.identity:
+        peer.blank_resource = True
+    else:
+        peer.omit_paths = True
+    wait(lambda: controls.screenshot().getpixel((155, controls.marker_y)) != (217, 68, 82), "missing/blank path cleared scripts")
+    wait(lambda: serial.has_codes(start, {'L0':5000}), "reset reached serial fallback")
+    controls.screenshot().save(output / 'path-reset.png')
+    peer.blank_resource = peer.omit_paths = False
+    wait(lambda: controls.screenshot().getpixel((155, controls.marker_y)) == (217, 68, 82), "same media restored after reset")
+    controls.screenshot().save(output / 'path-restored.png')
+    controls.click(25, 99)
+    wait(lambda: peer.closed_sessions == 1 and not controls.connected(), "manual disconnect and TCP EOF")
+    controls.click(64, 99)
+    wait(lambda: controls.connected() and peer.session_count == 2, "live auto-connect after enabling")
+    with peer.lock:
+        peers = list(peer.active)
+    assert len(peers) == 1
+    peers[0].shutdown(socket.SHUT_RDWR)
+    wait(lambda: peer.closed_sessions == 2, "remote EOF acknowledged by local peer")
+    wait(lambda: controls.connected() and peer.session_count == 3, "live automatic reconnect after remote EOF")
+    wait(lambda: controls.screenshot().getpixel((155, controls.marker_y)) == (217, 68, 82), "script restored after remote EOF")
+    controls.screenshot().save(output / "remote-reconnected.png")
+
+
+def exercise(args):
+    with tempfile.TemporaryDirectory(prefix="mfp-vr-desktop-") as temporary, ExitStack() as stack:
+        directory = Path(temporary)
+        media = create_media(directory, "Remote + café.wav")
+        peer = stack.enter_context(VrPeer(args.player, media))
+        configuration = directory / "config"
+        runtime = directory / "runtime"
+        runtime.mkdir(mode=0o700)
+        serial = SerialProbe(configuration, args.output)
+        stack.callback(serial.close)
+        settings_file = configuration / "multifunplayer/settings.json"
+        settings = json.loads(settings_file.read_text())
+        settings.update(
+            source_expanded=True,
+            selected_source=args.player,
+            source_scan={"delay_ms": 200, "interval_ms": 250},
+            script_repository={
+                "enabled": True,
+                "libraries": [{"directory": str(directory), "recursive": False}],
+            },
+        )
+        settings[args.player] = {"visible": True, "endpoint": "127.0.0.1:4769"}
+        settings["serial"].update(visible=True, dirty_only=False)
+        settings_file.write_text(json.dumps(settings))
+        environment = dict(os.environ, XDG_CONFIG_HOME=str(configuration), XDG_RUNTIME_DIR=str(runtime))
+        stack.enter_context(process(["openbox", "--sm-disable"], environment, args.output / "openbox.log"))
+        wait_for_window_manager(args.timeout)
+        app = stack.enter_context(process([str(args.binary)], environment, args.output / "app.log"))
+        controls = Controls(set(), args.timeout)
+        stack.callback(controls.display.close)
+        try:
+            drive(controls, peer, serial, args.output)
+            controls.close()
+            controls.wait(lambda: app.poll() is not None, "normal application exit")
+            assert app.returncode == 0
+            controls.wait(lambda: serial.closed_sessions == 1, "Serial output EOF")
+            saved = json.loads(settings_file.read_text())[args.player]
+            assert saved["endpoint"] == f"127.0.0.1:{peer.server_address[1]}" and saved["auto_connect"]
+            restart = stack.enter_context(
+                process([str(args.binary)], environment, args.output / "restart.log")
+            )
+            restored = Controls(set(), args.timeout)
+            stack.callback(restored.display.close)
+            restored.wait(
+                lambda: restored.connected() and peer.session_count == 4,
+                "restored endpoint auto-connect",
+            )
+            restored.screenshot().save(args.output / "restored.png")
+            restored.close()
+            restored.wait(lambda: restart.poll() is not None, "normal restart exit")
+            assert restart.returncode == 0
+            restored.wait(
+                lambda: peer.closed_sessions == peer.session_count, "all source TCP sessions closed"
+            )
+        finally:
+            if not controls.closed:
+                controls.screenshot().save(args.output / "last.png")
+            serial.save()
+            (args.output / 'settings-final.json').write_text(settings_file.read_text())
+            (args.output / 'peer-evidence.json').write_text(json.dumps({'sessions':peer.session_count,'closed_sessions':peer.closed_sessions,'pings':peer.pings,'traffic':peer.traffic},indent=2))
+            (args.output / "command-log.json").write_text(json.dumps(peer.commands, indent=2))
+    print(f"PASS native {args.player} protocol fixture, local script, Serial TCode and restart")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", required=True, type=lambda path: Path(path).resolve())
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--player", choices=("deo_vr", "here_sphere"), required=True)
+    parser.add_argument("--timeout", type=float, default=30.0)
+    arguments = parser.parse_args()
+    arguments.output.mkdir(parents=True, exist_ok=True)
+    exercise(arguments)

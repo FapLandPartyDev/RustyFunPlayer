@@ -1,0 +1,1 @@
+{"mode": "smooth", "frames_released_after_pressure": ["L06199I2000\n"], "all_frames": ["D1\n", "L06199I2000\n", "L03800I2000\n"], "passed": true, "release_seconds": 0.07530606305226684, "axis_settings": {"enabled": true, "minimum": 0.3, "maximum": 0.7}}

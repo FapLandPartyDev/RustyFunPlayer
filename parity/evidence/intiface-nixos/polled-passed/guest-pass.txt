@@ -1,0 +1,8 @@
+1038:vm-test-run-multifunplayer-native> [69.09s] subtest: Installed Intiface polled
+1041:vm-test-run-multifunplayer-native> PASS native Intiface, real mpv, configured limits and restored device mapping
+1043:vm-test-run-multifunplayer-native> [248.58s] machine: must succeed: mkdir -p /tmp/shared/native-intiface-polled
+1044:vm-test-run-multifunplayer-native> [248.71s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-intiface-polled, in 0.13 seconds)
+1045:vm-test-run-multifunplayer-native> [248.71s] machine: must succeed: cp -r /tmp/mfp-intiface-polled /tmp/shared/native-intiface-polled/mfp-intiface-polled
+1046:vm-test-run-multifunplayer-native> [248.91s] machine: (finished: must succeed: cp -r /tmp/mfp-intiface-polled /tmp/shared/native-intiface-polled/mfp-intiface-polled, in 0.20 seconds)
+1047:vm-test-run-multifunplayer-native> [248.92s] (finished: subtest: Installed Intiface polled, in 179.83 seconds)
+1057:/nix/store/5518airl080ny4ksxrswz4v6ajdc0w4g-vm-test-run-multifunplayer-native

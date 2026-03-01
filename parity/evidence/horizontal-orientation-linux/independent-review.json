@@ -1,0 +1,360 @@
+{
+  "scope": "Fresh independent read-only review of final frozen orientation candidate: General Settings H/V interaction, matched horizontal geometry, fully painted content,600/1200widths,1280desktop placement, collapse and restart persistence. Not a full visual or gameplay review.",
+  "verdict": "PASS scoped orientation functionality and matched geometry on final ELF. Strict overall visual acceptance remains FAIL/open.",
+  "subject": {
+    "wrapper": ".artifacts/launch-orientation-final",
+    "ELF": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/orientation-final-app",
+    "sha256": "9063166f4d18bd7e1f2d1f7b32d102d39ca8b1e3d4e11d2f2848d9aa755610f6"
+  },
+  "private_ELF": "/tmp/mfp-orientation-final-review-qv6buw4s/app",
+  "environment": "Fresh empty retry profile under private /tmp; no settings JSON injected. Native GPUI in disposable1280\u00d71024 Xvfb/Openbox96DPI and Mesa lavapipe/Nix library mapping. No manual main-window resize/reposition, no VM/hardware/production edits.",
+  "natural_states": [
+    {
+      "state": "vertical-default",
+      "width": 600,
+      "height": 408,
+      "x": 340,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-general",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-orientation-menu",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-general-selected",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-empty",
+      "width": 1200,
+      "height": 316,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-add-painted-popup",
+      "width": 1200,
+      "height": 316,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-mpv-collapsed",
+      "width": 1200,
+      "height": 316,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-matched-L0-expanded",
+      "width": 1200,
+      "height": 410,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-restored",
+      "width": 1200,
+      "height": 410,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-general",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 272,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-orientation-menu",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 272,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-general-selected",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 272,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-restored-L0-expanded",
+      "width": 600,
+      "height": 538,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-axis-collapsed",
+      "width": 600,
+      "height": 444,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-remove-painted-popup",
+      "width": 600,
+      "height": 444,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-source-hidden",
+      "width": 600,
+      "height": 408,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-second-restart",
+      "width": 600,
+      "height": 408,
+      "x": 340,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    }
+  ],
+  "expected_main_dimensions": {
+    "vertical-default": [
+      600,
+      408
+    ],
+    "horizontal-empty": [
+      1200,
+      316
+    ],
+    "horizontal-mpv-collapsed": [
+      1200,
+      316
+    ],
+    "horizontal-matched-L0-expanded": [
+      1200,
+      410
+    ],
+    "horizontal-restored": [
+      1200,
+      410
+    ],
+    "vertical-restored-L0-expanded": [
+      600,
+      538
+    ],
+    "vertical-axis-collapsed": [
+      600,
+      444
+    ],
+    "vertical-source-hidden": [
+      600,
+      408
+    ],
+    "vertical-second-restart": [
+      600,
+      408
+    ]
+  },
+  "matched_geometry": {
+    "horizontal-matched-L0-expanded": {
+      "client": [
+        1200,
+        410
+      ],
+      "rows": {
+        "left_output": {
+          "y": 135,
+          "height": 36,
+          "x_span": [
+            11,
+            591
+          ],
+          "width": 580
+        },
+        "right_media": {
+          "y": 43,
+          "height": 36,
+          "x_span": [
+            611,
+            1191
+          ],
+          "width": 580
+        },
+        "right_AxisValues": {
+          "y": 343,
+          "height": 36,
+          "x_span": [
+            611,
+            1191
+          ],
+          "width": 580
+        }
+      },
+      "AxisValues_end": 379,
+      "client_bottom_gap": 31,
+      "fully_painted_bottom_region": true,
+      "geometry": "PASS"
+    },
+    "horizontal-restored": {
+      "client": [
+        1200,
+        410
+      ],
+      "rows": {
+        "left_output": {
+          "y": 135,
+          "height": 36,
+          "x_span": [
+            11,
+            591
+          ],
+          "width": 580
+        },
+        "right_media": {
+          "y": 43,
+          "height": 36,
+          "x_span": [
+            611,
+            1191
+          ],
+          "width": 580
+        },
+        "right_AxisValues": {
+          "y": 343,
+          "height": 36,
+          "x_span": [
+            611,
+            1191
+          ],
+          "width": 580
+        }
+      },
+      "AxisValues_end": 379,
+      "client_bottom_gap": 31,
+      "fully_painted_bottom_region": true,
+      "geometry": "PASS"
+    }
+  },
+  "reference": {
+    "version": "Authenticated native Windows1.32.1.36c08fb/.NETWPF9.0.0/96DPI",
+    "state": "MPV disconnected, L0settings expanded, no media/connections/plugins, inversionfalse",
+    "client": [
+      1200,
+      410
+    ],
+    "cards": {
+      "left_output": [
+        11,
+        135,
+        580,
+        36
+      ],
+      "right_media": [
+        611,
+        43,
+        580,
+        36
+      ],
+      "right_AxisValues": [
+        611,
+        343,
+        580,
+        36
+      ]
+    },
+    "bottom_gap_after_AxisValues": 31,
+    "integrity": "reference-integrity.json and copied manifest/automation/state/PNG from SHA-verified prior32 archive. No1.32.0 used."
+  },
+  "functional_witness": [
+    "Actual General Settings popup mouse-selects Horizontal and Vertical; captured selected values, no direct configuration mutation.",
+    "Source and Output stay left; media/script/axis and AxisValues stay right with600px columnspacing.",
+    "Matched source+L0state naturally becomes1200\u00d7410 and fully paints; restart preserves same dimensions and selectedMPV/L0state.",
+    "Vertical return becomes600\u00d7538; L0collapse444; source removal408; thirdprocess confirms600\u00d7408vertical persisted.",
+    "Three complete main application lifetimes exit0.",
+    "On1280desktop, horizontal switchorigin79 and restartorigin40 keep1200px client fullyonscreen; no manualposition correction."
+  ],
+  "paint_evidence": "Captures use an explicit3second paint wait; both first matched horizontal state and restart are visually inspected and pixel-checked at AxisValues and bottomtail. Noblacktail or stale incomplete region appears in accepted captures. Resize latency/performance is not quantified.",
+  "initial_attempt_preserved": {
+    "directory": "initial-attempt",
+    "outcome": "Private inherited fast source-menu mouse coordinate520,96 did not selectMPV in horizontal and timedout. No productdefect inferred.",
+    "correction": "Observed actual painted popup, then Down/Return selects firstMPV item. Capturedpopup occupies different horizontalposition; savedselected_source=mpvassertion confirms actual chosen source. Retry uses a newemptyprofile.",
+    "retagging": "Initial failed driver logs/captures retained, not overwritten asPASS."
+  },
+  "prior_findings": {
+    "retained_report": "prior-failed-geometry-report.json",
+    "ORIENT001": "CLOSED in this frozen executable:20px Script tail gives410px matched client and31px bottomgap.",
+    "ORIENT002": "CLOSED in this frozen executable:580px cardinteriors atx11and611 match original.",
+    "historical_scope": "Prior c0fa9f94 report remains unchanged; this is new execution on9063166f, not retagging prior evidence."
+  },
+  "open_limits": [
+    "Title/version/help/window controls, source toolbar/endpoint arrangement, shadows/rounding/typography and other missing controls keep overall visual FAIL.",
+    "General Settings is incomplete beyond orientation; no broad settings parity approval.",
+    "No playback/mpv/Serial/TCode execution or hardware tested here; parent regression remains separate.",
+    "No narrower-than1200desktop/Wayland/fullsource-output-popup geometry matrix.",
+    "Native empty horizontal316px is source-derived currentbehavior; retained original reference is the matched MPV/L0state, not an empty horizontalcapture.",
+    "Only exactELF9063166f4d18bd7e1f2d1f7b32d102d39ca8b1e3d4e11d2f2848d9aa755610f6 is approved within this scope."
+  ]
+}

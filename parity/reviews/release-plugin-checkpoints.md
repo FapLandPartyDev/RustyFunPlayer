@@ -1,0 +1,7 @@
+# Independent release recheck after the native plugin checkpoints
+
+**Verdict: FAIL.** The review saw 2,363 retained baseline obligations still missing or unverified, including 2,289 UI controls, 73 baseline checklist entries and independent review. All 75 final-version feature rows remain open. The three machine-readable milestone envelopes and the independent artifact gate also remain open.
+
+Five inline evidence links had changed the identity of their Markdown checkbox rows. The review reproduced the final checklist integrity error independently of the baseline failure. The links now follow their original checkbox text and the ordinary integrity check rejects future drift. The repaired final checker reports 76 open obligations, including independent review. All 52 gate tests passed with Pillow available.
+
+The release review retains the native Linux headless lifecycle, GPUI manager, file watching, portable bundle and scoped media callback receipts. The standalone helper passed as UID 1000 in a booted x86-64 NixOS guest. The separate installed desktop watcher attempt reached the plugin dialog and timed out waiting for a source plugin to run. Matched Windows reference states, complete plugin and EroScripts workflows, the remaining native app features, native target runs, maintained dependencies and exact bundle review are still required. [Final-version inventory](../../docs/PATREON-CHECKLIST.md) · [Milestones](../../docs/MILESTONES.md)

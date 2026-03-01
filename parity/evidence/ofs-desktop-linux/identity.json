@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-11-18T15:29:03.540954+00:00",
+  "sources": {
+    "crates/mfp-ui/src/app.rs": "42f7d90cf33e268a43319d45c5ef76253200c4d775e83ad52385e722084e3cb6",
+    "crates/mfp-ui/src/app/ofs.rs": "0c9668c446feaf81d3ddd32815df978aa33bd960278e1c7974e1b0debc9f41d5",
+    "crates/mfp-ui/src/app/source.rs": "4d8b7a6d16de34286be053822b1d077bff19ba1456c57e70788069a449e5e359",
+    "crates/mfp-ui/src/app/playback.rs": "fb75da82e1d4140076c73266f985460db80b93266156bd085e7b51b53903b22c",
+    "crates/mfp-ui/src/app/settings.rs": "6d019f98b1bcff5ec2300a61865ed9ee648c996dd66dcc191310a8d427a7ee46",
+    "tools/gui/smoke_ofs_x11.py": "af4977c15ec0bc10042ea611c9d3fc942e90b9b05d6812b8c8d51b53dc96eaed",
+    "tools/gui/smoke_x11.py": "443dc2519b74ebc29fbf1afd4884a338c30dbcfb031c36ac2c95506282aece30"
+  },
+  "binary_sha256": "03e40000825667098f4af290ed872480b2776f168370a45eef78336f78ed3401"
+}

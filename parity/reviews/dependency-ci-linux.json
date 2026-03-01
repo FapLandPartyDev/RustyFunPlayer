@@ -1,0 +1,38 @@
+{
+  "verdict": "FAIL",
+  "full_quality_gate": "FAIL",
+  "product_gate": "FAIL",
+  "commit_approved": false,
+  "advisory_ignores_added": false,
+  "workspace_edits_by_reviewer": false,
+  "active_unmaintained_advisories": 9,
+  "packages": [
+    "instant0.1.13",
+    "paste1.0.15",
+    "rustls-pemfile2.2.0",
+    "ttf-parser0.25.1",
+    "rustybuzz0.20.1",
+    "zvariant5.15.1",
+    "zbus_names4.3.5",
+    "zvariant_derive5.15.1",
+    "chrono0.4.45"
+  ],
+  "isolated_spikes": {
+    "maintained_primitives": "compile/API smoke + unchanged-policy advisories PASS",
+    "icu_four_crate_pastey": "safe UCollator ICU72 compile/runtime smoke + unchanged-policy advisories PASS; full collation NOT APPROVED"
+  },
+  "current_ci_generator_cases_lower_bound": 12034835,
+  "current_ci_serialized_input_bytes_lower_bound": 1496058380,
+  "ci_count_excludes": [
+    "reader generators",
+    "fixture reproduction vectors",
+    "six extra Unix invalid-CWD observations"
+  ],
+  "hosted_ci": "NOT RUN; unborn repository",
+  "source_changes_during_audit": [
+    ".github/workflows/quality.yml",
+    "docs/DEPENDENCIES.md"
+  ],
+  "upstream_jiff_commit": "69dab1accf3570bf3c0974bc32241bb031cc0b1b",
+  "remaining_largest_dependency_work": "Connected Linux AccessKit/AT-SPI zbus6 migration plus GPU font-stack upgrade/review"
+}

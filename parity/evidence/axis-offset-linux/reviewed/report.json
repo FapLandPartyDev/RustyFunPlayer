@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_NATIVE_AXIS_OFFSET_GUI_AND_SERIAL_TYPED_ACTION_WORKFLOW",
+  "full_acceptance": "OPEN: no full visual, release, cross-platform or plugin compatibility approval",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/axis-offset.uVXMfNUn/reviewed-app",
+    "sha256": "9fe8a39aeeb811c36b8f7a671f081d5485413de6cb9e667d948d34c84115027f",
+    "size": 114106240,
+    "mtime_ns": 1795133781322216781,
+    "launcher_sha256": "121d7a9bff134398f3e57d0520825c219c10bfd6548851cd7f13fae053bb280f",
+    "helper_sha256": "c7b1811f41ef02bd0bbeeeb40f7d45a27561f6b9d1aa14571d634e1082751d72"
+  },
+  "source_sha256": {
+    "crates/mfp-ui/src/app/shortcuts.rs": "c9fd15bafdf0b9ec7bb396683eaa5e2cef1c0a799b232fcbd2b6b5bf7db746aa",
+    "crates/mfp-ui/src/app/shortcuts/axis_offset.rs": "94698c3e94dfa18c7767dde8b66bd70c336b0406bff9dc8f2012d8f17b454c77",
+    "crates/mfp-ui/src/app/shortcuts/editor.rs": "83c8caf374578a297283b78d4d81868b30b8296569b1d8dd935e99f2e975fc1a",
+    "crates/mfp-ui/src/app.rs": "b1e58277e28dd5811f8c5cd5d1ce788970c667f828b3690287ce46b287d8c95f",
+    "crates/mfp-ui/src/app/plugins.rs": "d2a30f783be9a1ad4c18cf68d6d89f3636d28826b8f58fc037a3a3d31798286d"
+  },
+  "runtime": {
+    "display": ":172",
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "dotnet": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+    "app_sessions": 2,
+    "normal_exit_codes": [
+      0,
+      0
+    ],
+    "x172_cleaned_up": true
+  },
+  "closed_finding": {
+    "id": "AXOFF-UI-001",
+    "result": "RESOLVED on exact9fe8a39a",
+    "initial_elf": "23a51b4e45c80281b084beafb04e70b09a66392b6ae5a236582408fb33f67f3e",
+    "initial_report_sha256": "1dba8a0660ed57b5d79704328fb2fc9f25531a106de11370dfb354a05fea7f54",
+    "initial_evidence": "historical-initial/ + separate original /tmp/mfp-axis-offset-review-8jm467v_.tar.gz SHA f7a7f953ff287842ebb1ce85918f33664a175ac6e8a0e4ee7f04b016e79ecbe9",
+    "fix": "Three Offset option rows compacted35px to28px. Full bottom edge, corners and shadow now visible at590x496.",
+    "geometry": {
+      "PASS": true,
+      "size": [
+        590,
+        496
+      ],
+      "lower_border_row": 482,
+      "rows_below_border": 13,
+      "flat_background_rows": [
+        490,
+        495
+      ],
+      "all_bottom_row_background": true,
+      "remaining_minor_difference": "13px below border includes shadow; usual outer padding20px. No clipped card/option."
+    }
+  },
+  "independent_actual_checks": [
+    {
+      "result": "PASS",
+      "check": "Connected real owned PTY Serial input; captured [TCode Axis: REVIEW]; selected Axis Offset and added binding through native GUI.",
+      "evidence": [
+        "out/axis-type-menu.png",
+        "events.jsonl"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Real compiled C# plugin registers untyped, Empty, Toggle, Any and Axis actions. Native Axis Offset list contains only Any+Axis; both assigned. Negative callback markers absent.",
+      "evidence": [
+        "DriveReview.cs",
+        "out/offset-action-list.png",
+        "out/app-0.log",
+        "out/app-5.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Default AbsoluteJoystick, Speed10%, Invert=false. Mode menu has Absolute/AbsoluteJoystick. Changed Absolute, typed12.5% with painted input focus, enabled Invert; complete card and all controls visible.",
+      "evidence": [
+        "out/offset-default-settings.png",
+        "out/offset-mode-menu.png",
+        "out/speed-focused.png",
+        "out/offset-absolute-speed12_5-invert.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Actual Settings close button permits live input afterward. Fresh49152 sample produces three Any+Axis callbacks with exact inverted amount BFB8001800180018, elapsed0.1bits3FB999999999999A, Relative=true/Absolute=false, argument0.25bits3FD0000000000000. Zero stops repeat after bounded0.25s settle;0.4s quiet verified.",
+      "evidence": [
+        "commands/004.json",
+        "out/after-settings-close-button.png",
+        "out/app-0.log",
+        "events.jsonl"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Normal application exit and restart retain exact speed0.125, Absolute, Invert and both assignments. Native plus/minus change12.5\u219213.5\u219212.5. Typed150 clamps to100 on Return. Restoring12.5 then WM_DELETE close again permits matching live repeat and zero-stop.",
+      "evidence": [
+        "out/settings-4.json",
+        "out/settings-5.json",
+        "out/restored-offset-options.png",
+        "out/speed-plus.png",
+        "out/speed-minus.png",
+        "out/speed-clamped100.png",
+        "out/restored-final12_5.png",
+        "out/app-5.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Opening Settings under an active repeat halts future callbacks:0.25s settle followed by0.4s silence. Zero during editor plus WM close does not revive repeat. No immediate cancellation of already admitted groups is claimed.",
+      "evidence": [
+        "out/editor-open-under-repeat.png",
+        "events.jsonl",
+        "out/app-5.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Raw output exactly equals JSONL complete-frame concatenation, six expected default5000 targets, consistent per-frame I duration and nondecreasing timestamps. This is a framing/default-output guard only.",
+      "evidence": [
+        "validate.py",
+        "validation.log",
+        "out/serial-wire.jsonl",
+        "out/serial-wire.bin"
+      ]
+    }
+  ],
+  "validation": {
+    "PASS": true,
+    "frames": 8007,
+    "commands": 48042,
+    "raw_bytes": 480408,
+    "span_seconds": 101.34378776606172,
+    "actual_repeats": [
+      {
+        "repeat": "PASS",
+        "baseline": 0,
+        "new_callbacks": 3,
+        "first_three_elapsed": 0.32900589297059923,
+        "stop_quiet_seconds": 0.4,
+        "payload": "BFB8001800180018:3FB999999999999A:False:True:3FD0000000000000"
+      },
+      {
+        "repeat": "PASS",
+        "baseline": 0,
+        "new_callbacks": 3,
+        "first_three_elapsed": 0.3288511240389198,
+        "stop_quiet_seconds": 0.4,
+        "payload": "BFB8001800180018:3FB999999999999A:False:True:3FD0000000000000"
+      },
+      {
+        "quiet": "PASS",
+        "callbacks": 6,
+        "seconds": 0.4
+      }
+    ],
+    "x172_cleaned_up": true
+  },
+  "source_review": [
+    "Frozen initial-to-successor comparison shows the three28px rows, concrete Div return permitting row height, and explicit close_editor lifecycle changes. Offset amount/timer/action runner formulas unchanged.",
+    "Original AxisOffsetShortcut defaults/order and ordinary amount calculation match.100ms repeat emits typed Relative(amount,0.1), and zero cancels. Exhaustive numeric/signed-zero vectors intentionally not repeated.",
+    "Repeat timer yields; each binding has one pending group at most through scheduled flag. Group Drop clears it. Single FIFO awaits callbacks like original shortcut runner, preventing repeated callbacks from flooding that queue for one binding. Arbitrary blocking action latency remains unbounded, as in original; no universal plugin fairness claim.",
+    "Main Play uses playback owner/source control path independently of the plugin action runner; no synchronous plugin wait or repeat busy loop runs in GPUI. Source evidence supports responsiveness but a separate live mpv Play test was not performed here.",
+    "Matching transport kind/generation removes owned repeat on disconnect; editor changes clear repeat tasks and advance editor generation. Producer transport-disconnect/UDP fixtures are separate evidence, not independently repeated here.",
+    "close_editor matches the actual window id before clearing editor/capture/timers. Native close-button callback, WM should-close and release fallback call this idempotent guard, avoiding a stale released editor clearing a newer one. Both close-button and WM close permitted fresh live dispatch in actual run; delayed destruction race not independently forced."
+  ],
+  "remaining_minor_ui_differences": [
+    "Default details lower border at y482 leaves13px below it including shadow, with flat background y490..495, rather than normal20px outer spacing. No clipping remains.",
+    "Shared native13px/fixed55px label column plus8px gap differs from original12px/natural label margins. Mode130px and Speed100px widths match XAML.",
+    "Native percentage editor retains12.5%; original XAML P0 specifies zero-decimal percentage display. Exact stored0.125 and live numerical behavior pass; no matched original runtime visual equivalence claimed."
+  ],
+  "limitations": [
+    "Independent workflow used Serial only. Parent combined Serial/UDP exact-bit fixtures are producer evidence, not retagged as this independent run.",
+    "No exhaustive native-original numerical modes/normalization/signed-zero recheck; default joystick observed in GUI/source only.",
+    "No new SR6 replay for unchanged default output framing in this input/action scope.",
+    "No physical device, installed NixOS, other platform, arbitrary gesture/action types, plugin unload/failure, indefinitely blocking callback or loaded timer-cadence/coalescing approval.",
+    "No authenticated private1.34.6 matched Axis Offset visuals; full UI/release remains open."
+  ],
+  "reproduction": [
+    ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /bin/bash /tmp/mfp-axis-offset-successor-1kba_9ns/run.sh",
+    "commands/001.json through005.json consumed by drive.py",
+    "python3 validate.py",
+    "Pinned Nix Python with Pillow executes geometry_verify.py"
+  ],
+  "review_constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  },
+  "historical_failures_preserved": true,
+  "new_runtime_or_probe_failures": []
+}

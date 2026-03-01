@@ -1,0 +1,16 @@
+{
+  "reasons": [
+    "Axis::Event::Script::End",
+    "Axis::Event::Script::Start",
+    "Media::Event::ResourceChanged",
+    "Review::UnknownReason",
+    "Axis::Event::Script::ResourceChanged"
+  ],
+  "duration": 2.0,
+  "round_trip": true,
+  "custom": true,
+  "suggestion": true,
+  "clipboard_reorder": true,
+  "delete_and_paste": true,
+  "suggestion_wheel_scroll": true
+}

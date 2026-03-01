@@ -1,0 +1,193 @@
+{
+  "scope": "Read-only serial application owner design research plus independent live-axis value-publication recheck",
+  "serial_application_verdict": "NOT IMPLEMENTED / FAIL",
+  "product_verdict": "FAIL",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "implementation_plan": "PLAN.md",
+  "subject_sha256": {
+    "crates/rfp-adapters/src/serial.rs": "84b501e077aaaf95f93012c7e9d96338a65aea3cd2e15471ecd01d3db08e560f",
+    "crates/rfp-adapters/src/playback.rs": "1b5aecc08dc4e4760b2da55881ceb8b12830b58b1d5daf5bf4e284bbb76c18f1",
+    "crates/rfp-core/src/output.rs": "2082b49297d5e34eaa83932c87ad10c66f18530da4d7a32af2465ebf6f7f24ae",
+    "crates/rfp-core/src/output/stats.rs": "56fb7c5f938a5bbb3b3f20451537bb3752361237b9fc6c3d2f89a50ae71c0e16",
+    "crates/rfp-core/src/tcode/input.rs": "f351ab02e55b382e597be9a2eb3e02fb1e9dc3e406446b176da664171711c607",
+    "crates/rfp-core/src/playback/engine.rs": "36cb93f80e057b2317703a5a892f5a543bb116bb24e8c121f8b77f2132ec9a4e",
+    "crates/rfp-core/src/playback/values.rs": "7a06b9595b710a42e19d6244e0ce354407b248eb37c0c2000dfab5c8337240f4",
+    "crates/rfp-core/src/playback/engine/value_tests.rs": "c4b5fd816f1516206ff7cbdd1a86111906fba353bfa53ae5f8677e3104f942d0",
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "tools/oracle/OutputSource.cs": "b834fb530cc63c0520af2805656d0e64e134c213cb5442feab0e3e493a0f6660",
+    "tools/oracle/OutputFixtures.cs": "f4020fcd9f340f7e53b80fd85df0943f87ec9bcddf3d72a4038e618c7100a8c2",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/ViewModels/SerialOutputTarget.cs": "af1e4f5512d6786e117d151dc65b75cf39bea850de6e07b2a192c8aee106551d",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/AbstractOutputTarget.cs": "0b45f13b5b9f9ce4ac4871df677569d61fead8a3621c272639f582ca1cad52fe",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/IUpdateContext.cs": "611a7437f09bd63983c897d02bc87176dc25a4f7a2f64a20405a455369b7e5b8",
+    "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/OutputTargetViewModel.cs": "81694ba56c5665eefbd2795ecd5cfb8176e50c23d4c00a61520f8701abec23ab",
+    "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/ScriptViewModel.cs": "3104cecc1510ef394a786c04239bafc58d33af4465d2b3c04b0409995c19debe",
+    "reference/upstream/Source/MultiFunPlayer/Common/BroadcastEvent.cs": "500bb4bde91747156780dc1765d1597fc9f24b4f4d4e0336be3f9d1767e18804",
+    "reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs": "aa30c767e098e17f05a68a0e37b560d8d6670f24987b06716efeb5350384f30b",
+    "reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeInputProcessor.cs": "dc764ac3f0621a0ac14ac5d3ea3bc8035179320caa751c696bf80c8bf5256d10",
+    "reference/upstream/Source/MultiFunPlayer/Input/IInputProcessor.cs": "c8740a0260e52081eae3f8ffbf0544552431f406c267bdf35f94a861f7fd6050",
+    "reference/upstream/Source/MultiFunPlayer/Bootstrapper.cs": "5d4e3812b0d8101906c00d25cb7ff5a8319873eaa1e45b33d1632228b0ccc7db",
+    "reference/upstream/Source/MultiFunPlayer/Shortcut/IShortcut.cs": "d61eb349e9705b26417b1e2455e1249819533a06090eeb2c4b636f8cfc0f9f21",
+    "reference/upstream/Source/MultiFunPlayer/Shortcut/IShortcutActionRunner.cs": "b547cc6adb6aad370adbbd0d53515a68a147404612cc1842ff8c252489b6f91d"
+  },
+  "primary_runtime_sources": {
+    "SerialPort.cs": {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialPort.cs",
+      "sha256": "8b23ff3dd5972ee79ea5cd7b7c0d4d76e73b543307f8afe4fd64f8e56891cc97"
+    },
+    "SerialStream.Unix.cs": {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialStream.Unix.cs",
+      "sha256": "c1f90276c2dea0849fd0352d1476069443abf46b28d296492524b94912637961"
+    },
+    "SerialStream.Windows.cs": {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialStream.Windows.cs",
+      "sha256": "384dde9707d7294e48c63f88c5137fac44574c475c49901f0f49e404c3b915e9"
+    }
+  },
+  "must_preserve": [
+    {
+      "area": "connect",
+      "contract": "Open nativeport; Connected; synchronousSyncRequest(allaxes); fresh transientInputProcessor and NaNcurrent/lastsent caches; then startFixedUpdate stopwatch. Contextsettings/stats persist acrossreconnect."
+    },
+    {
+      "area": "provider",
+      "contract": "Read eachaxis sequentially from independentlypublishedValue; Clamp01 beforefallback; allaxes sampled even disabled. Presentationwatch is not the outputprovider."
+    },
+    {
+      "area": "fixed_body",
+      "contract": "Sample/map allaxes; outerIsOpen/BytesToReadguard; ReadExisting re-snapshotsbytes and exactly acquirescount; decodeASCII once; synchronousgestures; lazydirty+enabledprepare; nativeWrite; post-successreenumeratedack; stats(evenemptyframe); sleep."
+    },
+    {
+      "area": "gesture_dispatch",
+      "contract": "Publish invokes subscribedhandlers synchronously and updatesparseraxisstate only afterreturn. NormalShortcut.Update schedules actions on independentFIFOthread withoutwaiting. Do notwaitforallshortcutactions orsilentlyloganddropconfiguredgestures. Names/channeldescriptors areglobalTCode, notserial-instance-prefixed."
+    },
+    {
+      "area": "cadence",
+      "contract": "Firstelapsed measured afterstartup, not nominal10ms. Defaultinterval10/nonprecise/offloadfalse/dirtytrue. Sleeptruncatesmax(1,interval-bodytime); no catchupbursts. Precisesleep originaldeadline/thresholds. Contextreadpoints afterbody mustremainlive."
+    },
+    {
+      "area": "disconnect",
+      "contract": "OrdinaryDisconnect setsDisconnecting and waits250ms beforecancel; already-enteredbody canwrite/ack/stats/sleep before nextcondition. Dispose cancelsandjoins directly. Closeallhandles, dropuncertaincaches, neverclear media/scripts orsendinventedzero/homeframe."
+    },
+    {
+      "area": "membership",
+      "contract": "OutputRemoveItem closesUIitem FIRST thenawaitsidle/disconnect,unregisters,disposes. Addlowestunusedper-typeInstanceIndex; keepseparateobject/sessionidentity againststalecompletiononreusedSerial/0."
+    }
+  ],
+  "read_existing_native_contract": {
+    "snapshot": "BytesToRead includes driver+SerialPortcachedbytes. Allocateexactcount, copycachedprefix, internalSerialStream.ReadExactly forremaining; sourceNETelsebranch explicitlyloops. Outerfixedguard and innerReadExisting snapshot are distinctqueries.",
+    "empty": "Count0 performsnoI/O and returnsemptystring. Do not awaitreadtimeout withoutdata orparsecontinuously inbackground inFixedmode.",
+    "ascii": "DefaultEncoding.ASCII; eachhighbyte\u2192?; noUTF8/multibyte prefix in originaltargetusage. Exactreadcompletes beforeoneParse invocation; laterarrivals remainnextcall.",
+    "timeout": "UnixeachRead call creates fresh timeoutCTS max(requested,30ms), -1 infinite. WholeWriteAsync request has one deadline acrosspartialwrites. serialport-rs one sharedtimeout needsread/write selection; write_all renewsperpartialcall unlessowner implements remainingdeadline.",
+    "eof": "Unixnative0 read raisesDataReceivedEof butdoesnotcompletependingread as0; request maylater timeout/error. Windows syncRead maps0 toTimeoutException. Do notequateRustEOF withbaseline withoutnativewitness.",
+    "windows_write_limit": "SourceCOMtimeout pathrejectszerobytes; partialnonzero behavior requiresnativeWindows witness. No nativeWindowsserialruntimeapproval.",
+    "buffers": "UnixSetBufferSizes onlychecksopenhandle thenno-ops; keepvalidation/persistence ratherthan inventingkernelbuffersemantics."
+  },
+  "current_capability_gaps": [
+    "No serialsession owner, AddSerialGUI, targetidentity/lifecycle or settingsworkflow.",
+    "PlaybackAction has no complete SyncRequest dispatch/service boundary forstartup; realmessageobservers stillunregistered.",
+    "ExistingSerialInput.read_ascii isblocking-until-data/timeout asyncread withcallerlimitedbuffer; cannotserveReadExisting semantics withoutnewprimitive. SplitTokiohandle cannottry_clone(queryhandle): implementationalwaysreturnsCannotcloneTokiohandles.",
+    "SerialSettings lacksexplicitinfinite timeout and combined RTS/XON/XOFF; modemcontrolunsupported-PTY behavior mustbeexplicit ratherthansilentlydisabled.",
+    "Desktop axes carrydefaults but outputprecision mustbe retainedfromsameDeviceDefinition.",
+    "No complete shortcut/gesture subscription or nativeplugin dispatch; InputProcessor coreparsing alone is not applicationinput compatibility.",
+    "No per-target broadcastpollcontexts/register/wait/cancel; presentationevents/event_count areinsufficient."
+  ],
+  "polled_obligations": [
+    "BeginEventPolling beforewait and EndEventPolling infinally. Originalfreshcontexts startunsignaled; latest-event peraxiscoalescing, percontextsignals, lowestconfiguredaxiswins simultaneousWaitAny; notall-eventFIFO.",
+    "BroadcastbeforeIndex/Valuecommit; preservetarget/duration and firstper-axiselapsed0. DataReceived parsesindependently,ignoresSerialData.Eof. Statistics/context state survive reconnect.",
+    "Existingprepare_polled and PolledUpdateStats are numeric foundations only; no runtimepolledclaim."
+  ],
+  "live_value_review": {
+    "verdict": "Scoped commit/trackedsetter/clamp/ownership checks PASS afterencapsulation; nofullcallback/plugin/eventbroadcast acceptance",
+    "native_partial_tick_witness": {
+      "PartialTick": [
+        "3fc999999999999a",
+        "3fd999999999999a"
+      ],
+      "AfterTick": [
+        "3fc999999999999a",
+        "3fe999999999999a"
+      ],
+      "Provider": [
+        {
+          "Raw": "7ff0000000000000",
+          "Clamped": "3ff0000000000000",
+          "OutputFallback": "3ff0000000000000"
+        },
+        {
+          "Raw": "fff0000000000000",
+          "Clamped": "0000000000000000",
+          "OutputFallback": "0000000000000000"
+        },
+        {
+          "Raw": "fff8000000000000",
+          "Clamped": "fff8000000000000",
+          "OutputFallback": "3fe0000000000000"
+        },
+        {
+          "Raw": "8000000000000000",
+          "Clamped": "8000000000000000",
+          "OutputFallback": "8000000000000000"
+        },
+        {
+          "Raw": "3ff8000000000000",
+          "Clamped": "3ff0000000000000",
+          "OutputFallback": "3ff0000000000000"
+        },
+        {
+          "Raw": "bfe0000000000000",
+          "Clamped": "0000000000000000",
+          "OutputFallback": "0000000000000000"
+        }
+      ],
+      "Note": "Actualunchanged AxisStateUpdateContext.EndUpdate; State.Value getter readwhileotheraxisupdatelockheld. Nohardware or replacementcontext."
+    },
+    "method": "Actualunchanged AxisStateUpdateContext.BeginUpdate/EndUpdate fromsource-linkedoriginal DLL; pauseafterL0commit whileR0updateLock held; otherthreadreadsactualState.Value with originalMathUtils.Clamp01. Getter hasno_lock by source; no replacementcontext/hardware.",
+    "stage": "Originalcalculatesallaxes thencommitsEndUpdate peraxis; BroadcastEvents beforeIndex/Value. NewValueSlotstore afterstate.valueassignment beforeotherfields/nextaxis preservespartialtick possibilities.",
+    "initial_defect_preserved": "before-host-setter containsoldpublicrawmutationwitness: attach.25, statewrite.75, livevalue remained.25.",
+    "fix": "Axis.state pub(crate), readonlystate(); Engine.set_axis_value publishesimmediately; initialize_axis_state failsafterattachment. Externaloldrawmutation rejectedE0616, noRAIIpublicationdelay.",
+    "clamp": "18441rawIEEEinputs/profile including16384randomu64+2048markedNaNs+edgezeros/subnormals/inf; debug/thinLTO byteexact againstactualoriginalClamp01.",
+    "concurrent_probes": {
+      "debug": [
+        {
+          "ConcurrentReads": 6813402,
+          "ConcurrentWrites": 1000000,
+          "RetainedCloneAfterEngineDrop": true,
+          "TornValues": 0
+        },
+        {
+          "LiveAfterRawMutation": "3fe8000000000000",
+          "OldBits": "3fd0000000000000",
+          "StateAfterRawMutation": "3fe8000000000000"
+        }
+      ],
+      "release": [
+        {
+          "ConcurrentReads": 8812537,
+          "ConcurrentWrites": 1000000,
+          "RetainedCloneAfterEngineDrop": true,
+          "TornValues": 0
+        },
+        {
+          "LiveAfterRawMutation": "3fe8000000000000",
+          "OldBits": "3fd0000000000000",
+          "StateAfterRawMutation": "3fe8000000000000"
+        }
+      ]
+    },
+    "lifetime": "Clones shareliveupdates; retainedAxisValues afterEngineDrop remainreadable(lastvalues). Consumers muststillstoponownerfailure/shutdown; no serialworker shutdownclaim.",
+    "core_source_binding": "Finalprivatecopied core snapshot tested; reviewedproduction engine/values source hashes included. Fullkernelfixture/nativeGUIPASS reportedbyparent areseparate evidence, not independently rerunhere.",
+    "tested_source_sha256": {
+      "playback/engine.rs": "36cb93f80e057b2317703a5a892f5a543bb116bb24e8c121f8b77f2132ec9a4e",
+      "playback/values.rs": "7a06b9595b710a42e19d6244e0ce354407b248eb37c0c2000dfab5c8337240f4"
+    }
+  },
+  "testing_next": "Use genuinePTY/systemports and externalemulator, originalsource-linkedmapping/input/stats methods for expectations, actualowner/GPUIworkflow and completewirethroughEOF. PLAN.md lists requiredorder/cadence/backpressure/reconnect/failure tests; none of those futureapplicationtests are claimedexecuted here.",
+  "limits": [
+    "ReadExisting and timeout behavior are source-backed runtime9 research, not newlyexecuted System.IO.Ports hardware/PTY tests.",
+    "No physicalmodemlines/baud/handshake or Windows/macOSserialexecution.",
+    "Originalsource-linkedoracle boundaries do notexecute fullWPFapplication or Fody/UIthreadnotificationgraph.",
+    "All serialUI, repositories, plugin/views, source/output visual parity and completeLinux/NixOSacceptance remainFAIL."
+  ],
+  "evidence_manifest_sha256": "7077099daece5ee0f7f58dea39df010ff063722c4bcb68220b2a1d50a9db57a0"
+}

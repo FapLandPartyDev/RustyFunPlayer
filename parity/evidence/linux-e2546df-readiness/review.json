@@ -1,0 +1,29 @@
+{
+  "scope": "retained Linux 1.32.1",
+  "verdict": "fail",
+  "reviewer": "/root/installed_workflow_review",
+  "examinedPackageSource": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "examinedPackageSubject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "gateExit": 1,
+  "unresolved": {
+    "retained_controls": 2143,
+    "controls_without_implementation": 2143,
+    "controls_without_evidence": 2143,
+    "retained_workflow_status": {
+      "missing": 61
+    },
+    "workflows_without_evidence": 61,
+    "all_historical_workflow_ids_match": true,
+    "review_verdict": "fail",
+    "required_visual_states": 14,
+    "accepted_artifacts": 0
+  },
+  "evidenceSha256": {
+    "gate-counts.json": "44d97d8fee9c6df6221233897c8fe1164ea6d5c79476e5ce980e795dbd095b0f",
+    "linux-baseline.log": "1ee4459f5e8743d5d2382f7654086eb0c24fcaf08053c74f0d02d4cb6607884f",
+    "review-sources.tar.gz": "e0b1b9cafdf77c19ee0a1f4987e79c1a479c39ca5cacd7dcca540bdbf8bb6370",
+    "checkout-linux-baseline.log": "d4b186ce5720acc511418b35ff07f648c98fab57ebd50dab4cf02f01aa3390a7"
+  },
+  "gateSubjectAtReview": "800adfeb0850476ec34a2ffecc5245b571f5acf07309bbb4cd360079750dac93",
+  "latestCheckoutGateSubject": "c2fb3db2bba6dc04b706de47b06d2168ac11b3816e6547c9de9d8af1278ccba0"
+}

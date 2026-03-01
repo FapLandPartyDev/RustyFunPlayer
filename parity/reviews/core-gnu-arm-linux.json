@@ -1,0 +1,128 @@
+{
+  "status": "PASS: scoped GNU ARM numeric probes and frozen full mfp-core suites; full-product acceptance remains FAIL",
+  "production_edits": false,
+  "comparison_relaxations": false,
+  "new_numeric_dependency_added": false,
+  "platform": {
+    "target": "aarch64-unknown-linux-gnu",
+    "execution": "Actual ARM64 ELF execution under QEMU user-mode, using Nix ARM GNU dynamic loader; not musl and not a booted full NixOS guest",
+    "compiler_wrapper": "/nix/store/6hv69s5qjlbbsypvf2fqp77ksj3lqfqc-aarch64-unknown-linux-gnu-gcc-wrapper-16.2.0",
+    "glibc": "/nix/store/jdzqzrb4i55sm5f3yizcydn82qzmf0rc-glibc-aarch64-unknown-linux-gnu-2.44-57",
+    "glibc_dev": "/nix/store/c5lp7wrrnvfhg8fmw6hz8iblfh091r2l-glibc-aarch64-unknown-linux-gnu-2.44-57-dev",
+    "qemu": "/nix/store/aag02nvd7725yrvqz5s4shwznj97zxk4-qemu-for-vm-tests-11.1.2",
+    "rust": "rustc1.100.0",
+    "nixpkgs_commit": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+    "nixpkgs_nar_hash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM="
+  },
+  "primitive_results": {
+    "c-bounded": {
+      "counts": {
+        "calls_sin": 10297,
+        "calls_cos": 10198,
+        "calls_pow": 32545
+      },
+      "differences": []
+    },
+    "c-wide": {
+      "counts": {
+        "calls_sin": 50029,
+        "calls_cos": 50029
+      },
+      "differences": []
+    },
+    "rust-bounded": {
+      "counts": {
+        "calls_sin": 10297,
+        "calls_cos": 10198,
+        "calls_pow": 32545
+      },
+      "differences": []
+    },
+    "rust-wide": {
+      "counts": {
+        "calls_sin": 50029,
+        "calls_cos": 50029
+      },
+      "differences": []
+    }
+  },
+  "rust_cpu_cortex_a53_bounded": {
+    "calls": 53040,
+    "differences": 0
+  },
+  "first_previously_failing_sine": {
+    "input": "40035a2a7bc3db0e",
+    "original_x64": "3fe529778040b2e3",
+    "gnu_arm": "3fe529778040b2e3",
+    "musl_arm": "3fe529778040b2e4"
+  },
+  "tests": {
+    "debug": {
+      "binaries": 13,
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0,
+      "nonzero_exit_codes": 0
+    },
+    "thin_lto_release": {
+      "binaries": 13,
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0,
+      "nonzero_exit_codes": 0
+    }
+  },
+  "time_spans": {
+    "fixture_cases": 8219,
+    "frozen_current_inputs_results_identical": true,
+    "canonical_rows_sha256": "7891e11c1e20ea1039d19e34dbfd772dc7558a33ef3634467fa0d352b4ed4b40"
+  },
+  "snapshot": {
+    "core_source_differences_from_repository_at_report": [],
+    "post_snapshot_fixture_changes": [
+      "parity/fixtures/upstream-mpv.json"
+    ],
+    "note": "Parent wrapped unrelated MPV Cases metadata after snapshot; all8219 TimeSpans inputs/results are identical. Scope binds exact archived source/fixture bytes.",
+    "workspace_adaptation": "Only workspace member selection changed; lock pruned offline. Dependency versions/checksums exactly match copied unchanged repository lock.",
+    "source_manifest_sha256": "60d8f493c791d90a8c767282c807cb0a4c30068bf4dece1ece34181a8274300c"
+  },
+  "retained_musl_counterevidence": {
+    "original_report": "/tmp/mfp-finite-portability/review.json",
+    "report_sha256": "0303fe2ea3d87bdcadcf79c7a29cfc505e7be0bd82c3ec6e7ae48ad33adfb1b5",
+    "direct_results": {
+      "cases": 53040,
+      "mismatch_counts": {
+        "x64-native": {},
+        "arm-native": {
+          "sin": 315,
+          "cos": 324,
+          "pow": 17
+        },
+        "x64-libm": {
+          "sin": 315,
+          "cos": 324,
+          "pow": 3090
+        },
+        "arm-libm": {
+          "sin": 315,
+          "cos": 324,
+          "pow": 3090
+        },
+        "MPFR-correct-rounding": {
+          "cos": 15,
+          "pow": 22,
+          "sin": 11
+        }
+      }
+    },
+    "meaning": "Musl finite differences remain failures for musl; they do not imply failures for the tested GNU target."
+  },
+  "conclusion": "No extra numeric dependency is warranted by these GNU ARM results. Native GNU std/libm paths exactly match all tested original bits. The earlier permissive-pow/LGPL-shim research is not integrated or needed for this tested target.",
+  "limits": [
+    "No full application, UI, plugin, adapters, scheduling, NixOS desktop or feature-parity acceptance is established.",
+    "This is QEMU ARM GNU with pinned toolchain/runtime and exact archived snapshot, not a claim about every libc/CPU/version or all IEEE754 inputs.",
+    "Windows/macOS and static musl compatibility are not certified.",
+    "Provider tests include3964 snapshots and interpolation test19556 direct cases;22 is the number of test functions, not the number of numerical assertions.",
+    "Unit/integration test executables are retained in the temporary workspace and bound by hashes; source/probes/logs/results are included in the review archive."
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "REBOUND": {
+    "folder": ".artifacts/shortcut-border-replace",
+    "saved": [
+      {
+        "button": "REBOUND",
+        "name": null,
+        "enabled": true,
+        "handle_repeating": false,
+        "actions": [
+          {
+            "name": "HelloWorld::ResetAfter::Set",
+            "value": 6.25,
+            "enabled": false
+          }
+        ]
+      }
+    ],
+    "saved_sha256": "109ef07b37300543198cd5d6623983a20c4fad55a8808f7bd128b6d1e79c242d",
+    "serial_frames": 3599,
+    "serial_commands": 21594,
+    "L0_exact_3200_frames": 364,
+    "last_L0": 3200,
+    "raw_sha256": "0a89cfb06d6ba07b9084d35cd39f10870f9c43a97533dedfa2622d2ae4f969d9",
+    "wire_sha256": "b8999bcb0dc7ae461d142903bfd510db3bcdff0f4ccda3b74013475734b4f521",
+    "raw_exact_and_times_monotonic": true,
+    "real_mpv_capture_seconds": 36.73023593600374,
+    "mpv_wires": {
+      "gui-wire.jsonl": {
+        "commands": [
+          [
+            "observe_property_string",
+            1,
+            "pause"
+          ],
+          [
+            "observe_property_string",
+            2,
+            "duration"
+          ],
+          [
+            "observe_property_string",
+            3,
+            "time-pos"
+          ],
+          [
+            "observe_property_string",
+            4,
+            "path"
+          ],
+          [
+            "observe_property_string",
+            5,
+            "speed"
+          ],
+          [
+            "set_property",
+            "time-pos",
+            "0.0000"
+          ]
+        ],
+        "sha256": "d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e"
+      },
+      "gui-restarted-wire.jsonl": {
+        "commands": [
+          [
+            "observe_property_string",
+            1,
+            "pause"
+          ],
+          [
+            "observe_property_string",
+            2,
+            "duration"
+          ],
+          [
+            "observe_property_string",
+            3,
+            "time-pos"
+          ],
+          [
+            "observe_property_string",
+            4,
+            "path"
+          ],
+          [
+            "observe_property_string",
+            5,
+            "speed"
+          ],
+          [
+            "set_property",
+            "time-pos",
+            "0.0000"
+          ]
+        ],
+        "sha256": "d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e"
+      }
+    }
+  },
+  "RESET": {
+    "folder": ".artifacts/shortcut-border-original",
+    "saved": [
+      {
+        "button": "RESET",
+        "name": null,
+        "enabled": true,
+        "handle_repeating": false,
+        "actions": [
+          {
+            "name": "HelloWorld::ResetAfter::Set",
+            "value": 6.25,
+            "enabled": false
+          }
+        ]
+      }
+    ],
+    "saved_sha256": "12a54406d00c9442208c6d346606fd23fbbf94df037aa5ec17875444b28afb39",
+    "serial_frames": 3820,
+    "serial_commands": 22920,
+    "L0_exact_3200_frames": 342,
+    "last_L0": 3200,
+    "raw_sha256": "e8d247583a639fb1ab835041dcf237e2ef2ac082d5d4cc7b13b5706911c13bae",
+    "wire_sha256": "bece0ddd848d9fa59ba365a2530e6d1e599075cefa8abfc1a32fb1e1792a7af8",
+    "raw_exact_and_times_monotonic": true,
+    "real_mpv_capture_seconds": 38.892070436966605,
+    "mpv_wires": {
+      "gui-wire.jsonl": {
+        "commands": [
+          [
+            "observe_property_string",
+            1,
+            "pause"
+          ],
+          [
+            "observe_property_string",
+            2,
+            "duration"
+          ],
+          [
+            "observe_property_string",
+            3,
+            "time-pos"
+          ],
+          [
+            "observe_property_string",
+            4,
+            "path"
+          ],
+          [
+            "observe_property_string",
+            5,
+            "speed"
+          ],
+          [
+            "set_property",
+            "time-pos",
+            "0.0000"
+          ]
+        ],
+        "sha256": "d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e"
+      },
+      "gui-restarted-wire.jsonl": {
+        "commands": [
+          [
+            "observe_property_string",
+            1,
+            "pause"
+          ],
+          [
+            "observe_property_string",
+            2,
+            "duration"
+          ],
+          [
+            "observe_property_string",
+            3,
+            "time-pos"
+          ],
+          [
+            "observe_property_string",
+            4,
+            "path"
+          ],
+          [
+            "observe_property_string",
+            5,
+            "speed"
+          ],
+          [
+            "set_property",
+            "time-pos",
+            "0.0000"
+          ]
+        ],
+        "sha256": "d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e"
+      }
+    }
+  }
+}

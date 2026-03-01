@@ -1,0 +1,23 @@
+--- installed/crates/mfp-adapters/src/serial/blocking.rs
++++ 7765737/crates/mfp-adapters/src/serial/blocking.rs
+@@ -197,11 +197,18 @@
+                 let timeout = remaining(deadline)?;
+                 // Recheck queued motion during backpressure until the first
+                 // byte is accepted. Then complete the line or close the port.
+-                self.port.set_timeout(if waiting_to_start.is_some() {
++                let timeout = if waiting_to_start.is_some() {
+                     timeout.min(Duration::from_millis(1))
+                 } else {
+                     timeout
+-                })?;
++                };
++                // A sub-millisecond COM timeout rounds down to an infinite
++                // write. End the finite deadline before enabling that mode.
++                #[cfg(windows)]
++                if timeout < Duration::from_millis(1) {
++                    return Err(SerialError::Timeout);
++                }
++                self.port.set_timeout(timeout)?;
+                 match self.port.write(remaining_bytes) {
+                     Ok(count) if count > 0 => remaining_bytes = &remaining_bytes[count..],
+                     #[cfg(not(unix))]

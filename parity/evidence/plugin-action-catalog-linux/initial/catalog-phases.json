@@ -1,0 +1,22 @@
+[
+  {
+    "stage": "initial",
+    "editor": 6291464,
+    "missing": true
+  },
+  {
+    "stage": "added",
+    "editor": 6291464,
+    "missing": false
+  },
+  {
+    "stage": "removed",
+    "editor": 6291464,
+    "missing": true
+  },
+  {
+    "stage": "re-added",
+    "editor": 6291464,
+    "missing": false
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "per-key-off": {
+    "actions": 1,
+    "global": true,
+    "key": false
+  },
+  "global-off": {
+    "actions": 1,
+    "global": false,
+    "key": true
+  },
+  "live-global-off": {
+    "repeat": 3,
+    "after_disable": 0,
+    "still_held": true,
+    "x_global_off": true
+  }
+}

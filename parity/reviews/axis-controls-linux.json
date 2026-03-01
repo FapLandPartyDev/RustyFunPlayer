@@ -1,0 +1,127 @@
+{
+  "Scope": "AxisControl explicit typed axis-event commands plus owner settings presentation ownership/readback/allocation boundary",
+  "InitialVerdict": "FAIL: unconditional floating assignment changed signedzero bits compared with released Fody setter",
+  "FinalScopedVerdict": "PASS for corrected explicit value/command boundary and tested owner presentation behavior",
+  "FullProductVerdict": "FAIL / OPEN; no UI/plugin/baseline/first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuildsOrEdits": false,
+  "Subagents": false,
+  "OriginalSource": "Pinned1.32.1 ScriptViewModel.cs unchanged AxisSettings,OnOffsetValueChanged,OnScriptScaleSliderValueChanged,OnInvertScriptCheckedChanged,OnAxisToggleLock,ResetSync and ResetSyncNoLock bodies privately extracted",
+  "InitialAxisControlSha256": "2f00d1d9cd70a1d9807d47096d4e1901750d43cf7ae027ca29b4105165c5b08c",
+  "CorrectedAxisControlSha256": "17022b5481653b383a45de4eea11fa094cc04bfa2d0df8d700e2de64b3b0c417",
+  "PlaybackOwnerSha256": "7fd33d7622657ef8c5e6839abc5e681aa78d41c9179a30333c4343e0e4027279",
+  "OriginalReleasedAssemblySha256": "17fe2172b49590e67f588f2a3fee7ffd23341bc8faa0866efeb983f6cfea292c",
+  "OriginalReleaseArchiveSha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+  "ReleaseHashesMatchVerifiedWindowsReference": true,
+  "BuildEnvironment": {
+    "Rust": "1.100.0 (0ef1bc386),LLVM23.1.5,x86_64-unknown-linux-gnu",
+    "Profiles": [
+      "debug",
+      "release thin-LTO debug=1"
+    ],
+    "SDK": "9.0.100 pinned disabled rollforward",
+    "NativeRuntime": ".NET9.0.0 explicit --fx-version9.0.0 --roll-forward Disable; normal default tiering",
+    "NativeBuild": "Release; noDebugSymbols/DebugType none; Fody6.9.3/PropertyChanged.Fody4.1.0",
+    "OS": "Debian12 userspace/Linux6.18.57 x86_64",
+    "Globalization": "InvariantCulture/defaultICU72 libs, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0"
+  },
+  "Generation": {
+    "Cases": 2024,
+    "Steps": 17024,
+    "Seed": "0xA815C0",
+    "FloatingPatterns": [
+      "0000000000000000",
+      "0000000000000001",
+      "8000000000000000",
+      "8000000000000001",
+      "3FF0000000000000",
+      "BFF0000000000000",
+      "7FF0000000000000",
+      "FFF0000000000000",
+      "7FF8000000000000",
+      "FFF8000000000000",
+      "7FF8000000000001",
+      "FFF8000000000023",
+      "7FF0000000000001",
+      "FFF0000000000001",
+      "0010000000000000",
+      "7FEFFFFFFFFFFFFF"
+    ]
+  },
+  "Comparisons": {
+    "debug": {
+      "Cases": 2024,
+      "Steps": 17024,
+      "UnknownAxisSteps": 3385,
+      "DifferencesCaptured": 0
+    },
+    "release": {
+      "Cases": 2024,
+      "Steps": 17024,
+      "UnknownAxisSteps": 3385,
+      "DifferencesCaptured": 0
+    }
+  },
+  "OwnershipAllocation": {
+    "debug": {
+      "Allocation": {
+        "PollingAllocations": 0,
+        "PollingUpdates": 100000,
+        "PresentationAllocations": 9,
+        "PresentationAxes": 3,
+        "PresentationUpdates": 1,
+        "RetainedSnapshotOwnership": true
+      },
+      "Owner": {
+        "AcknowledgedCommands": 110,
+        "ConsumerArcMakeMutIsolated": true,
+        "OffsetBits": "8000000000000000",
+        "OldSnapshotRetained": true,
+        "QueuedOrderedOffsetCommands": 100,
+        "ScaleBits": "0000000000000000",
+        "UnknownAxisErrorDoesNotStopOwner": true
+      }
+    },
+    "release": {
+      "Allocation": {
+        "PollingAllocations": 0,
+        "PollingUpdates": 100000,
+        "PresentationAllocations": 9,
+        "PresentationAxes": 3,
+        "PresentationUpdates": 1,
+        "RetainedSnapshotOwnership": true
+      },
+      "Owner": {
+        "AcknowledgedCommands": 110,
+        "ConsumerArcMakeMutIsolated": true,
+        "OffsetBits": "8000000000000000",
+        "OldSnapshotRetained": true,
+        "QueuedOrderedOffsetCommands": 100,
+        "ScaleBits": "0000000000000000",
+        "UnknownAxisErrorDoesNotStopOwner": true
+      }
+    }
+  },
+  "EventOrderEvidence": "event-order-witnesses.json; actual handler bodies with synchronous INPC-compatible boundary, not full native WPF scheduling",
+  "InitialFailureEvidence": [
+    "initial/axis_control.rs",
+    "initial/rust-probe",
+    "initial/zero-rust.json",
+    "zero-original.json",
+    "release-setter-il.json",
+    "private-setter-il.json"
+  ],
+  "Report": "/tmp/mfp-axis-control-review/REVIEW.md",
+  "RemainingLimits": [
+    "Actual WPF event equality suppression/coercion/binding update order and UI callback integration",
+    "Full Stylet/Fody observer timing,reentrancy,exceptions and CLR settings identity",
+    "UI widgets,state visibility/persistence and script/plugin/output behavior",
+    "Full motion-loop allocation/scheduler/owner lifecycle coverage",
+    "Native Windows/ARM/NixOS product behavior; current probes run Linuxx64 .NET9",
+    "Unknown CLR exception type bridge and unknown enum values outside typed Interpolation domain"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-axis-control-review/hashes.json",
+    "Sha256": "165dd4b76e81b2f3a8a467e662b758eabc341c99b408fa2dd86914939c9c3585"
+  }
+}

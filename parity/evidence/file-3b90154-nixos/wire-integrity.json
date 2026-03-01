@@ -1,0 +1,10 @@
+{
+  "frames": 11736,
+  "commands": 70416,
+  "raw_bytes": 704226,
+  "raw_matches_jsonl": true,
+  "all_frames_terminated": true,
+  "monotonic_times": true,
+  "duration_seconds": 131.80594543299998,
+  "raw_sha256": "84fc61a0cc84b3375eb820d55687506bdc992ce305404e12386ad196e624c0a8"
+}

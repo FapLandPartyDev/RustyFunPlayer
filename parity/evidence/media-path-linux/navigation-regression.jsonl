@@ -1,0 +1,11 @@
+{ "command": ["observe_property_string", 1, "pause"] }
+{ "command": ["observe_property_string", 2, "duration"] }
+{ "command": ["observe_property_string", 3, "time-pos"] }
+{ "command": ["observe_property_string", 4, "path"] }
+{ "command": ["observe_property_string", 5, "speed"] }
+{ "command": ["set_property", "time-pos", "6.0000"] }
+{ "command": ["set_property", "time-pos", "6.0000"] }
+{ "command": ["set_property", "pause", "no"] }
+{ "command": ["set_property", "time-pos", "6.0000"] }
+{ "command": ["set_property", "pause", "yes"] }
+{ "command": ["set_property", "time-pos", "7.0000"] }

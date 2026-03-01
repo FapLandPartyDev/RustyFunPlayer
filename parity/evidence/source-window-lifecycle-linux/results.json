@@ -1,0 +1,68 @@
+{
+  "while-open-474-fixed": {
+    "expected": "pass",
+    "variant": "while-open",
+    "observedEvents": {
+      "initial-request": 997372.307374587,
+      "popup-painted": 997372.82989938,
+      "initial-response": 997372.829980536,
+      "connected": 997372.976533965,
+      "escape": 997372.979299295,
+      "popup-closed": 997373.033632023,
+      "high-plateau": 997377.093513067,
+      "withdrawn-response": 997378.638112865,
+      "disconnected": 997378.753201215,
+      "retained-after-disconnect": 997378.803452368
+    },
+    "packets": 720,
+    "commands": 4320,
+    "wireSHA256": "4ecf2f3e080de5dc61fc0ea4641ee74952529cab1c7d697886f718f4ddb50886",
+    "holdSeconds": 0.5226059489650652,
+    "withdrawalToDisconnectedSeconds": 0.11508834990672767
+  },
+  "close-first-475-fixed": {
+    "expected": "pass",
+    "variant": "close-first",
+    "observedEvents": {
+      "initial-request": 997372.31785126,
+      "popup-painted": 997372.829926129,
+      "escape": 997372.830294337,
+      "initial-response": 997372.830376052,
+      "connected": 997373.014541857,
+      "popup-closed": 997373.016973062,
+      "high-plateau": 997377.083961523,
+      "withdrawn-response": 997378.636122504,
+      "disconnected": 997378.777242701,
+      "retained-after-disconnect": 997378.827483307
+    },
+    "packets": 721,
+    "commands": 4326,
+    "wireSHA256": "0a54aef6166ae06770d271d9df4b4fe897cb99348a39640daccea702925c29e0",
+    "holdSeconds": 0.5125247919932008,
+    "withdrawalToDisconnectedSeconds": 0.14112019701860845
+  },
+  "vlc-while-open-477-keyring": {
+    "expected": "pass",
+    "variant": "while-open",
+    "observedEvents": {
+      "initial-request": 997456.843502215,
+      "popup-painted": 997457.013337456,
+      "initial-response": 997457.013405343,
+      "connected": 997457.083419031,
+      "escape": 997457.085093008,
+      "popup-closed": 997457.165744285,
+      "high-plateau": 997461.278642977,
+      "withdrawn-response": 997461.421392591,
+      "disconnected": 997461.58271973,
+      "retained-after-disconnect": 997461.633047918
+    },
+    "packets": 544,
+    "commands": 3264,
+    "wireSHA256": "8797c1612b21de0ba49cf222a5d35f68684ac31e55625a1414da80e93b5d2096",
+    "holdSeconds": 0.1699031280586496,
+    "withdrawalToDisconnectedSeconds": 0.16132713900879025
+  },
+  "normalMpcCommands": 4254,
+  "normalInternalCommands": 3606,
+  "allTimedReplayCommands": 19770
+}

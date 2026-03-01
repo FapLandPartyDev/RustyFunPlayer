@@ -1,0 +1,32 @@
+{
+  "Renderer": "https://github.com/linebender/resvg/tree/5bdbae64eefadc4bf0caa56dcf91702037929086",
+  "CoverageParser": "https://github.com/googlefonts/fontations/tree/47a301615fd95acf0da9fb7dbcd0ea7c7df36943/skrifa",
+  "Patches": {
+    "gpui-pre": {
+      "File": "vendor/gpui-pre-svg.patch",
+      "Sha256": "9787dc35fb1428377bcbf84d1146126496a400cf083677a7e3ffdc56688a92a1"
+    },
+    "gpui-component": {
+      "File": "vendor/gpui-component-svg.patch",
+      "Sha256": "0b7d8213160f7d515675f297bc499dee09bcf472aa13bd0866547df60140df63"
+    }
+  },
+  "Notices": [
+    {
+      "File": "licenses/resvg-Apache-2.0.txt",
+      "Sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "File": "licenses/resvg-MIT.txt",
+      "Sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d"
+    },
+    {
+      "File": "licenses/skrifa-Apache-2.0.txt",
+      "Sha256": "eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0"
+    },
+    {
+      "File": "licenses/skrifa-MIT.txt",
+      "Sha256": "7b4c9a3946dfcea7967582760e963e27799e225dcf20565c8ef55324bb017427"
+    }
+  ]
+}

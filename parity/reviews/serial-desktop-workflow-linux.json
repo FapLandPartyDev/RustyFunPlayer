@@ -1,0 +1,198 @@
+{
+  "scope": "Independent read-only actual desktop MPV -> manual/drop funscript -> one fixed Serial/TCode output workflow review. No pixel/CLR/full release audit.",
+  "policy": {
+    "milestoneDocument": "docs/MILESTONES.md",
+    "sha256": "c308a9fc030f1e162d07971ea48441508e8979d4c3253d9d4debc47498c8b5e0",
+    "target": "1.34.6; functional UI parity; tested foundation commits before full parity allowed",
+    "strictWorkflowRequirementsRetained": true
+  },
+  "verdict": {
+    "testedPrototypeSlice": "PASS: native GPUI/MPV/drop-script/serial output, inversion, configured bounds, ordinary disconnect/reconnect, forced real unplug error/recovery, persistence/restart and successful shutdown",
+    "strictMpvSerialMilestone": "FAIL / INCOMPLETE: required checks and motion-limit configuration absent; running current booted NixOS workflow not yet accepted",
+    "foundationMilestone": "No remaining reviewed component blocker: prior FND001 formatting corrected and independently rechecked; completed NixOS foundation checkpoint now independently located. Suitable for tested foundation commit with applicable current-tree checks and explicit prototype/advisory limitations.",
+    "fullRelease": "FAIL; incomplete features/plugins/platforms and7dependency advisories remain"
+  },
+  "subject": {
+    "binary": "/tmp/mfp-desktop-serial-workflow-review-wxrz6can/multifunplayer",
+    "sha256": "22e5f8ec3b85720360c6e0af4d95b11ee20c6b138ccd993a2d7da3e525c2404b",
+    "size": 1061320504,
+    "sourceManifest": "source-sha256.json",
+    "sourceManifestSHA256": "2d892c76a3d25846dcb1d1299172e5257fba0b38d3923bd1c5f94c8f09091b24",
+    "productionSourceUnchangedDuringReview": true,
+    "binaryOrigin": "Copied/reflinked current author-built debug binary before tests; production source snapshotted and unchanged throughout. Reviewer did not rebuild UI or retag historical binary evidence."
+  },
+  "runs": [
+    {
+      "run": "baseline",
+      "log": "baseline.log",
+      "logSHA256": "e7e5329bdf303091efc08ba3e3a68815a1cc9068950787ba1919a72a60633985",
+      "frames": 245,
+      "commands": 391,
+      "rawBytes": 3892,
+      "rawSHA256": "f30e0e5077c0d90ddcdb78f68449c0288d3140e1762b603137956b63528d22ce",
+      "rawExactlyMatchesAllRecordedFrames": true,
+      "settingsSavedSHA256": "4d3290a8b09c2c1a44d1550c2a2e16da3bff739668debf82001494977dcdff36",
+      "result": "PASS actual native X11 app/session and restarted session exit0"
+    },
+    {
+      "run": "unplug",
+      "log": "unplug.log",
+      "logSHA256": "e7e5329bdf303091efc08ba3e3a68815a1cc9068950787ba1919a72a60633985",
+      "frames": 282,
+      "commands": 428,
+      "rawBytes": 4256,
+      "rawSHA256": "7a932cf3c6188499e51b9e72529454f7892e22e8a30a761a776e92f31c186ccc",
+      "rawExactlyMatchesAllRecordedFrames": true,
+      "settingsSavedSHA256": "15bb10eb6a2443ac2ed0df11046f49d2aa3ba1878e030c9f4d9f1cf9bc31eb9d",
+      "result": "PASS actual native X11 app/session and restarted session exit0"
+    },
+    {
+      "run": "tall-settings",
+      "log": "tall-settings.log",
+      "logSHA256": "e7e5329bdf303091efc08ba3e3a68815a1cc9068950787ba1919a72a60633985",
+      "frames": 336,
+      "commands": 491,
+      "rawBytes": 4886,
+      "rawSHA256": "b16bbef2190758cdd4c847c753c2465e65a64cf51da326623fe8d68ddf6fb2a6",
+      "rawExactlyMatchesAllRecordedFrames": true,
+      "settingsSavedSHA256": "d69a8cdf402c7be62f24415606c4e52c04dfcd5fb1248cf16395dc1a40453c5c",
+      "result": "PASS actual native X11 app/session and restarted session exit0"
+    }
+  ],
+  "commands": [
+    {
+      "command": "source /tmp/mfp-gpui-env.sh; prepend Mesa25 library path; VK_ICD_FILENAMES=/tmp/mfp-mesa25-lvp.json; XDG_CONFIG_DIRS=/tmp/mfp-native/root/etc/xdg; XDG_DATA_DIRS=/tmp/mfp-native/root/usr/share:/usr/share; python3 <review>/run-smoke.py baseline",
+      "result": "PASS; copied original tools/gui/smoke_x11.py --serial with explicit frozen binary/private output"
+    },
+    {
+      "command": "same native environment; python3 <review>/run-smoke.py unplug",
+      "result": "PASS; private SerialProbe extended with actual PTY unplug and stable-path reappearance"
+    },
+    {
+      "command": "same native environment; python3 <review>/run-smoke.py tall-settings",
+      "result": "PASS; repeated unplug scenario and920px screenshot of actual expanded settings"
+    },
+    {
+      "command": "npm run --prefix <review>/tools/emulator check",
+      "result": "PASS; copied node_modules from prior npm-ci installation only after byte-identical package-lock check"
+    },
+    {
+      "command": "npm run --prefix <review>/tools/emulator verify -- <review>/run-baseline/serial-wire.jsonl --live",
+      "result": "PASS391commands; six axes reached exact final wire targets"
+    },
+    {
+      "command": "npm run --prefix <review>/tools/emulator verify -- <review>/run-unplug/serial-wire.jsonl --live",
+      "result": "PASS428commands; six axes reached exact final wire targets"
+    },
+    {
+      "command": "cargo fmt --all --check (read-only production)",
+      "result": "PASS; current-fmt.log empty; closes earlier foundation formatting finding"
+    }
+  ],
+  "observedWorkflow": [
+    "Actual X11 controls add/selectMPV, configureIPC, connect real mpv process, play/pause/seeks. Independent IPC capture requires exact entire outgoing stream through real GUI clientEOF, normal appExit0 and no extra suffix.",
+    "Actual drag/drop delivers selected-axis30s diagonal funscript with chapters/bookmarks; axis keyboard/navigation and marker seeks exercise engine source-time delivery; actual serial inversion produces low/high/restored stroke ranges.",
+    "Serial settings seeded as20%-80% on six axes, native output selected and connected through UI. Initial frame and each reconnect frame contain all6enabledaxes. Every captured command is newline-terminated four-digitTCode, observed integer range1999..8000; live emulator separately enforces normalized.199..801 bounds. These bounds reflect configured quantization checks, not a numeric kernel tolerance.",
+    "Ordinary GUI disconnect joins output and yields PTYEOF; no writes observed afterDisconnected. Reconnect uses fresh dirty state. Normal application close produces peerEOF/Exit0, and restart restores membership/path/pins/ranges without implicitly reconnecting. Reconnecting restored settings yields engine defaultL05000.",
+    "Private unplug extension stops capture only with no unterminated tail, closes actual owned PTYmaster, toggles loadedL0 to force a real failed write, observes redDisconnected and the visible serial I/O error banner. A new kernelPTY appears at same stable symlink path, UI reconnect succeeds and sends all6axes. App remains responsive and normal close/restart succeed.",
+    "Rawserial.bin equals concatenation of allJSONLframe data exactly in all3runs; successful-sessionEOF rejects partial tails. The private unplug intentionally triggers an output write so detection is demonstrated during attempted I/O; idle silent-unplug detection was not tested or accepted."
+  ],
+  "strictMissingChecks": [
+    {
+      "requirement": "configured speed and smart limits through real app workflow",
+      "status": "MISSING",
+      "reason": "Current UI/config persistence exposes output ranges, not axis speed/smart settings. Existing strict exact core limit fixtures cannot prove missing application controls/wiring. No speed-limit safety claim for this prototype."
+    },
+    {
+      "requirement": "actual UI output range edits and validation/live effect",
+      "status": "NOT TESTED",
+      "reason": "Current smoke seeds20%-80% inJSON and checks output bounds. Independently inspected expanded controls; author extending UI interaction tests separately. Screenshot coordinates supplied."
+    },
+    {
+      "requirement": "pause/home timing and synchronization behavior",
+      "status": "PARTIAL",
+      "reason": "Connect softSync calls real motion owner; wire changes observed through synchronization, pause toggles verified, restart default target exact. No assertion of original5sdelay+3sduration or stablehomed wire afterpause."
+    },
+    {
+      "requirement": "script load/reload/clear/drop without stale async results",
+      "status": "PARTIAL",
+      "reason": "Actual drop tested. Current script-pickerLoad/Clear controls exist and revision logic inspected, but picker/manual-path interaction, reload/clear while asyncload pending, failedload persistence and stale multi-axis result races not independently executed."
+    },
+    {
+      "requirement": "media-change/disconnect and script lifecycle",
+      "status": "PARTIAL",
+      "reason": "Source removal/reset/readd tested, mpv play/pause/seek tested. Actual mediareplacement with scripts and outstandingload, and correspondingserial/reset behavior not tested."
+    },
+    {
+      "requirement": "native current NixOS fullworkflow",
+      "status": "PENDING",
+      "reason": "Currenthv52package built; first next-derivation blocked by rootlesshomeless-shelter purity issue, not applicationfailure. Fresh hoverdriver VM running when report frozen, no success credited. Earlier completed3yfffoundation checkpoint is separate."
+    },
+    {
+      "requirement": "motion offsets, all configured limit/persistence variants, serial failures under pressure",
+      "status": "NOT COMPLETE",
+      "reason": "Offsets and all advanced axis settings not exposed. Actual failedwrite unplug/reconnect tested; slowpeer/deadline/poison covered by separately pinned component tests, not whole desktop stress/inboundassignedshortcut workflow."
+    }
+  ],
+  "noNewConcreteProductionDefect": "No production logic failure reproduced in tested prototype slice. Missing strict requirements prevent full workflow acceptance. Existing error banner persists after successful reconnect until explicitly dismissed; recorded, not classified as a new defect without a conflicting functional requirement.",
+  "layoutEvidence": {
+    "expandedScreenshot": "run-tall-settings/serial-settings-expanded.png",
+    "window": "600x920",
+    "axisHeaderY": 278,
+    "serialHeaderY": 426,
+    "L0minimumCenter": [
+      188,
+      650
+    ],
+    "L0maximumCenter": [
+      283,
+      650
+    ],
+    "followingRowCenters": [
+      679,
+      708,
+      737,
+      766,
+      795
+    ],
+    "portCenter": [
+      300,
+      511
+    ],
+    "baudCenter": [
+      155,
+      549
+    ],
+    "intervalCenter": [
+      140,
+      587
+    ],
+    "offloadCheckbox": [
+      28,
+      625
+    ],
+    "note": "Actual workspace scrolls at smaller heights; screenshot only, no pixel parity verdict."
+  },
+  "nixos": {
+    "completedFoundation": "/nix/store/3yff6mbwlcg6v1q2vn3f0cjz3dfmqnq8-vm-test-run-multifunplayer-native; actual realized portable-store output independently copied; log completes730.74s cleanup",
+    "currentWorkflowPackage": "/nix/store/hv52z7qbm72qw9hy5jpgr1203avxdkqv-multifunplayer-0.1.0",
+    "pendingWorkflowLog": "mfp-nix-serial-workflow-hover-runtime.log",
+    "pendingSource": "/tmp/mfp-nix-serial-workflow-hover-7ps0jo4q",
+    "limit": "No current full native NixOS workflow approval from pendingrun; no hardware/Windows/macOS approval."
+  },
+  "foundationFollowup": {
+    "priorReport": "/tmp/mfp-foundation-review-xphtwzcj/report.json",
+    "priorReportSHA256": "020e1337b939f9ffdb5a14316a37bfdea4b5eeee7bedf4a2c2165f40a48820b2",
+    "FND001": "Closed by independent current cargo fmt--all--checkPASS. Historical fail retained in priorreport.",
+    "preciseDefault": "Author identifies precise=true as final1.34new-output default; original false remains historical component baseline behavior, not a requested rollback.",
+    "advisories": "All7remain unresolved final-release blockers. No new blanket suppression or full release approval."
+  },
+  "provenance": {
+    "productionEdits": false,
+    "subagents": false,
+    "rootOracleBuilds": false,
+    "privateHarnessChanges": "Only copied SerialProbe and wrapper edited under unique reviewdirectory; originals kept in serial_probe-baseline.py and serial_probe-unplug.py. PrivateXvfb301..350, uniqueoutput and TemporaryDirectory config; no displays97/98 touched.",
+    "physicalPortsTouched": false,
+    "cleanup": "Each owned processgroup cleaned by copied smoke/wrapper; serial worker actual normalclose+restart verified; private capture stops/join/close and Xvfbterminated."
+  }
+}

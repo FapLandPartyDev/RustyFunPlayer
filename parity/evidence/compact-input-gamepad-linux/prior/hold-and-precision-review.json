@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_PENDING_ENTRY_STEP_AND_KEYBOARD_PRECISION",
+  "binding": {
+    "app": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/app-repeat",
+    "sha256": "0c83dd126907ad085f2839da6d7d2abf715ba4d3d516acd65e7bd37897c9fb27",
+    "launcher_sha256": "3065eece1933b46a0c2cf8d88f4ae638c6d3a203fb786cada0db9f104e766114",
+    "source_sha256": {
+      "crates__mfp-ui__src__app__shortcuts__input_editor.rs": "c901c0572a4cdcbbdbb6c0fb9307fc7f9ad7f8de7adee6f5675e71bfad62166d",
+      "crates__mfp-ui__src__app__shortcuts__gamepad__editor.rs": "20283e115260042e809f2da4e2a6dee3bc42498ed410d150e4239b3f9f02587f",
+      "crates__mfp-ui__src__app__shortcuts__mouse__editor.rs": "f4d7e383c181f55bec5c110fc949d12e0bde28514fe93080a7aa569135cb4e28",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "9ae99442d3377cad17218597b056ee8e583758be11ad12670470fddc6d7326c5",
+      "crates__mfp-ui__src__app__shortcuts.rs": "f54f459c5895b459bb65ae1caf793134806c0089a26c8ce334725a21205489f0"
+    }
+  },
+  "historical_hold": {
+    "report": "/tmp/mfp-compact-input-review-s0ympixy/report.json",
+    "sha256": "4495ab8574c6351ca333baebeab24baa1fcdd3eb5948a964cb2a3fc96dea709a"
+  },
+  "resolved": [
+    "INP-001: held plus repeats; observed25\u219239 across1.1seconds, then stable afterrelease.",
+    "Leave pauses repeats; releaseoutside cancels. WM close whileheld drops repeat; XInput reopens228px with26 rather than continuinghidden.",
+    "INP-002 Enter/blur clamp: Raw0 commits1 and percentage150 commits100.00.",
+    "Raw and exact25%-based XInput arrow/click single steps work; normal close persists validvalues exactly."
+  ],
+  "findings": [
+    {
+      "id": "INP-002-STEP",
+      "summary": "Pending out-of-range edits still step through inconsistent paths.",
+      "observations": [
+        "Raw width1001: type0withoutEnter thenplus\u21921002, expected2 after clamp-to1 thenincrement.",
+        "Right25%: type150withoutEnter thenDown\u2192literal149, expected99.00 from original liveclamped100% model."
+      ],
+      "source": "Pointer callback uses previousmodel; generic NumberInput arrows step uncommitted text. Neither first commits/clamps pendingtext consistently.",
+      "evidence": [
+        "native/raw-uncommitted-zero-plus.png",
+        "native/percent-uncommitted150-down.png",
+        "result.json",
+        "verify.py"
+      ]
+    },
+    {
+      "id": "INP-003",
+      "summary": "Arrow stepping destroys precision hidden by percentage formatting.",
+      "runtime": {
+        "keyboard": {
+          "stored": 0.2752,
+          "bits": "3fd19ce075f6fd22"
+        },
+        "pointer": {
+          "stored": 0.2751753288369396,
+          "bits": "3fd19c78fb81532c"
+        },
+        "original_model_step_expected": {
+          "stored": 0.2751753288369396,
+          "bits": "3fd19c78fb81532c"
+        },
+        "keyboard_preserves_exact_default": false,
+        "pointer_preserves_exact_default": true
+      },
+      "evidence": [
+        "precision-result.json",
+        "precision/keyboard-saved.json",
+        "precision/pointer-saved.json",
+        "precision/keyboard-after-step.png",
+        "precision/pointer-after-step.png",
+        "verify_precision.py"
+      ],
+      "explanation": "Two isolated native app sessions start from default8689/32767, bothshow26.52. KeyboardUp saves0.2752, pointerplus saves exact8689/32767+.01=0.2751753288369396. Bothshow27.52; screenshot-only tests miss the changed model. Original NumericUpDown stepsValue, formatsafterstep."
+    }
+  ],
+  "runtime_checks": {
+    "raw_up_down_click_steps": true,
+    "raw_commit_clamps_minimum": true,
+    "raw_uncommitted_zero_plus": "1002",
+    "percent_commit_clamps_maximum": true,
+    "percent_uncommitted150_down": "149",
+    "pad_up_down_click_steps": true,
+    "held_repeat": {
+      "hold_seconds": 1.1,
+      "value_after_release": "39.00",
+      "stable_after_release": true
+    },
+    "leave_pauses_and_release_outside_cancels": true,
+    "close_drops_repeat_and_reopens_gamepad": true,
+    "normal_exit_precise_persistence": true
+  },
+  "commands": [
+    {
+      "driver": "verify.py",
+      "log": "runtime.log",
+      "exit": 0,
+      "scope": "Controls, heldrepeat/cancellation, commitclamp, pending-stepnegativecases, normalpersistence."
+    },
+    {
+      "driver": "verify_precision.py",
+      "log": "precision-runtime.log",
+      "exit": 0,
+      "scope": "Independent keyboard-versus-pointer saved-double comparison; bothappsexit0."
+    }
+  ],
+  "visual": {
+    "verdict": "SCOPED_LAYOUT_PASS_CARRIED_WITH_RUNTIME_STATIC_PIXEL_CONFIRMATION",
+    "basis": "Initial efa47360 compactInputvisualacceptedwith documentedminor deviations.",
+    "evidence": "static-visual-result.json",
+    "result": "Raw500x280 and XInput500x228. With changednumerictext bandsmasked, all remaining screenshotpixels equal initialcandidate, includingunderlines/icons/borders/labels/tabs. Explicitmaskcoordinates recorded.",
+    "limits": "Not an unmasked default-image equality claim; seeded values differ. Originalreferencecomparison and residual smallglyph/spacing differences remain as initialreport."
+  },
+  "safe_fix_direction": [
+    "Use existing NumberInput::on_step to replace defaulttext stepping and emit same typedStep event as pointerbutton.",
+    "Before applyingstep, iftextfield equals formattedcurrentmodel preserve exactmodel; otherwise parsefinitependingtext, clamp tofieldbounds, applystep, clampagain andformat.",
+    "Retain exactdefault/no-edit protections and heldtask lifetime controls."
+  ],
+  "evidence_scope": [
+    "Original pinned MahApps2.4.9 source supports live min/max coercion and model-based arrowincrement, not nativeWindowsruntimeexecution.",
+    "No guest/hardware/otherplatform tests or fullgamepad/release approval.",
+    "Broader gamepad findings remain separatelyHOLD pending successor actualkernel evidence."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_actions": false,
+    "subagents": false
+  }
+}

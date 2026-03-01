@@ -1,0 +1,37 @@
+{
+  "sourceBase": "c14a21718b6ce8873d1e4881ee7ecf7bf3eca1e7",
+  "sourceManifest": "source.sha256",
+  "environment": {
+    "host": "x86_64 Debian GNU/Linux 12",
+    "uid": 1000,
+    "desktop": "Xvfb at 96 DPI with Openbox; native GPUI built with the pinned Nix toolchain",
+    "output": "Linux kernel PTY"
+  },
+  "application": {
+    "sha256": "0a090d9aaed162b1a4f93be1729b545d23d7a75e25ff4742f7f9b38f7ef60069",
+    "runtimeLauncherSha256": "bca21e969246c081d7fb01e2ab51b8d3d0d08cf953d153519dcf3fd1ac17a273"
+  },
+  "originalPeer": {
+    "release": "OpenFunscripter 3.2.0",
+    "releasePage": "https://github.com/OpenFunscripter/OFS/releases/tag/v3.2.0",
+    "revision": "5b0c699b84b871eff5534303ce07adeef82679b6",
+    "appImageSha256": "60dcbe4b46c4c7353eee39c368469a6d367728bc44463a9f24d18128f5899843",
+    "appRunSha256": "4a8657c6de4ad118e1ab7ee1ced11bb9c49ce43c1bce9aa6dd4fffd39b16368c"
+  },
+  "controlApplication": {
+    "sha256": "18f114bf6d2bac3c057235b8d37c2b57f40e3aa9fe9090ff201589a836c8aa67"
+  },
+  "scope": [
+    "Original ConfigVersion 44 OFS/Serial profile",
+    "Native Serial Advanced popup",
+    "Original auto-skip and five pointer seeks",
+    "Live source reconnect",
+    "Normal exit and saved-profile restart"
+  ],
+  "outstanding": [
+    "Build and installation of this revision in a booted NixOS environment",
+    "Physical serial hardware",
+    "Matched Windows visuals",
+    "Other media source callbacks using dynamic window ownership"
+  ]
+}

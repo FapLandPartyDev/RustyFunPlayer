@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "subject": "Initial native Windows reference capture utility audit",
+  "verdict": "CHANGES_REQUIRED_INITIAL_SNAPSHOT",
+  "matched_reference_metadata": "NOT_ADEQUATE_STANDALONE",
+  "cross_build": "PASS_PRIVATE_PINNED_SDK9.0.100",
+  "format": "PASS_PRIVATE_VERIFY_NO_CHANGES",
+  "native_windows_runtime": "UNEXECUTED",
+  "visual_parity": "UNREVIEWED_NOT_PASSED",
+  "product_verdict": "FAIL",
+  "first_commit_approved": false,
+  "reviewer_production_edits": false,
+  "source_hashes": {
+    "Program.cs": "bd7909e6548d9379470c6c302ed5103ab5a6a530165e26092b0f1d1c9a57408a",
+    "Native.cs": "93ec0f6e82ff3a6f0d4cf51c6d97f9e67aa77c9700e71ab3143c0fc7c4170455",
+    "README.md": "576418065a1f818a5c8465d4fe8b91bb29bfc54b7b180a1ea0448efb531be914",
+    "WindowReference.csproj": "00cd64e78ce6b5141a415634bdbfb774f2d5f29983dcc99b08792dcec64812e7",
+    "global.json": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+    "packages.lock.json": "04311f831d71befedc72f7080c39274d1aef5b49e440bc372977161f1800496d"
+  },
+  "source_scope_note": "This report binds only initial-source snapshots. Parent has acknowledged and is implementing fixes; changed current production files below are not re-reviewed here.",
+  "current_changed_source_hashes_not_reviewed": {
+    "Program.cs": "3dae81895b059128904047ac185ee261c1496da60262c56fc6d1217adaee5937",
+    "Native.cs": "622ba1d3af75b7228483e2fcef16c18bb9fc52a637a2f760fcb029a29c7f445e",
+    "README.md": "1ea504121f4d48006659b01b8b651640c07606f245d1fe123e4955e422cb1727"
+  },
+  "tests": {
+    "private_project_cwd_sdk": "9.0.100",
+    "root_cwd_sdk_observed": "10.0.404",
+    "actual_compiled_helper_Write_nonfinite_failures": 3,
+    "finite_and_negative_zero_write_controls": 2,
+    "version_regex_cases": 6,
+    "win32_calls_executed": 0,
+    "UIA_tree_traversals_executed": 0,
+    "native_images_captured": 0,
+    "own_runtimeconfig": "Microsoft.NETCore.App9.0.0 + Microsoft.WindowsDesktop.App9.0.0, RollForward Disable"
+  },
+  "findings": [
+    {
+      "id": "WREF-001",
+      "severity": "P1",
+      "area": "Target provenance",
+      "source": "Program.cs:24-27,73-79",
+      "finding": "ProductVersion and apphost SHA do not bind managed MFP implementation, dependencies/runtimeconfig or loaded CLR. Runtime records Environment.Version of the capture process, not target MFP. BaselineCommit is a constant attribution, not verification.",
+      "evidence": "Source inspection; version regex accepts1.32.1.99,1.32.1-preview and1.32.1tampered. Archive hash exists only as a manual README prerequisite.",
+      "needed": "Verify approved archive and installed managed files; record and validate target loaded CLR separately, plus capture-tool identity."
+    },
+    {
+      "id": "WREF-002",
+      "severity": "P1",
+      "area": "Legitimate nonfinite UIA properties",
+      "source": "Program.cs:12,105-108,145-146",
+      "finding": "Normal determinate WPF ProgressBar range change increments are NaN; current JSON writer rejects all nonfinite doubles and aborts the tree after images were saved.",
+      "evidence": "Actual compiled helper private Write invoked by reflection under.NET9 throws ArgumentException for NaN,+Infinity,-Infinity. WPF9 ProgressBarAutomationPeer source returns NaN for SmallChange and LargeChange. Original ScriptView.xaml contains determinate ProgressBars at96 and1639. Actual Windows provider traversal remains unexecuted.",
+      "needed": "Preserve all double values deliberately; do not coerce invalid-to-JSON values to zero or omit them silently."
+    },
+    {
+      "id": "WREF-003",
+      "severity": "P1",
+      "area": "Timeout and failure ownership",
+      "source": "Native.cs:47; Program.cs:63,93-136",
+      "finding": "PrintWindow is synchronous and all UIA RPC/property/tree calls are unbounded. Depth/node limits do not bound a blocked call. A stalled capture may never return or produce diagnostic evidence. Failures only print stderr and may leave unhashed partial PNGs.",
+      "evidence": "No timer, watchdog or structured failure record exists in the reviewed snapshot; official PrintWindow documentation confirms blocking behavior.",
+      "needed": "External process watchdog and explicit failed/timeout record, preserving phase, arguments, partial artifact hashes and exit status without terminating MFP."
+    },
+    {
+      "id": "WREF-004",
+      "severity": "P2",
+      "area": "SDK provenance",
+      "source": "README.md build instructions; global.json",
+      "finding": "The documented root-directory build selects SDK10.0.404 here rather than pinned9.0.100. A nested global.json does not constrain this CLI invocation.",
+      "evidence": "msbuild property query from repository root reports NETCoreSdkVersion10.0.404 and its SDK path; private directory invocation reports9.0.100 and build/format pass.",
+      "needed": "Run commands from the project directory or otherwise enforce and record the intended SDK."
+    },
+    {
+      "id": "WREF-005",
+      "severity": "P2",
+      "area": "Window and tree scope",
+      "source": "Program.cs:28,54,63; README.md dialog/popup states",
+      "finding": "MainWindowHandle-only PrintWindow capture omits separately hosted popup/dialog HWND surfaces and cannot select the intended dialog. RawView traversal is scoped to that root and only realized provider elements; it is not the full feature/control inventory.",
+      "evidence": "WPF9 Popup source creates a new top-level window; original ScriptView and PopupBox/Menu templates use popups. UIA virtualization documentation says unrealized items do not exist in the tree.",
+      "needed": "Explicit verified HWND selection and same-process window inventory; capture separate surfaces and label realized/subtree coverage. Do not realize/scroll controls within a read-only collector merely to claim completeness."
+    },
+    {
+      "id": "WREF-006",
+      "severity": "P2",
+      "area": "HWND, geometry and state races",
+      "source": "Program.cs:48-66,81-83",
+      "finding": "Only outer bounds and process.HasExited are checked after screenshot/tree traversal. Client rectangle/origin,DPI,owner/identity,visibility and restored state are not rechecked. Same outer geometry can accompany changed content/client insets or a replaced window. UIA properties are sequential reads, not an atomic snapshot.",
+      "needed": "Bind process start/window identity and recheck geometry/DPI/owner; record phase start/end times and explicit non-atomic/stability status. Fixed paused-state preparation and manual image/tree consistency review remain necessary."
+    },
+    {
+      "id": "WREF-007",
+      "severity": "P2",
+      "area": "Evidence publication",
+      "source": "Program.cs:31-34,58-68,90,145-146",
+      "finding": "Exists-then-CreateDirectory is not exclusive; another capture may create that directory between the calls, after which writes can overwrite earlier evidence. Manifest is published before DPI restoration, so a cleanup exception can return exit1 while leaving a manifest.",
+      "evidence": "Managed BCL interleaving probe confirms CreateDirectory reuses an existing directory and subsequent WriteAllText overwrites an existing file. No actual Windows concurrent-capture race was executed.",
+      "needed": "Exclusive output ownership, final manifest publication after cleanup, and failure markers that admission cannot confuse with completion."
+    },
+    {
+      "id": "WREF-008",
+      "severity": "P2",
+      "area": "Matched-state metadata",
+      "source": "Program.cs:68-87",
+      "finding": "State is an arbitrary label. Manifest does not bind configuration/fixture/plugin hashes, capture-tool build/source, working-directory/launch context, theme/font/text-scaling/culture or playback/device state. Image/tree hashes provide integrity but do not prove original/port state equivalence.",
+      "needed": "Hash-bind a reviewed external state-evidence descriptor and capture-tool identity. Clearly distinguish caller-declared facts from verified process/runtime observations."
+    },
+    {
+      "id": "WREF-009",
+      "severity": "P3",
+      "area": "Raw text fidelity",
+      "source": "Program.cs:121-124,145-146",
+      "finding": "Default JSON serialization replaces an unpaired UTF16 surrogate with UFFFD, so RawView does not imply lossless raw string-code-unit capture.",
+      "evidence": "Managed.NET9 serializer probe with identical options maps U+D800 to JSON U+FFFD. This was not a Windows UIA string-provider test.",
+      "needed": "If exact raw UTF16 captions are claimed, add code-unit fields or explicitly state the serialization limitation."
+    }
+  ],
+  "positive_observations": [
+    "Explicit PID and visible/restored-window prerequisites; no launch/focus/click/configuration changes.",
+    "Window-only raster and derived client crop avoid indiscriminate desktop capture.",
+    "Raw tree retains hierarchy, runtime IDs, bounds, selected common pattern values and supported pattern names; resource/depth limits fail rather than silently truncate.",
+    "PNG/tree SHA256 values and an UNREVIEWED marker are useful raw artifact controls; README already warns about blank/stale PrintWindow results.",
+    "GDI/DC/image disposal and DPI restoration are attempted on failure.",
+    "Native Windows execution, actual raster quality, UIA coverage, render alpha/blank/stale surfaces and DPI behavior remain untested; compile success grants no runtime or visual approval."
+  ],
+  "metadata_conclusion": "Useful starting point for unreviewed raw artifacts, but initial metadata cannot establish matched original/port evidence. After source fixes, require native Windows trials and manual image/state review; a capture utility never establishes whole-product parity.",
+  "required_native_validation": [
+    "Run unchanged approved MFP1.32.1 on actual.NET9 WindowsDesktop9; verify archive/installed/loaded-runtime provenance.",
+    "Capture normal main window with visible determinate ProgressBars, expanded source/output controls and known paused fixtures.",
+    "Capture selected dialogs/popups and compare window inventory, image scope and raw tree.",
+    "Verify physical/client/UIA coordinate mapping at multiple DPIs, resize/movement/recreation/visibility transitions.",
+    "Challenge target hang/provider stall/process exit/disappearing element/timeouts and simultaneous output attempts; preserve failure artifacts.",
+    "Inspect PNGs for transparency/black/blank/stale content against the visible application; Win32 success alone is insufficient.",
+    "Review virtualization/cross-process provider limitations and hash-bound state descriptors; do not infer completeness from one raw tree."
+  ],
+  "sources": {
+    "PrintWindow": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-printwindow",
+    "SDK_selection": "https://learn.microsoft.com/en-us/dotnet/core/tools/global-json",
+    "Raw_UIA_tree": "https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-tree-overview",
+    "Virtualization": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-workingwithvirtualizeditems",
+    "UIA_DPI": "https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-and-screen-scaling",
+    "ProgressBar_NaN": "https://raw.githubusercontent.com/dotnet/wpf/v9.0.0/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Automation/Peers/ProgressBarAutomationPeer.cs",
+    "Popup_HWND": "https://raw.githubusercontent.com/dotnet/wpf/v9.0.0/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/Primitives/Popup.cs"
+  },
+  "evidence_manifest_sha256": "0e8ab07b28781fa2beafa969d405c4aa41776f95872a61c264bbbdbea1010cf8"
+}

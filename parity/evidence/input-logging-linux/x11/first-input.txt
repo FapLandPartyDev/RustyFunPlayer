@@ -1,0 +1,4 @@
+2026-11-20T05:41:25.615Z Trace multifunplayer::input Keyboard 65477 Button(true)
+2026-11-20T05:41:25.616Z Trace multifunplayer::input Keyboard 65477 Button(false)
+2026-11-20T05:41:25.646Z Trace multifunplayer::input Mouse X Axis { value: 1.0, delta: 0.74, elapsed: 0.0 }
+2026-11-20T05:41:25.646Z Trace multifunplayer::input Mouse Y Axis { value: 1.0, delta: 0.69, elapsed: 0.0 }

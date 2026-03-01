@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_MINIMIZED_QUEUE_RETENTION; PRIOR_EDI001_EDI002_EDI003_FIXED",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/error-presentation.mJIEZO74/queue-app",
+    "sha256": "5958c6022605e43c31c5633a51adf7dc4b663a9cdae6deedc2761e14d687f29b",
+    "size": 114404016,
+    "launcher_sha256": "cd830a06a6407ee3a600f2acc78b8bcd285b553171ffd97fca35e8d9f1abb4e1",
+    "source_sha256": {
+      "crates__mfp-ui__src__app.rs": "eefef3023f9b1026f7e73439a537791beb5ef531eec5b74fa6976e87b5069643",
+      "crates__mfp-ui__src__app__errors.rs": "0d628fe61db25ad3e5552a5b8891a2ce6a2f788e73d3d9776507114524d6da96",
+      "crates__mfp-ui__src__app__settings.rs": "2062fb1a563c657d6b0e67495bd3af5b9c74e76589a29fc54a14da64053934b1",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "fed692c0554931f96f6842f384ec772c91c54f6ae7040f4c50a29f2baeec9e14",
+      "vendor__gpui-component__src__root.rs": "9c03de9e6017f40eb00f99fc40c95c33e234e9e6fa734deae870a8ac5b60ed91",
+      "vendor__gpui-base__src__dialog.rs": "950592bd13881d5540885528eb6aa197cf39adcb245109b102ba6abb683e30f1",
+      "crates__mfp-ui__src__app__ofs.rs": "ee62bafad9aa968cee93352b35ad29b30c1a51eb2acd9393c6e2dfa9d2436b30",
+      "crates__mfp-ui__src__app__output.rs": "f74a1053d151adf6f4f24bd35c4834ba2a413835111959926cbe0fdb4770c20f",
+      "crates__mfp-ui__src__app__media_path.rs": "1a343383db86ff26b640eaf44890793ca721a68fb81dd4a9eae6fe309423b5c3",
+      "crates__mfp-ui__src__app__repository.rs": "67116438c7804a91f0379a3b765b2c77e4575df1aa20c253788246ff3aede738",
+      "crates__mfp-ui__src__app__output__handy.rs": "010f36ad08df937070e7b0ac20d5928e9916473e6465ae2b2f534ba43924e3e3",
+      "crates__mfp-ui__src__app__motion.rs": "4da174b3101774be66b0a29d33096f01a8bf4809f213d7a4743c9fc9283e2885",
+      "crates__mfp-ui__src__app__output__network.rs": "98735a7adb78fd2b4cd8d0c9af3f6e7409336ecc9995bd3feeef242aa4dd030b",
+      "crates__mfp-ui__src__app__output__buttplug.rs": "b0a032e2caa9dfc076a11e00619c57a69bead8da4c8239bf2b89ca068c87a025",
+      "crates__mfp-ui__src__app__vlc.rs": "f3d0a8c08de55836b3c9517be951df3b0001f4c3acb815b87d675ec898732611",
+      "crates__mfp-ui__src__app__web_source.rs": "abd6c638263e81c2b454f9df2ade9ed696cb30f5c9e9518584ac8bdf4bdadc43",
+      "crates__mfp-ui__src__app__internal.rs": "4d8394157ff23feea939c94476553afa8e0499fe08b3c6c78c7fd6e575323709",
+      "crates__mfp-ui__src__app__media_server.rs": "b5c40bb984123ac06399dfc609acf2c1cc18084eac579e0527316218d7e31164"
+    }
+  },
+  "runtime": {
+    "display": ":173",
+    "normal_app_sessions": 8,
+    "x173_cleaned_up": true
+  },
+  "resolved": [
+    {
+      "id": "EDI-001",
+      "result": "PASS",
+      "evidence": "extra/first-pending-selected.txt, second-error-details.txt, after-one-second-error-dismissal.png, events.jsonl",
+      "detail": "Real L1 FIFO plus L0 malformed read; selected first error updates to complete slow.funscript text; one Enter restores byte-identical workspace. Fresh error then Dismiss proves owner reset."
+    },
+    {
+      "id": "EDI-002",
+      "result": "PASS ordinary visible-window queue",
+      "detail": "Independent two-drop lifetime10.044s and maintained distinct-first/duplicate queue test>=9.5s for both duplicate entries. Immediate report() appends to VecDeque before render, fixing prior pending-Option admission coalescing. Relevant Player call-site snapshots retained."
+    },
+    {
+      "id": "EDI-003",
+      "result": "PASS",
+      "detail": "Actual hover holds5.71s, still visible1s after pointer leave, expiry after2.043s leave grace."
+    }
+  ],
+  "new_finding": {
+    "id": "EDI-004",
+    "severity": "BLOCKING",
+    "title": "Queued notifications expire unseen while window is minimized",
+    "reproduction": "Actual WM iconify after first message visible and second error queued; keep minimized11s, restore and wait2.2s. No queued second message appears.",
+    "source": "Expiry callback calls advance_snackbar directly and arms next timer while hidden; original pinned ShowNextAsync waits for visible/non-minimized window before starting next message.",
+    "evidence": [
+      "minimize.py",
+      "minimize_verified.py",
+      "minimize-verified/before-minimize.png",
+      "minimize-verified/after-restoration.png",
+      "minimize-verified/result.json",
+      "minimize-verified/interpretation.json"
+    ],
+    "repeat_count": 2,
+    "timing_note": "Raw seconds_minimized includes post-restore wait. Verified script explicitly holds11s while Iconic then waits2.2s after Normal; interpretation.json preserves correct meanings.",
+    "reference": "reference/SnackbarMessageQueue-4.7.0.cs FindSnackbar/ShowNextAsync",
+    "required_fix_check": "After restore select Show and copy queued second-file details; verify subsequent expiry. Active message may expire hidden; queued unseen entries must wait."
+  },
+  "other_passes": [
+    "Maintained all three display modes and persisted normal restarts pass.",
+    "Independent fully painted text, complete Ctrl+A/C, default Enter, actual Dismiss, single-error occlusion and exact workspace restoration pass."
+  ],
+  "limits": [
+    "Unrelated non-error modal replacement remains untested/open; no full RootDialog host parity.",
+    "No full General/Dialog/Snackbar visual parity; original General label position previously close within2px, other styling/size/settings remain open.",
+    "Host X11 only; no installed NixOS, other platforms, physical outputs, full error routing or release approval."
+  ],
+  "historical_hold": {
+    "report_sha256": "e29ce1918ce7a3c88f299844e1dcf1a4980233ea8cf17ca3a1a388b666d01f95",
+    "archive_sha256": "fccc2eb23ba4354063a2f275ce255e93623b2d607fd2dbe7c86c0b615058d9e5",
+    "copy": "historical-hold/"
+  },
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

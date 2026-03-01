@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/emulator/tempest/verify.py", line 136, in <module>
+    verify(parser.parse_args())
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/emulator/tempest/verify.py", line 104, in verify
+    check_samples(samples, endpoints, args)
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/emulator/tempest/verify.py", line 118, in check_samples
+    raise AssertionError(f"Firmware left the configured range at {sample} ms: {positions}")
+AssertionError: Firmware left the configured range at 3171 ms: [5555, 6000, 6000, 6000, 6000, 6000]

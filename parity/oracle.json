@@ -1,0 +1,58 @@
+{
+  "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "runtime": "Microsoft.NETCore.App 9.0.0",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "sdk": "9.0.100",
+    "configuration": "Release",
+    "tieredCompilation": "runtime default"
+  },
+  "generator": "tools/oracle/UpstreamOracle.csproj",
+  "inputs": {
+    "parity/fixtures/interpolation-inputs.jsonl": "d32b94a53c2bb31298db59ba8c6aa22c3db3e393cfd7574b87c5019bcd372d64"
+  },
+  "fixtures": {
+    "parity/fixtures/upstream-core.json": "0fa97db348f4a49974ea2e411e35daa606bbd25ab9ddc4fc86265b3c365e5c36",
+    "parity/fixtures/upstream-engine.json": "bc618e3a0477aea6e7e3e89928aa12c4314578c8f3bb703704ff053781fe8ba3",
+    "parity/fixtures/upstream-interpolation.json": "8058e64e18de6376027abd6ffd73a10d8f8f219f16849dc77a656c8d4052cb72",
+    "parity/fixtures/upstream-mpv.json": "3ad1dc248c8cc8742ea75dd1dd515c5942f0f7e3a04cd3465646d5751db0b8b1",
+    "parity/fixtures/upstream-devices.json": "ce7ae8b851feaee3e0a9fa4de6804f406484335b2e67c9d251b1eb21c864faac",
+    "parity/fixtures/upstream-media-identity.json": "a731484616771f785b88e76251227a4af6deeae25173a953112cb7b70f314c52",
+    "parity/fixtures/upstream-media-builder.json": "01c4f3c2f42fa9bfeda84d06f02c24a8614ee13cf84d89f97457f93257fdd6bb",
+    "parity/fixtures/upstream-output-3.json": "d89044bdf8d9d1ecf642e672d5854562c8d8aadef3227ff94fa880816f82e488",
+    "parity/fixtures/upstream-output-4.json": "e92e8334bdf5eac68846f97d8edc440595f0235026c946184918466bb1b0ce74",
+    "parity/fixtures/upstream-input-live-culture.json": "29ca91188d0287c7d2acbe48ec5bad56668d3fbd5f6b26c8f5868aefe21fd874",
+    "parity/fixtures/upstream-woven.json": "29784545b7db002552f8d9540e691d53e13186e55a6470a0fae68bf2400bee39",
+    "parity/fixtures/upstream-tcode-symbols-1.json": "8d030f00ab37d2f66a0cbd8dcbdb19f2b9225c1bea615cb89dc5e1cd8e4fdb74",
+    "parity/fixtures/upstream-tcode-symbols-3.json": "c9b1df4c98756deb0c8a13064baa86fe8884c127c92951ffae92405491831e79",
+    "parity/fixtures/upstream-tcode-symbols-4.json": "ef8d64d58c39298780f7da38747f06042ec4c96f2c01d7416343d11eede45fe2",
+    "parity/fixtures/upstream-tcode-symbols-10.json": "2f54394f78bd930a5d005f160874b7a512430783bc88845a9bae7422901eebd7",
+    "parity/fixtures/upstream-wire-1.json": "4b23ae7ba9b0a0252502d88611e5af57ef3eb05ec23b3a23fd046823ed4443ca",
+    "parity/fixtures/upstream-wire-2.json": "0bd6374459d90ec8ffa289e5d7be42052c4f8d951bc2e5e970ec0d143c0c0e90",
+    "parity/fixtures/upstream-wire-3.json": "021b64db5d90bf5bd89e0ccd6fef7186e0a3ec5a9c5946ef21649a2289a8ae0d",
+    "parity/fixtures/upstream-wire-4.json": "5662b4d37a92c54f1cdee49b2def50c20ba13390f6618464137cf6712e51eddc",
+    "parity/fixtures/upstream-wire-5.json": "47f006324556377a2a632db982f7fc2dc80bdc299ef6ae9f448d638c14c01f7c",
+    "parity/fixtures/upstream-wire-6.json": "fe530e27e0f9456e051b49ccd66bfe1321316f37a580984e6e7dcf03f553415b",
+    "parity/fixtures/upstream-wire-7.json": "901ef3c01f657b7ba9d9a990d0b940c5e71f74bd5c2ce1ef02131c64f1824cf6",
+    "parity/fixtures/upstream-wire-8.json": "be07fd75677967c077423253b2d2e4a872f185014a214bd7d2ee7530f2983b5f",
+    "parity/fixtures/upstream-wire-9.json": "97bd2bb39c49f110ad6564e5911570b90557f295bf6f22248aad6f2f4b84def1",
+    "parity/fixtures/upstream-wire-10.json": "1ae2a2132b8c203c973d4231843b1bc95b3d78ad4c2ca618655830ab0bb2aa97"
+  },
+  "dependencies": {
+    "Newtonsoft.Json": {
+      "version": "13.0.4",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    "NLog": {
+      "version": "5.5.1",
+      "sha256": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860"
+    }
+  },
+  "dependencyProvenance": "reference/windows-1.32.1/native-initial/reference-summary.json#installedReleaseFiles",
+  "historicalDependencies": {
+    "Newtonsoft.Json": "13.0.3",
+    "NLog": "5.4.0",
+    "note": "Existing fixture bytes retained; regeneration --check reproduced them under authenticated release dependency pins. Earlier scoped reports keep their historical dependency versions."
+  }
+}

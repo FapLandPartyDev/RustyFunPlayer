@@ -1,0 +1,44 @@
+{
+  "database": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/catalog-nix-db.5mDY8P/db.sqlite",
+  "rows": {
+    "result": [
+      {
+        "id": 27776,
+        "path": "/nix/store/7q0cibma1gcwmpia4c1rm0b1hyiv180a-vm-test-run-multifunplayer-native",
+        "hash": "sha256:4221b4165e5dba1f6778a7dd3ab393ee598cf0bd8099b2c00c210dcf70f4ca11",
+        "registrationTime": 1795148578,
+        "deriver": "/nix/store/8dz6b24az82argqwm27yq6c4jilng87c-vm-test-run-multifunplayer-native.drv",
+        "narSize": 311592,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      }
+    ],
+    "package": [
+      {
+        "id": 27615,
+        "path": "/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0",
+        "hash": "sha256:267c410b538f30778746801ae85cc66ea1ccd4717d3d4ec46f929b771e26dd18",
+        "registrationTime": 1795145296,
+        "deriver": "/nix/store/wcb6nhijv490lwwhgd70haqmlb83icwg-multifunplayer-0.1.0.drv",
+        "narSize": 80005288,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      }
+    ],
+    "helper": [
+      {
+        "id": 27419,
+        "path": "/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0",
+        "hash": "sha256:780be5da4178326edfc437aeaf0ffcf965cb157bb93a5c148222e8fab7e167f8",
+        "registrationTime": 1795135626,
+        "deriver": "/nix/store/s9ah8npi9f4kc1cpvc2444ak0pffzvas-mfp-plugin-host-0.1.0.drv",
+        "narSize": 18688232,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      }
+    ]
+  }
+}

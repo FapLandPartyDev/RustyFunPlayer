@@ -1,0 +1,350 @@
+{
+  "commit": "0360be6e7b242d91f08cf4c94e5a43facbec2dcf",
+  "source_binding": {
+    "matched_snapshot_paths": 6867,
+    "matched_package_input_paths": 2915
+  },
+  "vm_result": "/home/node/.nix-portable/nix/store/pihva77qgdyajw8lxzdfys98aihzwaj2-vm-test-run-multifunplayer-exact-native-playback",
+  "vm_configuration": "/nix/store/j6kf74vp80d039aqil3xglz40c9jfyr1-nixos-system-machine-test",
+  "installed_package": "/home/node/.nix-portable/nix/store/dwia6clhx87nx89xnhgwl95zk15bnxad-multifunplayer-0.1.0",
+  "installed_elf_sha256": "aa4350b7e103250732dc9bcc24650c68e73c6fa43a9c21c879915de3644853cc",
+  "installed_wrapper_sha256": "95f52b98a4ea379847d68a1031eb32675e2b0f82f0e91be367f7b6076c965529",
+  "guest_mpv_wrapper": "/nix/store/ww0a6i47hj0gw2ax0bkf4n8n1si036qa-mpv-with-scripts-0.42.0/bin/mpv",
+  "guest_mpv_wrapper_sha256": "106a00c6df132c1956e3f1cfc2b26789c7a03457c625ad4a4efa30240d8a4ef7",
+  "guest_harness": "/nix/store/94lji6dx3iqajvv2s2mb37rr9nq7dks8-mfp-gui-smoke-owned-serial",
+  "mpv": {
+    "frames": 49303,
+    "commands": 295818,
+    "seconds": 623.858914,
+    "ranges": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        5000
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        5000,
+        5000
+      ],
+      "R1": [
+        5000,
+        5000
+      ],
+      "R2": [
+        5000,
+        5000
+      ]
+    }
+  },
+  "mpv_visits": [
+    {
+      "visit": 0,
+      "closedAt": 234.629808064,
+      "requestedAt": 235.491860643,
+      "media": "second.wav",
+      "peerPosition": 19.850045,
+      "serialCode": 6199,
+      "paintedAt": 263.46696809,
+      "checkedAt": 263.605397416,
+      "peerExactSeekEvent": 235.732358527,
+      "independentPlateau": 263.579493565,
+      "returnToLow": 267.55861661
+    },
+    {
+      "visit": 1,
+      "closedAt": 304.451969811,
+      "requestedAt": 305.221421235,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 345.499648771,
+      "checkedAt": 345.554632575,
+      "peerExactSeekEvent": 306.23878713,
+      "independentPlateau": 345.549646187,
+      "returnToLow": 348.240551036
+    },
+    {
+      "visit": 2,
+      "closedAt": 379.107789467,
+      "requestedAt": 379.94653657,
+      "media": "second.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6199,
+      "paintedAt": 411.322143801,
+      "checkedAt": 411.377049103,
+      "peerExactSeekEvent": 380.477877564,
+      "independentPlateau": 411.376398462,
+      "returnToLow": 413.898743341
+    },
+    {
+      "visit": 3,
+      "closedAt": 436.301838145,
+      "requestedAt": 437.164540248,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 476.904054902,
+      "checkedAt": 476.986939459,
+      "peerExactSeekEvent": 437.432903965,
+      "independentPlateau": 476.962866008,
+      "returnToLow": 479.738653713
+    },
+    {
+      "visit": 4,
+      "closedAt": 508.154112378,
+      "requestedAt": 509.074561765,
+      "media": "second.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6199,
+      "paintedAt": 544.503528571,
+      "checkedAt": 546.609652673,
+      "peerExactSeekEvent": 509.32778054,
+      "independentPlateau": 546.562005276,
+      "returnToLow": 549.374928427
+    },
+    {
+      "visit": 5,
+      "closedAt": 587.487569834,
+      "requestedAt": 588.85168287,
+      "media": "first.wav",
+      "peerPosition": 19.872116,
+      "serialCode": 6799,
+      "paintedAt": 631.322112766,
+      "checkedAt": 631.389081054,
+      "peerExactSeekEvent": 589.472048587,
+      "independentPlateau": 631.380089967,
+      "returnToLow": 634.678720938
+    },
+    {
+      "visit": 6,
+      "closedAt": 666.986829926,
+      "requestedAt": 667.877529722,
+      "media": "second.wav",
+      "peerPosition": 19.855908,
+      "serialCode": 6199,
+      "paintedAt": 701.35483675,
+      "checkedAt": 701.434130627,
+      "peerExactSeekEvent": 668.310476647,
+      "independentPlateau": 701.412557494,
+      "returnToLow": 704.017875488
+    },
+    {
+      "visit": 7,
+      "closedAt": 733.918407256,
+      "requestedAt": 734.536714331,
+      "media": "first.wav",
+      "peerPosition": 19.828588,
+      "serialCode": 6799,
+      "paintedAt": 746.638737352,
+      "checkedAt": 747.005149564,
+      "peerExactSeekEvent": 734.733891626,
+      "independentPlateau": 746.841644426,
+      "returnToLow": 750.967945394
+    }
+  ],
+  "ofs": {
+    "frames": 31249,
+    "commands": 187494,
+    "seconds": 599.391978,
+    "ranges": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        5000
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        4552,
+        5232
+      ],
+      "R1": [
+        4822,
+        5512
+      ],
+      "R2": [
+        4773,
+        5454
+      ]
+    }
+  },
+  "ofs_greetings": [
+    "OFS v3.2.0@5b0c699",
+    "OFS v3.2.0@5b0c699",
+    "OFS v3.2.0@5b0c699"
+  ],
+  "ofs_seeks": [
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 1019.882033606,
+      "serialStartFrame": 6060,
+      "phase": "",
+      "paintedAt": 1048.567131569,
+      "serialSettledAt": 1044.287469769,
+      "serialObservedAt": 1049.678323913,
+      "serverCommandSeconds": 9.9654,
+      "serverReportSeconds": 9.965399742126465,
+      "serverAcknowledgementDelay": 0.2831435239640996,
+      "independentPlateau": 1044.287469769
+    },
+    {
+      "seconds": 20,
+      "serialCode": 6799,
+      "requestedAt": 1065.488133817,
+      "serialStartFrame": 7940,
+      "phase": "",
+      "paintedAt": 1096.343289148,
+      "serialSettledAt": 1090.761818878,
+      "serialObservedAt": 1099.198698145,
+      "serverCommandSeconds": 20.0346,
+      "serverReportSeconds": 20.03459930419922,
+      "serverAcknowledgementDelay": 0.3468442470766604,
+      "independentPlateau": 1090.761818878
+    },
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 1180.740455817,
+      "serialStartFrame": 14594,
+      "phase": "-after-reconnect",
+      "paintedAt": 1211.152965783,
+      "serialSettledAt": 1197.338136526,
+      "serialObservedAt": 1211.633681908,
+      "serverCommandSeconds": 9.9654,
+      "serverReportSeconds": 9.965399742126465,
+      "serverAcknowledgementDelay": 0.2242586180800572,
+      "independentPlateau": 1197.338136526
+    },
+    {
+      "seconds": 20,
+      "serialCode": 6799,
+      "requestedAt": 1430.767822954,
+      "serialStartFrame": 25809,
+      "phase": "",
+      "paintedAt": 1456.340569767,
+      "serialSettledAt": 1449.597427832,
+      "serialObservedAt": 1456.840583316,
+      "serverCommandSeconds": 20.0346,
+      "serverReportSeconds": 20.03459930419922,
+      "serverAcknowledgementDelay": 0.23651521001011133,
+      "independentPlateau": 1449.597427832
+    },
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 1473.581813833,
+      "serialStartFrame": 28510,
+      "phase": "",
+      "paintedAt": 1509.220609542,
+      "serialSettledAt": 1494.256058183,
+      "serialObservedAt": 1509.525854762,
+      "serverCommandSeconds": 9.9654,
+      "serverReportSeconds": 9.965399742126465,
+      "serverAcknowledgementDelay": 0.21813540800940245,
+      "independentPlateau": 1494.256058183
+    }
+  ],
+  "serial": {
+    "visible": true,
+    "expanded": false,
+    "path": "/dev/pts/0",
+    "baud_rate": 115200,
+    "preserve_pins": true,
+    "auto_connect": false,
+    "line": {
+      "parity": "none",
+      "stop_bits": "one",
+      "data_bits": 8,
+      "handshake": "none",
+      "enable_dtr": true,
+      "enable_rts": true,
+      "read_timeout_ms": 250,
+      "write_timeout_ms": 250
+    },
+    "update_mode": "fixed",
+    "additional_polled_duration_ms": 0.0,
+    "cubic_moves": false,
+    "interval_ms": 15,
+    "precise": false,
+    "offload_elapsed_time": true,
+    "additional_elapsed_ms": 0.0,
+    "dirty_only": false,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "ofs_secondary_axis_providers": {
+    "R0": {
+      "name": "Random",
+      "blend": 0.0,
+      "fill_gaps": false,
+      "minimum_gap": 5.0,
+      "match_speed": true,
+      "when_paused": false,
+      "without_script": true,
+      "input": "L0"
+    },
+    "R1": {
+      "name": "Random",
+      "blend": 0.0,
+      "fill_gaps": false,
+      "minimum_gap": 5.0,
+      "match_speed": true,
+      "when_paused": false,
+      "without_script": true,
+      "input": "L0"
+    },
+    "R2": {
+      "name": "Random",
+      "blend": 0.0,
+      "fill_gaps": false,
+      "minimum_gap": 5.0,
+      "match_speed": true,
+      "when_paused": false,
+      "without_script": true,
+      "input": "L0"
+    }
+  }
+}

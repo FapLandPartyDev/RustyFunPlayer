@@ -1,0 +1,2 @@
+The foreground retry had no build children, no output package and no log output for more than nine minutes. Sent SIGINT to that Nix invocation before trying the already evaluated derivation.
+The isolated evaluator remained idle after SIGINT. Terminated that PID only. There was no builder child.

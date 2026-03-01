@@ -1,0 +1,98 @@
+# Git hooks run by prek (https://prek.j178.dev). The Nix development shell
+# installs them and provides every tool; outside it, run `prek install` once.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+# Upstream snapshots, vendored crates and recorded evidence stay byte-exact.
+exclude: ^(reference|vendor|licenses|parity)/
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+        # .NET writes its lock files and the oracle sources without a final newline.
+        exclude: packages\.lock\.json$|^tools/(oracle|woven-oracle)/
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  - repo: local
+    hooks:
+      - id: rustfmt
+        name: rustfmt
+        entry: cargo fmt --all
+        language: system
+        types: [rust]
+        exclude: ^fuzz/
+        pass_filenames: false
+      - id: rustfmt-fuzz
+        name: rustfmt (fuzz)
+        entry: cargo fmt --manifest-path fuzz/Cargo.toml
+        language: system
+        files: ^fuzz/.*\.rs$
+        pass_filenames: false
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --fix
+        language: system
+        types: [python]
+        files: ^tools/
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+        files: ^tools/
+      - id: nixfmt
+        name: nixfmt
+        entry: nixfmt
+        language: system
+        types: [nix]
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+        exclude: ^\.envrc$
+      - id: actionlint
+        name: actionlint
+        # actionlint 1.7.12 deadlocks running shellcheck over quality.yml's scripts.
+        entry: actionlint -shellcheck=
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+      - id: zizmor
+        name: zizmor
+        entry: zizmor --offline --config .github/zizmor.yml
+        language: system
+        files: ^\.github/.*\.ya?ml$
+      - id: committed
+        name: commit message
+        entry: committed --commit-file
+        language: system
+        stages: [commit-msg]
+      - id: clippy
+        name: clippy
+        entry: cargo clippy --locked --workspace --all-targets -- -D warnings
+        language: system
+        types_or: [rust, toml]
+        pass_filenames: false
+        stages: [pre-push]
+      - id: cargo-shear
+        name: cargo shear
+        entry: cargo shear
+        language: system
+        files: (^|/)Cargo\.toml$|\.rs$
+        pass_filenames: false
+        stages: [pre-push]
+      - id: cargo-test
+        name: cargo test
+        entry: cargo test --locked --workspace
+        language: system
+        types_or: [rust, toml]
+        pass_filenames: false
+        stages: [pre-push]

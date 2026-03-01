@@ -1,0 +1,3 @@
+/tmp/mfp-information-final-confirm-77zdcm1i/bin/xdg-open	https://patreon.com/Yoooi
+/tmp/mfp-information-final-confirm-77zdcm1i/bin/xdg-open	https://yoooi0.github.io/MultiFunPlayer
+/tmp/mfp-information-final-confirm-77zdcm1i/bin/xdg-open	https://github.com/Yoooi0/MultiFunPlayer

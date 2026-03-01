@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-error-visible-review-h42px0o_/verify_restore.py", line 30, in <module>
+    ui.click(right-24,ui.window.get_geometry().height-22);ui.wait(lambda:error_dialog(ui.screenshot()),'restored details');time.sleep(.3);ui.screenshot().save(out/'restored-details.png');ui.click(210,181);time.sleep(.2);ui.press('a',control=True);ui.press('c',control=True);raw=copy(ui);(out/'restored-details.txt').write_bytes(raw);assert 'second-queued.funscript' in raw.decode() and 'first-visible.funscript' not in raw.decode()
+                                                                                                                                                                                                                                                                                      ~~~~^^^^
+  File "/tmp/mfp-error-visible-review-h42px0o_/verify_restore.py", line 21, in copy
+    data=w.get_full_property(prop,X.AnyPropertyType);assert data is not None;return bytes(data.value)
+                                                            ^^^^^^^^^^^^^^^^
+AssertionError

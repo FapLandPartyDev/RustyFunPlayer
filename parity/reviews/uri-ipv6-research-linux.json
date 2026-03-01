@@ -1,0 +1,301 @@
+{
+  "scope": "Read-only adversarial research for .NET9 System.Private.Uri IPv6AddressHelper.IsValid and ParseCanonicalName. No production validator/parser implementation is reviewed or accepted; newly added word-array formatter is also outside this research verdict.",
+  "status": "RESEARCH_COMPLETE. Full URI/host/builder/plugin/MPV/product and first-commit gate remain FAIL / unapproved.",
+  "runtime": "Actual Microsoft.NETCore.App9.0.0 Linux Release assembly, CultureInfo.InvariantCulture. Typed delegates invoke the real private methods; expected results do not reimplement algorithms.",
+  "oracle_safety": "Every unsafe validation call verifies opening bracket/start and end bounds. Validation starts immediately after [; canonicalization starts at [. Canonicalization is called only on native validation success. Invalid boundaries are not guessed. All raw strings/scopes are recorded as UTF16 unit arrays so unpaired surrogates/NUL are preserved.",
+  "native_observation_counts": {
+    "main_cases": 161596,
+    "accepted": 101812,
+    "accepted_to_canonical_exceptions": 0,
+    "additional_Unicode_offset_and_large_scope_cases": 14,
+    "additional_accepted_to_canonical_exceptions": 0,
+    "family_counts": {
+      "scope-prefix-cross": 5460,
+      "embedded-IPv4": 9600,
+      "random-address": 30000,
+      "mutations": 30000,
+      "arbitrary-UTF16": 20000,
+      "all-scope-units": 65536,
+      "bounded-end": 1000
+    }
+  },
+  "contract": {
+    "bounds_and_end": "Indices count UTF16 units in the whole string. IsValid starts after [, finds first ], and on success mutates end to immediately after ]; failure leaves supplied end unchanged. It does not validate trailing port/path/text. ParseCanonicalName starts at [ and stops at first ]; it has no end argument.",
+    "validation": "ASCII hex hextets of at most4digits, exactly8words without compression or fewer with exactly one compressor; embedded dotted decimal occupies2words. Single leading/trailing colon and repeated compressor reject. InternalIsValid(false) is the URI scan; IsValidStrict/IPAddress paths differ and are not substitutes.",
+    "prefix": "Accepts an optional slash prefix with1or2ASCII digits, including00and99; rejects128/000. It checks digit count, not a CIDR range. Bare ::/24 rejects because no prior numeric sequence;0::/0 accepts. Prefix text is not retained in canonical host.",
+    "scope": "Percent introduces raw opaque UTF16 until first slash or closing bracket; it retains the leading percent and performs no percent decoding/interface lookup. Empty scope% is accepted. Unicode, NUL and unpaired surrogate scope data can pass this private helper. A slash enters prefix rules, not opaque scope text.",
+    "scope_prefix_order": "[::1%zone/24] captures%zone and ignores prefix. [::1/24%zone] can validate but canonical Parse consumes the post-slash suffix and does not extract scope. Existing scope reference remains unchanged in that case.",
+    "ref_arguments": "ParseCanonicalName always overwrites isLoopback from words. It reassigns scopeId only when its percent branch runs; otherwise an incoming non-null scope reference is retained. Main corpus includes seeded raw-surrogate scope refs and loopback=true to verify value behavior; unchanged reference identity is source-inferred from no reassignment.",
+    "embedded_IPv4": "Use canonical IPv4 validation with embedded IPv6 terminators ],/,%. Earlier zero-prefixed nonzero octets reject, but final-octet01/09/010/0255can pass;00and0001reject. ParseHostNumber interprets accepted octets in DECIMAL, so010is10and0255is255. Existing noncanonical IPv4 parsing with octal/hex/short forms must not be used here.",
+    "parse_words": "ParseCanonicalName zeroes8words before parsing. The parser writes hextets/IPv4 words and expands the compressor. Preserve that zero initialization when implementing a parser. Ignored PrefixLength arithmetic is unobservable; eagerly parsing it as bounded checked decimal can introduce failures on accepted percent suffixes.",
+    "word_indexing": "All word indices below are zero based.",
+    "canonical_format": "Bracketed lower-case hex. Compress longest zero run of at least2words; first wins ties. Embedded IPv4 formatting is conditional: compatible/mapped/SIIT shapes require first4words zero and word6nonzero plus their word4/5patterns; ISATAP word4=0,word5=5efe uses dotted decimal independently of word6. Therefore ::ffff:0.0.0.0canonicalizes to[::ffff:0:0], while ISATAP last-zero words can stay dotted.",
+    "loopback": "Only ::1, ::127.0.0.1 and ::ffff:127.0.0.1 word patterns count. This is not all IPv4 127/8 and does not match Rust Ipv6Addr.is_loopback."
+  },
+  "examples": [
+    {
+      "input": "[::1]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::]",
+      "valid": true,
+      "canonical": "[::]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[0::/0]",
+      "valid": true,
+      "canonical": "[::]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::/24]",
+      "valid": false,
+      "canonical": null,
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::1/24]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::1/99]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::1/128]",
+      "valid": false,
+      "canonical": null,
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::1/00]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::1%zone]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": "%zone",
+      "exception": null
+    },
+    {
+      "input": "[::1%]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": "%",
+      "exception": null
+    },
+    {
+      "input": "[::1%zone/24]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": "%zone",
+      "exception": null
+    },
+    {
+      "input": "[::1/24%zone]",
+      "valid": true,
+      "canonical": "[::1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:192.168.1.0]",
+      "valid": true,
+      "canonical": "[::ffff:192.168.1.0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:192.168.1.1]",
+      "valid": true,
+      "canonical": "[::ffff:192.168.1.1]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:0.0.0.0]",
+      "valid": true,
+      "canonical": "[::ffff:0:0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::192.168.1.0]",
+      "valid": true,
+      "canonical": "[::192.168.1.0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:127.0.0.1]",
+      "valid": true,
+      "canonical": "[::ffff:127.0.0.1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:127.0.0.2]",
+      "valid": true,
+      "canonical": "[::ffff:127.0.0.2]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:0:0]",
+      "valid": true,
+      "canonical": "[::ffff:0:0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:0:1]",
+      "valid": true,
+      "canonical": "[::ffff:0:1]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:0:192.168.0.0]",
+      "valid": true,
+      "canonical": "[::ffff:0:192.168.0.0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[2001:db8::5efe:0.0.0.0]",
+      "valid": true,
+      "canonical": "[2001:db8::5efe:0.0.0.0]",
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:192.168.001.001]",
+      "valid": false,
+      "canonical": null,
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:127.0.0.01]",
+      "valid": true,
+      "canonical": "[::ffff:127.0.0.1]",
+      "loopback": true,
+      "scope": null,
+      "exception": null
+    },
+    {
+      "input": "[::ffff:0x7f.0.0.1]",
+      "valid": false,
+      "canonical": null,
+      "loopback": false,
+      "scope": null,
+      "exception": null
+    }
+  ],
+  "standard_library_negative_control": {
+    "toolchain": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "both_accepted_but_output_or_loopback_differs": 1430,
+    "canonical_text_differences": 1398,
+    "loopback_differences": 69,
+    "overlap": 37,
+    "result": "Ruststd Ipv6Addr parsing/display/loopback are not drop-in replacements. Scope/prefix acceptance and final-zero-prefix cases add further acceptance differences. These are research controls, not defects in the unreviewed production formatter.",
+    "evidence": "std-differences.json"
+  },
+  "additional_limits": [
+    "No exceptions were observed on native accepted inputs; this is corpus evidence, not a proof for all strings. Do not invoke canonical Parse on unvalidated or untrusted indices.",
+    "Large scope primitive probes can exceed full URI size limits. They do not authorize relaxing the earlier65520-unit URI gate.",
+    "Full URI authority termination, syntax flags, port/escape/IRI rules and getters can reject or transform inputs independently; private IsValid success is not Uri.TryCreate or complete host acceptance.",
+    "No actual native network operation, interface resolution, plugin execution, visual parity or product approval is supplied."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/IPv6AddressHelper.cs",
+      "support": "URI-specific validation, canonical formatting and exact loopback rules."
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/Common/src/System/Net/IPv6AddressHelper.Common.cs",
+      "support": "Word parsing, scope/prefix handling, compression and embedded-address selection."
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/Common/src/System/Net/IPv4AddressHelper.Common.cs",
+      "support": "Canonical embedded-IPv4 validation and decimal ParseHostNumber."
+    }
+  ],
+  "source_and_runtime_sha256": {
+    "reference/IPv6AddressHelper.cs": "ad278c5d8475de82d37f054b917c6200743b8e5b11c83160c653621defadeb05",
+    "reference/IPv6AddressHelper.Common.cs": "45b0c8613d55662988dc649e2d68247f06e0d7baa3a22ba5e001d537d00a4c7e",
+    "reference/IPv4AddressHelper.Common.cs": "028d740ef36508c9d4dffbee2a4bff53072a3e9341cbe56377e282670698f42b"
+  },
+  "runtime_assembly_sha256": "b1691ba2ec3630f6cbee48dd5164ef038854d93e96c7c0c11659cc25da8480cf",
+  "pristine_source_comparison": "URI-specific IPv6 source is byte-identical to the parent-provided pristine source tree and pinnedv9.0.0download.",
+  "evidence_sha256": {
+    "initial.jsonl": "f927c8c056807514c74b2ba91e8fbcc995c2b40389f7b6cc2b189d4a640b3725",
+    "build.log": "f19f6b5c61a3d789d3a8b1c4b75e30a300b0ea52a48034f70d0a1159f3619a9c",
+    "initial-original.jsonl": "b9a94add08b4180ad6265ab36595e9ea71d49bb51bece427dcdf70045c73fdbf",
+    "generate.py": "9aff87a73fbc29ddcc9b22b0351f6b3f73a6254a916b0bea997ec6c6edd54e5b",
+    "cases.jsonl": "9c115bc395dc2fb23b9dc1ec31646a4753fb5e9958b95fe3109ee510cbf4a77f",
+    "original.jsonl": "2190ebe2f9fb39ff40132e9fc9b5ae71e413b8f8df8563dea84eb076243bbf58",
+    "canonical-exceptions.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rust-build.log": "14a3421ce6bfdab468932ca0a0604a432e5a4b1aa39b8133d4fd025085f17b7f",
+    "initial-rust-std.jsonl": "5d2ace13cdc743ba3e5d537569c686936a7df3bb351624bd601f2a6544671c6f",
+    "initial-std-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rust-std.jsonl": "adf34c7fcd6f3c780cecf7563898ce851ebef7a7536f855e610b5632e7501244",
+    "std-differences.json": "3d930c49b4f40918782aa75337af5ad1e35b017f9a30ea36fd0e5128f0c3ed39",
+    "edge-cases.jsonl": "77cf59ab32d9130e3f3c02a9e28c875322b86fd21c468ae48689c393a24b6d0d",
+    "edge-original.jsonl": "60c6d53f3dd8eb8088e915e67e706c761b25ee04a1a4aaee004ec0446c83252b",
+    "rust-version.log": "56625f11cb9e645f8e638a6bcdf0565a20a8724585b537b8548886789b9f77be",
+    "write_report.py": "e466e0ce71935c90f99797c151c57dc3bff7a609f11d57e601bdcdfa231dc758",
+    "dotnet/Review.csproj": "63da801c211816452553ab8baabd1eb3b540f6811e15f262fc899d068c157317",
+    "dotnet/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "dotnet/Program.cs": "200ac010213dc9f4e91ba9e269157eca5d0177e1163610e4514f7ea3cbc32f23",
+    "reference/IPv6AddressHelper.cs": "ad278c5d8475de82d37f054b917c6200743b8e5b11c83160c653621defadeb05",
+    "reference/IPv6AddressHelper.Common.cs": "45b0c8613d55662988dc649e2d68247f06e0d7baa3a22ba5e001d537d00a4c7e",
+    "reference/IPv4AddressHelper.Common.cs": "028d740ef36508c9d4dffbee2a4bff53072a3e9341cbe56377e282670698f42b",
+    "rust/Cargo.toml": "99f50d5ee93ed324b0709777d0e042c1b9c221021663512dc35c5744ef5bb755",
+    "rust/Cargo.lock": "e359377c7f207aba444efb0ccb17ddfa40e72ef72460ddfedbd2d028bc9e991a",
+    "rust/src/main.rs": "88f2eeab65bad1ded1a7273216ea0b47421d357bdb659e1b2e5992b3bd420ae5"
+  },
+  "production_edits_by_reviewer": []
+}

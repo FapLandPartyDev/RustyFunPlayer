@@ -1,0 +1,7 @@
+# Installed NixOS indexed Serial workflows
+
+The independent review passed both ordinary-user workflows with the stock x86-64 package from `d5dd19f`. All 195 package checks passed. The reviewer matched all 1,039 package inputs and 57 GUI fixture inputs to the revision. The native test specification selected the two committed workflows and set the Xvfb DPI to 96. [Package audit](package-audit.json) · [Native test result](verified-results.json)
+
+Real mpv fed independently scoped Fixed and Polled targets over two kernel PTYs. Both retained their settings across restart. Removing Serial/0 released its port and left input and output working on Serial/1. Reusing index 0 wrote the new profile's exact range. The pinned SR6 emulator replayed all 68,382 commands at their recorded timing across three traces. The 30-command legacy trace used the documented audit-only count threshold change after the standard verifier rejected its size. [Indexed trace audit](indexed-inspection.json) · [Legacy trace audit](legacy-inspection.json) · [Verifier change](replay-count-guard.diff)
+
+The archive contains the full report, guest and replay logs, source and package proof, independently parsed traces, captures and retained verifier failures. The native guest and its helpers shut down normally. Matched Windows visuals, Windows multi-port profile migration and physical serial devices remain open. [Independent evidence archive](independent.tar.gz)

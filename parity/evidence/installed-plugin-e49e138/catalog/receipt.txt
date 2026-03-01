@@ -1,0 +1,6 @@
+All Serial capture frames match raw 4539 elapsed 50.500688768000146
+Raw and JSONL SHA256 db30bf0ff5a47daaf0025c303123914b625a54630feb29b1ca976309716e64cf 564e8bfefaac616732971291ef719e94393aa6d757f8dbaf9ee644beb007d89a
+exact live C# fixture catalog action order ['ready', 'added', 'removed', 'added', 'invoked']
+Valid PNG before-add.png b4d33f4f79dba327a6095ead8a1459152cf21f3c111c670777067627cc58453f
+Valid PNG after-add.png 3c39962b0a9b0a6875d7eaad84b9e307d271935a504f50ef21ed77b6742954bf
+Valid PNG after-remove.png b4d33f4f79dba327a6095ead8a1459152cf21f3c111c670777067627cc58453f

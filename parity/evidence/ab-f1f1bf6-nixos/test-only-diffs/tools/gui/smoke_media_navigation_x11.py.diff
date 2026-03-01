@@ -1,0 +1,11 @@
+--- f1f1bf6/tools/gui/smoke_media_navigation_x11.py
++++ frozen/tools/gui/smoke_media_navigation_x11.py
+@@ -87,7 +87,7 @@
+     wait(lambda: query(endpoint, "pause") is True, "paused inside repeat")
+
+     seek(8)
+-    menu_choice(controls, 3)
++    menu_choice(controls, 3, clear_disabled=not active_loop(controls))
+     wait(lambda: wire.has_seek(7.0), "Repeat chapter selected the exact start")
+     menu_choice(controls, 0)
+     wait(lambda: not active_loop(controls), "Clear deactivated AB")

@@ -1,0 +1,58 @@
+[package]
+name = "rfp-adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rfp-core = { path = "../rfp-core", version = "=0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs"] }
+tokio-rustls = { version = "=0.26.6", default-features = false }
+tokio-util.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+serialport.workspace = true
+getrandom.workspace = true
+base64 = "0.22"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1", "server"] }
+hyper-rustls = { version = "=0.27.10", default-features = false, features = ["http1", "tls12"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "=0.8.5"
+# Named only to recognize its CA-used-as-end-entity error; rustls uses this exact version.
+webpki = { package = "rustls-webpki", version = "=0.103.17", default-features = false }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+percent-encoding = "2.3"
+semver = "=1.0.28"
+url = "2.5"
+keyring = "=4.2.0"
+jiff.workspace = true
+log = "0.4"
+md4 = "=0.11.0"
+sha1 = "=0.11.0"
+minisign-verify = "=0.3.0"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["event"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { workspace = true, features = ["process", "termios", "pty"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_System_Pipes"] }
+
+[features]
+# Exports parser entry points to the cargo-fuzz targets in `fuzz/`.
+fuzz = []
+
+[dev-dependencies]
+tempfile.workspace = true
+minisign = "=0.10.0"

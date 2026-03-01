@@ -1,0 +1,1 @@
+PASS unchanged xbvr → real mpv → matched hosted funscript → native Serial, including app restart

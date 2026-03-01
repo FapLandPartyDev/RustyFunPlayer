@@ -1,0 +1,3 @@
+fe2a2ff77bfbf550e78f4c395b790b33841dcdc7cbc5b42266e6edf434638da7  crates/mfp-adapters/src/script_directory.rs
+1ad389eb76394512b7e0d46785b50c244f271d0a087a8ed3d6aaba3cec86ad43  crates/mfp-ui/src/app.rs
+84a07c3b7c849257e07287593a7eb1bf81ccbee7aa202427e3b1a989e4492998  crates/mfp-ui/src/app/repository.rs

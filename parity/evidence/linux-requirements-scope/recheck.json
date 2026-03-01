@@ -1,0 +1,56 @@
+{
+  "scope": "Read-only recheck of Linux scope policy corrections only; no implementation or real-peer approval",
+  "verdict": "PASS scoped",
+  "inputs": {
+    "docs/PORT-PLAN.md": "20ecd463cf783354405cc897a6c09106cfc35ecfe9fe5bf1005c9b6a8e27b637",
+    "docs/PATREON-CHECKLIST.md": "6f60dc1783009c332e66018435e6673a9534c3a1523358cb708a829fc3682ff4",
+    "docs/UPSTREAM-INVENTORY.md": "c7b6caabbd84ce300c2a1d9811c0ebbbb42927df5960a6f9bfb9ef472c31dd1f",
+    "parity/requirements-policy.json": "a0756553731642d90975cc8c5b7d60c686711628d291da5f5d0db327a148add1",
+    "tools/parity/test_gates.py": "965a4184d6064906e87f542712f6fd6b7c605224046bf1a0d36ca53b4445e3e5"
+  },
+  "resolved": {
+    "LINUXPOL001": {
+      "status": "resolved",
+      "detail": "MPC baseline adapter and final-version state/reset requirement active, all12MPCcontrols retained. Plan and bothchecklists consistently describe Linux HTTPclient and unverifiedrealpeer. PotPlayer remains excluded for localWindowsprocess/HWND/messages/Registry."
+    },
+    "LINUXPOL002": {
+      "status": "resolved",
+      "detail": "FocusedWaylandcaptureandkeyrepeat explicitly retained; exception isbackgroundphysicalkeyevents/theirrepeat cadence andpassiveglobalmotion withoutcompositorsupport."
+    },
+    "LINUXPOL003": {
+      "status": "resolved",
+      "detail": "AllDevice/Input/Shortcut/General/ThemeSettings explicitlyretained; narrow standardWaylandabsoluteplacement/stacking exception unchanged."
+    }
+  },
+  "computed_scope": {
+    "retired_baseline_and_control_count": 102,
+    "excluded_Patreon_count": 3,
+    "MPC_controls": 12,
+    "MPC_retired_controls": 0,
+    "MPC_baseline_retired": false,
+    "MPC_final_fix_excluded": false,
+    "PotPlayer_excluded": true
+  },
+  "validation": {
+    "gate_tests": 21,
+    "gate_tests_exit": 0,
+    "command": ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /nix/store/lb0394iz6d5lp0w05fji3zadj7a1yyi1-python3-3.14.10-env/bin/python -m unittest discover -s tools/parity -p test_gates.py",
+    "output_observed": "Ran21tests in0.779s,OK; includes explicit MPCadapter/finalfix/control-retention regression",
+    "release_command": "python3 tools/parity/check.py --release",
+    "release_exit": 1,
+    "release_result": "Expected FAIL2262baseline/75Patreonmissingorunverified; oracle344files/77views/2289UIentries intact"
+  },
+  "inventory_annotation": "- [ ] `MpcMediaSource` \u2014 port, expose full configuration, exercise connect/use/disconnect/reconnect and persistence.\n  Retained as an HTTP client for a reachable MPC-HC/BE peer. Implementation and real peer verification remain open. [Linux scope review](../parity/evidence/linux-requirements-scope/README.md)\n",
+  "historical_report": {
+    "path": "/tmp/mfp-linux-policy-review-9fyhmfnu/report.json",
+    "sha256": "35564ea3c7a00079478cfcbcb94d5c16e24aed0c8221b0365bef02732fee86ec",
+    "status": "InitialHOLD preserved; notretagged"
+  },
+  "limits": [
+    "MPCimplementation,realWindowsHTTPpeerandstate/reset behavior remainopen.",
+    "Noauthcapabilityorrealpeerclaimed; pinnedprimarysourcefeasibility finding remainsreference.",
+    "Other Linuxscopeexclusions unchanged.",
+    "No tracked edits,VM,build or externalserviceactions byreviewer.",
+    "FullreleaseFAIL remains; scriptloadermilestoneoutside thisaudit."
+  ]
+}

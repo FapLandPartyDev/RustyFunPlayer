@@ -1,0 +1,7 @@
+# Independent Plex workflow review
+
+The independent parity reviewer approved the Linux scope on ELF SHA-256 `d3d88f98f8e3012b7a74a13c2f544329f7ca7c096000b909a32a52b0d02252d2`. The real server run produced 233 complete six-axis PTY frames. The first exact-build fixture run produced 547 complete frames, with the two Serial sessions replayed separately. The pinned SR6 emulator accepted all 4,680 commands. Both traces were byte-identical to the corresponding raw captures and stayed within their configured limits. The source review checked account selection, Companion registration, route retirement, item identity and credential handling.
+
+Earlier failures remain scoped to their original runs. The first fixture used an incorrect region for the masked key. The first live connection reported Paused before Plex created a timeline session. An early launcher substitution also accidentally executed the mocked peer test alongside an idle real Plex server. The corrected live fixture observed a real Playing session before the paused starting position. A later mask screenshot caught the placeholder before Secret Service replied. The corrected test waits for the rightmost mask dots before taking the screenshot and still requires authenticated reconnection and resumed Serial output.
+
+Reviewer verdict covers the real local Plex server and deterministic Linux fixtures. Installed NixOS, matched original visual states, commercial peer interoperability and physical motion require separate acceptance.

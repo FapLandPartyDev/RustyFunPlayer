@@ -1,0 +1,4 @@
+dcafce340326a94df26c24862a042c32973bacf628dbd94055297f501887ded0  crates/mfp-adapters/src/ofs.rs
+089831fedbc5200dfbff2d756025431c7e9679e68be3d6cc2fdd49ea4caec0c2  crates/mfp-adapters/src/ofs/playback.rs
+7cc45f5106b9094070a64d44355e68e292ddcf7e6cf17a5f21de052fb54ebbe7  crates/mfp-adapters/src/playback.rs
+eb1cf58245624f510ea67bfd75714fa34bc6c2d682768c4e0563ae42cd82bdbe  crates/mfp-adapters/tests/native_ofs.rs

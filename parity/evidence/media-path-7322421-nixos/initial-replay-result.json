@@ -1,0 +1,6 @@
+{
+  "exit_code": 143,
+  "output": "empty",
+  "cause": "Not established; exec-session lifetime limit suspected, no emulatorPASS orerror emitted.",
+  "preserved": true
+}

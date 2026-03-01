@@ -1,0 +1,112 @@
+{
+  "scope": "Independent read-only review of current MPV property decoder, shared .NET9 TimeSpan/number extraction, and actual native mpv integration. No production edits.",
+  "baseline": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 / public1.32.1 / .NET9.0.0",
+  "verdict": {
+    "tested_time_numeric_and_protocol_subset": "PASS",
+    "manual_disconnect_and_peer_EOF_reset_fix_on_Linux": "PASS",
+    "complete_mpv_compatibility": "FAIL / OPEN",
+    "full_product": "FAIL",
+    "first_commit_authorized": false
+  },
+  "source_evidence": {
+    "original": "https://github.com/Yoooi0/MultiFunPlayer/blob/36c08fbb99ac9398a63ff1cca1bbf68cd2228a94/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs",
+    "extraction": "extract_mpv.check independently succeeds; generated decoder try/switch/JsonException block and TryToObject/TryGetValue extensions match unchanged baseline verbatim. do/while(false) permits original continue semantics without rewriting decoder.",
+    "fixture": "Current .NET9 Release oracle independently regenerated upstream-mpv.json byte-for-byte: e59444aab161340dc51e17ace4290403543a83480d1bd87cb73de7ae8d218c19; matches parity/oracle.json binding.",
+    "number_move": "Diff against archived pre-move number.rs contains only visibility changes and parse_float/display_float wrappers; existing grammar unchanged. Diff archived."
+  },
+  "independent_comparison": {
+    "total_cases": 70613,
+    "time_from_seconds": 50294,
+    "ticks_to_seconds": 20008,
+    "protocol_sequences": 256,
+    "protocol_steps": 4834,
+    "additional_coercion_sequences": 55,
+    "protocol_mismatches": 0,
+    "time_mismatches": 0,
+    "additional_coercion_mismatches": 1,
+    "recorded_conversion_sequences": 231,
+    "recorded_conversion_mismatches": 15
+  },
+  "comparison_method": "External .NET harness invokes unchanged extracted MpvOracle.ReadLine via reflection and real TimeSpan on .NET9.0.0. External Rust thin-LTO release harness path-depends current production PropertyDecoder and TimeSpan. All output lengths asserted equal; complete messages/error classes and all numeric bit patterns/ticks compared exactly. Pure decoder overflow-continuation probes test seek-state retention only, not native worker continuation after error.",
+  "verification": [
+    "Repository upstream_time (8219 original runtime cases), upstream_mpv (3075 protocol sequences) and all 7 mpv_ipc tests independently pass.",
+    "External native mpv0.35.1 integration starts real Unix-socket mpv, generates 8s WAV with Unicode/quoted path, observes string properties, loads/pauses/seeks/changes rate/resumes/reconnects and rejects unknown command property.",
+    "External native copy adds explicit path/position/duration clearing, paused=true, speed=1 and reset_sequence+1 assertions on manual shutdown and peer process death; passes. Native seek assertion tolerance .001s is functional evidence only, not numeric parity evidence.",
+    "Independent 256 protocol sequences /4834 read steps cover seek persistence across invalid and overflowing position, reset and duration updates, repeat positions, multiple seeks, pause yes/no/case, missing/null fields, malformed input, negative/zero/subnormal/NaN/Infinity numeric strings and quoted/Unicode path.",
+    "50,294 extra FromSeconds values include 50,000 random IEEE bit patterns, NaNs/infinities/signed zero/subnormals and dense neighbors of scaling/range boundaries; 20,008 arbitrary signed tick conversions separately check TotalSeconds exact bits. No mismatch."
+  ],
+  "findings": [
+    {
+      "id": "MPV-TERMINAL-RESET",
+      "status": "FIXED AND RETESTED",
+      "severity": "behavioral mismatch",
+      "description": "Original RunAsync publishes MediaReset after read/write shutdown except IsDisposing. Initial worker only set connected=false, retaining stale media state and reset counter. Latest reset_state before connected=false fixes manual shutdown and peer EOF, verified mock and real native mpv. Application disposal suppression remains outside this scope."
+    },
+    {
+      "id": "MPV-JSONNET-COERCION",
+      "status": "OPEN / FAIL",
+      "description": "All 231 recorded conversion sequences independently compared, with 15 mismatches. Original accepts bare NaN/Infinity/-Infinity and overflowed numeric literals through JSON.NET, Rust serde_json discards those lines; path/pause conversion and numeric Infinity messages/errors therefore differ. Original also auto-coerces an ISO date string path to invariant DateTime text (11/17/2026 12:34:56), Rust preserves ISO text. Full JSON.NET grammar, scalar/date coercion remains unfinished. Detailed repros archived."
+    },
+    {
+      "id": "MPV-GOLDEN-COVERAGE",
+      "status": "LIMITATION",
+      "description": "3075 tested protocol sequences means 3 handcrafted sequences plus 3072 one-step positive numeric-string updates; all 231 conversion sequences are deliberately skipped. It does not establish complete JSON.NET or pause/path coverage. Additional independent probes broaden evidence but do not close full grammar."
+    },
+    {
+      "id": "MPV-ORDERED-EVENTS",
+      "status": "OPEN / FAIL",
+      "description": "PropertyDecoder returns correctly ordered events per call, but production application only projects into coalesced watch snapshots. Multiple path/play/speed/duration messages and intermediate/reset ordering cannot be reconstructed from snapshots; seek/reset counters preserve counts, not ordered engine consumption."
+    },
+    {
+      "id": "MPV-COMMAND-CONTRACT",
+      "status": "OPEN / FAIL",
+      "description": "Original uses set_property time-pos and speed with F4 numeric strings, pause yes/no strings, loadfile backslash replacement and original CreateMessage behavior. Current generic command API and seek absolute+exact differ. Successful native playback is not baseline command encoding parity."
+    },
+    {
+      "id": "MPV-DISCOVERY-LIFECYCLE",
+      "status": "OPEN",
+      "description": "Executable discovery/start/configuration/download UI and settings, original auto-connect lifecycle, disposal/reset suppression, complete native output-to-engine orchestration and Windows/macOS runtime evidence remain unreviewed or missing. Unix native tests do not prove cross-platform completion."
+    }
+  ],
+  "hashes": {
+    "crates/rfp-adapters/src/mpv.rs": "7ac83180bedfbc84058c9cc648f3d74f9ccedb75a9f414a668f795bd68066a37",
+    "crates/rfp-adapters/src/mpv/property.rs": "12575f9e8120557d89b6d0bfede977e0551747fc24c435ce05b413383a75f283",
+    "crates/rfp-core/src/time.rs": "fb9d194edaec0c7c9e7e62c7406b9d64c45e251ecbd91c446da320189d3d6754",
+    "crates/rfp-core/src/number.rs": "e1a6c764857f9c0de6311add4e7bc04e707901b9314e8957d683b8140ab5764a",
+    "crates/rfp-core/src/script/timespan.rs": "aa08229ed0d57df1543d6dc155aa48bcf2a9d4caf7c037e8e22de5f6f425e653",
+    "crates/rfp-adapters/tests/upstream_mpv.rs": "54904cdd9f745e2b1e709c5fbb4286d7d0cbc9d0320349b8ebb71449af8e24df",
+    "crates/rfp-core/tests/upstream_time.rs": "8e209ae922c9a8f3f2b3cc22ddfe8c5c17a4d0aa399da1c4931df377493a17b0",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "d1fbc8f7ad8c028d94ed1765e28a1c5871a86314dc2c4bd5544057936d41394e",
+    "tools/oracle/extract_mpv.py": "b20d7f5fc8895b429cd640a641cb543976d02dd142a137326efc8bf6a23b41ce",
+    "tools/oracle/MpvSource.cs": "40ded55d6b70058cbb6b054ed8864c92ea6ed8af19f2e9da3266bfae45ea6dec",
+    "tools/oracle/MpvFixtures.cs": "9cb099e08042a3fda5f4074b72987f04cd878f41a68a8b7e86235c661498ae84",
+    "parity/fixtures/upstream-mpv.json": "e59444aab161340dc51e17ace4290403543a83480d1bd87cb73de7ae8d218c19",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/Common/Extensions.cs": "8c275fe3b490b9b100e697abab88a9644d1f70cfa613d0c80ccd02752577ea02",
+    "tools/oracle/bin/Release/net9.0/UpstreamOracle.dll": "002200a06cfddbefd745a312493ab1bc2a0f17d0826839e64aaa529916d0247e"
+  },
+  "review_evidence_sha256": {
+    "generate.py": "ea107578a9fa0dd5a718877775906413a2a5dda3def3096fd861a24c48d44dcf",
+    "cases.jsonl": "d31fca756d24825d14d8d6f95aa5daccf1b856c1e58b3491d0b42136a6e06eef",
+    "original.jsonl": "629560c8eb2fe4573ba26d98e9ef730fce161678a2cb19448b3c635fe504d818",
+    "rust.jsonl": "f6cdb2e49656db008fef1e6150ac774e6aeed0ad5b833cea7ecfca026a743e7d",
+    "differences.json": "c4f882a370ec3e07cd94d2e928e2f8a9b9ea9830da3e213aaeed99bbdd18a7b3",
+    "native-boundary.log": "aa466933d86b48023ae64f3297565d9e5cf20246924328762a31f6f5f9fe3c25",
+    "all-conversion.jsonl": "7c17139d5f51bc5482813d4fc5d2fc5d6b973c4a16436b2f02dc0da97bcf7268",
+    "original-conversion.jsonl": "1cfe895faba6a2c2cc157977375e6e746dfa124b88a9bef829e4ad6851b34476",
+    "rust-conversion.jsonl": "2705590579039ef7c6f45b3f0e373ca684151a5543ac25443a0df10006ffbb62",
+    "conversion-differences.json": "422471b1178588d92b87aacf254b8fecb8e55139f0ed4d258639481dec28a459",
+    "regenerated-mpv.json": "e59444aab161340dc51e17ace4290403543a83480d1bd87cb73de7ae8d218c19",
+    "repository-tests.log": "b5ee5329a1ee861aa6f9e4395b2f1682d74994e2ea89f8a77ecabe52e5173260",
+    "comparison-summary.json": "5f34edfdfba29360c4c9da125a5ddca7e122a38cc8008f4ed30b73951abe1f8a",
+    "number-move.diff": "5afbd89cbeeeb6f1277ef1e1fa67672b793f95efdd2ffd56a8024ead46c459d2"
+  },
+  "external_harness_hashes": {
+    "dotnet/Program.cs": "827b6062a51983e7455a55e5ba4671c82793c3a54a9befaf8e6af9cb8870d43b",
+    "dotnet/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "rust/src/main.rs": "2325079847753ddedebe9c99fb48c73af9ee416e7bcdb0a332ed7a27a70cc42c",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/tests/native_boundary.rs": "7b6e1b78b874f949974867a86550264b69fa260f78a81d1608137ffaf7c1fb4c"
+  },
+  "production_files_edited_by_reviewer": []
+}

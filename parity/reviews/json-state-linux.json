@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "subject": "JSON.NET13.0.3 base reader state/container transitions and raw UTF16 path formatting",
+  "verdict": "PASS_SCOPED_STATE_PATH_BOUNDARY",
+  "product_verdict": "FAIL",
+  "first_commit_approved": false,
+  "reviewer_production_edits": false,
+  "production_or_root_oracle_builds": false,
+  "source_sha256": "55ccd888e507d614fc5caf81f2f0fddd2c1e1b95fff1fb2d8c6d512dd0e63069",
+  "clr_string_source_sha256": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc",
+  "runtime": {
+    "dotnet": "9.0.0",
+    "sdk": "9.0.100",
+    "json_net": "actual13.0.3 net6.0 package assembly",
+    "icu": "72.1",
+    "globalization_invariant": false,
+    "rust": "1.100.0",
+    "profiles": [
+      "debug",
+      "release thin LTO"
+    ],
+    "host": "Linux x86_64"
+  },
+  "results": {
+    "SourceSha256": "55ccd888e507d614fc5caf81f2f0fddd2c1e1b95fff1fb2d8c6d512dd0e63069",
+    "Cases": 87493,
+    "OwnedHashes": {
+      "run.py": "1b6bd49dc58725fe7d0385beeca913a694f94477d902b3e278cbe2e4b8da4d14",
+      "runner-native/Program.cs": "e86621002fa7b0bb8273b9bf656b819f64d4f66a34399e9c41cedddca703ebb3",
+      "runner-native/Probe.csproj": "529fa6f4dfe4adcfcc23ecf1ad3b92dffaec327bf042ad287f4901307bc13e93",
+      "rust/src/main.rs": "a96f09ab80b03c904a43ed4ebcbe80bb4a5dd0b48ad7a048cb50394e722a3ab3",
+      "rust/src/json_state.rs": "eff6ced3002a413ddc523c4d87998ed7f8568221856eff4ead43e34f80f5053e",
+      "rust/Cargo.toml": "3467e514932b7bdcfb530236f5378d83e43778cb039b2fd3afd29f960833d174",
+      "generate.py": "9720e68aa29007ad92180af68b0b83cfb53b11c0dcb9843a2a41a0374513b682"
+    },
+    "NativeDllSha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "Profiles": {
+      "debug": {
+        "Frames": 1202659,
+        "Differences": 0
+      },
+      "release": {
+        "Frames": 1202659,
+        "Differences": 0
+      }
+    }
+  },
+  "corpus": {
+    "Cases": 87493,
+    "AllU16Cases": 65536,
+    "PairTransitionCases": 12960,
+    "RandomCases": 4096,
+    "CounterSeedCases": 1728,
+    "StateSeedCases": 2340,
+    "CultureSignCases": 288,
+    "LongEscapingCases": 220
+  },
+  "observables": [
+    "Initial and after-operation state/token/current container/current i32 index/depth/exceededMaxDepth",
+    "Raw UTF16 path or Path exception category",
+    "Operation exception category and mutations that remain after failure",
+    "Logical live negative-sign formatter ordering on included positions; null-property preflight before formatting"
+  ],
+  "native_boundary": "A private subclass of actual JsonReader13.0.3 exposes protected SetToken and SetStateBasedOnCurrent; internal SetPostValueState and private struct fields are accessed with reflection. Read returnsfalse and is never used as a scanner. Original source is not reimplemented as the expected oracle.",
+  "rust_boundary": "Private byte-identical snapshots of production json_state.rs and actual ClrString/text modules are compiled outside the repository. Only review-only setters for current index/state are appended, using safe Rust. No production/root oracle builds or edits were performed.",
+  "resolved_findings": [
+    {
+      "id": "JSONSTATE-001",
+      "original_source_sha256": "0d1b566e7fcfa588d674cb7d4a11402498f03d5b180e0abd3d47bf7429ece96e",
+      "finding": "Index.to_string fixed ASCII minus, but native JsonPosition uses ambient CurrentCulture for negative index signs independently of reader.Culture.",
+      "native_witness": "StartArray; SetStateBasedOnCurrent gives[-1] under invariant; fi-FI/sv-SE use U2212 and ar-SA uses U061C followed by ASCII minus. Counter wrap to int32Min has the same formatting dependency.",
+      "resolution": "path() is explicitly invariant; path_with_negative_sign accepts live resolved rawUTF16 signs, preserves empty/NUL/unpaired/multiunit signs and formats i32Min via unsigned_abs."
+    },
+    {
+      "id": "JSONSTATE-002",
+      "intermediate_source_sha256": "6b19afd762d28ffafea110628f1d71879654f64e7521431e9706c998ff3bb3ae",
+      "finding": "One-pass path writing invoked negative-sign formatter before a later null property failed, unlike JsonPosition.BuildPath length preflight.",
+      "native_witness": "StartArray; private index seed-2; StartObject; Based: native Path throws NullReferenceException with0 NumberFormat reads. Before Based the ancestor path is[-1] with1 read.",
+      "resolution": "Preflight null property names across exactly included stack/current positions before any formatter call. Both Rust profiles match0/1 and live nested A/B/C sign controls."
+    }
+  ],
+  "formatting_boundary": [
+    "Native case input resolves CurrentCulture.NumberFormat.NegativeSign; that raw context is supplied to the Rust path helper. Locale discovery is not implemented or approved by this review.",
+    "The formatter input is the resolved raw sign per negative position. Low-level StringBuilder capacity/retry behavior, extra getter side effects induced by retries, getter exceptions, full exception display and plugin CLR behavior are outside this evaluated boundary, as agreed with parent.",
+    "Null-property validation order is nevertheless preserved before any supplied formatter call. Changing a resolved sign between negative positions is supported and checked against a simple native nonthrowing live culture."
+  ],
+  "scope_limits": [
+    "STATE/PATH only. No scanner/tokenization, Read implementation, typed coercion, recovery implementation, exception message/line data, reader Value/ValueType/identity or complete reader/API compatibility.",
+    "Only defined token/container/state enums and nullable string property-name inputs are exercised. Non-string property-value CLR casts, arbitrary numeric enum casts, subclass virtual overrides and invalid constructor/max-depth setter validation are not represented.",
+    "Max-depth/multiple-content inputs are evaluated positive-int32-or-null constructor configuration; their live mutable public property surface is not approved here.",
+    "Private seeds test base implementation state/index arithmetic safely; they do not establish normal scanner reachability. Actual int32 counter overflow is preserved and matched.",
+    "Allocation/OOM/huge-capacity overflow behavior and CLR memory/thread semantics are not claimed.",
+    "No capture-tool changes, native Windows/visual approval, full Linux/NixOS/product acceptance or first-commit approval. Overall product remains FAIL."
+  ],
+  "provenance": {
+    "Package": "/home/node/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg",
+    "PackageSha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+    "Dll": "/home/node/.nuget/packages/newtonsoft.json/13.0.3/lib/net6.0/Newtonsoft.Json.dll",
+    "DllSha256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "JsonReaderSourceSha256": "eda80d41e20e057cd0ac63c60ceb42697185217681b44fe26d09e0657b2a6672",
+    "JsonPositionSourceSha256": "4f9e601f9d0be45c4f60f15bf1b6ca8f85dec51e353ebb50e405cc6f8e422c14",
+    "NetRuntime": "9.0.0",
+    "GlobalizationInvariant": false,
+    "Icu": "72.1"
+  },
+  "snapshot_notes": [
+    "Original0d1b source is retained. Intermediate6b19 source was reconstructed from final by reversing the exact preflight patch and verified byte-exact against the originally observed SHA.",
+    "Final production source and private algorithm prefix held unchanged before/after the full corpus; private instrumentation is separately hash-bound.",
+    "Raw cases and actual native traces are retained; no parent-oracle outputs or normalized paths were imported."
+  ],
+  "sources": {
+    "JsonReader": "https://github.com/JamesNK/Newtonsoft.Json/blob/13.0.3/Src/Newtonsoft.Json/JsonReader.cs",
+    "JsonPosition": "https://github.com/JamesNK/Newtonsoft.Json/blob/13.0.3/Src/Newtonsoft.Json/JsonPosition.cs"
+  },
+  "evidence_manifest_sha256": "1dc41688f48a9dc1a0dfa6663d69f998dfd94ea81905f5ca3dab66c9d2745e01"
+}

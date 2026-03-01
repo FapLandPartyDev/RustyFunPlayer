@@ -1,0 +1,15 @@
+{"time": 499.382565034, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 499.382565034, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 499.382565034, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 499.382565034, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 499.382565034, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 499.388998813, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 499.391920972, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 499.398935551, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 499.398935551, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 499.401490903, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 499.403984237, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 499.403984237, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 499.403984237, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "19.982625"}}
+{"time": 499.403984237, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-intiface-4ig1d2q0/Intiface test.wav"}}
+{"time": 499.406639602, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}

@@ -1,0 +1,120 @@
+{
+  "scope": "Independent General Remember window location: exact native X11 EWMH restoration and UI control",
+  "verdict": "SCOPED FUNCTIONAL PASS on Openbox/X11 at1x and2x; checkbox checkmark presentation gap remains. No full visual, installed NixOS or release approval.",
+  "binding": {
+    "subject": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-location.gNJBmRIL",
+    "artifacts": {
+      "location-ewmh-app": {
+        "sha256": "3e6efe82a96c5f23236bc8220a7aac898362da73c88c5ac3457c9eb66bf3aedc",
+        "bytes": 112615968
+      },
+      "location-ewmh-launcher": {
+        "sha256": "1b25d6ba0414d3e394616f57bfe4ccf6de81a5ef8d8d5cb356f11c870534eb89",
+        "bytes": 4753
+      }
+    }
+  },
+  "production_edits_by_reviewer": false,
+  "runtime": "Owned X172/Xvfb/Openbox, isolated temp settings, Nix PRoot runtime; six normal app sessions, bothnativecommands exit0 and owned processes stopped. No VM/external service.",
+  "native_results": {
+    "1x": {
+      "initial": [
+        340,
+        315
+      ],
+      "saved": [
+        121,
+        175
+      ],
+      "first_settings": {
+        "remember": true,
+        "origin": [
+          121.0,
+          175.0
+        ]
+      },
+      "disabled_settings": {
+        "remember": false,
+        "origin": null
+      }
+    },
+    "2x": {
+      "scale": 2.0,
+      "initial_physical": [
+        680,
+        623
+      ],
+      "saved_physical": [
+        121,
+        175
+      ],
+      "first_settings_logical": {
+        "remember": true,
+        "origin": [
+          60.5,
+          87.5
+        ]
+      },
+      "disabled_settings": {
+        "remember": false,
+        "origin": null
+      }
+    },
+    "1x_screen": [
+      1280,
+      1024
+    ],
+    "2x_screen": [
+      2560,
+      2048
+    ],
+    "DPI2_env": "GPUI_X11_SCALE_FACTOR=2"
+  },
+  "verified_behavior": [
+    "Actual root-translated client coordinates saved and restored exactly; normal close persists enabledflagandorigin.",
+    "Turning Remember off writes remember=false/origin=null, then next startup returns exactly to the initial WM-centered client position.",
+    "2x physical position121,175 persists as logical60.5,87.5 and is restored by actual EWMH client move, verifying logical/physical conversion.",
+    "Checkbox responds to real mouse interaction; settled scaled native screenshots show checked and unchecked states."
+  ],
+  "source_review": [
+    "restore filters enabled/nonmissing origin and present display, then constrains full window to that display; unit evidence exists for missing-monitor/offscreen fallback but no live monitor topology change tested.",
+    "Saved snapshots clear origin when off; bounds observer records finite normal-window origin and skips maximized WindowBounds.",
+    "EWMH request uses StaticGravity10, x/y flags and application source1; no width/height override. Matches primary freedesktop specification.",
+    "Linux backend support is gated by actual Xlib/Xcb raw handle; Wayland handle disables checkbox and offers The compositor controls window placement tooltip. This was source-reviewed, not a Wayland runtime test."
+  ],
+  "general_UI_comparison": {
+    "reference": "Pinned original GeneralSettingsView.xaml: exact Remember window location label, checkbox with10px label gap, then App Orientation. Native screenshot follows this local structure.",
+    "limit": "Original Always on top/Allow window resize rows preceding this control and later General options remain missing; no whole-General or original runtime visual parity claim."
+  },
+  "finding": {
+    "id": "LOCATION-UI-001",
+    "severity": "Presentation gap; functional coordinate milestone passes",
+    "actual": "Settled checked checkbox is dark filledRGB23 with dark checkRGB10 (~1.1:1); check is barely distinguishable although filled-vs-empty state and behavior are distinct.",
+    "evidence": [
+      "hidpi/enabled.png",
+      "hidpi/disabled.png"
+    ],
+    "recommendation": "Use contrasting checked foreground or existing material checkbox helper to match original accent and readable mark.",
+    "native_timing_note": "Baseline screenshots were captured after first region change and appear transitional. The private2x probe waits0.8s and moves pointer away before capture; settled captures establish this is not just an animation frame."
+  },
+  "retained_failures": {
+    "original_before_EWMH": "Historical root workflow/accurate restore failures copied under historical-failures; not retagged.",
+    "private_hidpi_harness": "Initial2x private screenshot method inherited an assert physicalwidth==600; it failed before interaction. Corrected private capture reads actual physicalgeometry and normalizes screenshot/pointer presentation. Original harness failure/log and note retained, no production change."
+  },
+  "primary_protocol_source": "https://specifications.freedesktop.org/wm/latest/ar01s04.html",
+  "protocol_source_note": "Official _NET_MOVERESIZE_WINDOW section4.2, accessed for flags/gravity validation; no assertion every WM honors application placement requests.",
+  "limits": [
+    "Native Openbox/X11 only, at tested1x/2x scales; no live multi-monitor removal/tiling-WM or fractional scaling acceptance.",
+    "No Wayland runtime disabled-tooltip proof, Windows/macOS or installed NixOS receipt.",
+    "Not a full app workflow, output protocol, plugin, visuals or release audit."
+  ],
+  "source_hashes": {
+    "crates__mfp-ui__src__app.rs": "e8bafc4f390245533d2621d303153ad6ad27f1946f41e4000e31d49ea51dab66",
+    "crates__mfp-ui__src__app__settings.rs": "e7a272619d6d2bfeec24cbb6571beeae1b5b13e9e09c435a1470fe372dec12d0",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "eae8294f7f4b97349b98dbdc24e95aa2483d31b0efddf5e798e99baee53869cc",
+    "crates__mfp-ui__src__app__window_location.rs": "e23d560716a293a61441847e25b443036d78d88f551184cab7cc1a14370c6e7d",
+    "crates__mfp-ui__src__main.rs": "cc29ed123e148dfce9c42f137e825f7424c6fb96eba33bb99930e05d1e24b988",
+    "original-GeneralSettingsView.xaml": "43742031d3f1ec93d277ae243cd4365c8e1e5847d85100b80169c6680dcf9581",
+    "original-GeneralSettingsViewModel.cs": "2697c81a2f1c2c325cdfc065545b2915346704cb7aaca803988c61a07719898c"
+  }
+}

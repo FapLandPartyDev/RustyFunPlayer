@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "verdict": "PASS_COMBINED_MAIN_INPUT_SPOT_CHECK",
+  "binding": {
+    "source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/input-current-main.h7riJ81j/source",
+    "app": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/input-current-main.h7riJ81j/app",
+    "sha256": "ad78c19c8501e28cfb897b774e995a826a8c8891aaf84d8181e0ff9c55b9e95e",
+    "launcher_sha256": "3286d420d7c739724a3b7028eb79880e04f3b0a6f4b1254053d5debef3ac56c4",
+    "source_sha256": {
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "041240d1777f1bd04852f9b4bd63413058108887e44855a0eb50972ca024b5de",
+      "crates__mfp-ui__src__app__shortcuts__input_editor.rs": "5e69b16b774d6e6b8aee1fe3774b236f011600b21154b27bba345fdaf4967a2c",
+      "crates__mfp-ui__src__app__shortcuts__gamepad__editor.rs": "5d2f04d7ce6ea8149d20b3a989f83919493759f2df2215bf26994d504e807c21",
+      "crates__mfp-ui__src__app__shortcuts__mouse__editor.rs": "bf473e1a43a845fd2cc49045d34bc990fa80bf74cb90e7c3b95fb3af634fb08a"
+    }
+  },
+  "observed": {
+    "keyboard_value": 0.2751753288369396,
+    "pointer_value": 0.2751753288369396,
+    "exact_bits": "3fd19c78fb81532c",
+    "raw_Tab_Up_height501": true,
+    "General_Input_General_Input_sizes": [
+      275,
+      280,
+      228,
+      275,
+      228
+    ],
+    "top_and_input_subtab_retained_across_close": true,
+    "both_application_exits": 0
+  },
+  "visual": {
+    "raw": {
+      "sizes": [
+        [
+          500,
+          280
+        ],
+        [
+          500,
+          280
+        ]
+      ],
+      "all_pixels_equal": true,
+      "difference_bbox": null,
+      "png_sha256": "6c836a7fc019f1f3068804ac9223e1589271421a64adabb6e5bd936c079be55e"
+    },
+    "gamepad": {
+      "sizes": [
+        [
+          500,
+          228
+        ],
+        [
+          500,
+          228
+        ]
+      ],
+      "all_pixels_equal": true,
+      "difference_bbox": null,
+      "png_sha256": "4e5dbac54349b62ccbb17fa859f1f5d39177a721b11794e08799386cf47f6495"
+    }
+  },
+  "command": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-current-input-review-krthp0v4/verify.py",
+  "outer_exit": 0,
+  "scope": [
+    "Representative actual RawInput/XInput defaults; complete default capture pixels equal prior accepted compact appearance.",
+    "Raw Tab to height then Up persists501.",
+    "Keyboard and pointer right-thumb steps in separate default-state sessions both save0.2751753288369396 bits3FD19C78FB81532C.",
+    "General275\u2192RawInput280\u2192XInput228\u2192General275\u2192Input228, all500px wide.",
+    "Selected top Input and XInput subtab survive close/reopen within session; both app sessions exit0."
+  ],
+  "basis_report": "/tmp/mfp-input-unified-review-rnakpodj/report.json",
+  "basis_report_sha256": "ec7b8c1feaf7e698c77841c90d41f967dd31f627105ed91c1acee22f0994f312",
+  "limits": [
+    "Narrow integration spot check; no repeat of complete numeric/hold matrix.",
+    "No media action, profile lock adversarial or gamepad hardware completeness approval.",
+    "No installed NixOS approval for this exact new ELF; separate release-built test pending.",
+    "Prior minor visual differences and overall release/gamepad holds remain."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_actions": false,
+    "subagents": false
+  }
+}

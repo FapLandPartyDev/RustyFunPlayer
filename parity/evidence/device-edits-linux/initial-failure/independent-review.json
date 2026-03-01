@@ -1,0 +1,58 @@
+{
+  "scope": "Independent live Linux Device Settings CRUD extension on committed integrated build",
+  "verdict": "HOLD for expanded editing functionality: visible uncommitted edits are lost on normal Settings close; successful CRUD subchecks retained",
+  "binding": {
+    "ELF_sha256": "da45c4ccd887a175967fdaae3a98fdd5a76d31f2f256e11471800e6dc433ef4d",
+    "launcher_sha256": "945177266e5ae9079d55c7045cc1e0fb2c35e2c3b517c4e69b13f76d6c479f8e",
+    "source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/catalog-integrated.Zr1QueBW/source"
+  },
+  "display": 161,
+  "isolated_config": "/tmp/mfp-device-crud-review-9yn4mvtg/config",
+  "native_run": "Owned Xvfb/Openbox, GPUI, normal WM_DELETE_WINDOW close and exit0; no VM or heavy build",
+  "all_processes_owned_and_stopped": true,
+  "production_edits": false,
+  "successful_observed_actions": [
+    "Clone custom profile, set distinct name in actual dialog, then rename via actual rename dialog",
+    "Add aliases movie.stroke., SEED, twist; resulting stroke/twist normalized and case duplicate SEED omitted",
+    "Remove original seed alias; export proves exactly stroke and twist remain",
+    "Edit FriendlyName and default percentage to Edited stroke /25%, committing with Enter",
+    "Add axis, change A0 to R0, edit FriendlyName Roll/default50%, enable checkbox; raw export confirms values",
+    "Remove R0; raw export confirms one remaining L0",
+    "Change output precision by stepper then focus another Input: Blur commits4",
+    "Export raw selected JSON to actual X11 clipboard; delete selected profile; import actual clipboard; resulting JSON equal to export",
+    "Normal shutdown and restart retain selected Renamed profile, both custom definitions and unmodified original 1/3; raw restarted export equals imported profile"
+  ],
+  "findings": [
+    {
+      "id": "DEVICE-CRUD-001",
+      "severity": "blocking for expanded editing scope",
+      "title": "Normal Settings close loses visible uncommitted edits",
+      "precision_witness": {
+        "command": 9,
+        "start": 4,
+        "stepper_painted": 5,
+        "saved_after_normal_close": 4,
+        "screenshot": "out/precision-before-direct-close.png",
+        "actual_saved_bytes": "out/settings-9.json"
+      },
+      "text_witness": {
+        "command": 10,
+        "start": "Edited stroke",
+        "replacement": "Closed without Enter",
+        "saved_after_normal_close": "Edited stroke",
+        "screenshot": "out/friendly-before-direct-close.png",
+        "actual_saved_bytes": "out/settings-10.json"
+      },
+      "source": "device_editor.rs::reload subscribes only to InputEvent::Blur/PressEnter. GPUI number stepping changes text silently; closing the window does not flush those editors. Export/clone/profile toolbar also do not inherently focus another input.",
+      "fix_requirement": "Commit valid actual user edits at the appropriate live/step events or reliably drain editors before close/profile-changing/export actions, while retaining the prior unchanged-text guards preventing 1ULP default and padded-string mutation. Verify direct-close for text, default and precision, and profile transition paths."
+    }
+  ],
+  "reference_limit": "Original DeviceSettingsView.xaml retained. Source has NumericUpDown Value binding and DataGrid field bindings; no new Windows runtime test was performed. This defect is directly observed native persistence loss, without a claim of matching every original DataGrid close quirk.",
+  "open_limits": [
+    "No matched visual acceptance. Native dialog OK label is low contrast/dark in captured theme; broader visual scope remains open.",
+    "No actual import of malformed or duplicate clipboard payloads; this run tests valid actual export/import only.",
+    "No all-preset/precision/axis combinations or physical output tests; prior native three-digit Serial runtime proof remains separately valid.",
+    "No booted NixOS/Windows/macOS execution in this extension."
+  ],
+  "evidence": "Raw clipboard exports, actual persisted settings bytes, screenshots, exact commands, timestamped app logs and private driver preserved."
+}

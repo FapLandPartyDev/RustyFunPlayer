@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_error_display_x11.py", line 134, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_error_display_x11.py", line 104, in exercise
+    ui.wait(lambda: error_dialog(ui.screenshot()), "Show opens error details")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for Show opens error details

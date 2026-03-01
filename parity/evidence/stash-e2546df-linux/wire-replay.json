@@ -1,0 +1,11 @@
+{
+  "frames": 177,
+  "commands": 1062,
+  "captureSeconds": 2.2794807219179347,
+  "jsonlSha256": "8b6b6af2bafaee966c38edb65f8da03ebd845c56586e70f511e74f1c5088f38c",
+  "rawSha256": "a34d2679378a59226123a33cbdf29cd467a68f3f32d56e55bc1bf8f9d00d5630",
+  "rawBytesMatch": true,
+  "timedReplay": "PASS independent SR6 emulator: 1062 serial commands; six axes reached exact targets",
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "elfSha256": "fa2a808104ff741d819a98f6e9fda9420d18d60978d7b2a5b3d53206e682792f"
+}

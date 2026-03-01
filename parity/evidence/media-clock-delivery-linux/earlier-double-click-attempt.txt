@@ -1,0 +1,20 @@
+Native GUI failure pixels: [(69, 90, 100), (245, 245, 245), (245, 245, 245), (255, 255, 255)]
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 1188, in <module>
+    main()
+    ~~~~^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 1081, in main
+    extra_commands = serial.exercise(controls, wait, endpoint)
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/serial_probe.py", line 508, in exercise
+    self.smart_limit(controls, wait, endpoint)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/serial_probe.py", line 279, in smart_limit
+    wait(
+    ~~~~^
+        lambda visible=visible: dot(315, top + 63) == visible, f"smart limit point visible={visible}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for smart limit point visible=True

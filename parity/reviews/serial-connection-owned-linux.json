@@ -1,0 +1,86 @@
+{
+  "scope": "Connection-owned BlockingSerialConnection, shared configuration builder, serialport4.10.1 readiness/nonblocking/RTS-query changes; Linux native owned PTYs only",
+  "verdict": "No outstanding concrete defect found in revised finite-timeout Linux primitive slice. Initial candidate FAIL preserved. Full serial adapter/output-owner, Windows/macOS/hardware and product remain FAIL/unapproved; no first-commit approval.",
+  "initialSource": {
+    "crates/rfp-adapters/src/serial.rs": "9862eb8822670dc85d0cc2b2c1818f3e11315d45ac8caa326040b804d773c9c7",
+    "crates/rfp-adapters/src/serial/blocking.rs": "8a35f866814f9345d6eb5c9de5f80f14fd98565cf36a5812947aa2a83bacb848",
+    "vendor/serialport/src/posix/tty.rs": "ac8b04c3c55b9f925bcd6f5573f161b72b587aec31bf6e59610e18e9eb1d184f",
+    "vendor/serialport/src/posix/poll.rs": "f2ccfe0bad76a7fab0af66aac3693c7a224ee137c125b8899228d4622af211de",
+    "Cargo.toml": "6c7aada927678909fe02517307bfab1a7ef68c6a6f238a36dcc25d4d78b3951e",
+    "Cargo.lock": "8060bef8aad357da151b4b2b26b6b0f3f825526fc75c55b257b2a838a6a3e4ac"
+  },
+  "revisedSource": {
+    "crates/rfp-adapters/src/serial.rs": "48cc81c0977e861647af76809dd84067ee451d1bb7be7003e4802d1871563b43",
+    "crates/rfp-adapters/src/serial/blocking.rs": "48eab20c377a19c52925c8486ffbf8b12449cf6b1c519e40dc21551bbd836863",
+    "vendor/serialport/src/posix/tty.rs": "e9654888265da529d3d3e16e48fc2469c414054673640ba6513855e7bd75770b",
+    "vendor/serialport/src/posix/poll.rs": "f2ccfe0bad76a7fab0af66aac3693c7a224ee137c125b8899228d4622af211de",
+    "Cargo.toml": "6c7aada927678909fe02517307bfab1a7ef68c6a6f238a36dcc25d4d78b3951e",
+    "Cargo.lock": "8060bef8aad357da151b4b2b26b6b0f3f825526fc75c55b257b2a838a6a3e4ac",
+    "tools/parity/check_serial_vendor.py": "96e97641eec198be0ef4950dbb2573921bcbb34365a6539770047d6665a33408",
+    "tools/parity/vendor_files.py": "c70a711a96840fa4a572eb098c67187b04ebd3c0a5ce48cb67d8ac95961bf170",
+    "vendor/serialport.json": "06fbdfbec7ce13bdc50860071e99a02d23018c024d5e7dc472226c9afb4a04fe",
+    "vendor/README.md": "e619eeb3d4d91f45943c08b7d0608de183c6bd2ddb6afd68e1605561c14aa374",
+    "reference/vendor/serialport-4.10.1.crate": "6ba5f8f29aa20853c4e3e85a33ec580eb66be1f057142e77a333834a318bacf2"
+  },
+  "nativeReference": {
+    "release": "MultiFunPlayer1.32.1",
+    "archiveSHA256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "windowsPortsDllSHA256": "3c44f1d11ffbba88c3dbcc4d87002a03df52a07b185efc9c289a6c08e19b10a7",
+    "package": "System.IO.Ports9.0.14",
+    "unixDllSHA256": "a463df5aa9466259d7729071aeb17b5c673af699ca8a75b403094ea86efeb588",
+    "nativeSoSHA256": "21653ec898d1465a1a609a59d3bfb1563b09b85fd71949064552e6de5678127a",
+    "runtime": "CoreCLR9.0.0",
+    "priorPinnedPackageProvenanceReport": "/tmp/mfp-serial-hup-review-z0wy2rfv/report.json"
+  },
+  "initialFindings": [
+    {
+      "id": "BS001",
+      "status": "fixed and rechecked",
+      "problem": "DTR true native error swallowed by builder, RTS false error incorrectly propagated, hardware-flow RTS not skipped",
+      "source": "initial blocking.rs open; serial.rs port_builder",
+      "evidence": "config-results.json vs revised-config-results.json"
+    },
+    {
+      "id": "BS002",
+      "status": "fixed and rechecked",
+      "problem": "Baud0/write0 accepted before open; finite duration outside original signed32 millisecond range not rejected",
+      "evidence": "config-results.json, revised-config-results.json, extra-results.json"
+    },
+    {
+      "id": "BS003",
+      "status": "fixed and rechecked",
+      "problem": "Unix write deadline omitted30ms minimum. Initial1ms configured write times out~3.7ms; revised~32.6ms, actual.NET~42ms including~12ms first-call/probe overhead. Wall-clock times are not bit-exact scheduling promises.",
+      "evidence": "io-results.json"
+    }
+  ],
+  "evidence": {
+    "constructor": "18 actual-native/candidate revised rows; correct accept/fail outcomes for virtual preserve,false/false,trueDTR,trueRTS,bothtrue,hardwareflowRTSfalse/true,baud0,write0. Native exception text/category not equated to Rust enums.",
+    "write": "15 native/revised/initial observations across1/29/30/80ms deadlines;256KiB no-reader and4KiB-per40ms slow-reader. Revised80ms slow-peer timeout~82.7ms, whole frame not renewed after each partial write. Subsequent write/query are Disconnected after failed frame. This intentional connection-owner poison is not a claim of raw SerialPort retry semantics.",
+    "read": "8 native/candidate cases: zero-input immediate return, empty write success,256-byte ASCII exact, outer available3 followed by actual inner requery7,8192 input yields4095-byte bounded snapshot and4095 remain. Cached characters from other character-reader APIs excluded, as primitive owns sole ASCII reader.",
+    "hup": "50 freshly rerun native/candidate master-side trials (25each). Close owned slave after12byte input; all12 tail bytes decoded and ready writes succeed. Runtime/native dependency hashes asserted every native trial. Candidate real opened FD NONBLOCK andCLOEXEC asserted everytrial.",
+    "flags": "4 toggles across original and cloned TTYPort; other status bits includingO_APPEND/O_LARGEFILE unchanged, FD flags unchanged, original andclone shareO_NONBLOCK. false restores baseline. Blocking owns fresh noncloned OFD; dropping closes it, no borrowed descriptor mode-restoration contract.",
+    "configuration": "i32MAX baud/read/write andread0 accepted; MAX/greater-i32MAX finite durations/baud rejected even missing device path (before nativeopen); DTRtrue/RTStrue constructor errors releaseexclusive handle andsameownedpath reopens.",
+    "package": "Default andpython-O bytecheck both verify50files; only documented pollguard/TTY helper changes. MPL2.0 not relabeledMIT."
+  },
+  "sourceContract": [
+    "Runtimev9.0.14 SerialStream.Unix.cs629-637 ignores only IOException forDTRfalse;644-659 skipsRTSquery/setunderhardwareflow and ignores onlyIOException forRTSfalse.",
+    "SerialStream.Unix.cs562-574+1066-1070 usesoneCTS forwholewrite withMath.Max(timeout,30); finite reads also have30ms minimum. SerialPort.cs958-967 snapshotsBytesToRead andReadExactly; each positive partial read startsnextRead timeout.",
+    "Vendor poll guard rejectsERR/NVAL even when readinesspresent, permitsIN/OUT|HUP. Earlier128flagmatrix andkernel masks retained in pinnedHUPreport; readiness sourcebytes unchanged in thisreview.",
+    "Bytebuffer/Stringcapacity reused afterhighwater; no backgroundreader/parser, no timeout whenqueryzero. Deadlinechecked_add safe, finite duration maxvalidated beforeopen."
+  ],
+  "residualLimits": [
+    "No nativeWindows/macOS execution; no physical USB/UART/modem-pin/hardware-flow validation; constructor ENOTTY branch tested, successful modem-line state reads/writes source-reviewed only.",
+    "Native closed-slave BytesToRead=-1 matches; directReadExistingOverflowException mappedtoInputCountOverflow. Native subsequentwriteObjectDisposed differs fromRustIOBrokenPipe. CLR exceptiondisplay and exact nativeerrorclassification are not accepted.",
+    "InfiniteTimeout(-1) has no current Duration representation; combinedXonXoff+RTS,Mark/Spaceparity andfulloriginalsettings APIs remainoutside thisfinite-onlyboundary.",
+    "No forced positive-partial ReadExisting timeout race test: renewal afterpositivepartial is source-reviewed; outerrequery/snapshotactualkerneltested. No wall-clock exact scheduling or failed-write chunk-boundary equivalence claimed.",
+    "No serialoutputowner/UI/reconnectorchestration/cadence/gesture/sync-request/broadcast/polled/dispose acceptance. Asyncsplit implementation remains separate.",
+    "No releaseprofile claim here: actualcandidateprivateDebugnative build; parent8native tests are reportedbyparent, not independentlycredited."
+  ],
+  "reviewProvenance": {
+    "productionEdits": false,
+    "privateBuild": "Current serial.rs privately removes only unrelated modfixed+pubusefixed exports, because new fixed module needs newer unrelated core. Reviewed port_builder andblocking.rs/vendor bytes unchanged. Initialprivateworkspacecore preserved. Seeprivate-build-adjustment.txt.",
+    "invalidExperiments": "Initialrevisedbuildfaileddueunrelatednewfixedmodule thenoldbinary was accidentallyrun; explicitlyarchivedstale-binary-* andexcluded. Correctedprivatebuildsuccess checkedbeforeallcredited revisedruns. FirstnativeinvocationwithoutICU failed beforeAPIstartup; excluded.",
+    "rootOracleBuilds": false,
+    "subagents": false
+  }
+}

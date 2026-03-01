@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts ../../.artifacts/orientation-final-native-menu/playback/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 3102 serial commands; six axes reached exact targets

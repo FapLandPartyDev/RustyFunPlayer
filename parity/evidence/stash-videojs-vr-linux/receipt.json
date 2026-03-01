@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "time": 2,
+    "paused": true,
+    "src": "http://127.0.0.1:18751/scene/1/stream",
+    "ready": 4,
+    "canvas": 1,
+    "selected": [
+      "360 Mono, selected"
+    ]
+  },
+  "seek": {
+    "time": 20.034602,
+    "paused": true,
+    "src": "http://127.0.0.1:18751/scene/1/stream",
+    "ready": 1,
+    "canvas": 1,
+    "selected": [
+      "360 Mono, selected"
+    ]
+  },
+  "pause": {
+    "time": 20.77,
+    "paused": true,
+    "src": "http://127.0.0.1:18751/scene/1/stream",
+    "ready": 4,
+    "canvas": 1,
+    "selected": [
+      "360 Mono, selected"
+    ]
+  }
+}

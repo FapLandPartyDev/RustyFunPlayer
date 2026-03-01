@@ -1,0 +1,78 @@
+{
+  "status": "FAIL: complete URI/builder compatibility not established; URL2.5.8 candidate is incompatible",
+  "production_edits": false,
+  "candidate_is_research_only": true,
+  "original_environment": {
+    "runtime": "9.0.0",
+    "sdk": "9.0.100",
+    "platform": "Linux x64 Unix path flavor",
+    "culture": "InvariantCulture",
+    "assembly": "original-assembly/UpstreamOracle.dll",
+    "assembly_sha256": "ee590226aac17e174c260844be43f985a5cadb535be31632d6e7754ef00f74c1",
+    "mode": "Reflection invokes the actual original builder/interface/record and actual existing fixture modifier; no replacement algorithms on original side"
+  },
+  "unicode_comparison": {
+    "cases": 2900,
+    "baseline_exact_original_reproduction": 126,
+    "mismatch_cases": 1740,
+    "by_group": {
+      "baseline": 34,
+      "curated": 37,
+      "matrix": 1669
+    },
+    "fields": {
+      "Result.IsFile": 521,
+      "Result.IsUrl": 521,
+      "Result.Name": 445,
+      "Result.Source": 1703,
+      "Result.Type": 521,
+      "Result": 12
+    }
+  },
+  "raw_code_unit_evidence": {
+    "cases": 438,
+    "illformed_originals": 105,
+    "exceptions": 8,
+    "illformed_result_Name": 42,
+    "illformed_result_OriginalPath": 98,
+    "illformed_result_Path": 98,
+    "illformed_result_Source": 14,
+    "illformed_result_ModifiedPath": 28
+  },
+  "controlled_filesystem": {
+    "cases": 15,
+    "runs": [
+      "fixture-parent /tmp/mfp-media-path-review",
+      "fixture cwd /tmp/mfp-media-path-review/filesystem-cwd"
+    ],
+    "note": "Same raw inputs were run in two CWDs; exact output code units retained."
+  },
+  "source_based_design": "DESIGN.md",
+  "runtime_source_provenance": "dotnet-runtime-pristine/provenance.json",
+  "original_frozen_manifest": "frozen-original-manifest.json",
+  "evidence_files": [
+    "baseline-126.json",
+    "cases.jsonl",
+    "original-results.jsonl",
+    "candidate-results.jsonl",
+    "counterexamples.json",
+    "comparison.log",
+    "raw-utf16-cases.jsonl",
+    "raw-utf16-original.jsonl",
+    "raw-summary.json",
+    "raw-examples.json",
+    "filesystem-raw-cases.jsonl",
+    "filesystem-raw-original.jsonl",
+    "filesystem-raw-parent-cwd-original.jsonl"
+  ],
+  "conclusion": "Use a source-ported .NET9 component facade with exact raw-UTF16 offsets, scheme/host/LocalPath rules and tri-state URI dispatch. Reuse the separately reviewed native fallback; do not accept WHATWG behavior repairs.",
+  "limits": [
+    "Native Windows runtime execution unavailable; source-based Windows expectations are not runtime verification.",
+    "The targeted corpora are counterexample and design evidence, not all-input/parser acceptance.",
+    "Runtime is default .NET9 Unix with invariant culture and unregistered built-in parsers; arbitrary UriParser registration/modifiers/globalization settings unverified.",
+    "Raw evidence records code units directly; Rust UTF8-only inputs do not represent the full original string domain.",
+    "Invalid-byte CWD behavior belongs to a separate native-path review and was not tested here.",
+    "Full Linux/NixOS product, UI, feature, plugin and adapter acceptance remains FAIL."
+  ],
+  "recorded_utc": "2026-11-17T13:54:29.469748+00:00"
+}

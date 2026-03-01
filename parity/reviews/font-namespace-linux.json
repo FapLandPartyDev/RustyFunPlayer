@@ -1,0 +1,292 @@
+{
+  "Scope": "Private-family SFNT name transformation, pinned asset provenance/checksums, Linux matching/registration source and offline check tool",
+  "InitialVerdict": "FAIL: Python optimized mode removed assert-based integrity checks and accepted a missing font",
+  "CorrectedScopedVerdict": "PASS for reviewed pinned font transformation/selection and offline gate boundary",
+  "FullProductVerdict": "FAIL/OPEN; no GUI/Consolas/fallback/baseline/first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuilds": false,
+  "Subagents": false,
+  "InitialToolSha256": "23dd4c04b3314758a192659f2d57e02e432eb087f88806d11f88c9c7ecbbcfdd",
+  "CorrectedToolSha256": "54137ec0247cb7f7d47d0ae644c7807679f2d79ce06788b223f1529e5a79b8a1",
+  "SourceArchiveSha256": "2e63204210191eed54f3dd3131150a17c69faf62dd27c6edd35eaaec1277777b",
+  "ProvenanceSha256": "532db84d26c01b65167838734f18ce83212ca0b33cfa64c8f7fa9af992dc7d36",
+  "StructuralChecks": {
+    "Faces": 12,
+    "OriginalsMatchActualReleaseExtraction": true,
+    "ChangedTableSet": [
+      "name",
+      "head checkSumAdjustment only"
+    ],
+    "AllOtherTableBytesUnchanged": true,
+    "AllDirectoryAndWholeFontChecksumsValid": true,
+    "NameRecordEncodingAndAllowedSubstitutionChecks": true,
+    "PostscriptNamesValidAndUniqueAcrossFaces": true
+  },
+  "GlyphSelection": {
+    "GlyphFaces": [
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Black.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-BlackItalic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Bold.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-BoldItalic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Italic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Light.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-LightItalic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Medium.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-MediumItalic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Regular.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-Thin.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      },
+      {
+        "AllGlyphOutlinesAndMetricsCompared": 1250,
+        "File": "Roboto-ThinItalic.ttf",
+        "MappedScalars": 897,
+        "UnicodeScalarsCompared": 1112064
+      }
+    ],
+    "SelectionScenarios": [
+      {
+        "EveryPrivateMatchPreservesOriginalStyleWeight": true,
+        "LoadedFaces": 12,
+        "Scenario": "private-only",
+        "WeightStyleQueries": 3000
+      },
+      {
+        "EveryPrivateMatchPreservesOriginalStyleWeight": true,
+        "LoadedFaces": 25,
+        "Scenario": "prior-original-private",
+        "WeightStyleQueries": 3000
+      },
+      {
+        "EveryPrivateMatchPreservesOriginalStyleWeight": true,
+        "LoadedFaces": 25,
+        "Scenario": "original-prior-private",
+        "WeightStyleQueries": 3000
+      }
+    ],
+    "Source": "Original versus namespaced snapshot; pinned ttf-parser/fontdb/actual zed-font-kit matching; no system fonts loaded",
+    "TargetedFaceMatches": [
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 250,
+        "Original": "Roboto-Thin",
+        "Private": "MFPRoboto-Thin",
+        "PrivateBytes": 163156,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 100
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 250,
+        "Original": "Roboto-ThinItalic",
+        "Private": "MFPRoboto-ThinItalic",
+        "PrivateBytes": 168308,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 100
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 250,
+        "Original": "Roboto-Thin",
+        "Private": "MFPRoboto-Thin",
+        "PrivateBytes": 163156,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 250
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 250,
+        "Original": "Roboto-ThinItalic",
+        "Private": "MFPRoboto-ThinItalic",
+        "PrivateBytes": 168308,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 250
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 300,
+        "Original": "Roboto-Light",
+        "Private": "MFPRoboto-Light",
+        "PrivateBytes": 162440,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 300
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 300,
+        "Original": "Roboto-LightItalic",
+        "Private": "MFPRoboto-LightItalic",
+        "PrivateBytes": 166524,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 300
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 400,
+        "Original": "Roboto-Regular",
+        "Private": "MFPRoboto-Regular",
+        "PrivateBytes": 162892,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 400
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 400,
+        "Original": "Roboto-Italic",
+        "Private": "MFPRoboto-Italic",
+        "PrivateBytes": 161504,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 400
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 500,
+        "Original": "Roboto-Medium",
+        "Private": "MFPRoboto-Medium",
+        "PrivateBytes": 162612,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 500
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 500,
+        "Original": "Roboto-MediumItalic",
+        "Private": "MFPRoboto-MediumItalic",
+        "PrivateBytes": 165668,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 500
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 700,
+        "Original": "Roboto-Bold",
+        "Private": "MFPRoboto-Bold",
+        "PrivateBytes": 162484,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 700
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 700,
+        "Original": "Roboto-BoldItalic",
+        "Private": "MFPRoboto-BoldItalic",
+        "PrivateBytes": 163664,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 700
+      },
+      {
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 900,
+        "Original": "Roboto-Black",
+        "Private": "MFPRoboto-Black",
+        "PrivateBytes": 163508,
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 900
+      },
+      {
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 900,
+        "Original": "Roboto-BlackItalic",
+        "Private": "MFPRoboto-BlackItalic",
+        "PrivateBytes": 165476,
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 900
+      }
+    ],
+    "TotalGlyphOutlinesAndMetrics": 15000,
+    "TotalUnicodeScalarPairs": 13344768
+  },
+  "GateChecks": {
+    "Total": 19,
+    "PositiveNegativeModes": [
+      "normal",
+      "-O"
+    ],
+    "CheckWritesFixtureFiles": false,
+    "RegenerationDeterministic": true,
+    "InitialFailurePreserved": "optimized-gate-probe.json"
+  },
+  "RegistrationSourceChecks": {
+    "Constant": "MFP Roboto",
+    "FacesIncludedExactlyOnce": 12,
+    "RegisteredOnceInMain": true,
+    "ThemeAndDetachedMarkerPopupUseSameConstant": true,
+    "FrozenInputs": "snapshot/crates/rfp-ui/src/*"
+  },
+  "Environment": {
+    "Rust": "1.100.0,LLVM23.1.5,x86_64-unknown-linux-gnu",
+    "ProbeProfile": "Release thin-LTO debug=1",
+    "Dependencies": [
+      "ttf-parser0.25.1",
+      "fontdb0.23.0",
+      "zed-font-kit0.14.1-zed"
+    ],
+    "FontDatabase": "Database::new; controlled embedded bytes only; no system fonts loaded",
+    "Python": "python3 normal and-O; actual fixed namespace script invoked from private copies"
+  },
+  "Report": "/tmp/mfp-font-namespace-review/REVIEW.md",
+  "RemainingLimits": [
+    "Actual renderer/shaping/rasterization/baseline/DPI/layout rounding",
+    "Consolas and glyph/language fallback",
+    "Other platform text systems and C# font identity bridge",
+    "Full GUI/plugin/Linux/NixOS product acceptance",
+    "CI asset check does not alone assert registration or renderer selection"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-font-namespace-review/hashes.json",
+    "Sha256": "f341b54bd8c25b4d530c0f9238cd9b52532b439705164cecfa419155be8fae5c"
+  }
+}

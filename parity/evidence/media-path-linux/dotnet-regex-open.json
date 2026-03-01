@@ -1,0 +1,56 @@
+[
+  {
+    "dotnet": "clips-12.mp4",
+    "matches": false,
+    "name": "numbered pattern mixed capture on numeric input",
+    "rust": "clips/12/12.mp4"
+  },
+  {
+    "dotnet": "clips/12/clips.mp4",
+    "matches": false,
+    "name": "numbered pattern mixed capture on lexical input",
+    "rust": "clips-12.mp4"
+  },
+  {
+    "dotnet": "/CLIP/_/_/_.mp4",
+    "matches": true,
+    "name": "invariant-like culture ignore-case sharp S",
+    "rust": "/CLIP/_/_/_.mp4"
+  },
+  {
+    "dotnet": "/Media/_/_/_.mp4",
+    "matches": true,
+    "name": "ignore-case Kelvin on a decoded path",
+    "rust": "/Media/_/_/_.mp4"
+  },
+  {
+    "dotnet": "/Media/_/ſ/_.mp4",
+    "matches": false,
+    "name": "ignore-case long s",
+    "rust": "/Media/_/_/_.mp4"
+  },
+  {
+    "dotnet": "/clip.wav\n",
+    "matches": false,
+    "name": "end anchor trailing LF",
+    "rust": "/clip.mp4\n"
+  },
+  {
+    "dotnet": "/clip📽.mp4",
+    "matches": true,
+    "name": "anchor counts UTF-16 units",
+    "rust": "/clip📽.mp4"
+  },
+  {
+    "dotnet": "/.mp4",
+    "matches": true,
+    "name": "replacement + points to designated final group",
+    "rust": "/.mp4"
+  },
+  {
+    "dotnet": "/_/½-Ⅳ-×-_-_‌_._",
+    "matches": false,
+    "name": "format characters in word class",
+    "rust": "/_/½-_-×-_-_._"
+  }
+]

@@ -1,0 +1,4 @@
+registered result and exact installed packages in Nix database /home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/catalog-nix-db.5mDY8P/db.sqlite
+/nix/store/3k3q5x5i2jsl13znfq52kyw2f8q2r6fx-vm-test-run-multifunplayer-native sha256:c074036c6e67a24f20881fe15b83adee7db91decb0cf44c50edc8898d4030a18 /nix/store/vy0ri41vfrdlsdpc7k87xsp12hm22cvj-vm-test-run-multifunplayer-native.drv
+/nix/store/ri69q32f20yhzki011mydv00688rkm13-multifunplayer-0.1.0 sha256:11aa1e532b7992c2d010b78cf1973ac9203066b2b1bf5ef2ae8ae89b8740385a /nix/store/bj1cpq331j50936pn4k06bwlicjr0mm2-multifunplayer-0.1.0.drv
+/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0 sha256:780be5da4178326edfc437aeaf0ffcf965cb157bb93a5c148222e8fab7e167f8 /nix/store/s9ah8npi9f4kc1cpvc2444ak0pffzvas-mfp-plugin-host-0.1.0.drv

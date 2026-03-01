@@ -1,0 +1,17 @@
+pinned git commit d8b4f21beddda653a5b9c4373673ceda89333b02
+store object kzyr10l5wgqy01a58bb82r2k8q3jclzr-nixos-system-machine-test
+store object v05jad2rnlcj8vvlsd2ldhdxyapsvq25-system-path
+store object 8wiak33z35l8cvmgfx2r2lgc9hayr0yw-multifunplayer-0.1.0
+store object z0ky2nsr0pa7i9m1v87c8si09sdjaill-multifunplayer-0.1.0.drv
+store object fk9gwqvm9nbcqqqi8avs4vci7h70csih-mfp-plugin-host-0.1.0.drv
+store object pj9ragzrx1n62c517f48zaf0vcaah02n-nixos-test-driver-multifunplayer-native.drv
+store object 2vi2q0418qf55mr4wsmp8jpbfgf0fnfi-test-script.drv
+SHA256 29ff23f20766f6552486ecbf8ffba991aa4cca4eb3a920c5ba8ad0374020062e 8wiak33z35l8cvmgfx2r2lgc9hayr0yw-multifunplayer-0.1.0/bin/multifunplayer
+SHA256 bf9ad39047b3c52658a497839d00d4eb5cc44288476774ae617a3a70fdf9330a 8wiak33z35l8cvmgfx2r2lgc9hayr0yw-multifunplayer-0.1.0/bin/.multifunplayer-wrapped
+SHA256 6fa1d0a806aea3c6279e28aca4ab0e878ba9858cc1bb84858f0c2b0bef8872a2 5lfvaq9g4zi7z8wjixaxfjphvrcd56l6-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll
+SHA256 fed84d12bfd9b93273cf0bc375aa5ace68b9d3a8821322539492400f59017242 vrl22dxrazky71c9gry630y0rrq4yskg-test-script
+SHA256 7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45 4n9dy2jdfv5b3r9z2jib5539li34fv96-SimplePlugin.cs
+Rust Nix immutable source 2sh4qyb5arkyya20m3rr5jp1k25g3ajs-source 1004 files; git differences []
+helper Nix immutable source 667mlyw4lgncp8yr1qi2lj1mpr8rzz6h-source 35 files; git differences []
+GUI tests Nix immutable source 8k9sk7rgqsyyq1mwl7l0mrhb68i5mbsq-source 31 files; git differences ['tools/gui/mpv.py', 'tools/gui/smoke_shortcut_x11.py', 'tools/gui/smoke_tcode_gestures_x11.py']
+PASS installed product and pinned helper match requested git source. Three test-only driver files differ.

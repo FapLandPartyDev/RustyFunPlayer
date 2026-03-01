@@ -1,0 +1,43 @@
+This design preserves the initial research scope. Its System.IO.Ports source
+inspection used v9.0.0; the actual public release pins **System.IO.Ports 9.0.14**.
+The deadline/EOF conclusions below require comparison with that exact patch and
+native PTY testing before implementation approval. The independent live-value
+checks use the actual unchanged MFP assembly and remain separately scoped.
+
+The next slice should be a real per-target fixed-update serial session, owned outside GPUI and the motion thread. It can establish manual native fixed output; it cannot establish polled output, shortcuts/plugins, discovery parity, or the complete application until those paths exist.
+
+1. Preserve target identity and persistent settings.
+
+   Add a target model/controller with the original `Serial/{InstanceIndex}` identifier, lowest unused per-type index, separate internal object/session identity, selected device key/path, serial settings, axis settings, update context, errors, and status. Settings and update statistics survive reconnects. Use the same selected device's ordered IDs/defaults **and output precision** as playback; the desktop currently retains axes but needs to carry precision as well. Keep port settings fixed for an open session, while axis/context changes remain live. Resolve stable Linux device IDs and allow an explicit virtual-port path; do not silently disable physical DTR/RTS to make a PTY work.
+
+2. Finish the value-provider and synchronization boundary.
+
+   Output reads each configured axis in original order, using the new independent value slots rather than presentation notifications or a coherent whole-frame snapshot. Original `GetValue` clamps first: infinity becomes a finite endpoint; only remaining nonfinite values receive the device default. Connection order is native open → Connected → synchronous `SyncRequestMessage` handling → fresh input processor/caches → fixed loop. Add a real owner action for `Engine.reset_sync(true,None)` and await completion before sampling. Preserve registered message-observer ordering when those observers exist. Output disconnect must not clear media/scripts or invent a home/zero command.
+
+3. Add a connection-owned native `ReadExisting` primitive.
+
+   A dedicated blocking serial port on its own worker fits the original thread loop. The earlier test-only async split connection has been removed. Snapshot available bytes, read exactly that bounded count, and map default ASCII bytes individually (`>=128` → `?`). Read nothing when count is zero; do not wait 250 ms merely because no input arrived, parse from an always-running background reader in fixed mode, or drain indefinitely under continuous input. Handle partial reads and native errors. `serialport-rs` has one shared timeout, so select the appropriate read/write policy before each operation. Unix .NET ordinary writes use one total frame deadline, not a renewed timeout for every partial write. Windows source uses native COM timeouts and explicitly rejects zero-byte writes; its partial-write behavior needs a native witness rather than an assumed Unix equivalence.
+
+   Runtime 9 shared `SerialPort.ReadExisting` includes its internal buffered bytes. The original serial target only uses this method with default ASCII, so it has no multibyte decoder residue. Its driver snapshot bounds the call; later arrivals belong to the next iteration. Unix native zero-byte reads raise an EOF event without completing the request, while Windows synchronous reads translate zero bytes into TimeoutException. Do not assume Rust's `read_exact` EOF result establishes either runtime behavior. Finite Unix native timeouts have a 30 ms minimum; infinite `-1` needs an explicit representation. Combined RTS/XON/XOFF is also absent from the current Rust settings enum.
+
+4. Preserve the fixed loop's observable stages.
+
+   Start the stopwatch after synchronization, processor creation, and NaN cache initialization. At each iteration: test cancellation/open condition; measure elapsed since the previous start and restart; sample/map **all** axes, even disabled; check current input availability and synchronously publish parsed gestures; prepare dirty/enabled frame using the already-mapped samples; write only a nonblank frame; acknowledge only complete success, re-evaluating the captured dirty branch and live enabled settings; update statistics even if no bytes were sent; sleep. Process setting changes received during a write before acknowledgment. Exceptions skip acknowledgment and the remaining body; discard uncertain transport/cache state.
+
+   The first elapsed value is measured, not assigned the nominal 10 ms interval. Default context is 10 ms, nonprecise sleep, dirty-only true, elapsed offload false. Nonprecise sleep is truncation of max(1, interval − body time); overruns never trigger catch-up bursts. Precise sleep uses the original deadline/threshold behavior. The interval and precise flag are read after the body; do not freeze them at connect. Stats belong to the retained target context, not a newly created session.
+
+   Gesture publication is synchronous, but normal shortcut actions are queued to a separate FIFO action runner; do not await every scheduled shortcut before formatting. Direct observers can mutate settings before publication returns. Keep descriptor names/channel unchanged and parser state per connection; reset its incomplete-line and axis-delta buffers on reconnect. Logging received bytes without executing configured handlers is not input compatibility. Do not fabricate plugin APIs or use a no-op handler to claim this path complete.
+
+5. Make lifecycle behavior explicit in GPUI.
+
+   Native open/discovery and serial I/O run outside the UI/motion worker. Connect/disconnect actions are serialized per target. Ordinary Disconnect sets Disconnecting, waits 250 ms, then cancels and joins; an already-entered body/write is allowed to complete or time out. App disposal cancels/joins directly. Close every port handle and stop output sessions before dropping their playback owner/runtime. Preserve manual versus auto-connect error presentation. Original output removal closes the tab **before** waiting for idle/disconnect/disposal; source-removal behavior is different. Old callbacks must remain bound to the removed object even when a new target reuses `Serial/0`.
+
+   Provide real Add Serial, port selection/refresh, connect, disconnect, removal, live axis/context controls, and visible failures backed by the controller. Do not expose a working Polled option, combined handshake, infinite timeout, or other setting until its runtime path exists. Unimplemented original controls remain explicit parity failures.
+
+6. Gate the slice on real boundaries.
+
+   Reuse unchanged linked original mapping/filter/encoding, input-parser, stats, and loop source for expectations, preserving clock/input/state traces. Run the real owner against kernel PTYs and the external TCode emulator. Cover initial NaN/default frame, measured elapsed, overrun/no-burst behavior, dirty silence with ongoing stats, live inversion/motion values, and all-axis sampling order. Inject fragmented and high-byte inbound data, multiple complete lines, observer failure, and a synchronous setting change between sampling and preparation. Verify input with no data does not stall output; later arrivals stay for the next call.
+
+   Use real PTY backpressure for partial writes, failure/cancel cleanup, settings changed during a blocked write, reconnect with fresh dirty/input caches but retained settings/stats, reused target identifiers, and normal app close. Capture the complete raw wire through genuine peer EOF, including unterminated tails. Compare numeric frames against the original formatter using recorded actual elapsed values, rather than timing tolerances or a hand-written loop that produces its own expected output. Add a native GPUI test proving Add/connect, output from the actual playback owner, live settings/inbound action effects, disconnect/re-add, continued app/player life, and clean final descriptor closure.
+
+Polled update remains a separate required slice. Original BroadcastEvent is per-context, coalesces to the latest value per axis, begins unsignaled, and chooses the first signaled axis in configured order; it is not a FIFO of every event. Publish events before the numeric value assignment, as original EndUpdate does. Presentation snapshots and event counters alone do not provide registration/wait/cancel semantics. DataReceived parsing, Begin/EndEventPolling cleanup, first-event elapsed zero, and per-context retained polling statistics must all be implemented and tested before polled compatibility is accepted.

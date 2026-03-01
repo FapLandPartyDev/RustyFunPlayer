@@ -1,0 +1,334 @@
+{
+  "scope": "Independent read-only review of General Settings orientation behavior, column placement, restart persistence, natural sizing/collapse and 1280px desktop placement on frozen native executable.",
+  "verdict": "PASS functional orientation/persistence/1280px placement. FAIL exact matched horizontal geometry:20px missing bottom tail and2px narrower cards. Overall visual FAIL remains.",
+  "subject": {
+    "wrapper": ".artifacts/launch-orientation",
+    "ELF": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/orientation-app",
+    "sha256": "c0fa9f94019e808dac16a4282d4aab50b10d4725bd3e6ab11824326a2f1a9611"
+  },
+  "environment": "Fresh empty profile in disposable1280\u00d71024 Xvfb/Openbox96DPI, native GPUI with Mesa lavapipe and Nix store library mapping. No injected settings, no manual resizing/repositioning, no production edits or VM.",
+  "interaction": "Mouse actions through actual Settings\u2192General\u2192App Orientation popup; horizontal and vertical options visibly captured. This does not reuse the parent fixture keyboard-selection function.",
+  "functional_witnesses": [
+    "Fresh vertical default600\u00d7408.",
+    "Actual General selection gives1200px horizontal width, Source/Output left and Script/Axis/AxisValues right in600px column spacing.",
+    "Add MPV source inleftpane; expand L0 inrightpane; normalclose writes horizontal+sourcevisible+axisexpanded.",
+    "Fresh process restores1200px horizontal state with MPV/L0 retained.",
+    "General changes back toVertical; nativewidth600, L0expanded538px; collapseaxis444px andremoveMPV408px.",
+    "Third clean process opens600\u00d7408vertical, confirming actualrestartpersistence inbothdirections.",
+    "Three main lifetimes exit0. Separate paint-control lifetime also closesnormally."
+  ],
+  "states": [
+    {
+      "state": "vertical-default",
+      "width": 600,
+      "height": 408,
+      "x": 340,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-general",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-orientation-menu",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-horizontal-general-selected",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 271,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-empty",
+      "width": 1200,
+      "height": 300,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-mpv-collapsed",
+      "width": 1200,
+      "height": 300,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-matched-L0-expanded",
+      "width": 1200,
+      "height": 390,
+      "x": 79,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "horizontal-restored",
+      "width": 1200,
+      "height": 390,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-general",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 262,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-orientation-menu",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 262,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "to-vertical-general-selected",
+      "width": 590,
+      "height": 496,
+      "x": 345,
+      "y": 262,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-restored-L0-expanded",
+      "width": 600,
+      "height": 538,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-axis-collapsed",
+      "width": 600,
+      "height": 444,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-source-hidden",
+      "width": 600,
+      "height": 408,
+      "x": 40,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    },
+    {
+      "state": "vertical-second-restart",
+      "width": 600,
+      "height": 408,
+      "x": 340,
+      "y": 315,
+      "desktop_width": 1280,
+      "desktop_height": 1024,
+      "fully_on_desktop": true
+    }
+  ],
+  "settings_evidence": {
+    "horizontal": "horizontal-settings.json",
+    "vertical": "vertical-settings.json",
+    "vertical_second_restart": "vertical-final-settings.json"
+  },
+  "reference": {
+    "version": "Authenticated native Windows1.32.1.36c08fb/.NETWPF9.0.0/96DPI",
+    "client": [
+      1200,
+      410
+    ],
+    "state": "MPV disconnected+L0 expanded, inversionfalse, no media/plugins/connections. This is not empty horizontal idle.",
+    "proof": "ArchiveSHA and all horizontal manifest Files hashes verified; reference-integrity.json. Actual client/automation/state evidence extracted privately. No1.32.0 used.",
+    "UIA": "reference-horizontal-uia-edges.json"
+  },
+  "matched_geometry": {
+    "original": {
+      "size": [
+        1200,
+        410
+      ],
+      "horizontal_flat_spans": {
+        "left_output": {
+          "flat_x": [
+            11,
+            591
+          ],
+          "width": 580,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        },
+        "right_media": {
+          "flat_x": [
+            611,
+            1191
+          ],
+          "width": 580,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        },
+        "right_AxisValues": {
+          "flat_x": [
+            611,
+            1191
+          ],
+          "width": 580,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        }
+      },
+      "AxisValues_bottom_exclusive": 379,
+      "client_bottom_gap": 31
+    },
+    "native_restored": {
+      "size": [
+        1200,
+        390
+      ],
+      "horizontal_flat_spans": {
+        "left_output": {
+          "flat_x": [
+            11,
+            589
+          ],
+          "width": 578,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        },
+        "right_media": {
+          "flat_x": [
+            611,
+            1189
+          ],
+          "width": 578,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        },
+        "right_AxisValues": {
+          "flat_x": [
+            611,
+            1189
+          ],
+          "width": 578,
+          "RGB": [
+            245,
+            245,
+            245
+          ]
+        }
+      },
+      "AxisValues_bottom_exclusive": 379,
+      "client_bottom_gap": 11
+    }
+  },
+  "actionable_geometry_findings": [
+    {
+      "id": "ORIENT001",
+      "finding": "Matched MPVcollapsed/L0expanded native1200\u00d7390 vsoriginal1200\u00d7410. All important childtop/bottom positions match, including AxisValues343..379. Original client has31px belowAxisValues versusnative11px.",
+      "source": "Original ScriptView.xaml root StackPanel Margin=0 0 0 20; RootView horizontal rightContentControl retains that ScriptView tail. Currentnative right column omits20px tail.",
+      "fix_boundary": "Preserve20px Script bottommargin inhorizontal only. Derived emptyhorizontal target wouldbe316px (not an authenticated emptyhorizontal capture), while matchedstate shouldbe410."
+    },
+    {
+      "id": "ORIENT002",
+      "finding": "Original card spans[11,591) left and[611,1191) right are580px. Native spans[11,589) and[611,1189) are578px. Starts/600px columnspacing match; interiors are2px narrow.",
+      "evidence": "horizontal-measurements.json and reference UIA width580."
+    }
+  ],
+  "desktop_placement": {
+    "desktop": [
+      1280,
+      1024
+    ],
+    "vertical_default_origin": [
+      340,
+      315
+    ],
+    "horizontal_after_switch_origin": [
+      79,
+      315
+    ],
+    "horizontal_after_restart_origin": [
+      40,
+      315
+    ],
+    "rightmost_client_edge_exclusive": 1279,
+    "result": "PASS all recorded main/settings clients fully fit; no manualposition correction.",
+    "limits": "No1024px-wide or Wayland desktop test; fixed1200px minimum cannot be presumed scrollable on smaller screens."
+  },
+  "paint_control": {
+    "initial": "First0.8s post-expansion client capture containedblacktail belowold300px surface; retained unchanged.",
+    "reproduction": "Independent freshprofile repeats expansion, then3s wait plus client/rootdesktop/frame captures and exposure control. All delayed/exposure captures fully render390px state; Openboxframe1202\u00d7415correctlycontains1200\u00d7390client throughout.",
+    "conclusion": "No persistentclipping defect established. Usepaint-observation waits for comparison; do not pass the initialincompletecapture asreference.",
+    "files": [
+      "paint-L0-expanded-immediate.png",
+      "paint-L0-expanded-after3s.png",
+      "paint-after3s-desktop.png",
+      "paint-after3s-frame.json",
+      "paint-L0-expanded-after-exposure.png"
+    ]
+  },
+  "source_contract": "Authenticated1.32.1 RootView has two600px columns:Plugin/MediaSource/OutputTargetleft, ScriptViewright. GeneralSettingsViewModel sets Width/MinWidth/MaxWidth600or1200. SizeToContent.Height and Script bottommargin explain naturalheight.",
+  "strict_open_limits": [
+    "General Settings implements onlyorientation here; broader settings functionality/layout notapproved.",
+    "Title/source toolbar/endpoint, shadows andothermissingcontrols keepoverallvisualFAIL.",
+    "No realmedia/Serialmotionworkflow or hardware tested inthisreview; parentisrunningthatseparately.",
+    "This report applies onlytoELFc0fa9f94019e808dac16a4282d4aab50b10d4725bd3e6ab11824326a2f1a9611, notlaterfixes."
+  ]
+}

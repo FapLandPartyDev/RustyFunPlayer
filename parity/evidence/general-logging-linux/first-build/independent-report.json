@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_READER_ERROR_DIAGNOSTIC_MISSING; BASIC_LOGGING_CONTROLS_PASS",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-logging.IZP9SzQc/integrated-app",
+    "sha256": "d2ab40492dc1ebdc7602d346ca1823add81f15856636b4463a87dbff73056954",
+    "size": 115450344,
+    "launcher_sha256": "cfde4c0dca23c35e27c6d338d8d4767ece7f42239addd67f5476cbbcd54acf4b",
+    "source_sha256": {
+      "crates__mfp-ui__src__main.rs": "17610bef4ff52f37b17926fda8d3b4e1ae014d8b3814930bae6693999df9d378",
+      "crates__mfp-ui__src__logging.rs": "4b1ebf8480428be515b9a476d699c439fcdc14f675a57aecb820a61c33bd9fe7",
+      "crates__mfp-ui__src__app.rs": "1ecb56463e15176a59589e343276c88d552587721064814fa824f7c2a275d6fc",
+      "crates__mfp-ui__src__app__settings.rs": "93686779bd6852712625c72b0b647883aa0a5c63bb9bd3afe4034da454acd6e8",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "e2b7ff5b09f03b3e49bdffd358489613f59b1115be163eda9fe0e6711959133a",
+      "crates__mfp-ui__src__app__errors.rs": "af4e5c49d5d71237c1b67f02f11ea42c53bd63d6279b3b85b5e8088078b14d00",
+      "crates__mfp-ui__src__app__manual_scripts.rs": "338c5e06f214ccb96558cf590eae820d79356ddc7bfc3be00b6ee385540d759a"
+    }
+  },
+  "finding": {
+    "id": "LOG-001",
+    "severity": "BLOCKING for manual reader diagnostic logging",
+    "native": "Trace/UI/JSON enabled at start; choose Error live. Prior changing-level record flushed, malformed real Xdnd script gives visible error, application log remains byte-identical. Restore Info and Settings closed record appears, proving live sink/filter functional.",
+    "reference": "Original IScriptReader.cs logs read failures at Error.",
+    "evidence": [
+      "negative.py",
+      "negative/result.json",
+      "negative/before-error.log",
+      "negative/after-error.log",
+      "negative/error-selected.png",
+      "negative/error-visible.png",
+      "negative/final.log"
+    ]
+  },
+  "passed": [
+    "Maintained real UI and JSON toggles, live Off, saved Off, UTC records, XDG file, startup rotation and Off restart PASS.",
+    "Stronger independent privacy case: JSON enabled at startup, private canary in retained mpv_arguments, read/write metadata both recorded; canary survives saved settings and never appears in file.",
+    "Fresh application.log and lock files0600; fresh state app directory700 source/observed model."
+  ],
+  "privacy": {
+    "candidate": "d2ab40492dc1ebdc7602d346ca1823add81f15856636b4463a87dbff73056954",
+    "malformed_error_shown": true,
+    "error_level_selected_live": true,
+    "application_log_changed_for_error": false,
+    "missing_reader_error_confirmed": true,
+    "json_enabled_during_private_read": true,
+    "private_value_in_log": false,
+    "info_resume_positive_control": true,
+    "private_value_retained_and_serialize_trace_enabled": true,
+    "no_raw_private_json_in_log": true,
+    "files": {
+      "negative-state/multifunplayer/.application.lock": {
+        "mode": "0o600",
+        "bytes": 0
+      },
+      "negative-state/multifunplayer/application.log": {
+        "mode": "0o600",
+        "bytes": 662
+      }
+    }
+  },
+  "scope_open": [
+    "Not full NLog/Stylet/Newtonsoft/helper diagnostics equivalence; native UI events currently explicit lifecycle/settings markers and JSON values intentionally excluded.",
+    "Whole General dialog size/styling remains materially different and open.",
+    "No installed NixOS/other-platform/full release approval."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_mouse_x11.py", line 187, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_mouse_x11.py", line 173, in exercise
+    assert saved["mouse"]["wheel_height"] == 8, saved["mouse"]
+           ~~~~~^^^^^^^^^
+KeyError: 'mouse'

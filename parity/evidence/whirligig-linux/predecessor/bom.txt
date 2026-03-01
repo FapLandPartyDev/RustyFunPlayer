@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-whirligig-independent-review-_q76empr/gui/smoke_whirligig_x11.py", line 217, in <module>
+    exercise(arguments)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/tmp/mfp-whirligig-independent-review-_q76empr/gui/smoke_whirligig_x11.py", line 180, in exercise
+    drive(controls, peer, serial, args.output)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfp-whirligig-independent-review-_q76empr/gui/smoke_whirligig_x11.py", line 114, in drive
+    wait(chapter_visible, "local script for Windows media path")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfp-whirligig-independent-review-_q76empr/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for local script for Windows media path

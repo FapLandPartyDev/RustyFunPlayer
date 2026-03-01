@@ -1,0 +1,55 @@
+[
+  {
+    "method": "toolbar",
+    "id": 6291464,
+    "native_event": 18,
+    "event_after_close_request_ms": 23.04587501566857,
+    "input_or_reopen_ms_after_event": 0.02437504008412361
+  },
+  {
+    "method": "wm",
+    "id": 6291471,
+    "native_event": 18,
+    "event_after_close_request_ms": 1.7158810514956713,
+    "input_or_reopen_ms_after_event": 0.02144195605069399
+  },
+  {
+    "method": "toolbar",
+    "id": 6291476,
+    "native_event": 18,
+    "event_after_close_request_ms": 8.44328396487981,
+    "input_or_reopen_ms_after_event": 2.6458289939910173
+  },
+  {
+    "method": "wm",
+    "id": 6291481,
+    "native_event": 18,
+    "event_after_close_request_ms": 28.80645403638482,
+    "input_or_reopen_ms_after_event": 0.02290797419846058,
+    "new_window_id": 6291481,
+    "old_window_id": 6291476
+  },
+  {
+    "method": "wm",
+    "id": 6291486,
+    "native_event": 18,
+    "event_after_close_request_ms": 41.2021039519459,
+    "input_or_reopen_ms_after_event": 2.3188290651887655
+  },
+  {
+    "method": "toolbar",
+    "id": 6291491,
+    "native_event": 18,
+    "event_after_close_request_ms": 2.9991609044373035,
+    "input_or_reopen_ms_after_event": 0.014876015484333038,
+    "new_window_id": 6291491,
+    "old_window_id": 6291486
+  },
+  {
+    "method": "wm",
+    "id": 8388616,
+    "native_event": 18,
+    "event_after_close_request_ms": 53.06444002781063,
+    "input_or_reopen_ms_after_event": 0.015434925444424152
+  }
+]

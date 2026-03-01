@@ -1,0 +1,155 @@
+{
+  "result": "PASS",
+  "frames": 89507,
+  "commands": 537042,
+  "raw_bytes": 5370534,
+  "raw_sha256": "4b5dfa0fcea2a0f130cae90e5b779bdd81b9a8cd94eeab5d31459a387cc9e324",
+  "complete_raw_matches_jsonl": true,
+  "gui_wire_bytes": 837,
+  "gui_wire_commands": 16,
+  "gui_wire_sha256": "f86d34e1502c9bf0c15ce6d5f84e52338dbb6f159cf985a860883db41d866218",
+  "gui_wire_complete_exact_match": true,
+  "speed_freeze_frames": 683,
+  "speed_freeze_code": 3323,
+  "home_observation": {
+    "pauseToObservedHomeSeconds": 10.404308926000056,
+    "targetCode": 5000,
+    "configuredDelaySeconds": 0.5,
+    "configuredDurationSeconds": 0.5
+  },
+  "script_stage_witnesses": [
+    {
+      "stage": "adjacent-before-library",
+      "frame": 45771,
+      "targets": {
+        "L0": 3800,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "library",
+      "frame": 47720,
+      "targets": {
+        "L0": 5799,
+        "L2": 2600
+      }
+    },
+    {
+      "stage": "recursive-library",
+      "frame": 55281,
+      "targets": {
+        "L0": 6599,
+        "L2": 6799
+      }
+    },
+    {
+      "stage": "group-default",
+      "frame": 56329,
+      "targets": {
+        "L0": 3400,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "within-group",
+      "frame": 58765,
+      "targets": {
+        "L0": 4200,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "reload-selected",
+      "frame": 60309,
+      "targets": {
+        "L0": 4600,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "cross-group",
+      "frame": 62465,
+      "targets": {
+        "L0": 6199,
+        "L1": 5000,
+        "L2": 6499
+      }
+    },
+    {
+      "stage": "return-group",
+      "frame": 64594,
+      "targets": {
+        "L0": 3400,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "clear-preserves-others",
+      "frame": 65916,
+      "targets": {
+        "L0": 5000,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "clear-restore",
+      "frame": 67735,
+      "targets": {
+        "L0": 3400,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "clear-again",
+      "frame": 68322,
+      "targets": {
+        "L0": 5000,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "restore-again",
+      "frame": 70212,
+      "targets": {
+        "L0": 3400,
+        "L1": 2840,
+        "L2": 3200
+      }
+    },
+    {
+      "stage": "locked-cross-group",
+      "frame": 74542,
+      "targets": {
+        "L0": 3400,
+        "L1": 5000,
+        "L2": 6499
+      }
+    },
+    {
+      "stage": "unlocked",
+      "frame": 78357,
+      "targets": {
+        "L0": 6199,
+        "L1": 5000,
+        "L2": 6499
+      }
+    },
+    {
+      "stage": "target-tab-drop",
+      "frame": 79357,
+      "targets": {
+        "L0": 6199,
+        "L1": 7399,
+        "L2": 6499
+      }
+    }
+  ],
+  "actual_restart_assertions": "source-native fixture completed; not inferred solely from saved JSON"
+}

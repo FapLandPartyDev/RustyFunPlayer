@@ -1,0 +1,105 @@
+vm-test-run-multifunplayer-native> machine # [   41.176157] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+vm-test-run-multifunplayer-native> machine # [   41.596719] rtc_cmos PNP0B00:00: RTC can wake from S4
+vm-test-run-multifunplayer-native> machine # [   41.655112] input: QEMU Virtio Keyboard as /devices/pci0000:00/0000:00:07.0/virtio5/input/input4
+vm-test-run-multifunplayer-native> machine # [   41.663512] parport_pc 00:02: reported by Plug and Play ACPI
+vm-test-run-multifunplayer-native> machine # [   41.687674] rtc_cmos PNP0B00:00: registered as rtc0
+vm-test-run-multifunplayer-native> machine # [   41.690324] rtc_cmos PNP0B00:00: setting system clock to 2026-11-19T09:36:45 UTC (1795081005)
+vm-test-run-multifunplayer-native> machine # [   41.717397] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+vm-test-run-multifunplayer-native> machine # [   41.726681] parport0: PC-style at 0x378, irq 7 [PCSPP(,...)]
+vm-test-run-multifunplayer-native> machine # [   41.783212] systemd-journald[328]: Time jumped backwards, rotating.
+vm-test-run-multifunplayer-native> machine # [   42.000552] dhcpcd[735]: DUID 00:01:00:01:32:91:7f:ad:52:54:00:12:34:56
+vm-test-run-multifunplayer-native> machine # [   42.014595] dhcpcd[735]: eth0: IAID 00:12:34:56
+vm-test-run-multifunplayer-native> machine # [   42.023031] dhcpcd[735]: eth0: adding address fe80::5054:ff:fe12:3456
+vm-test-run-multifunplayer-native> machine # [   42.192332] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input5
+vm-test-run-multifunplayer-native> machine # [   42.205536] i801_smbus 0000:00:1f.3: SMBus using PCI interrupt
+vm-test-run-multifunplayer-native> machine # [   42.224410] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+vm-test-run-multifunplayer-native> machine # [   42.545756] dhcpcd[735]: eth0: soliciting a DHCP lease
+vm-test-run-multifunplayer-native> machine # [   42.771316] NET: Registered PF_PACKET protocol family
+vm-test-run-multifunplayer-native> machine # [   43.662497] systemd-logind[582]: Watching system buttons on /dev/input/event0 (AT Translated Set 2 keyboard)
+vm-test-run-multifunplayer-native> machine # [   43.766266] systemd-logind[582]: Watching system buttons on /dev/input/event2 (Power Button)
+vm-test-run-multifunplayer-native> machine # [   43.858536] systemd[1]: Starting Virtual Console Setup...
+vm-test-run-multifunplayer-native> machine # [   43.868330] dhcpcd[735]: eth0: offered 10.0.2.15 from 10.0.2.2
+vm-test-run-multifunplayer-native> machine # [   43.887569] dhcpcd[735]: eth0: probing address 10.0.2.15/24
+vm-test-run-multifunplayer-native> machine # [   44.097843] systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+vm-test-run-multifunplayer-native> machine # [   44.173922] systemd-logind[582]: Watching system buttons on /dev/input/event3 (QEMU Virtio Keyboard)
+vm-test-run-multifunplayer-native> machine # [   44.186180] erofs (device vdb): failed to read inode meta block (nid: 32223229): -4
+vm-test-run-multifunplayer-native> machine # [   44.221417] systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+vm-test-run-multifunplayer-native> machine # [   44.229610] systemd[1]: Stopped Virtual Console Setup.
+vm-test-run-multifunplayer-native> machine # [   44.249008] dhcpcd[735]: eth0: soliciting an IPv6 router
+vm-test-run-multifunplayer-native> machine # [   44.272630] dhcpcd[735]: eth0: Router Advertisement from fe80::2
+vm-test-run-multifunplayer-native> machine # [   44.280444] dhcpcd[735]: eth0: adding address fec0::5054:ff:fe12:3456/64
+vm-test-run-multifunplayer-native> machine # [   44.285910] dhcpcd[735]: eth0: adding route to fec0::/64
+vm-test-run-multifunplayer-native> machine # [   44.290603] dhcpcd[735]: eth0: adding default route via fe80::2
+vm-test-run-multifunplayer-native> machine # [   44.372106] ppdev: user-space parallel port driver
+vm-test-run-multifunplayer-native> machine # [   44.443574] systemd[1]: Starting Virtual Console Setup...
+vm-test-run-multifunplayer-native> machine # [   44.461246] iTCO_wdt iTCO_wdt.0.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+vm-test-run-multifunplayer-native> machine # [   44.491723] iTCO_wdt iTCO_wdt.0.auto: initialized. heartbeat=30 sec (nowayout=0)
+vm-test-run-multifunplayer-native> machine # [   44.839041] kvm_amd: Nested Virtualization enabled
+vm-test-run-multifunplayer-native> machine # [   44.839644] kvm_amd: Nested Paging enabled
+vm-test-run-multifunplayer-native> machine # [   44.841220] kvm_amd: Virtual GIF supported
+vm-test-run-multifunplayer-native> machine # [   44.841517] kvm_amd: PMU virtualization is disabled
+vm-test-run-multifunplayer-native> machine # [   44.989612] systemd-vconsole-setup[944]: Configuration of first virtual console was skipped, ignoring remaining ones.
+vm-test-run-multifunplayer-native> machine # [   45.150657] systemd[1]: Finished Virtual Console Setup.
+vm-test-run-multifunplayer-native> machine # [   49.529699] dhcpcd[735]: eth0: leased 10.0.2.15 for 86400 seconds
+vm-test-run-multifunplayer-native> machine # [   49.544568] dhcpcd[735]: eth0: adding route to 10.0.2.0/24
+vm-test-run-multifunplayer-native> machine # [   49.546524] dhcpcd[735]: eth0: adding default route via 10.0.2.2
+vm-test-run-multifunplayer-native> machine # [   50.454396] systemd[1]: Started DHCP Client.
+vm-test-run-multifunplayer-native> machine # [   50.461504] systemd[1]: Reached target Multi-User System.
+vm-test-run-multifunplayer-native> machine # [   50.466492] systemd[1]: Startup finished in 4.020s (kernel) + 15.149s (initrd) + 31.295s (userspace) = 50.464s.
+vm-test-run-multifunplayer-native> [234.98s] machine: (finished: waiting for unit multi-user.target, in 22.33 seconds)
+vm-test-run-multifunplayer-native> [234.98s] machine: must succeed: test -x /run/current-system/sw/bin/multifunplayer
+vm-test-run-multifunplayer-native> [235.05s] machine: (finished: must succeed: test -x /run/current-system/sw/bin/multifunplayer, in 0.08 seconds)
+vm-test-run-multifunplayer-native> [235.05s] machine: must succeed: id -nG mfp-test
+vm-test-run-multifunplayer-native> [235.22s] machine: (finished: must succeed: id -nG mfp-test, in 0.17 seconds)
+vm-test-run-multifunplayer-native> [235.22s] machine: must succeed: id -nG unrelated
+vm-test-run-multifunplayer-native> [235.34s] machine: (finished: must succeed: id -nG unrelated, in 0.12 seconds)
+vm-test-run-multifunplayer-native> [235.34s] machine: must succeed: test -x /nix/store/8jgwa9fn1syc727lqdbgj8zg4sa9andl-xvfb-run-1+g87f6705/bin/xvfb-run && test -r /nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_plugin_x11.py
+vm-test-run-multifunplayer-native> [235.41s] machine: (finished: must succeed: test -x /nix/store/8jgwa9fn1syc727lqdbgj8zg4sa9andl-xvfb-run-1+g87f6705/bin/xvfb-run && test -r /nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_plugin_x11.py, in 0.07 seconds)
+vm-test-run-multifunplayer-native> [235.41s] subtest: Native GPUI Auto-skip and AB loop with real mpv
+vm-test-run-multifunplayer-native> machine # [   51.900576] runuser[1066]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # Traceback (most recent call last):
+vm-test-run-multifunplayer-native> machine #   File "/nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_media_navigation_x11.py", line 185, in <module>
+vm-test-run-multifunplayer-native> machine #     exercise(options)
+vm-test-run-multifunplayer-native> machine #     ~~~~~~~~^^^^^^^^^
+vm-test-run-multifunplayer-native> machine #   File "/nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_media_navigation_x11.py", line 163, in exercise
+vm-test-run-multifunplayer-native> machine #     drive(controls, endpoint, wire, args.output)
+vm-test-run-multifunplayer-native> machine #     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vm-test-run-multifunplayer-native> machine #   File "/nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_media_navigation_x11.py", line 91, in drive
+vm-test-run-multifunplayer-native> machine #     wait(lambda: wire.has_seek(7.0), "Repeat chapter selected the exact start")
+vm-test-run-multifunplayer-native> machine #     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vm-test-run-multifunplayer-native> machine #   File "/nix/store/2f0j06cdpmab04lbl23fwpmlgih7ci7f-source/smoke_x11.py", line 36, in wait_for
+vm-test-run-multifunplayer-native> machine #     raise AssertionError(f"Timed out waiting for {description}")
+vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for Repeat chapter selected the exact start
+vm-test-run-multifunplayer-native> machine # [  418.728742] runuser[1066]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [602.74s] machine: must succeed: mkdir -p /tmp/shared/native-media-navigation
+vm-test-run-multifunplayer-native> [602.89s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-media-navigation, in 0.15 seconds)
+vm-test-run-multifunplayer-native> [602.89s] machine: must succeed: cp -r /tmp/mfp-media-navigation-smoke /tmp/shared/native-media-navigation/mfp-media-navigation-smoke
+vm-test-run-multifunplayer-native> [603.04s] machine: (finished: must succeed: cp -r /tmp/mfp-media-navigation-smoke /tmp/shared/native-media-navigation/mfp-media-navigation-smoke, in 0.15 seconds)
+vm-test-run-multifunplayer-native> [603.07s] (finished: subtest: Native GPUI Auto-skip and AB loop with real mpv, in 367.66 seconds)
+vm-test-run-multifunplayer-native> [603.09s] cleanup
+vm-test-run-multifunplayer-native> [603.10s] kill QemuMachine (pid 1504683)
+vm-test-run-multifunplayer-native> machine # qemu-system-x86_64: terminating on signal 15 from pid 1504683 (/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/bin/python3.14)
+vm-test-run-multifunplayer-native> machine # [2026-11-19T09:43:04Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> machine # [2026-11-19T09:43:04Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> [603.96s] (finished: cleanup, in 0.87 seconds)
+vm-test-run-multifunplayer-native> Traceback (most recent call last):
+vm-test-run-multifunplayer-native>   File "/nix/store/qira6ng41sywc56q5wv5pb6jv76kvf22-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped", line 9, in <module>
+vm-test-run-multifunplayer-native>     sys.exit(main())
+vm-test-run-multifunplayer-native>              ~~~~^^
+vm-test-run-multifunplayer-native>   File "/nix/store/qira6ng41sywc56q5wv5pb6jv76kvf22-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/__init__.py", line 195, in main
+vm-test-run-multifunplayer-native>     driver.run_tests()
+vm-test-run-multifunplayer-native>     ~~~~~~~~~~~~~~~~^^
+vm-test-run-multifunplayer-native>   File "/nix/store/qira6ng41sywc56q5wv5pb6jv76kvf22-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py", line 466, in run_tests
+vm-test-run-multifunplayer-native>     self.test_script()
+vm-test-run-multifunplayer-native>     ~~~~~~~~~~~~~~~~^^
+vm-test-run-multifunplayer-native>   File "/nix/store/qira6ng41sywc56q5wv5pb6jv76kvf22-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py", line 424, in test_script
+vm-test-run-multifunplayer-native>     exec(self.tests, symbols, None)
+vm-test-run-multifunplayer-native>     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vm-test-run-multifunplayer-native>   File "<string>", line 39, in <module>
+vm-test-run-multifunplayer-native> AssertionError: Native GPUI Auto-skip and AB loop with real mpv: exit 1
+note: keeping build directory "/nix/var/nix/builds/nix-1476694-1331478240"
+error: Cannot build '/nix/store/mi44bgb6vk8naz2fy8clfmknh4zsqpnn-vm-test-run-multifunplayer-native.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/0wgxzq7nln7lv3kinx2c90l01shv8anv-vm-test-run-multifunplayer-native

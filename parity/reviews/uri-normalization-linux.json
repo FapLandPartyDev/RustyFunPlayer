@@ -1,0 +1,24 @@
+{
+  "scope_result": "PASS_TESTED_UNICODE15_NFC_AND_BIDI_BOUNDARIES",
+  "full_uri": "FAIL_NOT_APPROVED",
+  "full_product": "FAIL",
+  "production_normalization_sha256": "43c9c73ea833697035649b31ed2bab3da2e528afd130a435a4868f992dced635",
+  "main_original_observations_per_profile": 1567183,
+  "retained_alias_graphs": 241,
+  "alias_steps_per_profile": 16915,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "mismatches": 0,
+  "runtime": ".NET9.0.0 ICU72.1 Unicode15.0",
+  "original_repeat_byte_identical": true,
+  "comparison_allowances": false,
+  "production_edits": false,
+  "open": [
+    "other ICU/NLS/invariant data modes",
+    "full URI/canonicalization",
+    "managed exception and text marshalling",
+    "full application/Linux/NixOS/Windows acceptance"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "normalized_speed_limit": 0.1,
+  "wire_range": [
+    3000,
+    7000
+  ],
+  "wire_position_limit_units_per_second": 400,
+  "firmware_start_position": 5000,
+  "firmware": "TCode v0.4",
+  "wire": [
+    "D1\n",
+    "L06599I2000G0\n"
+  ]
+}

@@ -1,0 +1,2 @@
+PASS native GPUI shortcut → serial button → unchanged C# action → mpv → TCode L0=3200 with native gesture replacement, including disabled state across restart
+PASS restarted shortcut recovered from one injected independent mpv read timeout

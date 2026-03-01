@@ -1,0 +1,50 @@
+[
+  {
+    "target": 4220,
+    "required_start": 0.0,
+    "source_position": 0.0,
+    "source_packet_to_serial_ms": 34.387,
+    "paused": true,
+    "gradient": null
+  },
+  {
+    "target": 5419,
+    "required_start": 2.0,
+    "source_position": 2.084102,
+    "source_packet_to_serial_ms": 12.319,
+    "paused": false,
+    "gradient": 46
+  },
+  {
+    "target": 6199,
+    "required_start": 4.0,
+    "source_position": 4.065387,
+    "source_packet_to_serial_ms": 0.648,
+    "paused": false,
+    "gradient": 0
+  },
+  {
+    "target": 5239,
+    "required_start": 6.0,
+    "source_position": 6.092837,
+    "source_packet_to_serial_ms": 27.205,
+    "paused": false,
+    "gradient": -38
+  },
+  {
+    "target": 4580,
+    "required_start": 8.0,
+    "source_position": 8.033157,
+    "source_packet_to_serial_ms": 8.187,
+    "paused": false,
+    "gradient": -38
+  },
+  {
+    "target": 3620,
+    "required_start": 10.0,
+    "source_position": 10.062788,
+    "source_packet_to_serial_ms": 1.705,
+    "paused": false,
+    "gradient": 0
+  }
+]

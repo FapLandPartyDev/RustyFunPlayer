@@ -1,0 +1,32 @@
+[
+  {
+    "source_position": 0.0,
+    "segment_start": 0,
+    "command": "L04220I2050\n"
+  },
+  {
+    "source_position": 2.026139,
+    "segment_start": 2,
+    "command": "L05419I2050G46\n"
+  },
+  {
+    "source_position": 4.005991,
+    "segment_start": 4,
+    "command": "L06199I2050G0\n"
+  },
+  {
+    "source_position": 6.014341,
+    "segment_start": 6,
+    "command": "L05239I2050G-38\n"
+  },
+  {
+    "source_position": 8.046928,
+    "segment_start": 8,
+    "command": "L04580I2050G-38\n"
+  },
+  {
+    "source_position": 10.050078,
+    "segment_start": 10,
+    "command": "L03620I2050G0\n"
+  }
+]

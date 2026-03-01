@@ -1,0 +1,5 @@
+vm-test-run-multifunplayer-native> PASS native Pipe FixedUpdate with real mpv, exact TCode, reconnect and persisted pipe name
+vm-test-run-multifunplayer-native> PASS native Sync Settings, per-reason real-mpv motion, global offset and restart
+vm-test-run-multifunplayer-native> machine #     wait(lambda: controls.seeked(8, 30), "playhead inside chapter")
+vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for playhead inside chapter
+vm-test-run-multifunplayer-native> AssertionError: Native GPUI Auto-skip and AB loop with real mpv: exit 1

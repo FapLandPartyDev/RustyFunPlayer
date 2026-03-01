@@ -1,0 +1,12 @@
+{
+  "chained_seek_reached_peer": true,
+  "L1_expected_for_explicit_script": 6799,
+  "L1_actual_final": 3200,
+  "L1_observed_bounds": [
+    3200,
+    5000
+  ],
+  "locked_target": true,
+  "link_priority": false,
+  "link_target": "L0"
+}

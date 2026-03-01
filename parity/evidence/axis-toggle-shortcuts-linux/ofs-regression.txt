@@ -1,0 +1,3 @@
+PASS native C# media controls → OFS → TCode L0=3200 and 6799
+PASS native GPUI OFS source: original peer, exact PTY seeks, play/pause and settings
+PASS independent SR6 emulator: 11352 serial commands; six axes reached exact targets

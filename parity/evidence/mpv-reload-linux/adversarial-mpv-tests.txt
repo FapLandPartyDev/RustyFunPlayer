@@ -1,0 +1,2 @@
+PASS real mpv Stop, genuine idle updates, reload, and fresh reconnect
+PASS replay order through a full queue, live control write, buffered EOF, and terminal Reset

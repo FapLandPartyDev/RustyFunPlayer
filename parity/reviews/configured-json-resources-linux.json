@@ -1,0 +1,125 @@
+{
+  "Verdict": "SCOPED PASS for tested resource values/order/success/failure/string+collection identity and I/O with supplied date/formatting policies; full application/baseline remains FAIL/open.",
+  "ReviewedFiles": {
+    "crates/rfp-core/src/script/configured/mod.rs": "a33ccff0df6b109309ca377f1f96001e283955cb70769ec11c38ac6e8c63319f",
+    "crates/rfp-core/src/script/configured/model.rs": "f85f40cb9e7e0ce39c43399034db6fcad245b7342de8df3fb44b6ba4004efe21",
+    "crates/rfp-core/src/script/configured/resource.rs": "0013001db64a37bf4ddaff477c9322517eca46b012835c3014b6aa9ee9a4e973",
+    "crates/rfp-core/src/script/json_buffer.rs": "0bc4e7f799c71d1fb49ce8bf1fb12be45c1bb1a8395e859b9063bbf3d0366a13",
+    "crates/rfp-core/src/script/json_reader/typed.rs": "6a2b5f44d3b74b436d84176ce83fe57c5a275889a14aee3be135176438ddf17a"
+  },
+  "FinalResults": {
+    "debug": {
+      "Cases": 1488,
+      "DifferenceCases": 0,
+      "Fields": {}
+    },
+    "release": {
+      "Cases": 1488,
+      "DifferenceCases": 0,
+      "Fields": {}
+    }
+  },
+  "InitialResults": {
+    "debug": {
+      "Cases": 1488,
+      "DifferenceCases": 14,
+      "Fields": {
+        "ResourceIdentity": 14
+      }
+    },
+    "release": {
+      "Cases": 1488,
+      "DifferenceCases": 14,
+      "Fields": {
+        "ResourceIdentity": 14
+      }
+    }
+  },
+  "NativeSummary": {
+    "main": {
+      "Cases": 478,
+      "TypedReaderCalls": 11008,
+      "Methods": {
+        "Read": 9772,
+        "ReadAsDouble": 642,
+        "ReadAsString": 594
+      },
+      "Success": {
+        "True": 384,
+        "False": 94
+      },
+      "SharedReferenceEdges": 1842
+    },
+    "legacy-": {
+      "Cases": 986,
+      "TypedReaderCalls": 11154,
+      "Methods": {
+        "Read": 10678,
+        "ReadAsDouble": 314,
+        "ReadAsString": 162
+      },
+      "Success": {
+        "True": 570,
+        "False": 416
+      },
+      "SharedReferenceEdges": 2287
+    },
+    "quick-": {
+      "Cases": 24,
+      "TypedReaderCalls": 500,
+      "Methods": {
+        "Read": 440,
+        "ReadAsString": 60
+      },
+      "Success": {
+        "False": 12,
+        "True": 12
+      },
+      "SharedReferenceEdges": 54
+    }
+  },
+  "NativeControlDifferences": [],
+  "NativeVariantRuns": 4464,
+  "RustCasesPerProfile": 1488,
+  "NativeTypedReaderCalls": 22662,
+  "InitialFinding": "14string-identity failures from fresh allocations for repeated typed keyword strings. Fixed by five shared constants; numeric and quoted spellings remain separate.",
+  "Provenance": {
+    "ProductionEdits": false,
+    "RootOrArchivedOracleBuilds": false,
+    "Subagents": false,
+    "Original": "Copied unchanged source-linked UpstreamOracle.dll; actual original FunscriptReader FromStream methods and private records; Newtonsoft.Json13.0.3; original ConfigureJson/logger policy",
+    "RegistryBoundary": "Private fixture resets _count then invokes unchanged InitializeFromDevice for each case; lookup/evaluation order stays original. No production reinitialization claim.",
+    "Rust": "1.100.0,LLVM23.1.5,x86_64-unknown-linux-gnu;dev andthinLTORelease(debug1)",
+    "Dotnet": "SDK9.0.100 Release DebugType=None DebugSymbols=false; forced runtime9.0.0 rollForwardDisable; normal tiering;ICU72.1;UTC",
+    "Platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "Policies": "bare/app/app-trace for prior corpus; app/app-trace targeted resource cases; actual current-culture observations supplied for metadata callbacks",
+    "DateAndMetadataFormatting": "Actual observed callbacks supply policy results and errors; live production adapters unapproved."
+  },
+  "Compared": [
+    "resource success/failure and empty-map distinction",
+    "ordered axes and last replacement without reordering",
+    "exact frame position/value bits and chapter/bookmark positions/names",
+    "absence versus present empty keyframe/metadata collections",
+    "record/list-derived resource collection identities; string aliases including origins, metadata, keywords and quoted/numeric distinctions",
+    "rawUTF16 origins and literal name input",
+    "exact byte/char requests/results/error calls and byte consumption"
+  ],
+  "OrderingEvidence": "ordering-identity-witnesses.json contains actual original NLog first-failure method stacks; source evaluation order independently inspected.",
+  "NotApproved": [
+    "exact native logger/exception type/message/parameter and CLR bridge behavior",
+    "disposal/close errors",
+    "live locale/default-date adapter",
+    "resource mutation through plugin/CLR bridges",
+    "filesystem/repository application integration",
+    "complete script-reader adoption, GUI/plugins/native product or first commit"
+  ],
+  "NaNPolicy": "Bit-exact corpus comparison; no variants or normalization added.",
+  "Artifacts": [
+    "REVIEW.md",
+    "REPLAY.md",
+    "compare.py",
+    "prepare.py",
+    "initial-source-hashes.json",
+    "corrected-source-hashes.json"
+  ]
+}

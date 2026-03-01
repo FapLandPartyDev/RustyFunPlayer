@@ -1,0 +1,11 @@
+[
+  {
+    "write_bytes": 60,
+    "successful_writes_before_WouldBlock": 278,
+    "bytes_accepted": 16680,
+    "all_full_frames": true,
+    "client_SO_SNDBUF": 212992,
+    "peer_SO_RCVBUF": 212992,
+    "read_only_half_close_directions": true
+  }
+]

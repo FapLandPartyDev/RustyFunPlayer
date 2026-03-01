@@ -1,0 +1,23 @@
+{
+  "scope_result": "PASS_CORRECTED_TESTED_ADMISSION_SCOPE",
+  "initial_result": "FAIL_QUERY_WRITE_DEADLINE_DISCARDS_ACCEPTED_LEGACY",
+  "finding": "FIXED_INDEPENDENTLY_VERIFIED_DEBUG_AND_THIN_LTO_RELEASE",
+  "production_mpv_sha256": "10dcf98e5effe8ea89d3f06d8783274ec2e27cab7ae51b6eecc8957500ce5ef7",
+  "independent_tests_per_profile": 6,
+  "repository_ipc_tests_per_profile": 22,
+  "original_submitted_and_received_fifo": 4098,
+  "original_blocked_past_three_seconds": true,
+  "original_runtime": ".NET9.0.0 Release native Linux",
+  "dependency_source_checksum_mismatches": [],
+  "full_adapter": "FAIL_OPEN_REQUIREMENTS",
+  "full_product": "FAIL",
+  "production_edits": false,
+  "open": [
+    "automatic writer culture discovery/updates",
+    "inbound JSON.NET grammar",
+    "complete connection lifecycle",
+    "managed plugin and GUI dispatch",
+    "full MPV/product parity",
+    "native Windows/NixOS acceptance"
+  ]
+}

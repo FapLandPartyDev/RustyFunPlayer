@@ -1,0 +1,6 @@
+{
+  "real_mpv_ignored_seek": "3200 to 6799 without intermediate frames",
+  "live_delete_of_ignored_seek": "sync indicator activated and at least 9 intermediate frames before 3200",
+  "live_readd_of_ignored_seek": "3200 to 6799 without intermediate frames",
+  "frames": 485
+}

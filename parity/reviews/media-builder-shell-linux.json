@@ -1,0 +1,36 @@
+{
+  "scope": "ResourceBuilder shell, explicit successful System.Uri component boundary, Unix native fallback",
+  "shell_result": "PASS_SCOPED",
+  "full_builder_result": "FAIL_NOT_APPROVED",
+  "product_result": "FAIL",
+  "original_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "runtime": ".NET 9.0.0 Release",
+  "cases": 108,
+  "snapshots_per_profile": 3456,
+  "callbacks": 4318,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "unsupported_differences": 0,
+  "findings": [
+    {
+      "id": "EMPTY_ALIAS",
+      "status": "FIXED_VERIFIED",
+      "evidence": "checkpoint-empty-gap/; original-alias.jsonl; rust-alias.jsonl; original-traces.jsonl"
+    },
+    {
+      "id": "CLR_NULL_ENTRIES",
+      "status": "OPEN_INTEGRATION_REQUIREMENT",
+      "evidence": "clr-entry-boundaries.jsonl"
+    }
+  ],
+  "unapproved": [
+    "System.Uri parser",
+    "same-instance URI getter allocation identity",
+    "CLR/plugin text and reference marshalling",
+    "CLR null/iterator/error translation",
+    "Windows native behavior",
+    "full product feature and visual parity"
+  ]
+}

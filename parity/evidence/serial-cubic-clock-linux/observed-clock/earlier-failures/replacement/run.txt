@@ -1,0 +1,9 @@
+{"pass": false, "wrong_frames_before_successor_position": ["L06599I1000\n"], "all_frames": ["D1\n", "L05399I250\n", "L03800I1000\n", "L06599I1000\n", "L05000I250G0\n"]}
+Traceback (most recent call last):
+  File "/tmp/mfp-sourceclock-review.5sDn2p/stale_transport.py", line 146, in <module>
+    check(binary, Path(directory), scope)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfp-sourceclock-review.5sDn2p/stale_transport.py", line 141, in check
+    assert result["pass"], result
+           ~~~~~~^^^^^^^^
+AssertionError: {'pass': False, 'wrong_frames_before_successor_position': ['L06599I1000\n'], 'all_frames': ['D1\n', 'L05399I250\n', 'L03800I1000\n', 'L06599I1000\n', 'L05000I250G0\n']}

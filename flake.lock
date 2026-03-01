@@ -1,0 +1,54 @@
+{
+  "nodes": {
+    "crane": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "type": "tarball",
+        "url": "https://codeload.github.com/ipetkov/crane/tar.gz/95e62def851e9d650f0eab63cb4f59a3306e20bd"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://codeload.github.com/ipetkov/crane/tar.gz/95e62def851e9d650f0eab63cb4f59a3306e20bd"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1794537146,
+        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "type": "tarball",
+        "url": "https://codeload.github.com/NixOS/nixpkgs/tar.gz/d5cc6833999746cffdfe0598f7bc801a57b887a9"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://codeload.github.com/NixOS/nixpkgs/tar.gz/d5cc6833999746cffdfe0598f7bc801a57b887a9"
+      }
+    },
+    "root": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": "nixpkgs",
+        "rust-overlay": "rust-overlay"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794820811,
+        "narHash": "sha256-z43rmhOmnCG4gN2EcSm4tzHUSRg7DG5SaGscYreafzg=",
+        "type": "tarball",
+        "url": "https://codeload.github.com/oxalica/rust-overlay/tar.gz/2ff7d39b901d79ee26d26f9fa32f90511eecaa0e"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://codeload.github.com/oxalica/rust-overlay/tar.gz/2ff7d39b901d79ee26d26f9fa32f90511eecaa0e"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

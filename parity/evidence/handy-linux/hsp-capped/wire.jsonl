@@ -1,0 +1,21 @@
+{"path": "connected", "data": null, "time": 885896.413196151}
+{"path": "info", "data": null, "time": 885896.414625401}
+{"path": "hsp/setup", "data": {}, "time": 885896.41907707}
+{"path": "slider/state", "data": null, "time": 885896.420207814}
+{"path": "hsp/play", "data": {"start_time": 0, "loop": false, "pause_on_starving": true, "add": {"flush": true, "points": [{"t": 0, "x": 50}, {"t": 1201, "x": 40}, {"t": 1261, "x": 39}, {"t": 1321, "x": 38}, {"t": 1381, "x": 37}, {"t": 1441, "x": 36}, {"t": 1501, "x": 35}], "tail_point_stream_index": 6}}, "time": 885896.773762458}
+{"path": "hsp/add", "data": {"points": [{"t": 1561, "x": 34}, {"t": 1621, "x": 33}, {"t": 1681, "x": 32}, {"t": 1741, "x": 32}, {"t": 1801, "x": 32}, {"t": 1860, "x": 32}], "tail_point_stream_index": 12}, "time": 885897.123213667}
+{"path": "hsp/add", "data": {"points": [{"t": 1903, "x": 32}, {"t": 1961, "x": 33}, {"t": 2020, "x": 34}, {"t": 2081, "x": 35}, {"t": 2140, "x": 36}, {"t": 2201, "x": 37}], "tail_point_stream_index": 18}, "time": 885897.473895843}
+{"path": "hsp/add", "data": {"points": [{"t": 2260, "x": 38}, {"t": 2321, "x": 39}, {"t": 2381, "x": 40}, {"t": 2441, "x": 41}, {"t": 2501, "x": 42}, {"t": 2561, "x": 43}], "tail_point_stream_index": 24}, "time": 885897.823666789}
+{"path": "hsp/add", "data": {"points": [{"t": 2603, "x": 44}, {"t": 2661, "x": 45}, {"t": 2721, "x": 46}, {"t": 2781, "x": 47}, {"t": 2841, "x": 48}, {"t": 2900, "x": 49}], "tail_point_stream_index": 30}, "time": 885898.173385493}
+{"path": "hsp/add", "data": {"points": [{"t": 2961, "x": 50}, {"t": 3021, "x": 51}, {"t": 3081, "x": 52}, {"t": 3141, "x": 53}, {"t": 3201, "x": 54}, {"t": 3261, "x": 55}], "tail_point_stream_index": 36}, "time": 885898.523804085}
+{"path": "hsp/add", "data": {"points": [{"t": 3303, "x": 56}, {"t": 3361, "x": 57}, {"t": 3421, "x": 58}, {"t": 3481, "x": 59}, {"t": 3541, "x": 60}, {"t": 3600, "x": 61}], "tail_point_stream_index": 42}, "time": 885898.873841968}
+{"path": "hsp/add", "data": {"points": [{"t": 3661, "x": 62}, {"t": 3721, "x": 63}, {"t": 3781, "x": 64}, {"t": 3841, "x": 65}, {"t": 3901, "x": 66}, {"t": 3961, "x": 67}], "tail_point_stream_index": 48}, "time": 885899.223388511}
+{"path": "hsp/add", "data": {"points": [{"t": 4003, "x": 68}, {"t": 4061, "x": 68}, {"t": 4121, "x": 68}, {"t": 4181, "x": 68}, {"t": 4241, "x": 68}, {"t": 4301, "x": 68}], "tail_point_stream_index": 54}, "time": 885899.573213025}
+{"path": "hsp/stop", "data": {}, "time": 885899.612983589}
+{"path": "mode2", "data": {"mode": 7}, "time": 885899.614300742}
+{"path": "connected", "data": null, "time": 885900.96153546}
+{"path": "info", "data": null, "time": 885900.962860226}
+{"path": "hsp/setup", "data": {}, "time": 885900.967098247}
+{"path": "slider/state", "data": null, "time": 885900.968193302}
+{"path": "hsp/stop", "data": {}, "time": 885900.993938795}
+{"path": "mode2", "data": {"mode": 7}, "time": 885900.995264468}

@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "bytes": 18954,
+    "frames": 316,
+    "commands": 1896,
+    "expectedL0L1": [
+      3750,
+      4250
+    ],
+    "firstExactFrameTime": 1009063.524978976
+  },
+  "drop": {
+    "bytes": 7254,
+    "frames": 121,
+    "commands": 726,
+    "expectedL0L1": [
+      3875,
+      6499
+    ],
+    "firstExactFrameTime": 1009074.930186468
+  }
+}

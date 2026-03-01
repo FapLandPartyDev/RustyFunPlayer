@@ -1,0 +1,5 @@
+# Indexed output Middle and Size shortcuts
+
+The native Shortcut editor exposes the original per-axis Middle and Size Set actions for Serial, TCP, UDP, WebSocket, Pipe and File outputs. Set Middle applies the original relative translation and clips it at the output bounds. Set Size retains the current center where possible, with the original minimum width. Changes apply to the selected output instance without changing its siblings.
+
+The maintained real-mpv workflow exercised two TCP outputs and a Serial PTY, with 30,042 exact timed SR6 commands. Independent native testing assigned both actions through the GUI and verified clamps, full range, unaffected sibling outputs and restart persistence across two UDP targets and Serial. All 313 workspace tests and strict Clippy passed. Offset and Drive actions, Handy and Buttplug, matched original Windows visuals and installed NixOS evidence for this revision remain open. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixture and validation](validation.tar.gz)

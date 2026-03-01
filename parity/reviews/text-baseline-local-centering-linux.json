@@ -1,0 +1,254 @@
+{
+  "scope": "Read-only native typography placement research: two original14px Bold Roboto AllSmallCaps labels in36px rows (Axis values and Up/Down), at authenticated96DPI. Private cloned sources and uniquely named native binary only.",
+  "verdict": "TESTED CANDIDATE PASS for observed96DPI label-local vertical ink bounds; production baseline/raster and full GUI/product remain FAIL. No general font/DPI policy approved.",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "subagents": false,
+  "prior_evidence": {
+    "path": "/tmp/mfp-smallcaps-review-Nep0wjiX",
+    "preserved": true,
+    "actual_report": "REVIEW.md",
+    "scope": "Exact small-caps shaping PASS and baseline/raster FAIL remain immutable."
+  },
+  "environment": {
+    "native": "Independent owned Xvfb:213 + pinned proot xkbcomp, Openbox, Mesa25llvmpipe, native minimal-font configuration. Actual GPUI app source cloned to private workspace, all original fonts/assets copied.",
+    "build": "Private mfp-typography-probe debug binary; rustc1.100.0/LLVM23.1.5; existing Cargo target cache reused. Production target/debug/multifunplayer was neither overwritten nor executed as an experiment.",
+    "reference": "Authenticated supplied original MFP1.32.1 Windows9 capture600x408 at96DPI; no fresh Windows execution. Reference manifest pins original release DLL/runtime. Native metrics remote task was pending when this report completed."
+  },
+  "provenance": {
+    "baseline": {
+      "binary_sha256": "5d6ddf50c990f5afcc0f67609e2ad39617240b0c6206615ef8895e4b148fbf52",
+      "mode": "baseline",
+      "display": ":213"
+    },
+    "default": {
+      "binary_sha256": "38ea085ca127a367f436bfb876ba686bbf357f43c3a0e39dd671fc505b7c5fc8",
+      "mode": "default",
+      "display": ":213"
+    },
+    "line17": {
+      "binary_sha256": "38ea085ca127a367f436bfb876ba686bbf357f43c3a0e39dd671fc505b7c5fc8",
+      "mode": "line17",
+      "display": ":213"
+    },
+    "center17": {
+      "binary_sha256": "38ea085ca127a367f436bfb876ba686bbf357f43c3a0e39dd671fc505b7c5fc8",
+      "mode": "center17",
+      "display": ":213"
+    },
+    "default-verified": {
+      "binary_sha256": "38ea085ca127a367f436bfb876ba686bbf357f43c3a0e39dd671fc505b7c5fc8",
+      "mode": "default",
+      "display": ":213"
+    }
+  },
+  "experiment": {
+    "source": "workspace/crates/rfp-ui/src/app/wpf_text.rs",
+    "only_call_sites": [
+      "workspace/crates/rfp-ui/src/app.rs friendly name",
+      "workspace/crates/rfp-ui/src/app/values.rs Axis values label"
+    ],
+    "modes": {
+      "default": "Passes the unchanged Div/text element through; native idle frame pixel-identical to copied frozen production binary.",
+      "line17": "Explicit17px lineheight and box only; native idle frame pixel-identical to frozen production. Confirms line-height-only change is not a fix.",
+      "center17": "Keeps original Div/text element, font/features/color/shaper. Child has observed17px box; custom parent measures actual child/row bounds, then applies local device-space nearest-even centering: round_even((rowHeight-childHeight)*scale/2)/scale. It does not add a literal1px offset or alter global GPUI snapping."
+    },
+    "native_log": "36px parent,17px child,scale1; computed offset10. Parent bounds friendly487,262,103x36; values22,318,76x36. No fixture/image coordinates altered to create the corrected capture.",
+    "geometry_limit": "17px is a deliberately scoped native96DPI witness, not a production metric derivation.36px is the two original row heights, not a global typography value."
+  },
+  "results": {
+    "core_bounds": [
+      {
+        "label": "values",
+        "core_threshold": 100,
+        "baseline": {
+          "bbox": [
+            23,
+            332,
+            96,
+            340
+          ],
+          "relative_y": [
+            14,
+            22
+          ],
+          "pixel_count": 156,
+          "size": [
+            73,
+            8
+          ]
+        },
+        "original": {
+          "bbox": [
+            24,
+            320,
+            97,
+            328
+          ],
+          "relative_y": [
+            15,
+            23
+          ],
+          "pixel_count": 194,
+          "size": [
+            73,
+            8
+          ]
+        },
+        "line17": {
+          "bbox": [
+            23,
+            332,
+            96,
+            340
+          ],
+          "relative_y": [
+            14,
+            22
+          ],
+          "pixel_count": 156,
+          "size": [
+            73,
+            8
+          ]
+        },
+        "center17": {
+          "bbox": [
+            23,
+            333,
+            96,
+            341
+          ],
+          "relative_y": [
+            15,
+            23
+          ],
+          "pixel_count": 156,
+          "size": [
+            73,
+            8
+          ]
+        }
+      },
+      {
+        "label": "friendly",
+        "core_threshold": 160,
+        "baseline": {
+          "bbox": [
+            488,
+            275,
+            542,
+            285
+          ],
+          "relative_y": [
+            13,
+            23
+          ],
+          "pixel_count": 121,
+          "size": [
+            54,
+            10
+          ]
+        },
+        "original": {
+          "bbox": [
+            488,
+            273,
+            542,
+            283
+          ],
+          "relative_y": [
+            14,
+            24
+          ],
+          "pixel_count": 148,
+          "size": [
+            54,
+            10
+          ]
+        },
+        "line17": {
+          "bbox": [
+            488,
+            275,
+            542,
+            285
+          ],
+          "relative_y": [
+            13,
+            23
+          ],
+          "pixel_count": 121,
+          "size": [
+            54,
+            10
+          ]
+        },
+        "center17": {
+          "bbox": [
+            488,
+            276,
+            542,
+            286
+          ],
+          "relative_y": [
+            14,
+            24
+          ],
+          "pixel_count": 121,
+          "size": [
+            54,
+            10
+          ]
+        }
+      }
+    ],
+    "all_idle_thresholds": "All7 checks (values100/160/200/220; friendly160/200/220) match original relative vertical bounds after measured row-origin comparison.",
+    "expanded": "Center17 also retains same corrected header bounds while Linux values panel is genuinely expanded. Original supplied reference is idle/collapsed; this is internal state corroboration, not a fresh original expanded-panel comparison.",
+    "pixel_controls": "Default and line17-only idle are byte-identical to frozen production. Center17 whole idle frame differs only in bbox22,274,543,341 spanning the two labels. Within each label, candidate pixel bytes equal the original GPUI bytes translated by the measured1px; glyph size/AA/tint are unchanged by candidate. This translation check diagnoses the effect; no translated image is used as a replacement reference or acceptance fixture.",
+    "remaining_horizontal": "Axis values ink remains1px left relative to original because its parent/global placement differs. Up/Down wider ink bounds/coverage differ. Overall control positions and window dimensions remain different."
+  },
+  "wpf_native_geometry": {
+    "WindowTop": 153,
+    "AxisValuesExpanderScreenY": 458,
+    "AxisValuesExpanderHeight": 36,
+    "TextBlockScreenY": 468,
+    "TextBlockHeight": 17,
+    "actual_local_text_top": 10,
+    "proof": "Values row clientY305, text clientY315. Native geometry directly confirms local10px centering, strengthening earlier hypothesis. UIA TextBlock width530 differs from private auto-width label76; no full TextBlock geometry/accessibility parity claim."
+  },
+  "source_metric_path": [
+    "TextShapeableCharacters.Height/Baseline call original Typeface.LineSpacing/Baseline with FontRenderingEmSize, PixelsPerDip and text formatting mode.",
+    "Typeface forwards to CachedTypeface.FirstFontFamily. In Ideal, PhysicalFontFamily returns emSize times family Metrics.LineSpacing/Baseline; Display uses a separate DisplayMetrics/rounding path.",
+    "Native FontFamily.cpp chooses first matching normal-weight/normal-style/normal-stretch family face. Font.cpp gets DWRITE_FONT_METRICS via IDWriteFont.GetMetrics.",
+    "FontMetrics.h computes LineSpacing=(Ascent+Descent+LineGap)/DesignUnitsPerEm and Baseline=(Ascent+LineGap/2)/DesignUnitsPerEm. GlyphTypeface.Height/Baseline expose face metrics separately; do not conflate the family and chosen bold face.",
+    "LineServicesRun rounds run height/baseline into ideal units; TextMetrics gets actual line ascent/descent/height. TextBlock measures formatted line.Height; default NaN LineHeight makes CalcLineAdvance preserve actual line advance.",
+    "FrameworkElement.MeasureCore device-rounds desired size with UIElement.RoundLayoutValue; ArrangeCore computes alignment then independently device-rounds local offset. RoundLayoutValue uses Math.Round(value*scale)/scale (nearest-even), with native invalid-value fallback."
+  ],
+  "general_policy_recommendation": {
+    "not_fixed_logical17": "A general implementation must derive the original-compatible formatted line height for actual font/run/size/mode, apply WPF desired-size rounding in device space, then separately round the local center offset in device space. Fixed logical17 across DPI/fonts is unsupported. Do not use GPUI hhea metrics as an assumed substitute for original DirectWrite metrics.",
+    "formula": "For this single-line non-clipped centered case: desiredHeight=RoundLayoutValue(formattedLineHeight,dpiScale); localTop=RoundLayoutValue((clientHeight-desiredHeight)/2,dpiScale). Actual text baseline/leading must also follow original formatter semantics, not only box centering.",
+    "metric_limit": "Original raw DWrite Ascent/Descent/LineGap, FontFamily.LineSpacing/Baseline, GlyphTypeface.Height/Baseline and actual TextLine/FormattedText values have not been captured. hhea2400/2048*14=16.40625; OS2Win2458/2048*14=16.802734375. Table data alone does not establish returned DWrite metric selection or full formatter behavior. Parent has requested new native measurements at96/125/150/200DPI; no wait or prediction accepted here.",
+    "dpis": "No125/150/200DPI or other-face runtime pass. No global+1 correction approved."
+  },
+  "failed_or_unmatched_attempts": [
+    "Initial copied baseline executable lacked execute permission; launch failed before application ran. Corrected private file mode and reran; not a product failure.",
+    "First baseline/default immediate-click expanded captures remained visually collapsed. They are retained but not counted as expanded-state evidence. A separate default-verified run holds native button press/release and waits for actual expanded border before capture.",
+    "Initial private measurement script had a Python syntax typo; fixed private script retained/replayed. No original expected values or production source changed."
+  ],
+  "limits": [
+    "No actual DirectWrite raw baseline match established by raster bboxes",
+    "DirectWrite versus FreeType AA/hinting/tint/full pixel differences remain",
+    "No general fonts/DPI/fallback/multiline/RTL/display-mode approval",
+    "No production integration/performance/accessibility approval of experimental Element",
+    "Global layout and absolute coordinates remain wrong",
+    "Full GUI/plugins/Linux/NixOS product remains FAIL; no first commit approval"
+  ],
+  "primary_sources": {
+    "WPF_tag": "https://github.com/dotnet/wpf/tree/v9.0.0",
+    "FontMetrics": "https://github.com/dotnet/wpf/blob/v9.0.0/src/Microsoft.DotNet.Wpf/src/DirectWriteForwarder/CPP/DWriteWrapper/FontMetrics.h",
+    "PhysicalFontFamily": "https://github.com/dotnet/wpf/blob/v9.0.0/src/Microsoft.DotNet.Wpf/src/PresentationCore/MS/internal/FontFace/PhysicalFontFamily.cs",
+    "source_hashes": "wpf-source-provenance.json validates every copied source against pinned v9 Git blob tree."
+  },
+  "hash_manifest_sha256": "be5dfb492e9c53469ce97e53e494a71a10eb76fdddd6114702cdcc2d02ba22fb"
+}

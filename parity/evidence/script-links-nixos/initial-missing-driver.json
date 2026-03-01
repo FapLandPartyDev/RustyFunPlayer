@@ -1,0 +1,58 @@
+{
+  "schema": "mfp-independent-installed-packaging-failure-v1",
+  "scope": "First ea8d496 staged EroScripts installed NixOS attempt, drop/controls modes",
+  "verdict": "FAIL before test driver/app/plugin execution; no runtime plugin or SR6 evidence",
+  "binding": {
+    "tree": "ad518520830674c09a42bc0f4e14b8448082e3b5",
+    "source_files": 3044,
+    "source_bad": [],
+    "component_source_counts": {
+      "application": 953,
+      "helper": 34
+    },
+    "derivation_outputs": {
+      "z9gcs7rk3b2l469blzgymq4hp5ndd55x-mfp-plugin-host-0.1.0": "/nix/store/l2nywv5s02mpawfr05rmwkqr48bg9hii-mfp-plugin-host-0.1.0",
+      "na0yvnx8xkly7vv2cmcl0p7wk25wzm2l-multifunplayer-0.1.0": "/nix/store/y8bw3k1n26hrq1xbg6x9fh5l6q8lq5vw-multifunplayer-0.1.0",
+      "vnqnbar99ixdh24v50rrgscyfmia5z8l-system-path": "/nix/store/jwz54xzmrsw8rx324pnm8ijvv2ls7a9k-system-path",
+      "30pbg753bp4l29j9k262lpzgyv0a3q5f-nixos-system-machine-test": "/nix/store/x1pmbbzal5dnsf2wld0y6wdrwjpx374c-nixos-system-machine-test",
+      "4v2rswkq40gpm6d2pb99l9lh4ygchwzq-test-script": "/nix/store/mqd0ysd98wmwkvjbqzdk2c8idkkjcird-test-script",
+      "f1mbbjm7bnfyix39jmlbjdhfrpi0p5ha-vm-test-run-multifunplayer-native": "/nix/store/x7m9kx7imdmvzmxm6nvs1hd1lnjxbn5b-vm-test-run-multifunplayer-native"
+    },
+    "ELF_SHA256": "2b675dc188de6d362bd96abad5f6098508f3d0e991b2c68d0d21dc3cdd25986b",
+    "helper_DLL_SHA256": "6fa1d0a806aea3c6279e28aca4ab0e878ba9858cc1bb84858f0c2b0bef8872a2",
+    "installed_fixture_count": 25,
+    "missing_driver": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/eroscripts-installed-nixos.SM0kp8/source/tools/gui/smoke_eroscripts_link_x11.py",
+    "expected_driver_SHA256": "104e9f7f7809084c5a92e29986dc5313c2a6e842841f0faeaed56beda235d316",
+    "external_fixture_SHA256": "2c1ea36c5575c869ee7e8354a16892b6f242f703e6d1ba90ebdc9fc44329a90a",
+    "closures": {
+      "ms5lx1xdvlv44naynn4h7sa86a9gqvrs-closure-info": {
+        "fixture_present": true,
+        "GUI_source_present": true,
+        "paths": 941
+      },
+      "phbs8ypazk5y57a8w29cvy6yqm8bpnnf-closure-info": {
+        "fixture_present": true,
+        "GUI_source_present": true,
+        "paths": 940
+      }
+    }
+  },
+  "observed_failure": "Both UID1000 Python invocations exit2 because smoke_eroscripts_link_x11.py is omitted from smokeSource fileset. Driver exists in frozen source but not actual installed h31l16 source.",
+  "runtime_boundary": {
+    "VM": "Booted native NixOS, multi-user target and installed binary existence/group checks passed.",
+    "app": "Package and native helper built; selected application workflow not started.",
+    "plugin": "External654-byte hash-pinned source is present in both actual VM image/registration closures; no missing-fixture defect is asserted. Its test hash guard never executed.",
+    "artifacts": "Shared-xchg empty; no native UI or serial captures exist for these modes.",
+    "emulator": "Not run because no captured wire; no positive result inferred from prior local receipts."
+  },
+  "required_fix": "Include smoke_eroscripts_link_x11.py in the Nix smokeSource fileset, then run a new reviewed guest; retain this failed receipt.",
+  "provenance_limit": "Fresh primary EroScripts post access failed in web tool; local654-byte fixture exactly matches the prior frozen author fixture hash. No author-source modifications were made.",
+  "limits": [
+    "Core/package build tests passed as logged; they do not substitute for failed selected runtime workflow.",
+    "No whole plugin API, actual1.34.6 runtime, visual, hardware or release acceptance.",
+    "No production edits, additional guest, compiler build or external emulator execution by reviewer."
+  ],
+  "source_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/eroscripts-installed-nixos.SM0kp8",
+  "kept_build": "/nix/var/nix/builds/nix-1850476-911636109",
+  "followup_audit_plan": "On real captures, check exact L0 .3\u2013.7 and remaining axes .2\u2013.8 bounds, byte reconstruction, native helper/fixture identity, stable intermediate plugin-adjusted values beyond transient soft-sync crossing, settings outcomes and independent SR6 replay."
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Pinned MaterialDesignThemes 4.7.0 source geometry and public artwork author",
+  "sourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "sourceEnumSHA256": "a56a327ec684e09d5fa48bc3e75e601395bf6a868bf884d84f66d5962594b88f",
+  "sourceCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "observed": [
+    {
+      "Group": "axis-bypass",
+      "Requested": "ToggleSwitchOffOutline",
+      "Canonical": "ToggleSwitchOffOutline",
+      "EnumValue": 6602,
+      "Path": "M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6zm0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4zM7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",
+      "PathSHA256": "881a71235fff75cb31d4db15a9bff31e25d2832360e132da0e3958f9386d6bff",
+      "Author": "Google"
+    }
+  ]
+}

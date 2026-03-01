@@ -1,0 +1,26 @@
+{
+  "archive": {
+    "path": ".artifacts/delivery-e2546df/multifunplayer-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "ad1a4543aec4618b62371348c9d6caa08e43e86b1847e02882eff2f0835e2bb1"
+  },
+  "artifact": {
+    "mode": "100755",
+    "path": "dist/multifunplayer",
+    "sha256": "213baf35b64de147c5a5c48258b368a558d3bcf3e6b724853bd14d8ea99ea9df"
+  },
+  "build_kind": "local cross-compiled review candidate",
+  "bundle_digest": "f3b04c49074b285a178aa35e0ab0975f97ecb9bad631fb5332ca9b176c7a2178",
+  "bundle_files": 1264,
+  "profile": "release",
+  "shipped_bom": {
+    "mode": "100644",
+    "sha256": "62d3eca898fa10ab8a1edc88844f96cccd78b5197db17a574d283be14d141d46"
+  },
+  "source_archive": {
+    "mode": "100644",
+    "sha256": "c39f9adcc125b182bc54dd531768482b37454d712d3cff7e0030adf0f5e42b4d"
+  },
+  "source_commit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "source_subject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "target": "aarch64-unknown-linux-gnu"
+}

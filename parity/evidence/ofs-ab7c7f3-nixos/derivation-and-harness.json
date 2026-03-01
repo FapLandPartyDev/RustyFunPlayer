@@ -1,0 +1,38 @@
+{
+  "derivation": "/nix/store/l26bfz7firx06hxlpl9w3falxjh3vpcq-multifunplayer-0.1.0.drv",
+  "output": "/nix/store/k91f9k6yr65czjmin4qlbjl9ja40blw7-multifunplayer-0.1.0",
+  "src": "/nix/store/4qwmhp0b9wdz1fqpyrldbhr36651jnnx-source",
+  "cargoBuildType": "release",
+  "source_commit": "ab7c7f3aa1ecf02a85621a82e2444087eb3a431d",
+  "original_ofs_executable_sha256": "54b21d78004d3f19ab639eef297f0ebf3cadaca5c0dee66a2afcd9125986da93",
+  "snapshot_files": {
+    "flake.nix": {
+      "sha256": "0a2e35798a07caa7bf6306d31ae2bf8146c4ed9eb93a80ee450765ab351bb6eb",
+      "matches_commit": true
+    },
+    "flake.lock": {
+      "sha256": "8f2c5661e0bd59e9f7d8b0dad9eea82c4dc8b5ff4b02e6b479ddebb26f295e61",
+      "matches_commit": true
+    },
+    "nix/package.nix": {
+      "sha256": "de4d147fa45492f8054fd3caf74d2deeffc75ca33d92c7fd4770a5a4acc9a817",
+      "matches_commit": true
+    },
+    "nix/module.nix": {
+      "sha256": "78c11b58663568ff6c0598b21d3dadfc79dba87d324bda33c0cbbd43f8d1d184",
+      "matches_commit": true
+    },
+    "nix/integration-test.nix": {
+      "sha256": "07e368300a054736447d59be3e154e527522d3863063a3e52a562f723179b144",
+      "matches_commit": true
+    },
+    "tools/gui/smoke_x11.py": {
+      "sha256": "443dc2519b74ebc29fbf1afd4884a338c30dbcfb031c36ac2c95506282aece30",
+      "matches_commit": true
+    },
+    "tools/gui/smoke_ofs_x11.py": {
+      "sha256": "af4977c15ec0bc10042ea611c9d3fc942e90b9b05d6812b8c8d51b53dc96eaed",
+      "matches_commit": false
+    }
+  }
+}

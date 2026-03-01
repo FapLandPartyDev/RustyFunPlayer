@@ -1,0 +1,8 @@
+{
+  "driver": "/nix/store/kn1cpbhaxy4ywhx7hpv419vz35pfg5cv-nixos-test-driver-multifunplayer-native",
+  "configuration": "/nix/store/6mqxgfbm2zdgnp9dsiypzih8a4zzjab4-driverConfiguration.json",
+  "system": "/home/node/.nix-portable/nix/store/9595kn6zfisjh7dkvl4hd2zv36jawvbf-nixos-system-machine-test",
+  "app": "/home/node/.nix-portable/nix/store/9zx5jggjmjyah8vgz3dndmpfn2lmyk45-multifunplayer-uinput-probe/bin/multifunplayer",
+  "fixture": "/nix/store/m1hjv7r3a353j3ss15iy2nckg61r6ibx-source",
+  "fixture_differences": []
+}

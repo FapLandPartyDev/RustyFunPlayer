@@ -1,0 +1,34 @@
+Native GUI failure pixels: [(69, 90, 100), (245, 245, 245), (245, 245, 245), (255, 255, 255)]
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 1180, in <module>
+    main()
+    ~~~~^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 1069, in main
+    wait(lambda: not controls.axis_value_color((69, 90, 100)), "collapsed Axis Values")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 32, in wait_for
+    result = operation()
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 1069, in <lambda>
+    wait(lambda: not controls.axis_value_color((69, 90, 100)), "collapsed Axis Values")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 703, in axis_value_color
+    return self.screenshot().getpixel((85, self.axis_y + 124)) == color
+           ~~~~~~~~~~~~~~~^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 676, in screenshot
+    raw = self.window.get_image(0, 0, geometry.width, geometry.height, X.ZPixmap, 0xFFFFFFFF)
+  File "/nix/store/lb0394iz6d5lp0w05fji3zadj7a1yyi1-python3-3.14.10-env/lib/python3.14/site-packages/Xlib/xobject/drawable.py", line 259, in get_image
+    return request.GetImage(display = self.display,
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                            format = format,
+                            ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                            height = height,
+                            ^^^^^^^^^^^^^^^^
+                            plane_mask = plane_mask)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/lb0394iz6d5lp0w05fji3zadj7a1yyi1-python3-3.14.10-env/lib/python3.14/site-packages/Xlib/protocol/rq.py", line 1368, in __init__
+    self.reply()
+    ~~~~~~~~~~^^
+  File "/nix/store/lb0394iz6d5lp0w05fji3zadj7a1yyi1-python3-3.14.10-env/lib/python3.14/site-packages/Xlib/protocol/rq.py", line 1388, in reply
+    raise self._error
+Xlib.error.BadMatch: <class 'Xlib.error.BadMatch'>: code = 8, resource_id = 2097153, sequence_number = 763, major_opcode = 73, minor_opcode = 0

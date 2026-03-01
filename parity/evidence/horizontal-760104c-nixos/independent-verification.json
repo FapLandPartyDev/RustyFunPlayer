@@ -1,0 +1,144 @@
+{
+  "screenshots": {
+    "horizontal-mpv-and-l0.png": {
+      "size": [
+        1200,
+        410
+      ],
+      "black_full_rows": []
+    },
+    "horizontal.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "black_full_rows": []
+    },
+    "playback/horizontal-playing.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "black_full_rows": []
+    },
+    "playback/vertical-setting.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "settings-horizontal.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "settings-vertical.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "vertical.png": {
+      "size": [
+        600,
+        408
+      ],
+      "black_full_rows": []
+    }
+  },
+  "matched_horizontal_card_edges": {
+    "left_output": {
+      "x_span": [
+        11,
+        591
+      ],
+      "y_span": [
+        135,
+        171
+      ]
+    },
+    "right_media": {
+      "x_span": [
+        611,
+        1191
+      ],
+      "y_span": [
+        43,
+        79
+      ]
+    },
+    "right_AxisValues": {
+      "x_span": [
+        611,
+        1191
+      ],
+      "y_span": [
+        343,
+        379
+      ]
+    }
+  },
+  "matched_AxisValues_bottom_gap": 31,
+  "serial": {
+    "frames": 3787,
+    "commands": 22722,
+    "raw_bytes": 227214,
+    "raw_sha256": "75d64eb3e2efa341e65be93051fdcfc0fe2243209041146aa09b933f958649d6",
+    "JSONL_matches_raw_bin": true,
+    "arrival_span_seconds": 40.64014587999998,
+    "max_recorded_arrival_gap_seconds": 0.06308231899998873,
+    "duration_ms_range": [
+      1,
+      20
+    ],
+    "low3200_frames": 2281,
+    "high6799_frames": 249
+  },
+  "mpv": {
+    "bytes": 389,
+    "sha256": "ddf7fe8b683aad54c2db799438cbee554e90f9b88130373de71a5273b23b1cb1",
+    "exact_commands": [
+      [
+        "observe_property_string",
+        1,
+        "pause"
+      ],
+      [
+        "observe_property_string",
+        2,
+        "duration"
+      ],
+      [
+        "observe_property_string",
+        3,
+        "time-pos"
+      ],
+      [
+        "observe_property_string",
+        4,
+        "path"
+      ],
+      [
+        "observe_property_string",
+        5,
+        "speed"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "5.0000"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "15.0000"
+      ]
+    ],
+    "seek15_count": 1,
+    "observer_registration_count": 5
+  }
+}

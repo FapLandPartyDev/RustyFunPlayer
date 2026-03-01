@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS_SCOPED_NATIVE_LINUX_READER",
+  "full_product": "FAIL",
+  "cases_per_profile": 547581,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "differences": 0,
+  "native_runtime": "9.0.0",
+  "native_sdk": "9.0.100",
+  "source_scope": {
+    "crates/rfp-core/src/script/text_reader.rs": {
+      "frozen": "0d0f010eecc818e1ed8ee9e489e1094745dbdce470004a1bf662c3405ef2aea9",
+      "current": "0d0f010eecc818e1ed8ee9e489e1094745dbdce470004a1bf662c3405ef2aea9"
+    },
+    "crates/rfp-core/src/script/text_reader/decoder.rs": {
+      "frozen": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c",
+      "current": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+    },
+    "crates/rfp-core/src/script/mod.rs": {
+      "frozen": "aec74912e0d9afc01a4ddc65835c539d984fd519a75d227a96dcf05a327be95e",
+      "current": "23ffb72178ecb2617148c249c9e5064f885dd6e82a045dc42f687e52e4e55ca6"
+    }
+  },
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "excluded": [
+    "JSON tokenization/deserializer recovery/trace-writer behavior",
+    "actual FileStream and ZIP backends",
+    "disposal/async/general constructors",
+    "Windows/ARM/NixOS native runtime",
+    "complete app/plugin/product acceptance"
+  ]
+}

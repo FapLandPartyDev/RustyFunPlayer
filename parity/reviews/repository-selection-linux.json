@@ -1,0 +1,71 @@
+{
+  "scope": "Re-review streaming visitor change to NameMatcher and select_scripts only; same original selection/name oracle and input invariants as previous reports. No production edits or subagents.",
+  "scoped_verdict": "PASS within previously bounded input domain",
+  "full_repository_search_verdict": "OPEN / NOT ACCEPTED",
+  "full_application_verdict": "FAIL / NOT ACCEPTED",
+  "baseline_commit_approval": "NOT APPROVED",
+  "source_sha256": {
+    "repository.rs": "bb11f10c5b4fde7b6ea20d2d4cc346cbad93fbf1a4fceafe6e31e9ebb263e1ba",
+    "matching.rs": "c685de370f662e52039b53a418405869ef5f2088b769a9c47dc9dc5567efdb73"
+  },
+  "historical_report": {
+    "path": "/tmp/mfp-repository-selection-review/report.json",
+    "sha256": "4560189757bc5770329ebc4ffad07d3ca6270a87520cfbb03ec48b9491b34b6f",
+    "status": "Historical bounded pass and pre-streaming scaling observation preserved unchanged; this update replaces its source hashes only for current implementation."
+  },
+  "oracle": {
+    "selection_report": "/tmp/mfp-repository-selection-review/report.json",
+    "selection_extraction": "/tmp/mfp-repository-selection-review/extraction.json",
+    "matcher_report": "/tmp/mfp-name-matcher-review/report.json",
+    "native_runtime": "Actual.NET9.0.0, SDK9.0.100 Release with default tiering, ICU72.1, Linuxx64. Original native outputs reused byte-for-byte; source/data hashes bound in manifest.",
+    "rust": "rustc1.100.0 LLVM23.1.5, debug+thin-LTO Release, production workspace core crate.",
+    "proof_scope": "Same resolved axes, fixed cached extension ordering, valid UTF8 Origin candidates, reader-produced resources; all earlier UTF16 Origin/arbitrary CLR object/stateful enumeration/filesystem/culture/ZIP/reload limits persist."
+  },
+  "selection_results": {
+    "debug": {
+      "Cases": 152420,
+      "Differences": 0
+    },
+    "release": {
+      "Cases": 152420,
+      "Differences": 0
+    },
+    "focused-debug": {
+      "Cases": 46,
+      "Differences": 0
+    },
+    "focused-release": {
+      "Cases": 46,
+      "Differences": 0
+    }
+  },
+  "selection_cases_per_profile": 152466,
+  "name_matcher_results": {
+    "debug": {
+      "Cases": 104261,
+      "Differences": 0
+    },
+    "release": {
+      "Cases": 104261,
+      "Differences": 0
+    }
+  },
+  "name_matcher_cases_per_profile": 104261,
+  "total_independent_cases_per_profile": 256727,
+  "differences_debug": 0,
+  "differences_release": 0,
+  "reviewed_change": {
+    "implementation": "Public names_for_axis collects through a crate-private synchronous visitor. Repository consumes this visitor directly and keeps only first result per axis. Visitor retains alias/name traversal, duplicate matches and null-error evaluation. No short-circuit after reservation; local partial selection is discarded on error as before.",
+    "observability": "The internal callback only updates private local selection and membership. Public eager API still returns the same vectors/errors. Tests retain original resource references and dictionary order.",
+    "scaling": "Duplicate-alias match-count buffer removed. Stress probe1,128,1024,8192,32768 wildcard aliases and one candidate: peak420bytes at every scale, retained0bytes after dropping selection. Allocation calls and running time grow with evaluated aliases, as every original match/error still must be visited.",
+    "scaling_artifact": "scaling.jsonl",
+    "scaling_limit": "Single local allocator-counting runs; excludes prebuilt input/alias allocations; not a cross-machine performance guarantee."
+  },
+  "remaining_limits": [
+    "Raw unpaired UTF16 Origin names/source remain unrepresentable and unapproved.",
+    "Custom/mismatched/null CLR resource objects and conflicting alias tuples for same AxisId outside verified reader/configuration boundary.",
+    "No complete filesystem/archive enumeration, culture/cache construction, repository priority/reload or actual native Windows acceptance.",
+    "No GUI/plugin/output/application or Patreon acceptance inferred."
+  ],
+  "evidence_integrity": "Source snapshots, frozen previous expected/input hashes, new output files, probes and copied current selector binaries bound by hashes.json. Original JSON reports and frozen input/native output files untouched. Shared Cargo build paths are mutable outputs; this review copies current selector binaries into its own binaries directory."
+}

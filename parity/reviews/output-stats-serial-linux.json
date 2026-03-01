@@ -1,0 +1,125 @@
+{
+  "scope": "Numeric output update statistics plus simplified serial byte-write boundary only",
+  "verdict": "SCOPED PASS; no production implementation discrepancy found; full-product FAIL",
+  "production_edits": false,
+  "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "subject_sha256": {
+    "crates/rfp-core/src/output/stats.rs": "56fb7c5f938a5bbb3b3f20451537bb3752361237b9fc6c3d2f89a50ae71c0e16",
+    "crates/rfp-core/src/output/stats/tests.rs": "aa5873f2832b7d14152461deac94505500c4d2f7f33a551ed9b76dd22d6b1c3b",
+    "crates/rfp-core/src/output.rs": "2082b49297d5e34eaa83932c87ad10c66f18530da4d7a32af2465ebf6f7f24ae",
+    "crates/rfp-core/src/math.rs": "de288ccf422b047043c276c992deb89143bd9bdc71fb77c662a468657cef3126",
+    "crates/rfp-core/src/math/nan.rs": "e8dd58ec0f62f49ed894e9094aaa1abdb9278049dbd35462b02c036b587a515c",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/IUpdateContext.cs": "611a7437f09bd63983c897d02bc87176dc25a4f7a2f64a20405a455369b7e5b8",
+    "tools/oracle/OutputStatsFixtures.cs": "f78def52529087309d43c64f29f335d0058e0ce897afdd3057e583ce8a8e44e1",
+    "tools/oracle/UpstreamOracle.csproj": "053b9b89dbfcfea87121fefd0ea87b62d0f9321a0e817af58fc5636452a33437",
+    "tools/oracle/Program.cs": "11ca2dd3fcd2feb28ecbba1e0c03579d8b9b5905416deeeb19de40da2b51b871",
+    "crates/rfp-adapters/src/serial.rs": "84b501e077aaaf95f93012c7e9d96338a65aea3cd2e15471ecd01d3db08e560f",
+    "crates/rfp-adapters/tests/native_serial.rs": "7f7d61b6f0a47f15d6bda5eb3d79bc312cb6a35a32fdb6cd3c5b83dd72839f72",
+    "tools/emulator/verify.ts": "93da91a038039d7bdab03bf33b9e62c7a272d536aaa8259e7b443cb4477a6a59",
+    "tools/emulator/package-lock.json": "3e51e763f76afb73f4700e75d44bcdb264c836859b4c871768ae2f05460bb419"
+  },
+  "oracle_assembly_sha256": "58b19523031177bd3189c4dc517dbb9e1895958689c58d5152c824b5011ecc06",
+  "external_evidence_sha256": {
+    "generate.py": "c47cd3ee755ed1e25b8d85ad814f0fcc7833db6c5cb0f00c6fa6308493b61c7f",
+    "cases.jsonl": "fcd92d3c446dfe27e05a563248561635595b0b23feca14a2e599e7cc5ed96aec",
+    "original.jsonl": "40e077bb67c5f8d28a9b140cdab6dab9f2b0344d153ed0ed32ebd5dcd1df08b6",
+    "rust.jsonl": "d34a9c3cad5db452f53e0bee728d9d2a7fa92c3f3b43270682dc602d2648f6df",
+    "differences.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "summary.json": "5c15ecaeed846bbdedbc515ae3670176b93cdfb47b5362608a4793dc05e6deeb",
+    "highlights.json": "f5cd6c19343aec3a0ea938e7a3c86509d2dad183abaf47fadd7e50c429eca57d",
+    "dotnet/Program.cs": "ea3f668af51d45dad39b79528538efe82dccdc50bd7b1e2b4d38562ba2e8616a",
+    "dotnet/bin/Release/net9.0/Review.dll": "92626979d5fb2f86ddaf2e02bf24731eca27ef07072fc1607a1f7c852c539afb",
+    "rust/src/main.rs": "5e4f32ec3421ac8dbb52fc392a20d3b524dd71a7f08f4ebb0db56df611f64dd5",
+    "rust/Cargo.toml": "43633693c08bb945b027a4d97c3a40d620d8d3c91c15c27c4bcaacc472a02e49",
+    "rust/Cargo.lock": "805da0e4bf1485bf8c81c9f054f2c5eeaf1dcf7829bf938b07debe1c58106b75",
+    "rust/target/release/output-stats-review": "7a4b7cdf3f2a406f1e04c0b2427e447d2ec52f80d208f5926af97ee8e2c4c27d",
+    "emulator-results.json": "ee27672a97088c24c53c442944bf2164d30419808bbe39a47a6aa1ae42d4d251"
+  },
+  "numeric_comparison": {
+    "cases": 343,
+    "snapshots": 28835,
+    "fixed_cases": 177,
+    "fixed_snapshots": 10501,
+    "polled_cases": 166,
+    "polled_snapshots": 18334,
+    "strict_mismatches": 0
+  },
+  "numeric_findings": [
+    {
+      "area": "Fixedthreshold/reset",
+      "result": "Exact >0.25 threshold retained; equal0.25 and0.125+0.125 do not publish. Nextrepresentablevalue/epsilonabove threshold publishes. Currentstepcontributes count/jitter before publication,then time/count/peak reset. Negativeelapsed,zero,infinities and permanentNaNtime poisoning match original."
+    },
+    {
+      "area": "Rounding/casts",
+      "result": "round_ties_even plus Rustsaturating float-to-i32 casts match .NET9observables. Targeted rate/jitter midpointsequences and extreme interval/elapsed inputs passed. Countwrapping matches originalunchecked increment by sourceinspection;2^31events not executed."
+    },
+    {
+      "area": "Polledqueue",
+      "result": "One shared25sample queue spans allaxes,while priorDuration is per-axis. Ringinsertion/eviction/sumorder matches originalQueue<double>.Average exactly. Firstelement initialization preserves negativezero. Currentduration is recorded even when previousduration is absent/nonfinite."
+    },
+    {
+      "area": "Nonfinitepreviousduration",
+      "result": "Original behavior only skips this sample and refreshes thataxis previousduration; it does not clearqueue or resetpublishedaverage. Rustmatches,including unchangedaverage across skippedupdates."
+    },
+    {
+      "area": "NaNrecovery",
+      "result": "Recomputing sum inqueueorder avoids permanentlypoisoned rollingaccumulator. MarkedNaN/infinity/overflow-age-out cases recovered at the same step and with exactbits as original; firstNaNpayload ordering and signedzero remained exact."
+    },
+    {
+      "area": "Allocations",
+      "result": "Knownaxis durations are preseeded; ringstoragefixed25 and iterationallocates no temporaryVec. HashMapcanallocate for previouslyunregisteredaxis; no zeroallocation claim for that case."
+    }
+  ],
+  "fixture_gap_resolution": {
+    "initial_gap": "Original longmixed fixedsequences became poisoned byNaNtime before laterthresholdspecials, and mixedpolled sequences never aged allNaNs out; those alone could not establish threshold/recovery coverage.",
+    "resolution": "Parent added freshfixedcontexts and explicit32step markedNaNrecovery with original-side assertion. Latestrepositoryfixture contains2140fixed/3104polledsnapshots. Independentreview additionally tests343freshcontexts/28835snapshots,including177fixed/166polledcases. Noimplementationchange was needed."
+  },
+  "serial_review": {
+    "boundary": "SerialOutput.write accepts callerencodedbytes only; mapping/formatting/cacheack now have oneowner in mfp-core. &mut self prevents concurrentwrites;usable=false is set beforeawaiting write_all,so errors/timeouts/cancellation poisonfuturewrites until reconnect. Onsuccess calleracknowledgescorestate. No additionalencoding/mapping is performed bytransport.",
+    "independent_native_tests": "Ran cargo test -p mfp-adapters --test native_serial:4tests pass,coveringall6axes/3and4digitprecision/deviceintervalandoffloadmodes,reopen,inputfragments,allbyteASCII and interruptedwriteDisconnected guard.",
+    "captures": {
+      "captures/serial-p3-device.jsonl": "dae4398109ef0c10bcda860b0ef8e8517e42adeb51a8373474db75fb55d74217",
+      "captures/serial-p3-offload.jsonl": "3486c21d4b6518a04b936e918411c42d2be97c4f6f2313d5c7e0accc96afe3e5",
+      "captures/serial-p4-device.jsonl": "ce5bd21f769dd584679ac33e36e6b62e341ffa810a4df2e7978ad513f09c07fb",
+      "captures/serial-p4-offload.jsonl": "04852f00da8b990699e46aff975dd6e736e137e9735b84ed1a3ca9a3172a18b9"
+    },
+    "external_emulator": [
+      {
+        "capture": "/tmp/mfp-output-stats-review/captures/serial-p3-device.jsonl",
+        "exit": 0,
+        "output": "\n> verify\n> tsx verify.ts /tmp/mfp-output-stats-review/captures/serial-p3-device.jsonl\n\nPASS independent SR6 emulator: 180 serial commands; six axes reached exact targets\n"
+      },
+      {
+        "capture": "/tmp/mfp-output-stats-review/captures/serial-p3-offload.jsonl",
+        "exit": 0,
+        "output": "\n> verify\n> tsx verify.ts /tmp/mfp-output-stats-review/captures/serial-p3-offload.jsonl\n\nPASS independent SR6 emulator: 180 serial commands; six axes reached exact targets\n"
+      },
+      {
+        "capture": "/tmp/mfp-output-stats-review/captures/serial-p4-device.jsonl",
+        "exit": 0,
+        "output": "\n> verify\n> tsx verify.ts /tmp/mfp-output-stats-review/captures/serial-p4-device.jsonl\n\nPASS independent SR6 emulator: 180 serial commands; six axes reached exact targets\n"
+      },
+      {
+        "capture": "/tmp/mfp-output-stats-review/captures/serial-p4-offload.jsonl",
+        "exit": 0,
+        "output": "\n> verify\n> tsx verify.ts /tmp/mfp-output-stats-review/captures/serial-p4-offload.jsonl\n\nPASS independent SR6 emulator: 180 serial commands; six axes reached exact targets\n"
+      }
+    ],
+    "emulator_summary": "4captures,180commandspercapture,6axes each,reached exactfinaltargets in pinned externalEroScriptsSR6emulator. Capturebytes also match untouchedwireoracles.",
+    "flush_scope": "Successmeans driveraccepted completeframe,matchingSerialPort.Write return semantics; it does not certify physicaldevicecompletion. Noextraflush/drain is inferred."
+  },
+  "limits": [
+    "Numericstats only; originalFodypropertynotifications/UIbindings not exercised.",
+    "Contextregistration,stats publicationtiming in the actualscheduler,polling ownership,clockprecision,jitter/sleep policy and UIstatus remain separateintegration obligations.",
+    "NativePTYs/emulatorverify a Linuxkernelserialpath and protocolmovement; no physicaldevice,Windows/macOSruntime or complete reconnectworker acceptance.",
+    "Nativepolledscheduler/eventrouting and complete outputorchestration are not accepted by fixedPTYcapturetests.",
+    "No broaderfeature/UI/plugin/NixOScompletion or firstcommit waiver."
+  ],
+  "environment": {
+    "os": "Linux",
+    "dotnet": "Externalreflectiondriver invokes actualunchangedlinkedIUpdateContext types fromcurrentReleaseoracle under .NET9.0.0,roll-forwarddisabled",
+    "culture": "Originaloracleinvariantculture;DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 for missinglocalICU",
+    "rust": "Real mfp-corestats publicAPI,externalreleaseprofilematchingworkspacethinLTO/debug1",
+    "sources": "No originalarithmetic rewritten and no productionimplementation edited"
+  }
+}

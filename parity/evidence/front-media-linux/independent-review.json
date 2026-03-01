@@ -1,0 +1,49 @@
+{
+  "scope": "Independent native successor recheck: compact front-panel media/script details plus bounded tooltips",
+  "verdict": "SCOPED FUNCTIONAL PASS; FRONT-MEDIA-001 fixed. Matched private1.34.6 visual acceptance remains OPEN.",
+  "binding": {
+    "ELF_sha256": "e11e66de949e49a828680d8af6adf00dd6c93ba40d469889ebba2075cd523b10",
+    "bytes": 111873712,
+    "launcher_sha256": "0dbd2269d2126ec18ee9542046920fbe28b0d6a8545824d6dbdac53be85e6148",
+    "source_sha256": "038edaa84bec459a407e2523c9093b7662bc5e1fd3be103b990656c67eeed59e"
+  },
+  "native": "Owned Xvfb162/Openbox and isolated config, real local mpv and PTY Serial; normal exit0; no VM/no production edits",
+  "observations": [
+    "Both current media and selected script names fit the original36px toolbar; long filenames ellipsize while controls remain visible.",
+    "160-character unbroken filename is wrapped in bounded media and script tooltip; screenshots visibly include final _END.wav and _END.funscript respectively, entirely inside600px client.",
+    "Real media replacement updates labels and changes native Serial3200\u21926799; disconnect clears both labels.",
+    "Complete raw/JSONL equality and finite monotonic timestamps checked by independent replay; every command consumed at original captured timing."
+  ],
+  "emulator": {
+    "result": "PASS",
+    "frames": 556,
+    "commands": 3336,
+    "original_timing": true,
+    "final": {
+      "L0": 0.6799,
+      "L1": 0.5,
+      "L2": 0.5,
+      "R0": 0.5,
+      "R1": 0.5,
+      "R2": 0.5
+    }
+  },
+  "emulator_revision": "EroScripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353, unchanged installed sources as verified in prior linked independent review",
+  "screenshots": [
+    "native/idle.png",
+    "native/first.png",
+    "native/media-tooltip.png",
+    "native/script-tooltip.png",
+    "native/replacement.png",
+    "native/disconnected.png"
+  ],
+  "source": "current_file bounds tooltip max width to min(viewport minus38px,420px) and enables whitespace wrapping, preserving full ARIA description and ellipsized label.",
+  "historical_failure": "/tmp/mfp-front-media-review-jyx61i9l/report.json and screenshots retained without retagging",
+  "limits": [
+    "No authenticated original1.34.6 runtime capture available, so no original pixel/layout/font parity pass.",
+    "Selected-axis changes were source-reviewed but not separately driven in this fixture.",
+    "No AT runtime UIAutomation claim; accessible Label role/full name verified in source.",
+    "No installed NixOS/macOS/Windows or physical serial hardware receipt from this test.",
+    "Exact corrected Device editing implementation is reviewed separately under /tmp/mfp-device-close-fix-review-r4x1cgw2/report.json."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+  "serial-connected.png": "8c6a019058bedfe87cacc0cb94d3e9ac402435bc2459ed5fd153587555d2a602",
+  "runtime-proof.json": "e6d60aeafd1f20bef490fc18b778a321745e4c6978db22812a680ec00891123e",
+  "serial-settings-saved.json": "e2b8e4202bdd4baa672e51b1724afed4de4944505578c93696b419e7887e577c",
+  "native-runtime.log": "6da2c683748bcc0de2931bc397157b164f0e1dcd09e7aef455554be67a6ef750",
+  "gui-wire.jsonl": "f86d34e1502c9bf0c15ce6d5f84e52338dbb6f159cf985a860883db41d866218",
+  "emulator.log": "289e16d47335cf9715924f73f74125f4be5540922ea32e0915f1de36b9878c07",
+  "serial-wire.jsonl": "cca56258939187f995bb1163041c08f20f2e93f6f1eeccb9b6e225a48d2c791f",
+  "app-restarted.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+  "serial-reconnected.png": "925b2ab025fabe91a60cf7d0a319b6d24064c51256167dfaf960de8cd3819f5e",
+  "serial-restarted.png": "dff7309f1c1e341e5f2ad6bdbb80a9f98e9dd0ba18a041da6e33c0537e4083fc",
+  "serial-wire.bin": "3e74189d3caf25bd953854941f5a9b68c8e04cd66139c480cc19747a160315ab"
+}

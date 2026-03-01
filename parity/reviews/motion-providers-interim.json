@@ -1,0 +1,69 @@
+{
+  "recorded_utc": "2026-11-17T06:55:24.418340+00:00",
+  "verdict": "FAIL overall; strict NaN bit identity unresolved; no compatibility waiver",
+  "scope": "Motion/noise numeric and partial-error state audit; no UI/provider-manager/Stylet lifecycle/concurrency acceptance",
+  "runtime": ".NET9.0.0 Linux x86_64 Release DebugType none DebugSymbols false default tiering; Rust1.100.0 debug and workspace-matching release thinLTO",
+  "cases": 5002,
+  "noise_cases": 3000,
+  "provider_scenarios": 2002,
+  "provider_operations": 60020,
+  "captured_initial_raw_hook_run": {
+    "debug_strict_mismatches": 197,
+    "release_strict_mismatches": 601
+  },
+  "captured_current_duration_guard_model_run": {
+    "debug_strict_mismatches": 198,
+    "release_strict_mismatches": 604,
+    "non_nan_or_control_error_state_differences": 0,
+    "note": "Reference adds finite duration equality guard to raw hook boundary; this is a model, not woven application. Actual woven source fixture independently added by parent."
+  },
+  "findings_fixed_during_audit": [
+    "sync callback now runs before Value is cleared, preserving observer visibility and throw state",
+    "same-value duration refresh now suppressed; looping bool equality guarded"
+  ],
+  "source_sha256": {
+    "crates/rfp-core/src/playback/noise.rs": "8f4d99a17fd3fe3ff531a1f5415726954bcd97a4df3e9d028473735887294201",
+    "crates/rfp-core/src/playback/providers/curve.rs": "de5af28f272c7eb0b43019f10968518567349691b53d043d88b632150f2dc993",
+    "crates/rfp-core/src/playback/providers/looping.rs": "a7fdb4ed7d8e35388323927666904d5996513433a190f308e2ff06ae4781cde4",
+    "crates/rfp-core/src/playback/providers/mod.rs": "0de08f98e55343bbbded7fad5a4f777cd5a7ecd1fb6ae9bc3ac8f8d2f4e33a14",
+    "crates/rfp-core/src/playback/providers/pattern.rs": "daac1b3ff3e2aced4c779cb55167824a7b716cd7a1d0c564cef29205a6bb9428",
+    "crates/rfp-core/src/playback/providers/random.rs": "c8f50c989b39cbf33c5d6bfddde00b6f5c919d6eb9a585c8cc4885fd33588da9",
+    "parity/fixtures/upstream-woven.json": "29784545b7db002552f8d9540e691d53e13186e55a6470a0fae68bf2400bee39",
+    "tools/oracle/MotionBaseSource.cs": "c2744cc05f7744a622590e7c9e970a1346aa337abd1318d653c5719d9f11915f",
+    "tools/oracle/MotionFixtures.cs": "d5dfec780d44058ad92fd1a152fb598100936534796e085a025d517e7de11fb3",
+    "tools/oracle/MotionSource.cs": "7370e1ebcc1339b1d585574fdcb804e9c991ec1fe2afdbc3bc7f769d115d4e25",
+    "tools/oracle/NoiseFixtures.cs": "40e52e847b15425c19675b46fb4de8b081cf823ad04929d2dec33f05bf48ecfe",
+    "tools/oracle/UpstreamOracle.csproj": "537fdd17e7edfcf2e95ef2fbc1909ae65245510de8882714cb455c44c0e3778e",
+    "tools/oracle/extract_motion.py": "65b7d42967ab6f648afa26256d2fa3f7e9d93677c3647705d0548c9d7b8b490e",
+    "tools/woven-oracle/WovenOracle.csproj": "7ccb4471b2b87e7d18007404804793bf8b643d27383c9d2841ef6e8108708c49"
+  },
+  "evidence_sha256": {
+    "generate.py": "f59e40191f7e57d91f9031a855e8caa74b1a10edcf2144e1ba09ddabe0b886e4",
+    "cases.jsonl": "2e6b8d53066f669ddbf6742bb12e9e7553410503c5aefe6132304ff7519bf38d",
+    "csharp.jsonl": "5c7e12bf6dab3a44a19ad561458a63caa19c73e3180cd612f947405b3b6c6608",
+    "rust-debug.jsonl": "d612d90a3450223720217f768cd752072381ffec94708c9b4db98915e37368f3",
+    "rust-release.jsonl": "0d58c9aaf03c576409408ecc800330764b092af622cc1aad060bbfaecd083130",
+    "csharp-equality-current.jsonl": "9b26b9828b4637a5b9e6fc65f9336a637691aa5e8bf125f0fe0e8319c8335936",
+    "rust-debug-current.jsonl": "87a5d0a487f4bd4cc5ad84d604f7ce1d28b71c593f8447a4fe653922628de2b5",
+    "rust-release-current.jsonl": "e728d9889d05cf9e92c1c4d9073be2d014c3bb0e6ec1f5f01ef4bb3f38b06527",
+    "differences-rust-debug-current.jsonl.json": "dcb73988f04e1aa2a2d903ec2d6d7dfbd1a856a8d366b3d6fb110ea4973ecc05",
+    "differences-rust-release-current.jsonl.json": "9deac85d208529979efd50b47b16d466cd04e296b280711a594ffd9fc810e5c1",
+    "same-duration.jsonl": "512762a0926dc699eaca9cd4765de50cbe89cb82d81449d22a493210606da0a2",
+    "same-duration-equality-model.jsonl": "b2c11bf205c4309179caa0a7de1cde4d370ebc4ba3d085504590be24132b1848",
+    "same-duration-rust.jsonl": "185b4c2c5fe22da5bfb294ac199118988bdded3e6ff21cf083b691a145181128",
+    "dotnet/Program.raw.cs.txt": "6eb434762b4adef82e859d2e7ea5b6f3bb210786f9713a11ce4206a89e8da562",
+    "dotnet/Program.cs": "0839e87848580c78458c5ca86dceda4f8138a94ba14558af1f7a41252b702a93",
+    "dotnet/Boundary.cs": "56c029801380656ede6caf1f9b7234dea7eb8f10f874608256f85bdd536dacd9",
+    "dotnet/Probe.csproj": "99bc4455a24fbc6183b69967b65c7d4e49576196a8c0ec5f86bf90ba1445b670",
+    "core/examples/motion_probe.rs": "4c6a44790eb2b2b30173618d34b1e453faaad16c19af458f91add8f73d9b0972",
+    "Cargo.toml": "c35bcee787d00c8465dd9159e9333e6b8c082ac3231cb7f79ad0a3da8ba8abb4",
+    "Cargo.lock": "907c8b611793f5a277d330cba84739c1eef53d2250940e239cf267e86daf9118"
+  },
+  "copy_source_match": {
+    "crates/rfp-core/src/playback/noise.rs": true,
+    "crates/rfp-core/src/playback/providers/curve.rs": true,
+    "crates/rfp-core/src/playback/providers/looping.rs": true,
+    "crates/rfp-core/src/playback/providers/pattern.rs": true,
+    "crates/rfp-core/src/playback/providers/random.rs": true
+  }
+}

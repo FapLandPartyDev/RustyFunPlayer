@@ -1,0 +1,1 @@
+{"mode": "peer-close", "first": "L06799I2000\n", "second": "L03200I2000\n", "receiver_gap": 0.1284495360450819, "first_read_delay": 5.342892836779356e-05, "peer_close_reason_echoed": true, "fresh_reconnect_without_replay": true}

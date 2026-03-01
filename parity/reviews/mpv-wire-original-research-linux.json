@@ -1,0 +1,21 @@
+{
+  "task": "independent MPV outgoing wire research",
+  "full_adapter_result": "FAIL_NOT_APPROVED",
+  "product_result": "FAIL",
+  "original_observations": 845,
+  "broad_cases": 144,
+  "utf16_boundary_cases": 696,
+  "malformed_culture_cases": 5,
+  "native_comparison_runs": 6,
+  "native_direct_original_disposal_run": true,
+  "confirmed_findings": [
+    "raw quote/control/newline wire semantics differ from structured JSON",
+    "strict UTF8 encoding errors can commit prior chunks",
+    "pending high surrogate disposal can flush remaining suffix after write failure",
+    "current culture F4 differs from invariant digits/sign/nonfinite symbols",
+    "null path throws before encoding"
+  ],
+  "production_implementation_tested": "none; initial frozen structured API audited and source changed concurrently",
+  "verification": "verification.json",
+  "report": "REVIEW.md"
+}

@@ -1,0 +1,315 @@
+{
+  "schema": "mfp-independent-installed-failed-suite-review-v1",
+  "scope": "Existing booted native NixOS ff3259e checkpoint; VLC, Zoom, Whirligig only; no guest rerun or interaction",
+  "verdict": {
+    "aggregate_guest": "FAIL: VLC and Whirligig lifecycle gates failed; Nix builder exited1",
+    "Zoom_selected_workflow": "SCOPED PASS",
+    "VLC_selected_workflow": "FAIL / cause unresolved",
+    "Whirligig_selected_workflow": "FAIL / restart condition unresolved",
+    "passing_prefix_motion": "Verified separately; does not waive lifecycle failures",
+    "full_release_or_visual": "NOT APPROVED"
+  },
+  "origin": {
+    "frozen_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/whirligig-installed-nixos.CTo0Wy",
+    "live_shared_root": "/home/node/.nix-portable/nix/var/nix/builds/nix-1774276-2005665364/shared-xchg",
+    "reported_application_revision": "ff3259e",
+    "archive_base_marker": "165f6bab436af09ad2df261b55e4ad5c0f814193",
+    "vlc_copied_after_complete_guest_cp": true
+  },
+  "binding_summary": {
+    "derivation_outputs": {
+      "v6jh4sx8w0r9mlhv273a2156pq5pb2nl-multifunplayer-0.1.0": "/nix/store/fgfa263al2lv5k9xjmg0p0sc8i94k4l4-multifunplayer-0.1.0",
+      "4f687345lxfx409h76jv3jxq78c3k6k5-system-path": "/nix/store/9i8ldarc8pgwprgmmgl5ghkvaz4n4s2h-system-path",
+      "ifjwavyk1xjw1mzgb2cis6gy7jxd3pk5-nixos-system-machine-test": "/nix/store/307gqlflrm4qh3py1cpzj85h0f2iswzv-nixos-system-machine-test",
+      "7cnypg2qjz3z6afl6mnjkpmkkp3r6xgx-test-script": "/nix/store/620zd10drjpg8fxb15zm2va0y1a8aycg-test-script",
+      "1f0hpzz3vxkvnhxpjdpjng1dsnih8wqq-vm-test-run-multifunplayer-native": "/nix/store/6cr173jd18wwpnyr7kh65h2rpjqncnn6-vm-test-run-multifunplayer-native"
+    },
+    "package_source_path": "/home/node/.nix-portable/nix/store/n6n9zp2mzdhdg4il961xnj9ds33jgg77-source",
+    "gui_source_path": "/home/node/.nix-portable/nix/store/mxcp7dfhd71hqlvgv3bwsplfpiqq6j4r-source",
+    "full_frozen_manifest_files": 2994,
+    "full_frozen_manifest_bad": [],
+    "package_input_files": 951,
+    "package_input_bad": [],
+    "package_vs_ff3259e_bad": [],
+    "fixture_files": 25,
+    "fixture_bad": [],
+    "test_selection_patch_exact": true,
+    "elf_sha256": "0bb60c4e9eaa36866d1b02793369bc7c55e9176fc9c883a3bfacb52c3923eac4",
+    "wrapper_sha256": "bc447d127dce3259e084d2b18cb6f7e40eb199e06f94a60c1489b01be0703035",
+    "system_sw": "/nix/store/9i8ldarc8pgwprgmmgl5ghkvaz4n4s2h-system-path",
+    "installed_bin_symlink": "/nix/store/fgfa263al2lv5k9xjmg0p0sc8i94k4l4-multifunplayer-0.1.0/bin/multifunplayer"
+  },
+  "binding_notes": [
+    "All2,994 frozen source-manifest hashes validate. All951 actual Nix package files match both frozen source and gitff3259e exactly; all25 actual GUI fixtures match frozen source.",
+    "Archive base marker165f6ba plus recorded overlay is retained; application identity is established directly by951byte comparisons, not inferred from the marker.",
+    "The only difference between saved full integration test and frozen test is the exact preserved fixture-selection patch.",
+    "Actual system /sw/bin symlink chain points to installed fgfa263al package, wrapper and ELF0bb60c4e. Compiled ELF retained privately.",
+    "Expected failed derivation output is a planned path, not a successful NixOS receipt."
+  ],
+  "guest": {
+    "uid": 1000,
+    "user": "mfp-test",
+    "PAM_subtest_entries": 3,
+    "selected_scripts": [
+      "smoke_vlc_x11.py",
+      "smoke_zoom_x11.py --windows-path",
+      "smoke_whirligig_x11.py"
+    ],
+    "driver_cleanup_wall_seconds": 1149.08,
+    "planned_output": "/nix/store/6cr173jd18wwpnyr7kh65h2rpjqncnn6-vm-test-run-multifunplayer-native",
+    "planned_output_currently_exists": true,
+    "kept_build": "/nix/var/nix/builds/nix-1774276-2005665364",
+    "complete_copies": "VLC707.77s,Zoom826.19s,Whirligig1147.63s; each private copy was made after completed driver cp",
+    "termination": "Original driver cleaned up QEMU after final test failure; reviewer launched, changed and terminated no guest."
+  },
+  "flows": {
+    "zoom": {
+      "frames": 2899,
+      "commands": 17394,
+      "trace_seconds": 30.581439815999943,
+      "raw_bytes": 173934,
+      "raw_equals_JSONL": true,
+      "contains_expected_L0_low_and_high": true,
+      "SR6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-installed-independent-p7n0jnao/zoom/mfp-zoom-smoke/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 17394 serial commands; six axes reached exact targets\n",
+      "artifact_path": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/zoom/mfp-zoom-smoke"
+    },
+    "vlc": {
+      "frames": 3591,
+      "commands": 21546,
+      "trace_seconds": 39.227080253,
+      "raw_bytes": 215454,
+      "raw_equals_JSONL": true,
+      "contains_expected_L0_low_and_high": true,
+      "SR6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-installed-independent-p7n0jnao/vlc-failure/mfp-vlc-smoke/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 21546 serial commands; six axes reached exact targets\n",
+      "artifact_path": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/vlc-failure/mfp-vlc-smoke"
+    },
+    "whirligig": {
+      "frames": 7143,
+      "commands": 42858,
+      "trace_seconds": 78.03384339799993,
+      "raw_bytes": 428586,
+      "raw_equals_JSONL": true,
+      "contains_expected_L0_low_and_high": true,
+      "SR6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-whirligig-installed-independent-p7n0jnao/whirligig-failure/mfp-whirligig-smoke/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 42858 serial commands; six axes reached exact targets\n",
+      "artifact_path": "/tmp/mfp-whirligig-installed-independent-p7n0jnao/whirligig-failure/mfp-whirligig-smoke"
+    }
+  },
+  "failure_analysis": {
+    "VLC": {
+      "failed_guard": "manual disconnect before editing the peer",
+      "location": "frozen smoke_vlc_x11.py verify_endpoint_round_trip line116",
+      "reached_before_failure": [
+        "First real VLC playback/script/serial targets",
+        "Normal first-app exit0 and explicit Serial EOF",
+        "No plaintext password in saved settings; saved_password, auto_connect and endpoint assertions",
+        "Restart auto-connect with restored credential"
+      ],
+      "unproven": [
+        "Manual disconnect in endpoint-roundtrip stage",
+        "Bendpoint password isolation and A\u2192B\u2192A restoration",
+        "Final restarted-process normal closure"
+      ],
+      "screenshots": "Failure still shows Connected/Stop, masked password and loaded script. No visible exception.",
+      "pixel_comparison": {
+        "auto_connect": {
+          "pixels_changed": 0,
+          "total": 462,
+          "difference_bbox": null
+        },
+        "connect": {
+          "pixels_changed": 360,
+          "total": 441,
+          "difference_bbox": [
+            0,
+            0,
+            21,
+            21
+          ]
+        },
+        "status": {
+          "pixels_changed": 0,
+          "total": 3360,
+          "difference_bbox": null
+        }
+      },
+      "cause_boundary": "Auto-connect icon and Connected status are pixel-identical between restored and failure captures; intended off transition has no persistent visual witness. A lost toggle/click or immediate reconnect is plausible; application state/race cannot be excluded from screenshots and quiet logs. No harness-only classification is made.",
+      "next_verification": "Wait for an explicit Auto-connect-off state witness before Disconnect, then capture model/state or UI evidence and endpoint/credential stage counters. Do not infer a credential failure before endpoint editing occurred."
+    },
+    "Whirligig": {
+      "failed_guard": "restored.connected() && peer.sessions ==2",
+      "location": "frozen smoke_whirligig_x11.py restart stage line170",
+      "reached_before_failure": [
+        "Windows-path local-library script and exact low/high serial targets",
+        "Decimal-comma playback/seek, receivedS pause",
+        "EmptyC cleared script and same path restored it",
+        "Manual disconnect and peer EOF",
+        "First app exit0 and explicit Serial EOF",
+        "Saved endpoint equality and auto_connect=true assertions"
+      ],
+      "missing_diagnostics": [
+        "No peer session counters/transcript persisted",
+        "No restart-failure screenshot: finally only checks first controls.closed, alreadytrue",
+        "restart.log contains only known no-XInput warning; no useful connect error"
+      ],
+      "cause_boundary": "Fixture enables Auto-connect after manual disconnect before closing first app. An accepted live reconnect during slow shutdown would make the restarted peer session3; strict==2 then never succeeds even if connected. This is a concrete possible race in the test contract, not an observed counter value or proven explanation. A true restart failure remains possible.",
+      "next_verification": "Record session baseline before restart and require a fresh session relative to that baseline, plus connected/script state. Persist both counter history and restored-window screenshot on any failure. Keep failed receipt unchanged."
+    }
+  },
+  "Zoom_pass_scope": [
+    "Real installed GPUI drove an ordinary Zoom TCP protocol peer using a Windows remote path and a local-library script.",
+    "Exact L03200/L06799 targets, remote play, seek and pause command guards passed.",
+    "First app exit0 and Serial EOF, edited endpoint/auto-connect persistence, restarted connection and normal restart exit0 passed.",
+    "Original-timing independent SR6 replay passes17,394commands."
+  ],
+  "Zoom_limits": [
+    "This is a protocol peer, not an actual Zoom Player runtime.",
+    "Fixture waits only for restarted Connected; it does not prove restarted script loading, live remoteEOF recovery, all sessions closed or full protocol grammar.",
+    "No complete visual match or additional platforms implied."
+  ],
+  "emulator": {
+    "source": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "mode": "Unmodified pinned SR6 package through copied verify.ts harness; actual capture timing preserved, six-axis final targets exact.",
+    "commands": 81798,
+    "failure_prefix_rule": "VLC/Whirligig replay validates captured first-app motion only; their failed restart/endpoint stages remain failed."
+  },
+  "limits": [
+    "Aggregate result remainsFAIL; passing component prefixes are not full installed workflow acceptance.",
+    "Temporary settings/peer state were not preserved by frozen fixture; runtime assertions before the failing line establish reached checkpoints, not unavailable internal values.",
+    "No production edits, new localGUI experiments, guest execution or guest interaction by reviewer; only copied evidence analysis and external emulator.",
+    "Full platform/feature/visual/plugin/release parity remains open."
+  ],
+  "nix_database_attestation": {
+    "database": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/catalog-nix-db.5mDY8P/db.sqlite",
+    "effective_proot_database_bind": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/catalog-nix-db.5mDY8P:/nix/var/nix/db",
+    "access": "SQLite mode=ro plus query_only",
+    "validpaths": [
+      {
+        "id": 26071,
+        "path": "/nix/store/fgfa263al2lv5k9xjmg0p0sc8i94k4l4-multifunplayer-0.1.0",
+        "hash": "sha256:35d49fb24c1cc93653adc5bca2410fa40468ef866f7ff78d65da00050597fe57",
+        "registrationTime": 1795091823,
+        "deriver": "/nix/store/v6jh4sx8w0r9mlhv273a2156pq5pb2nl-multifunplayer-0.1.0.drv",
+        "narSize": 71780368,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      },
+      {
+        "id": 26073,
+        "path": "/nix/store/9i8ldarc8pgwprgmmgl5ghkvaz4n4s2h-system-path",
+        "hash": "sha256:76f82a0c240030716fba93635fd237da80fc8323f7005e7b71c5e68e319d1961",
+        "registrationTime": 1795091849,
+        "deriver": "/nix/store/4f687345lxfx409h76jv3jxq78c3k6k5-system-path.drv",
+        "narSize": 7882976,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      },
+      {
+        "id": 26082,
+        "path": "/nix/store/307gqlflrm4qh3py1cpzj85h0f2iswzv-nixos-system-machine-test",
+        "hash": "sha256:1ef85e10bf4185b0043c8f8790def2b89dd2117f18b707d7e3078a5727a47cf4",
+        "registrationTime": 1795091856,
+        "deriver": "/nix/store/ifjwavyk1xjw1mzgb2cis6gy7jxd3pk5-nixos-system-machine-test.drv",
+        "narSize": 259736,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      },
+      {
+        "id": 26070,
+        "path": "/nix/store/620zd10drjpg8fxb15zm2va0y1a8aycg-test-script",
+        "hash": "sha256:ab5fd554341c1164b7ce7b4d2663de4b3100a0e3091e0894e0ebd9f780d00cca",
+        "registrationTime": 1795091264,
+        "deriver": "/nix/store/7cnypg2qjz3z6afl6mnjkpmkkp3r6xgx-test-script.drv",
+        "narSize": 6216,
+        "ultimate": 1,
+        "sigs": null,
+        "ca": null
+      },
+      {
+        "path": "/nix/store/6cr173jd18wwpnyr7kh65h2rpjqncnn6-vm-test-run-multifunplayer-native",
+        "registered": false
+      },
+      {
+        "id": 26050,
+        "path": "/nix/store/n6n9zp2mzdhdg4il961xnj9ds33jgg77-source",
+        "hash": "sha256:6386997f411cfecedff5fd6c96664118dcc34ede096235fc40fa6eb752c138b3",
+        "registrationTime": 1795091262,
+        "deriver": null,
+        "narSize": 48031360,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "fixed:r:sha256:1crqq59bfvps83y3aqh9vr7c7p0q85k9cv7xypgwxzhw85zrk1k3"
+      },
+      {
+        "id": 26048,
+        "path": "/nix/store/mxcp7dfhd71hqlvgv3bwsplfpiqq6j4r-source",
+        "hash": "sha256:e5fdceed1160e3ffc4347dec8adf0de6d0e1347a580563846608ca054c5216eb",
+        "registrationTime": 1795091255,
+        "deriver": null,
+        "narSize": 287200,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "fixed:r:sha256:1sqna960bjh8cs2661aqg8sf3l761pgqmv3x6k2gzqv027nwxzg5"
+      },
+      {
+        "id": 26051,
+        "path": "/nix/store/v6jh4sx8w0r9mlhv273a2156pq5pb2nl-multifunplayer-0.1.0.drv",
+        "hash": "sha256:f385391a8caf086fcf84ee00bf1067d17e7ccf71ca3a281b72c775b2a657359e",
+        "registrationTime": 1795091262,
+        "deriver": null,
+        "narSize": 8696,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "text:sha256:0c707qmylzks03mgir41dz442igfa4lwdd1j9rsayj170hsvwq0y"
+      },
+      {
+        "id": 26052,
+        "path": "/nix/store/4f687345lxfx409h76jv3jxq78c3k6k5-system-path.drv",
+        "hash": "sha256:4ebc05a8a826811729e2a89940e258f4fce3a6f7ebb111161d7feb8a983db7d5",
+        "registrationTime": 1795091263,
+        "deriver": null,
+        "narSize": 36304,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "text:sha256:10f867bg6pyib41vnzhkqhsadcdflqby4h9vqqb6zwh018gwhnbx"
+      },
+      {
+        "id": 26061,
+        "path": "/nix/store/ifjwavyk1xjw1mzgb2cis6gy7jxd3pk5-nixos-system-machine-test.drv",
+        "hash": "sha256:634cc1a16f9d06a7e659ff4db02dd3687c51ac1f4856e968d07e2371141b5faf",
+        "registrationTime": 1795091263,
+        "deriver": null,
+        "narSize": 6056,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "text:sha256:0apiff7xjlwi6206fi0syxldfnl7pf5xkk0zd6a2kb0n5f138z6s"
+      },
+      {
+        "id": 26049,
+        "path": "/nix/store/7cnypg2qjz3z6afl6mnjkpmkkp3r6xgx-test-script.drv",
+        "hash": "sha256:740a4790d1e228ebfcdc788e3adfe2261a6ffe8a9458175a7ffaef2dca86331b",
+        "registrationTime": 1795091255,
+        "deriver": null,
+        "narSize": 9632,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "text:sha256:16hrz8jhc5yapjb2ynfbb19arw0mc1bba3l9in7dp0laazmsxamb"
+      },
+      {
+        "id": 26069,
+        "path": "/nix/store/1f0hpzz3vxkvnhxpjdpjng1dsnih8wqq-vm-test-run-multifunplayer-native.drv",
+        "hash": "sha256:185b7f169edd5a90e705f366194212f3956c55bcb4b36485cbcf2d9d572d35f6",
+        "registrationTime": 1795091263,
+        "deriver": null,
+        "narSize": 1888,
+        "ultimate": null,
+        "sigs": null,
+        "ca": "text:sha256:0qjrdjdp12g0ivya49dn4ng51hv3hw5r4rjpnqfncif1kwkqqshf"
+      }
+    ],
+    "outer_build_invocation": "Not recorded in frozen folder/build stdout; no attestation of exact original outer argv. Known original derivations and effective database bind preserved.",
+    "wrong_default_db": "Old portable db had no run entries; this explicit catalog bind is the effective state supplied by parent."
+  }
+}

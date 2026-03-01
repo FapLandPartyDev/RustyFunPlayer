@@ -1,0 +1,15 @@
+{
+  "independent_initial_candidate": {
+    "result": "scoped playback pass, milestone corrections required",
+    "app_sha256": "ebcf5d45c0c15fde1bd386e3b1f96fa6c191d90df2d8fca00c179e8f098ab9d5",
+    "findings": ["singleton playlist restart did not re-emit Playing", "Shuffle selected and unselected glyphs had identical pixels", "empty screenshot was captured before the footer finished painting"]
+  },
+  "first_manual_duration_driver": {
+    "result": "failed in the capture fixture before manual midpoint",
+    "detail": "A 10% script generates values within its configured 2000–7999 output range, but the shared desktop probe intentionally enforces a tighter 3000–6999 Stroke envelope. The final fixture uses 20% and 80% endpoints without loosening the probe."
+  },
+  "first_full_mpv_retest": {
+    "result": "failed to operate the Recursive checkbox",
+    "detail": "The pre-index click at x469 opened the new adjacent Static Index control. The final driver clicks the painted Recursive checkbox at x443 and verifies its selected pixels."
+  }
+}

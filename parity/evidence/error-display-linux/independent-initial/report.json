@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_NATIVE_ERROR_PRESENTATION_PREDECESSOR",
+  "full_release": "OPEN / not approved",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/error-presentation.mJIEZO74/occlusion-app",
+    "sha256": "ce46439fd44fbdb441fdcf2d777c28b9d28b1f88866e492ab2ebcfaad00cd464",
+    "size": 114345912,
+    "launcher_sha256": "fd03daa78997c3df9879191da05728b7d3927cc15e55aadaa30d745f3cf5db15",
+    "source_sha256": {
+      "crates__mfp-ui__src__app.rs": "3eec837024fc2d2cc149e2905b24da7a35e5544e2a3503fb9437929f433f2741",
+      "crates__mfp-ui__src__app__errors.rs": "bdd731a0402568a8df8b6b9ca6a52b3e0027987e68ee79348817fe2782ef4c49",
+      "crates__mfp-ui__src__app__settings.rs": "2062fb1a563c657d6b0e67495bd3af5b9c74e76589a29fc54a14da64053934b1",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "205e62ee41bd60a1e58cc95c1a3695828ec1646d94bf05038b5f305500c4fa4a",
+      "vendor__gpui-component__src__root.rs": "9c03de9e6017f40eb00f99fc40c95c33e234e9e6fa734deae870a8ac5b60ed91",
+      "vendor__gpui-base__src__dialog.rs": "950592bd13881d5540885528eb6aa197cf39adcb245109b102ba6abb683e30f1"
+    }
+  },
+  "scope": "Native GPUI Player error presentation from real malformed-script reads, Snackbar/Show/Details/Dismiss/keyboard/copy, options/persistence, concurrent real file failures, timer replacement and hover.",
+  "runtime": {
+    "display": ":173",
+    "dpi": 96,
+    "screen": [
+      1280,
+      1024
+    ],
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "normal_app_exits": 6,
+    "x173_cleaned_up": true
+  },
+  "findings": [
+    {
+      "id": "EDI-001",
+      "severity": "BLOCKING",
+      "title": "Overlapping errors stack dialogs instead of replacing the current error",
+      "native_reproduction": "Select Dialog, normal restart. Drop owned FIFO slow.funscript on L1 and retain an open writer so read remains pending. Drop bad.funscript on L0 to open first error. Write malformed bytes to FIFO and close writer. Newest dialog copies slow.funscript. One Enter dismisses it, revealing old bad.funscript dialog; clipboard proves old message returned. A second Escape is required to restore exact workspace.",
+      "original_contract": "DialogHelper.ShowAsync closes a different model already using the same RootDialog host before opening a new one.",
+      "source": "source/crates__mfp-ui__src__app__errors.rs show_details unconditionally open_dialog; source/vendor__gpui-component__src__root.rs pushes active dialogs.",
+      "evidence": [
+        "driver.py",
+        "commands/004.json",
+        "commands/005.json",
+        "commands/006.json",
+        "extra/first-pending-dialog.png",
+        "extra/after-second-error.png",
+        "extra/after-one-dismissal-settled.png",
+        "extra/second-error-details.txt",
+        "extra/remaining-error-details.txt",
+        "extra/after-second-dismissal.png",
+        "events.jsonl"
+      ],
+      "required_recheck": "New error must update/replace current model; one dismissal then restores workspace. Also reopen fresh errors after Dismiss/Enter/Escape to detect stale owner state."
+    },
+    {
+      "id": "EDI-002",
+      "severity": "BLOCKING for queued-error parity",
+      "title": "Snackbar retains only the latest error",
+      "native_evidence": "Two real drops3.756s apart replace current state; Snackbar disappears5.045s after the second. No earlier message remains available.",
+      "source": "source/crates__mfp-ui__src__app__errors.rs overwrites Option<Snackbar>.",
+      "reference": "Original MFP passes every message to the pinned toolkit queue with promotion and duplicate retention; entries are serialized.",
+      "primary_source": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/SnackbarMessageQueue.cs",
+      "evidence": [
+        "events.jsonl",
+        "extra/replacement-snackbar-after-first-deadline.png",
+        "reference/UI__DialogHelper.cs",
+        "reference/SnackbarMessageQueue-4.7.0.cs",
+        "reference/SnackbarMessageQueue-origin.json"
+      ],
+      "required_recheck": "Use different real error texts and prove both retained/delivered in order. Current single-error tests do not establish queued behavior."
+    },
+    {
+      "id": "EDI-003",
+      "severity": "BLOCKING for hover lifetime parity",
+      "title": "Snackbar expires under the operator pointer",
+      "native_evidence": "Actual pointer remains at100,386 inside the bar; after5.71s it has disappeared.",
+      "reference": "Pinned toolkit completion requires elapsed duration and pointer departure, including a2s leave delay.",
+      "source": "Unconditional5s expiry task in present_error; no Snackbar hover handling.",
+      "primary_source": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/SnackbarMessageQueue.cs",
+      "evidence": [
+        "hover.py",
+        "hover/result.json",
+        "hover/hover-start.png",
+        "hover/hover-after5_7s.png",
+        "reference/SnackbarMessageQueue-4.7.0.cs"
+      ],
+      "required_recheck": "Remain visible beyond5s while hovered; verify leave grace and eventual expiry, without blocking Show."
+    }
+  ],
+  "passed_checks": [
+    {
+      "check": "Independent preserved maintained fixture",
+      "details": "Actual malformed drops confirm default Snackbar, non-hover5s behavior, Show\u2192one modal\u2192one Escape, Dialog after normal restart, None and another restart. Mode JSON saved and independently inspected.",
+      "evidence": [
+        "runtime.log",
+        "helpers/smoke_error_display_x11.py",
+        "out/settings-dialog.json",
+        "out/settings-none.json"
+      ]
+    },
+    {
+      "check": "Fully painted single error details",
+      "details": "Waited for actual dialog content rather than accepting only dim backdrop. Ctrl+A/C copied complete115-byte error with path and parser diagnostic. Enter closed it; another Show and actual Dismiss click restored byte-identical workspace. No hidden Output settings popover remained, so predecessor Show click-through fix works for these cases.",
+      "evidence": [
+        "extra/details-painted.png",
+        "extra/details-copy.txt",
+        "extra/details-selected.png",
+        "extra/after-details-enter.png",
+        "extra/dismiss-button-before.png",
+        "extra/dismiss-button-after.png",
+        "events.jsonl"
+      ]
+    },
+    {
+      "check": "Replacement timer is not clobbered by old expiry",
+      "details": "Second drop remains visible after first would have expired; new lifetime is about5.045s. This passes latest-message timer ownership only and does not waive EDI-002 queue semantics.",
+      "evidence": [
+        "events.jsonl",
+        "validation.json"
+      ]
+    },
+    {
+      "check": "General position and options",
+      "details": "Correct None/Dialog/Snackbar order/default and saved choices. Normalized original Show errors as label starts21,175; native21,173, a2px vertical difference. Native ink width84 vs88. Label position is close; button/combo styling and entire General dialog remain unmatched.",
+      "evidence": [
+        "general-position.json",
+        "extra/snackbar-setting.png",
+        "out/dialog-menu.png",
+        "out/none-menu.png",
+        "reference/client.png",
+        "reference/automation.json"
+      ]
+    }
+  ],
+  "source_robustness_notes": [
+    "Occluding the Snackbar and stopping Show click propagation addresses the observed underlying settings activation. Actual single-error dismissal returns exact workspace.",
+    "The pending Player.error Option can overwrite arrivals before render; a queue implemented only in present_error would not prove lossless admission. This source concern was not separately isolated in runtime here.",
+    "Original same-host replacement contract also applies to non-error models (Information/Settings/Plugin use RootDialog). No native non-error overlap witness was executed, so it is not an additional reproduced finding.",
+    "Original error TextBox is editable by default; native details is readonly. Copying and default Enter dismissal work, but editable-text parity is not claimed.",
+    "Source enums/defaults/persistence and bounded width/auto-grow details are ordinary portable code; no arbitrary long-message, assistive technology or all-error-routing acceptance."
+  ],
+  "visual_scope": "Native actual Snackbar and details are readable. No matched Windows Snackbar/Details runtime capture was available; comparisons are source-based except authenticated General label position. Entire General size, missing logging controls and orientation/error picker styling remain open.",
+  "validation": {
+    "verified_predecessor": "ce46439fd44fbdb441fdcf2d777c28b9d28b1f88866e492ab2ebcfaad00cd464",
+    "single_error_workflow_pass": true,
+    "clipboard_complete": true,
+    "queued_error_issue": "latest-only state; native two-drop expiration after last drop",
+    "second_drop_to_expiry_seconds": 5.044768750085495,
+    "modal_replacement_defect_confirmed": true,
+    "older_message_reappears_after_one_dismissal": true,
+    "hover_defect_confirmed": true,
+    "hover": {
+      "candidate": "ce46439fd44fbdb441fdcf2d777c28b9d28b1f88866e492ab2ebcfaad00cd464",
+      "hover_point": [
+        100,
+        386
+      ],
+      "actual_pointer_window": [
+        100,
+        386
+      ],
+      "seconds_hovering_after_initial0_2s": 5.71019081491977,
+      "snackbar_present": false,
+      "confirmed_predecessor_hover_gap": true
+    },
+    "x173_cleaned_up": true
+  },
+  "primary_source_binding": {
+    "url": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/SnackbarMessageQueue.cs",
+    "sha256": "6e328c795f1f7f31bced5f0210a5d561ca072121ad96c781fda2ad4f9cf66631",
+    "bytes": 18172,
+    "version": "4.7.0 pinned upstream dependency"
+  },
+  "reproduction": {
+    "maintained": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-error-display-review-n88hpqf9/helpers/smoke_error_display_x11.py --binary /tmp/mfp-error-display-review-n88hpqf9/subject-launcher --output /tmp/mfp-error-display-review-n88hpqf9/out --timeout 60",
+    "extra": "Fresh private scratch containing driver.py, helpers/ and subject-launcher; feed commands001..007. Do not reuse old directory because owned FIFO already exists.",
+    "successor_fifo": "Use004 through005; replace006 with workspace assertion and screenshot, not the old-model copy/dismiss sequence.",
+    "hover": "hover.py creates fresh profile and records actual pointer coordinates plus5.7s hold. Extend successor probe with leave grace/expiry checks.",
+    "validation": "python3 validate.py checks expected predecessor defects, modes, complete clipboard and timer evidence."
+  },
+  "limits": [
+    "Host native X11 only; no guest, installed NixOS, other platform, hardware or new output-protocol replay.",
+    "No independent native Windows original execution for concurrency/queue/hover; behavior contracts are pinned source-backed.",
+    "Only Player-routed errors tested; arbitrary plugin/transport/fatal errors and full exception diagnostic equivalence not passed.",
+    "No overall UI/plugin/product/release acceptance."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  },
+  "tooling_note": "The recovery wrapper is not executable in this checkout; invoking it with bash worked. No chmod or tracked edit was made."
+}

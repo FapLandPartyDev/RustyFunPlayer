@@ -1,0 +1,19 @@
+{
+  "forced_output_startup_sync": true,
+  "seek_codes_without_ramp": [
+    3200,
+    6799
+  ],
+  "offset_codes_without_ramp": [
+    6799,
+    3200
+  ],
+  "wheel_keyframe_transition": [
+    6799,
+    3200
+  ],
+  "wheel_offset": 10.105,
+  "expected_clipboard_filename": "independent sync media.wav",
+  "actual_clipboard_filename": "independent sync media.wav",
+  "frames": 276
+}

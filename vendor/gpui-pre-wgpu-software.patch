@@ -1,0 +1,742 @@
+diff --git a/src/wgpu_atlas.rs b/src/wgpu_atlas.rs
+index d6c7c32..54be923 100644
+--- a/src/wgpu_atlas.rs
++++ b/src/wgpu_atlas.rs
+@@ -37,6 +37,7 @@ struct WgpuAtlasTextures {
+     storage: WgpuAtlasStorage,
+     pending_uploads: Vec<PendingUpload>,
+     next_texture_generation: u64,
++    revision: u64,
+ }
+ 
+ pub struct WgpuTextureInfo {
+@@ -60,6 +61,7 @@ impl WgpuAtlas {
+             storage: WgpuAtlasStorage::default(),
+             pending_uploads: Vec::new(),
+             next_texture_generation: 0,
++            revision: 0,
+         })))
+     }
+ 
+@@ -71,9 +73,10 @@ impl WgpuAtlas {
+         )
+     }
+ 
+-    pub fn before_frame(&self) {
++    pub fn before_frame(&self) -> u64 {
+         let mut lock = self.0.lock();
+         lock.backend.flush_uploads();
++        lock.backend.revision
+     }
+ 
+     /// Returns the view backing `id`, or `None` once every tile in it has been
+@@ -95,6 +98,7 @@ impl WgpuAtlas {
+         self.0.lock().clear(|textures| {
+             textures.storage = WgpuAtlasStorage::default();
+             textures.pending_uploads.clear();
++            textures.revision = textures.revision.wrapping_add(1);
+         });
+     }
+ 
+@@ -107,6 +111,7 @@ impl WgpuAtlas {
+             textures.color_texture_format = context.color_texture_format();
+             textures.storage = WgpuAtlasStorage::default();
+             textures.pending_uploads.clear();
++            textures.revision = textures.revision.wrapping_add(1);
+         });
+     }
+ }
+@@ -134,6 +139,7 @@ impl AtlasBackend for WgpuAtlasTextures {
+     ) -> Result<AtlasTile> {
+         let tile = self.allocate(size, kind).context("failed to allocate")?;
+         self.upload_texture(tile.texture_id, tile.bounds, bytes);
++        self.revision = self.revision.wrapping_add(1);
+         Ok(tile)
+     }
+ 
+@@ -144,6 +150,7 @@ impl AtlasBackend for WgpuAtlasTextures {
+         };
+ 
+         if let Some(mut texture) = texture_slot.take() {
++            self.revision = self.revision.wrapping_add(1);
+             texture.allocator.deallocate(tile.tile_id.into());
+             texture.decrement_ref_count();
+             if texture.is_unreferenced() {
+diff --git a/src/wgpu_renderer.rs b/src/wgpu_renderer.rs
+index 948500a..278202e 100644
+--- a/src/wgpu_renderer.rs
++++ b/src/wgpu_renderer.rs
+@@ -18,6 +18,7 @@ use std::rc::Rc;
+ use std::sync::Arc;
+ 
+ const MAX_INSTANCE_BUFFER_SIZE: u64 = 256 * 1024 * 1024;
++const MAX_SOFTWARE_CACHE_PIXELS: u64 = 1_000_000;
+ 
+ const INSTANCE_TEXTURE_TEXEL_SIZE: u64 = 16;
+ 
+@@ -188,13 +189,155 @@ struct WgpuResources {
+     atlas_sampler: wgpu::Sampler,
+     atlas_texture_bind_groups: FxHashMap<AtlasTextureId, CachedTextureBindGroup>,
+     globals_buffer: wgpu::Buffer,
++    globals_state: Option<(Size<DevicePixels>, bool, bool)>,
+     globals_bind_group: wgpu::BindGroup,
+     path_globals_bind_group: wgpu::BindGroup,
+     instance_data: InstanceData,
+     path_intermediate_texture: Option<wgpu::Texture>,
+     path_intermediate_view: Option<wgpu::TextureView>,
++    path_layers: [Option<PathLayer>; 4],
+     path_msaa_texture: Option<wgpu::Texture>,
+     path_msaa_view: Option<wgpu::TextureView>,
++    software_frame: Option<SoftwareFrame>,
++}
++
++struct SoftwareFrame {
++    retained: wgpu::Texture,
++    retained_view: wgpu::TextureView,
++    scratch: wgpu::Texture,
++    scratch_view: wgpu::TextureView,
++    scene: Scene,
++    atlas_revision: Option<u64>,
++}
++
++#[derive(Clone, Copy)]
++struct DamageRect {
++    x: u32,
++    y: u32,
++    width: u32,
++    height: u32,
++}
++
++enum FrameDamage {
++    Full,
++    Rect(DamageRect),
++    Unchanged,
++}
++
++impl SoftwareFrame {
++    fn new(device: &wgpu::Device, size: wgpu::Extent3d, format: wgpu::TextureFormat) -> Self {
++        let texture = |label, usage| {
++            device.create_texture(&wgpu::TextureDescriptor {
++                label: Some(label),
++                size,
++                mip_level_count: 1,
++                sample_count: 1,
++                dimension: wgpu::TextureDimension::D2,
++                format,
++                usage,
++                view_formats: &[],
++            })
++        };
++        let retained = texture(
++            "software_frame",
++            wgpu::TextureUsages::RENDER_ATTACHMENT
++                | wgpu::TextureUsages::COPY_SRC
++                | wgpu::TextureUsages::COPY_DST,
++        );
++        let scratch = texture(
++            "software_damage",
++            wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
++        );
++        Self {
++            retained_view: retained.create_view(&Default::default()),
++            scratch_view: scratch.create_view(&Default::default()),
++            retained,
++            scratch,
++            scene: Scene::default(),
++            atlas_revision: None,
++        }
++    }
++
++    fn damage(&self, scene: &Scene, atlas_revision: u64) -> FrameDamage {
++        // Retain only scenes whose non-quad drawing is unchanged. Paths can
++        // cover a larger area than their individual geometry after resolving.
++        let previous = &self.scene;
++        if self.atlas_revision != Some(atlas_revision)
++            || scene.quads.len() != previous.quads.len()
++            || scene.shadows != previous.shadows
++            || scene.paths != previous.paths
++            || scene.underlines != previous.underlines
++            || scene.monochrome_sprites != previous.monochrome_sprites
++            || scene.subpixel_sprites != previous.subpixel_sprites
++            || scene.polychrome_sprites != previous.polychrome_sprites
++        {
++            return FrameDamage::Full;
++        }
++
++        // Changes in draw order can regroup path batches even if every path is unchanged.
++        if scene
++            .quads
++            .iter()
++            .zip(&previous.quads)
++            .any(|(quad, old)| quad.order != old.order)
++        {
++            return FrameDamage::Full;
++        }
++
++        let changed_bounds = previous
++            .quads
++            .iter()
++            .zip(&scene.quads)
++            .filter(|(before, after)| before != after)
++            .flat_map(|(before, after)| [before.bounds, after.bounds])
++            .reduce(|bounds, changed| bounds.union(&changed));
++        let Some(bounds) = changed_bounds else {
++            return FrameDamage::Unchanged;
++        };
++        let size = self.retained.size();
++        let x = (bounds.left().0.floor() as u32).min(size.width);
++        let y = (bounds.top().0.floor() as u32).min(size.height);
++        let width = (bounds.right().0.ceil() as u32)
++            .min(size.width)
++            .saturating_sub(x);
++        let height = (bounds.bottom().0.ceil() as u32)
++            .min(size.height)
++            .saturating_sub(y);
++        if width == 0 || height == 0 {
++            return FrameDamage::Unchanged;
++        }
++        if width * height * 4 >= size.width * size.height * 3 {
++            return FrameDamage::Full;
++        }
++        FrameDamage::Rect(DamageRect {
++            x,
++            y,
++            width,
++            height,
++        })
++    }
++
++    fn remember(&mut self, scene: &Scene, atlas_revision: u64) {
++        self.atlas_revision = Some(atlas_revision);
++        self.scene.quads.clone_from(&scene.quads);
++        self.scene.shadows.clone_from(&scene.shadows);
++        self.scene.paths.clone_from(&scene.paths);
++        self.scene.underlines.clone_from(&scene.underlines);
++        self.scene
++            .monochrome_sprites
++            .clone_from(&scene.monochrome_sprites);
++        self.scene
++            .subpixel_sprites
++            .clone_from(&scene.subpixel_sprites);
++        self.scene
++            .polychrome_sprites
++            .clone_from(&scene.polychrome_sprites);
++    }
++}
++
++struct PathLayer {
++    paths: Vec<Path<ScaledPixels>>,
++    view: wgpu::TextureView,
+ }
+ 
+ struct CachedTextureBindGroup {
+@@ -206,8 +349,10 @@ impl WgpuResources {
+     fn invalidate_intermediate_textures(&mut self) {
+         self.path_intermediate_texture = None;
+         self.path_intermediate_view = None;
++        self.path_layers = Default::default();
+         self.path_msaa_texture = None;
+         self.path_msaa_view = None;
++        self.software_frame = None;
+     }
+ }
+ 
+@@ -461,8 +606,14 @@ impl WgpuRenderer {
+             );
+         }
+ 
++        let mut usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
++        if adapter.get_info().device_type == wgpu::DeviceType::Cpu
++            && surface_caps.usages.contains(wgpu::TextureUsages::COPY_DST)
++        {
++            usage |= wgpu::TextureUsages::COPY_DST;
++        }
+         let surface_config = wgpu::SurfaceConfiguration {
+-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
++            usage,
+             format: surface_format,
+             color_space: wgpu::SurfaceColorSpace::Auto,
+             width: clamped_width.max(1),
+@@ -1234,8 +1385,11 @@ impl WgpuRenderer {
+ 
+     pub fn set_subpixel_layout(&mut self, is_bgr: bool) {
+         self.is_bgr = is_bgr;
+-        if let Some(core) = self.core_mut() {
++        if let Some(core) = self.core_mut()
++            && core.is_bgr != is_bgr
++        {
+             core.is_bgr = is_bgr;
++            core.resources.software_frame = None;
+         }
+     }
+ 
+@@ -1255,6 +1409,7 @@ impl WgpuRenderer {
+             return;
+         };
+         let resources = &mut core.resources;
++        resources.software_frame = None;
+         resources.pipelines = WgpuRendererCore::create_pipelines(
+             &resources.device,
+             &resources.bind_group_layouts,
+@@ -1326,6 +1481,8 @@ impl WgpuRenderer {
+             self.device_errors
+                 .observe_error(&mut self.observed_error_generation)
+         }) {
++            core.resources.software_frame = None;
++            core.resources.globals_state = None;
+             self.failed_frame_count += 1;
+             log::error!(
+                 "GPU error during frame (failure {} of 10): {error}",
+@@ -1373,18 +1530,27 @@ impl WgpuRenderer {
+             width: DevicePixels(frame.texture.width() as i32),
+             height: DevicePixels(frame.texture.height() as i32),
+         };
+-        let frame_view = frame
+-            .texture
+-            .create_view(&wgpu::TextureViewDescriptor::default());
+         let premultiplied_alpha =
+             self.surface_config.alpha_mode == wgpu::CompositeAlphaMode::PreMultiplied;
+-        if let Err(error) = core.render_frame(
+-            scene,
+-            &frame_view,
+-            size,
+-            premultiplied_alpha,
+-            wgpu::Color::TRANSPARENT,
+-        ) {
++        let result = if frame
++            .texture
++            .usage()
++            .contains(wgpu::TextureUsages::COPY_DST)
++            && u64::from(frame.texture.width()) * u64::from(frame.texture.height())
++                <= MAX_SOFTWARE_CACHE_PIXELS
++        {
++            core.render_software_frame(scene, &frame.texture, size, premultiplied_alpha)
++        } else {
++            core.resources.software_frame = None;
++            core.render_frame(
++                scene,
++                &frame.texture.create_view(&Default::default()),
++                size,
++                premultiplied_alpha,
++                wgpu::Color::TRANSPARENT,
++            )
++        };
++        if let Err(error) = result {
+             log::error!("{error:#}");
+             return false;
+         }
+@@ -1528,13 +1694,16 @@ impl WgpuRendererCore {
+                 atlas_sampler,
+                 atlas_texture_bind_groups: FxHashMap::default(),
+                 globals_buffer,
++                globals_state: None,
+                 globals_bind_group,
+                 path_globals_bind_group,
+                 instance_data,
+                 path_intermediate_texture: None,
+                 path_intermediate_view: None,
++                path_layers: Default::default(),
+                 path_msaa_texture: None,
+                 path_msaa_view: None,
++                software_frame: None,
+             },
+             atlas,
+             path_globals_offset,
+@@ -1578,6 +1747,7 @@ impl WgpuRendererCore {
+         let path_sample_count = self.rendering_params.path_sample_count;
+         let resources = &mut self.resources;
+ 
++        resources.path_layers = Default::default();
+         let (texture, view) =
+             Self::create_path_intermediate(&resources.device, format, width, height);
+         resources.path_intermediate_texture = Some(texture);
+@@ -1604,6 +1774,106 @@ impl WgpuRendererCore {
+         premultiplied_alpha: bool,
+         clear_color: wgpu::Color,
+     ) -> Result<wgpu::SubmissionIndex> {
++        self.atlas.before_frame();
++        let commands = self.encode_frame(
++            scene,
++            target_view,
++            size,
++            premultiplied_alpha,
++            clear_color,
++            None,
++        )?;
++        Ok(self.resources.queue.submit([commands.finish()]))
++    }
++
++    fn render_software_frame(
++        &mut self,
++        scene: &Scene,
++        target: &wgpu::Texture,
++        size: Size<DevicePixels>,
++        premultiplied_alpha: bool,
++    ) -> Result<wgpu::SubmissionIndex> {
++        let atlas_revision = self.atlas.before_frame();
++        let extent = target.size();
++        let mut frame = self
++            .resources
++            .software_frame
++            .take()
++            .filter(|frame| {
++                frame.retained.size() == extent && frame.retained.format() == target.format()
++            })
++            .unwrap_or_else(|| SoftwareFrame::new(&self.resources.device, extent, target.format()));
++
++        let clear = wgpu::Color::TRANSPARENT;
++        let mut commands = match frame.damage(scene, atlas_revision) {
++            FrameDamage::Full => {
++                let commands = self.encode_frame(
++                    scene,
++                    &frame.retained_view,
++                    size,
++                    premultiplied_alpha,
++                    clear,
++                    None,
++                )?;
++                frame.remember(scene, atlas_revision);
++                commands
++            }
++            FrameDamage::Rect(rect) => {
++                let mut commands = self.encode_frame(
++                    scene,
++                    &frame.scratch_view,
++                    size,
++                    premultiplied_alpha,
++                    clear,
++                    Some(rect),
++                )?;
++                let origin = wgpu::Origin3d {
++                    x: rect.x,
++                    y: rect.y,
++                    z: 0,
++                };
++                commands.copy_texture_to_texture(
++                    wgpu::TexelCopyTextureInfo {
++                        origin,
++                        ..frame.scratch.as_image_copy()
++                    },
++                    wgpu::TexelCopyTextureInfo {
++                        origin,
++                        ..frame.retained.as_image_copy()
++                    },
++                    wgpu::Extent3d {
++                        width: rect.width,
++                        height: rect.height,
++                        depth_or_array_layers: 1,
++                    },
++                );
++                frame.scene.quads.clone_from(&scene.quads);
++                commands
++            }
++            FrameDamage::Unchanged => self
++                .resources
++                .device
++                .create_command_encoder(&Default::default()),
++        };
++        commands.copy_texture_to_texture(
++            frame.retained.as_image_copy(),
++            target.as_image_copy(),
++            extent,
++        );
++        let submission = self.resources.queue.submit([commands.finish()]);
++        self.resources.software_frame = Some(frame);
++        Ok(submission)
++    }
++
++    fn encode_frame(
++        &mut self,
++        scene: &Scene,
++        target_view: &wgpu::TextureView,
++        size: Size<DevicePixels>,
++        premultiplied_alpha: bool,
++        clear_color: wgpu::Color,
++        damage: Option<DamageRect>,
++    ) -> Result<wgpu::CommandEncoder> {
+         anyhow::ensure!(
+             size.width.0 > 0 && size.height.0 > 0,
+             "invalid render target size: {size:?}"
+@@ -1615,9 +1885,23 @@ impl WgpuRendererCore {
+             self.max_texture_size
+         );
+ 
+-        self.atlas.before_frame();
+         self.ensure_intermediate_textures(size);
+ 
++        self.update_frame_globals(size, premultiplied_alpha);
++        self.record_frame(scene, target_view, clear_color, damage)
++            .inspect_err(|_| {
++                self.resources.path_layers = Default::default();
++                // Queue writes are staged before encoding; flush them even if the frame fails.
++                self.resources.queue.submit(std::iter::empty());
++            })
++    }
++
++    fn update_frame_globals(&mut self, size: Size<DevicePixels>, premultiplied_alpha: bool) {
++        let state = (size, premultiplied_alpha, self.is_bgr);
++        if self.resources.globals_state == Some(state) {
++            return;
++        }
++        self.resources.globals_state = Some(state);
+         let gamma_params = GammaParams {
+             gamma_ratios: self.rendering_params.gamma_ratios,
+             grayscale_enhanced_contrast: self.rendering_params.grayscale_enhanced_contrast,
+@@ -1649,12 +1933,6 @@ impl WgpuRendererCore {
+             self.gamma_offset,
+             bytemuck::bytes_of(&gamma_params),
+         );
+-
+-        self.record_frame(scene, target_view, clear_color)
+-            .inspect_err(|_| {
+-                // Queue writes are staged before encoding; flush them even if the frame fails.
+-                self.resources.queue.submit(std::iter::empty());
+-            })
+     }
+ 
+     fn record_frame(
+@@ -1662,7 +1940,8 @@ impl WgpuRendererCore {
+         scene: &Scene,
+         frame_view: &wgpu::TextureView,
+         clear_color: wgpu::Color,
+-    ) -> Result<wgpu::SubmissionIndex> {
++        damage: Option<DamageRect>,
++    ) -> Result<wgpu::CommandEncoder> {
+         let mut instance_offset = 0;
+         let instance_bindings = self
+             .write_instances(scene, &mut instance_offset)
+@@ -1702,7 +1981,11 @@ impl WgpuRendererCore {
+                 depth_stencil_attachment: None,
+                 ..Default::default()
+             });
++            if let Some(rect) = damage {
++                pass.set_scissor_rect(rect.x, rect.y, rect.width, rect.height);
++            }
+ 
++            let mut path_layer_index = 0;
+             for batch in scene.batches() {
+                 match batch {
+                     PrimitiveBatch::Quads(range) => self.draw_instances(
+@@ -1723,31 +2006,54 @@ impl WgpuRendererCore {
+                             continue;
+                         }
+ 
+-                        drop(pass);
+-                        let rasterized = self.draw_paths_to_intermediate(
+-                            &mut encoder,
+-                            paths,
+-                            &mut instance_offset,
+-                        )?;
+-
+-                        pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+-                            label: Some("main_pass_continued"),
+-                            color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+-                                view: frame_view,
+-                                resolve_target: None,
+-                                ops: wgpu::Operations {
+-                                    load: wgpu::LoadOp::Load,
+-                                    store: wgpu::StoreOp::Store,
+-                                },
+-                                depth_slice: None,
+-                            })],
+-                            depth_stencil_attachment: None,
+-                            ..Default::default()
++                        let (layer, view) = self.path_layer(path_layer_index);
++                        path_layer_index += 1;
++                        let reusable = layer.is_some_and(|index| {
++                            self.resources.path_layers[index]
++                                .as_ref()
++                                .is_some_and(|cached| paths == cached.paths)
+                         });
++                        let rasterized = if reusable {
++                            true
++                        } else {
++                            drop(pass);
++                            let rasterized = self.draw_paths_to_intermediate(
++                                &mut encoder,
++                                paths,
++                                &view,
++                                &mut instance_offset,
++                            )?;
++                            if rasterized
++                                && let Some(index) = layer
++                                && let Some(cached) = &mut self.resources.path_layers[index]
++                            {
++                                cached.paths.clear();
++                                cached.paths.extend_from_slice(paths);
++                            }
++                            pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
++                                label: Some("main_pass_continued"),
++                                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
++                                    view: frame_view,
++                                    resolve_target: None,
++                                    ops: wgpu::Operations {
++                                        load: wgpu::LoadOp::Load,
++                                        store: wgpu::StoreOp::Store,
++                                    },
++                                    depth_slice: None,
++                                })],
++                                depth_stencil_attachment: None,
++                                ..Default::default()
++                            });
++                            if let Some(rect) = damage {
++                                pass.set_scissor_rect(rect.x, rect.y, rect.width, rect.height);
++                            }
++                            rasterized
++                        };
+ 
+                         if rasterized {
+                             self.draw_paths_from_intermediate(
+                                 paths,
++                                &view,
+                                 &mut instance_offset,
+                                 &mut pass,
+                             )?;
+@@ -1798,11 +2104,7 @@ impl WgpuRendererCore {
+             }
+         }
+ 
+-        let submission = self
+-            .resources()
+-            .queue
+-            .submit(std::iter::once(encoder.finish()));
+-        Ok(submission)
++        Ok(encoder)
+     }
+ 
+     fn write_instances(
+@@ -1971,9 +2273,40 @@ impl WgpuRendererCore {
+         }
+     }
+ 
++    // Software adapters pay for resolving the whole multisampled attachment
++    // on each path batch. Reuse a bounded number of unchanged path layers.
++    fn path_layer(&mut self, index: usize) -> (Option<usize>, wgpu::TextureView) {
++        let resources = &mut self.resources;
++        let texture = resources.path_intermediate_texture.as_ref().unwrap();
++        let (width, height) = (texture.width(), texture.height());
++        if self.adapter_info.device_type == wgpu::DeviceType::Cpu
++            && u64::from(width) * u64::from(height) <= MAX_SOFTWARE_CACHE_PIXELS
++            && let Some(slot) = resources.path_layers.get_mut(index)
++        {
++            let layer = slot.get_or_insert_with(|| {
++                let (_, view) = Self::create_path_intermediate(
++                    &resources.device,
++                    self.target_format,
++                    width,
++                    height,
++                );
++                PathLayer {
++                    paths: Vec::new(),
++                    view,
++                }
++            });
++            return (Some(index), layer.view.clone());
++        }
++        (
++            None,
++            resources.path_intermediate_view.as_ref().unwrap().clone(),
++        )
++    }
++
+     fn draw_paths_from_intermediate(
+         &mut self,
+         paths: &[Path<ScaledPixels>],
++        view: &wgpu::TextureView,
+         instance_offset: &mut u64,
+         pass: &mut wgpu::RenderPass<'_>,
+     ) -> Result<()> {
+@@ -1994,15 +2327,9 @@ impl WgpuRendererCore {
+             vec![PathSprite { bounds }]
+         };
+ 
+-        let Some(path_intermediate_view) = self.resources().path_intermediate_view.clone() else {
+-            return Ok(());
+-        };
+         let instances =
+             self.write_instance_binding("path_sprites_bind_group", instance_offset, &sprites)?;
+-        let texture = self.create_texture_bind_group(
+-            "path_intermediate_texture_bind_group",
+-            &path_intermediate_view,
+-        );
++        let texture = self.create_texture_bind_group("path_intermediate_texture_bind_group", view);
+         let resources = self.resources();
+         pass.set_pipeline(&resources.pipelines.paths);
+         pass.set_bind_group(0, &resources.globals_bind_group, &[]);
+@@ -2019,6 +2346,7 @@ impl WgpuRendererCore {
+         &mut self,
+         encoder: &mut wgpu::CommandEncoder,
+         paths: &[Path<ScaledPixels>],
++        path_intermediate_view: &wgpu::TextureView,
+         instance_offset: &mut u64,
+     ) -> Result<bool> {
+         let mut vertices = Vec::new();
+@@ -2043,9 +2371,6 @@ impl WgpuRendererCore {
+         )?;
+ 
+         let resources = self.resources();
+-        let Some(path_intermediate_view) = resources.path_intermediate_view.as_ref() else {
+-            return Ok(false);
+-        };
+ 
+         let (target_view, resolve_target) = if let Some(ref msaa_view) = resources.path_msaa_view {
+             (msaa_view, Some(path_intermediate_view))
+@@ -2785,6 +3110,58 @@ mod tests {
+         Ok(())
+     }
+ 
++    #[cfg(target_os = "linux")]
++    #[test]
++    fn damaged_frames_match_a_full_render_when_a_quad_moves() -> anyhow::Result<()> {
++        let mut renderer = WgpuHeadlessRenderer::new()?;
++        let size = device_size(64, 32);
++        renderer.ensure_render_target(size)?;
++        let reference = renderer.render_target.as_ref().unwrap();
++        let target = renderer
++            .core
++            .resources
++            .device
++            .create_texture(&wgpu::TextureDescriptor {
++                label: Some("damage_test_target"),
++                size: reference.texture.size(),
++                mip_level_count: 1,
++                sample_count: 1,
++                dimension: wgpu::TextureDimension::D2,
++                format: reference.texture.format(),
++                usage: wgpu::TextureUsages::COPY_SRC | wgpu::TextureUsages::COPY_DST,
++                view_formats: &[],
++            });
++
++        for (index, x) in [8.0, 20.0, 20.0].into_iter().enumerate() {
++            let mut scene = Scene::default();
++            scene.insert_primitive(solid_quad(0.0, 0.0, 64.0, 32.0, gpui::blue().opacity(0.5)));
++            scene.insert_primitive(solid_quad(x, 4.0, 12.0, 8.0, gpui::red().opacity(0.5)));
++            scene.finish();
++            if let Some(frame) = &renderer.core.resources.software_frame {
++                let damage = frame.damage(&scene, frame.atlas_revision.unwrap());
++                assert!(matches!(
++                    (index, damage),
++                    (1, FrameDamage::Rect(_)) | (2, FrameDamage::Unchanged)
++                ));
++            }
++            renderer
++                .core
++                .render_software_frame(&scene, &target, size, false)?;
++            renderer.core.render_frame(
++                &scene,
++                &reference.view,
++                size,
++                false,
++                wgpu::Color::TRANSPARENT,
++            )?;
++            let timeout = std::time::Duration::from_secs(3);
++            let actual = read_texture(&renderer.core, &target, timeout)?;
++            let expected = read_texture(&renderer.core, &reference.texture, timeout)?;
++            assert_eq!(actual, expected);
++        }
++        Ok(())
++    }
++
+     #[cfg(target_os = "linux")]
+     #[test]
+     fn headless_renderer_captures_each_requested_size() -> anyhow::Result<()> {

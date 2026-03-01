@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-11-17T04:06:47.436018+00:00",
+  "verdict": "FAIL overall: full UI/plugin/Linux parity not established",
+  "scope": "Read-only CI, tooling, UI/native-adapter maintainability and decoder audit; no hosted OS or physical hardware acceptance",
+  "source_sha256": {
+    ".github/actions/setup-native/action.yml": "d16cad51678e22311811d7b03569025b93b8534701b23d17f64c01e08c83f6e0",
+    ".github/workflows/delivery.yml": "11a6ac285c58a031dd3a37bba9d3abe5e62378d41263a14c76f52956fd2f4e30",
+    ".github/workflows/quality.yml": "73d4033d03866cafb9532c2c8e4d3c6260e5fd4fbaf6b9d34c9d81c539027855",
+    "Cargo.lock": "6e026edbd1c0e836f4fa55410484d91f9729792672dc436c405e72ebce8ce1ba",
+    "Cargo.toml": "b806720d4ab8ce507053e6b558a0f35257c18b4a31bda628f0b12f141e81cbc4",
+    "crates/rfp-adapters/.artifacts/rust-serial/serial-p3-device.jsonl": "333de5854ca6a3c3007428db31b00639b9f741584b7b10b416283658f161f0b4",
+    "crates/rfp-adapters/.artifacts/rust-serial/serial-p3-offload.jsonl": "f69124bb3b36dc8fc3dcfe51669a30cae7846f3b2c4391eee2bbf2159fc52bda",
+    "crates/rfp-adapters/.artifacts/rust-serial/serial-p4-device.jsonl": "e25be7854b075c31156f0ba61d5b060ede272976b8566aacbdaa6015828ada63",
+    "crates/rfp-adapters/.artifacts/rust-serial/serial-p4-offload.jsonl": "8854a8be3e75e8c674ce6d2ab1f34be29bb29113e5542521b7c4dd7d82138c41",
+    "crates/rfp-adapters/Cargo.toml": "e65c7f49ef02559f9c744100976dffae1dd194da5ae016fb74b6594158f0245f",
+    "crates/rfp-adapters/src/lib.rs": "51be2af34fed8f710d118fcbaa329dbb09350af2ac159f1456d9496d6090aceb",
+    "crates/rfp-adapters/src/mpv.rs": "4e4e86bb143515457661e339645b48e9889e77f8510825fcfcc2c57cae6396f9",
+    "crates/rfp-adapters/src/serial.rs": "7dfe26c567b1c27f4f065d80aa79f2bfaacddfd7da56f6a0b49fb14815ed24c2",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "dbbe3a0aa8093a64acd5a6e063174c1307a69db19cb31f572f34af252f29159a",
+    "crates/rfp-adapters/tests/native_mpv.rs": "e76bd5599bab81e36127ad0e1ece76c740ee22ce952b948c44d516db66f2cf09",
+    "crates/rfp-adapters/tests/native_serial.rs": "fe44063c608ae823c3930a202702986cac3d984ba141f076320df7fc9310858d",
+    "crates/rfp-core/src/script/encoding.rs": "e9127fd4f5d2f3f223d9a5031cfe792eb14ef2629c4573e12532face42ded6ba",
+    "crates/rfp-core/tests/upstream_encoding.rs": "edd1c0b19c4b6de2d1e3a31cbd8b1e4c56b5a768822d7f62eaa24c13dd160541",
+    "crates/rfp-ui/Cargo.toml": "3d69bc5700006d3272f5e3973c97aa7555bb63ad43f5ac7615aa2972eb7b0777",
+    "crates/rfp-ui/src/app/timeline.rs": "3fc490c50dbf867b637875b5b03b28e629189f1188c27f2eae3fe0b9c62001c9",
+    "crates/rfp-ui/src/app.rs": "57b5ab8221392b1cca0b87361af9ad98fa047da408c94e00dc61f20492a91edd",
+    "crates/rfp-ui/src/assets.rs": "e2831f7a935fed2eea7609309871a4b42c9d6b059a1b27778ade17fbb8324d64",
+    "crates/rfp-ui/src/main.rs": "6c623c2afcf844dcbe372139a44edaae7eec4efc35468c76d15ae987747c2dd4",
+    "deny.toml": "fc0f3861b2c82710780fa7a70fef8d0304ad53d24f2615ed5bc7c4b7fc5050d3",
+    "flake.lock": "8f2c5661e0bd59e9f7d8b0dad9eea82c4dc8b5ff4b02e6b479ddebb26f295e61",
+    "flake.nix": "5f0632812df609fb80d4a0be3bf42028e3f603e477ac74f62adc169fb3f08b11",
+    "nix/module.nix": "42ab1a76ade10f628e35f834dbabc9f8fee4c046c3547477e80346a73a983411",
+    "nix/package.nix": "caeb49d13524ff34a5b89f3ce2c6801b1d88e87a93c278ad5471f7dce263c5b3",
+    "tools/emulator/package-lock.json": "54cd6e9410d8f53d7557fc2a54e78796a4fca2e5b99e0e31ed307fa46e0b6611",
+    "tools/emulator/package.json": "b3eb484cd22216dbca6bb2e8f48e29f6640e0e69f48ab213dfb56972d0f8d647",
+    "tools/emulator/verify.ts": "0a2ebc46b16f14aaad421a7ddc8765db1f8ea44db6e2a0b174ac3eaf7022a6e9",
+    "tools/oracle/Program.cs": "d88055b9e8b6932d0c589044d23d79884bbd4722e387a7be51e58b71771b745f",
+    "tools/oracle/differential_readers.py": "5cd1d69a70517ef2b14955bc5a9a96b32b45ee516e7cb3f78349032a548a7aa1"
+  },
+  "decoder": {
+    "cases": 60224,
+    "differences": 0,
+    "runtime": "Microsoft.NETCore.App9.0.0 x86_64Linux; --fx-version9.0.0 --roll-forwardDisable",
+    "evidence_sha256": {
+      "/tmp/mfp-review-decode/cases.hex": "77b2f3ba5d0f88af5c5f5cc4f3e91d16790b60205c45aa421429bf13d022209d",
+      "/tmp/mfp-review-decode/csharp.jsonl": "8f519b035bd22c5152043c8939760fd925c41056d5f9f25c173cedc24204d18a",
+      "/tmp/mfp-review-decode/rust.jsonl": "31c9b5768c45cdc6b58ed3fe2b83f2ba58b709abe6e83a2b1bce08b0cb0e4a05",
+      "/tmp/mfp-review-decode/differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "probe_source_sha256": {
+      "/tmp/mfp-review-probe/decode-dotnet/Program.cs": "571932e1d9458d7acc73b74f1f5c17c66a4001603879dcd5059b46dd4c9771b7",
+      "/tmp/mfp-review-probe/rust/src/bin/decode.rs": "b34843a019a06a20947e6485259e97984d9859ae1d5594132c488438f92ab415"
+    }
+  }
+}

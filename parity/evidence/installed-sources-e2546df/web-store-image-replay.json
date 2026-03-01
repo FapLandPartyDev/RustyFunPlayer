@@ -1,0 +1,12 @@
+{
+  "frames": 4893,
+  "commands": 29358,
+  "captureSeconds": 52.41182049,
+  "jsonlSha256": "32c621bb9043b6d0a179560c813ffa02c7527f4b7859c4de3cf90f581d08b565",
+  "rawSha256": "77ed75fb3b2d60f7060d90faaa3f866aee4653de53ed63672837537ea8343c6b",
+  "rawBytesMatch": true,
+  "timedReplay": "PASS independent SR6 emulator: 29358 serial commands; six axes reached exact targets",
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "elfSha256": "00dc1fb28b4c92e40032e73fef1cce0f75514b24e1b90cddba2b4322d1b0ffd2",
+  "registeredVmOutput": "/nix/store/s3gkanghnvmgaj24138i34z1fxfsrfsr-vm-test-run-multifunplayer-native-sources-credentials"
+}

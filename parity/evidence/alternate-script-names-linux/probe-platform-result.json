@@ -1,0 +1,100 @@
+{
+  "alias_order_before_file_order": [
+    [
+      "L0",
+      "Movie.stroke.funscript"
+    ]
+  ],
+  "all_doc_axes": [
+    [
+      "L0",
+      "Movie [fast].funscript"
+    ],
+    [
+      "R0",
+      "Movie [fast].twist.funscript"
+    ]
+  ],
+  "alternate_multi_without_requested_axis": [
+    [
+      "L0",
+      "Movie [b].funscript"
+    ]
+  ],
+  "baseline_callable_comparisons": 350,
+  "callable_axes_no_aliases_null_name": 0,
+  "conventional_multi_reserves_missing_axes": [
+    [
+      "L0",
+      null
+    ],
+    [
+      "R0",
+      "Movie.twist.funscript"
+    ]
+  ],
+  "conventional_multi_selected_axis_fallback": [
+    [
+      "L0",
+      "Movie.funscript"
+    ]
+  ],
+  "conventional_precedes_alternate": [
+    [
+      "L0",
+      "Movie.funscript"
+    ]
+  ],
+  "first_group_does_not_mix": [
+    [
+      "L0",
+      "Movie [a].funscript"
+    ]
+  ],
+  "group_case_variation": [
+    [
+      "L0",
+      "Movie.Fast.funscript"
+    ],
+    [
+      "R0",
+      "Movie.fast.twist.funscript"
+    ]
+  ],
+  "invalid_first_alternate_falls_through": [
+    [
+      "L0",
+      "Movie [b].funscript"
+    ]
+  ],
+  "legacy_native_discover_case": [
+    "Movie.Fast.funscript"
+  ],
+  "runtime_custom_alias": [
+    [
+      "L0",
+      "Movie.v1.funscript"
+    ],
+    [
+      "R0",
+      "Movie.v1.custom.funscript"
+    ]
+  ],
+  "unknown_axis_group_falls_through": [
+    [
+      "L0",
+      "Movie [b].funscript"
+    ]
+  ],
+  "unseparated_sibling_rejected": [],
+  "upper_extension_companion": [
+    [
+      "L0",
+      "Movie.Fast.funscript"
+    ],
+    [
+      "R0",
+      "Movie.fast.twist.FUNSCRIPT"
+    ]
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "scope": "Native GPUI axis header tab slice, original 1.32.1 source triggers/converters, owner snapshot wiring; not a full GUI/product review",
+  "verdict": "FAIL",
+  "full_product": "FAIL; no first-commit approval",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "environment": {
+    "native_runtime": "Microsoft.NETCore.App9.0.0; SDK9.0.100; Release; DebugType=None; DebugSymbols=false; default tiering; ICU72.1; Linux x86_64",
+    "rust": "rustc1.100.0(0ef1bc386059596dada8fb65b50425aab2ea637a), LLVM23.1.5; debug and opt-level3 thinLTO private probes",
+    "native_gui": "owned Xvfb:211 via proot xkbcomp bindings; Openbox; Mesa25 llvmpipe; pinned native fontconfig; no assumed system fonts"
+  },
+  "evidence": {
+    "initial_matrix": {
+      "debug": {
+        "cases": 110592,
+        "failed": 49152,
+        "field_differences": {
+          "label_color": 27648,
+          "motion": 30720
+        },
+        "first_examples": {
+          "label_color": {
+            "key": "0,0,fff0000000000000",
+            "original": "00000080",
+            "rust": "00000061"
+          },
+          "motion": {
+            "key": "0,1,fff0000000000000",
+            "original": "0000001f",
+            "rust": "008c1aff"
+          }
+        }
+      },
+      "release": {
+        "cases": 110592,
+        "failed": 49152,
+        "field_differences": {
+          "label_color": 27648,
+          "motion": 30720
+        },
+        "first_examples": {
+          "label_color": {
+            "key": "0,0,fff0000000000000",
+            "original": "00000080",
+            "rust": "00000061"
+          },
+          "motion": {
+            "key": "0,1,fff0000000000000",
+            "original": "0000001f",
+            "rust": "008c1aff"
+          }
+        }
+      }
+    },
+    "corrected_matrix": {
+      "debug": {
+        "cases": 110592,
+        "different": 0
+      },
+      "release": {
+        "cases": 110592,
+        "different": 0
+      },
+      "bmp_whitespace": {
+        "inputs": 65536,
+        "native_whitespace_units": 25,
+        "identical": true
+      }
+    },
+    "state_count_explanation": "2048 independent flag combinations \u00d79 nullable/provider strings \u00d76 blend bit patterns =110592 per profile. Includes both selection values; all script/bypass/lock/link/priority/limit flag combinations, exact0.5, nextabove0.5, signedzero, infinities, markedNaN.",
+    "matrix_method": "Compiles unchanged original nullable/motion converter C# bodies against inert interface/IScriptResource declarations. Evaluates XAML trigger order and source-defined colors/weights. Initial Rust probe includes frozen complete axis.rs with recording GPUI builder stubs. Corrected probe compiles verbatim extracted production Status/statuses/label expressions. Builder stubs do not execute GPUI layout, WPF binding engine, or application interaction.",
+    "native_gui_crash_binary": "02e33b0c7d79c1c26936909e2e0aa0500d38cdadd1a092185e1191634373099a",
+    "native_gui_font_fixed_binary": "a6adca3f57cc12f017c3674a45fe32f7a8b50001488a163759dc6e4cdfd135bd",
+    "native_gui_font_fixed_axis_source": "59c665b2ef05fc92adcad058be3be33006ed89d4cb6b7cbde55451bb099195ef",
+    "earlier_capture_binding": "Both files named multifunplayer-initial and multifunplayer-fixed independently hash02e33b0c. Their native captures are not bound to the earlier initial axis source snapshot. Initial source failure proof is the separate frozen expression matrix, not an older GUI capture."
+  },
+  "fixed_findings": [
+    {
+      "id": "motion-whitespace",
+      "initial": "Some(empty/whitespace) painted green although original InvertedNullableToBooleanConverter returns false. Preserve red override for script+any nonnull string+blend>0.5.",
+      "verification": "30720 initial motion field differences; corrected0 both profiles, all65536 BMP whitespace predicate values independently matched."
+    },
+    {
+      "id": "label-color-size-opacity",
+      "initial": "Unloaded alpha0x61 vs original0x80; text13 vs inherited14; missing unselected.82 content opacity.",
+      "verification": "27648 initial raw label color differences; corrected0. Native corrected enabled-green interior equals originalRGB44,159,65 in12 pixels. Other glyph/raster states remain outside this isolated color proof."
+    },
+    {
+      "id": "status-tooltip",
+      "initial": "No four-line hover status tooltip.",
+      "verification": "Implemented live weakPlayer tooltip, .75s declared delay; native corrected hover displays four correct default lines. Timing was not instrumented precisely and all-state native tooltip transitions remain untested."
+    },
+    {
+      "id": "minimal-font-hover-panic",
+      "initial": "02e33b0c panics resolving .SystemUIFont after hovering status. Backtrace reaches Window::prepaint_tooltip.",
+      "verification": "Font-family-bound a6adca3f survives same native hover. Backtrace and binary hashes retained."
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "keyboard-selection",
+      "severity": "high",
+      "paths": [
+        "crates/rfp-ui/src/app/axis.rs",
+        "crates/rfp-ui/src/app.rs"
+      ],
+      "finding": "Tabs are ordinary push Buttons; selectingL1 then End or Home leaves whole screenshot pixel-identical. Right also leaves unchanged. Original NonReloadingTabControl inherits TabControl; pinned WPFv9 explicitly handles Home/End/Ctrl+Tab/Ctrl+Shift+Tab and focused TabItem selection.",
+      "evidence": "font-fixed-captures/{select-L1,after-End,after-Home,after-Right}.png; pixel-observations.json",
+      "source": "https://raw.githubusercontent.com/dotnet/wpf/v9.0.0/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Controls/TabControl.cs",
+      "limits": "No new native Windows keyboard automation run; expected Home/End/CtrlTab derives from original inheritance and official exact-runtime WPF source."
+    },
+    {
+      "id": "underline-clipped-by-parent",
+      "severity": "medium",
+      "paths": [
+        "crates/rfp-ui/src/app.rs axis header row border_b_1",
+        "crates/rfp-ui/src/app/axis.rs selection overlay border_b_2"
+      ],
+      "finding": "At x14 native original primary underline spans y257..258(two pixels). Corrected Rust shows primary only y260 then parent#cfd8dc at261(one visible pixel).",
+      "evidence": "axis-strip-runs.json and original/corrected idle PNGs"
+    },
+    {
+      "id": "tooltip-placement",
+      "severity": "medium",
+      "paths": [
+        "crates/rfp-ui/src/app/axis.rs"
+      ],
+      "finding": "Uses GPUI default placement instead of original Border ToolTipService.Right with HorizontalOffset8/VerticalOffset-42. Native current popup appears below status row; source placement parity remains unmet.",
+      "limits": "No original Windows hover reference supplied for pixel bounding/flip-at-screen-edge validation."
+    },
+    {
+      "id": "selection-transition",
+      "severity": "medium",
+      "paths": [
+        "crates/rfp-ui/src/app/axis.rs"
+      ],
+      "finding": "Selection overlay appears immediately; original TabControl.xaml animates ScaleX0\u21921 over.2s with SineEaseEaseOut. MaterialRipple interaction is also not demonstrated by current Button."
+    },
+    {
+      "id": "accessibility-tab-semantics",
+      "severity": "medium",
+      "paths": [
+        "crates/rfp-ui/src/app/axis.rs"
+      ],
+      "finding": "Only accessibility_label and selected styling supplied. gpui-component documents selected styling alone retains ordinary push-button accessibility; no tab-list/tab selection semantics equivalent to original TabControlAutomationPeer/TabItemWrapperAutomationPeer.",
+      "limits": "Source/API contract finding; no native accessibility tree capture performed."
+    },
+    {
+      "id": "absolute-layout-offset",
+      "severity": "medium",
+      "paths": [
+        "crates/rfp-ui/src/app.rs"
+      ],
+      "finding": "Captured corrected tab strip begins y226 vs original223 and x10 vs original11. Local tab46\u00d736 does not establish overall card placement; broader layout remains open.",
+      "evidence": "axis-strip-runs.json/current PNG/original verified600\u00d7408 reference; Rust window600\u00d7480"
+    }
+  ],
+  "owner_wiring": {
+    "result": "Source tracing confirms real snapshot data; not fabricated globals. apply_playback copies axis script/state/settings Arc from snapshot.axis(id). Snapshot.new/update are built from actual Engine axes and settings; commands and RefreshUi publish updated settings; per-tick false path avoids settings clone; tooltip observes Player and re-reads current AxisScript.",
+    "files": [
+      "snapshot/app.rs",
+      "snapshot/app-fixed.rs",
+      "snapshot/app-font-fixed.rs",
+      "snapshot/playback.rs"
+    ],
+    "limits": "Current native capture covers defaults and mouse selection only. No real UI commands yet exercised every link/provider/blend/bypass/speed/smart configuration, transient notifications or all limits-active conditions. Source matrix is not live full application state coverage. Settings import/custom device activation remain explicitly pending."
+  },
+  "icon": {
+    "result": "circle.svg path matches exact Circle geometry in pinned original toolkit factory; pathSHA256 matches manifest.6\u00d76 viewport wraps original24\u00d724 geometry unchanged, evenodd retained.",
+    "limits": "PackIcon/GPUI antialiasing differs at circle edges in the one captured state; source geometry provenance is not raster parity or full license review replacement."
+  },
+  "excluded": [
+    "FullUI77views/remaining axis settings and toolbar actions",
+    "full plugin compatibility",
+    "custom devices/config import",
+    "all themes/DPI/RTL/keyboard/accessibility",
+    "native Windows run for new interactions",
+    "live all-state status transition matrix",
+    "full NixOS product acceptance",
+    "Patreon delta",
+    "first commit"
+  ],
+  "hash_manifest_sha256": "3070aeaebe73db5b2303cf4cf03aacb732de242576465d09a37cb0aa480cf580"
+}

@@ -1,0 +1,270 @@
+{
+  "scope": "Independent read-only audit of existing installed booted NixOS media-path mapping workflow; no VM or application launched by reviewer.",
+  "verdict": "PASS scoped media-path workflow. Aggregate guest FAIL due to AB-menu reopen failure; both outcomes preserved.",
+  "source": {
+    "manifest_base": "51cc25e9d278ebaa78a7ae74bf1997eae3cb3626",
+    "manifest_files": 2340,
+    "manifest_differences": [
+      "nix/integration-test.nix",
+      "tools/gui/smoke_media_navigation_x11.py",
+      "tools/gui/smoke_media_path_x11.py"
+    ],
+    "application_ref": "7322421dce6c8a30c9c3e5544df5595f47f85234",
+    "application_files": 921,
+    "application_differences": [
+      "assets/icons/README.md"
+    ],
+    "all_tracked_differences": [
+      {
+        "path": "assets/icons/README.md",
+        "frozen_present": true
+      },
+      {
+        "path": "docs/MILESTONES.md",
+        "frozen_present": true
+      },
+      {
+        "path": "nix/integration-test.nix",
+        "frozen_present": true
+      },
+      {
+        "path": "parity/evidence/media-navigation-linux/README.md",
+        "frozen_present": true
+      },
+      {
+        "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure-wire.jsonl",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure.png",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-navigation-linux/nixos-menu-open-failure.txt",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/README.md",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/auto-skip-review.json",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/chooser-review.json",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/dependency-audit.txt",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/desktop.txt",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/dotnet-regex-open.json",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/emulator.txt",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/map-file.png",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/modifiers-ordered.png",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/navigation-regression.jsonl",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/oracle/Probe.csproj",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/oracle/Program.cs",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/order-review.json",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/restored.png",
+        "frozen_present": false
+      },
+      {
+        "path": "parity/evidence/media-path-linux/serial-wire.jsonl.gz",
+        "frozen_present": false
+      },
+      {
+        "path": "tools/gui/smoke_media_navigation_x11.py",
+        "frozen_present": true
+      },
+      {
+        "path": "tools/gui/smoke_media_path_x11.py",
+        "frozen_present": true
+      }
+    ]
+  },
+  "source_interpretation": "All 921 application/native/vendor/assets/Cargo/license inputs match 7322421 except a documentation-only icons README paragraph. Frozen source is not a complete literal 7322421 archive: later documentation/evidence files differ or are absent and two test fixtures differ; exact inventory/diffs are retained. The previous 2340-file frozen manifest differs only in focused integration-test selection and the two explicit test-file fixes.",
+  "package": {
+    "system": "/home/node/.nix-portable/nix/store/ac625plbali77yvc9r27qwc1l0w5wnq4-nixos-system-machine-test",
+    "installed_wrapper": "/home/node/.nix-portable/nix/store/yq2pynfizn20axjhxkzy0lcdv90pnsv9-multifunplayer-0.1.0/bin/multifunplayer",
+    "wrapper_sha256": "015e1ddd405a670a6eaf381fc947b47d36b5ba4dffcf83080533a549b66e40af",
+    "elf_sha256": "f92646ce13a679bb9febbcfd9759c83909c6b62367e883f3ed1b2a95feeb08f7",
+    "package_derivation": "/home/node/.nix-portable/nix/store/7v4yi99qs0lgam2qmnjjpgvbbhq5nah8-multifunplayer-0.1.0.drv",
+    "package_src": "/home/node/.nix-portable/nix/store/zgqi6rcihfzs6pd5nx94xnbaly7d1zwj-source",
+    "package_src_files": 940,
+    "package_frozen_differences": []
+  },
+  "installed_fixture_binding": {
+    "store": "/home/node/.nix-portable/nix/store/sv2x1ldzx0bif52zlbsb9rn9c5nd8bla-source",
+    "files_checked": 18,
+    "differences": [],
+    "exact_media_path_sha256": "7d825f9a6ca11bc60f379ecba61fe18687fc7fb4806d779c8ed16e9867925e97",
+    "exact_AB_sha256": "53354f81e43140accee5bb25a6438bed7cebe7ee8b4cad9716e3befc28e271c6",
+    "detail": "installed-fixtures.json / fixture-binding.json"
+  },
+  "runtime": {
+    "UID": 1000,
+    "runuser_pid": 1222,
+    "guest_kernel_session_seconds": [
+      381.376588,
+      749.320514
+    ],
+    "driver_started_seconds": 623.07,
+    "driver_completed_seconds": 991.84,
+    "duration_seconds": 368.77,
+    "graphics": "native Linux GPUI on Xvfb/Mesa lavapipe; no Wine"
+  },
+  "capture": {
+    "frames": 27626,
+    "commands": 165756,
+    "raw_bytes": 1657548,
+    "raw_sha256": "9ad82b83252df756f4f78d4712ae8479da0f2fa8e69d72302a33aa428507cf17",
+    "raw_bin_matches_JSONL": true,
+    "first_time": 420.744677898,
+    "last_time": 742.53202318,
+    "seconds": 321.787345282,
+    "L0_range": [
+      3200,
+      6799
+    ],
+    "other_axes": 5000,
+    "duration_range_ms": [
+      0,
+      29
+    ],
+    "stable_target_plateaus": [
+      {
+        "value": 5000,
+        "first_frame": 0,
+        "first_time": 420.744677898,
+        "frames": 4813
+      },
+      {
+        "value": 3200,
+        "first_frame": 5008,
+        "first_time": 474.418902409,
+        "frames": 128
+      },
+      {
+        "value": 6799,
+        "first_frame": 5334,
+        "first_time": 477.846476305,
+        "frames": 213
+      },
+      {
+        "value": 3200,
+        "first_frame": 5745,
+        "first_time": 482.151654197,
+        "frames": 8733
+      },
+      {
+        "value": 6799,
+        "first_frame": 14675,
+        "first_time": 577.010798574,
+        "frames": 5213
+      },
+      {
+        "value": 3200,
+        "first_frame": 20085,
+        "first_time": 634.673974754,
+        "frames": 5109
+      },
+      {
+        "value": 6799,
+        "first_frame": 25391,
+        "first_time": 690.803930091,
+        "frames": 274
+      },
+      {
+        "value": 6799,
+        "first_frame": 25853,
+        "first_time": 723.950716061,
+        "frames": 990
+      },
+      {
+        "value": 3200,
+        "first_frame": 27041,
+        "first_time": 736.440918865,
+        "frames": 184
+      },
+      {
+        "value": 6799,
+        "first_frame": 27426,
+        "first_time": 740.451452326,
+        "frames": 200
+      }
+    ]
+  },
+  "independent_replay": {
+    "result": "PASS independent SR6 emulator: 165756 serial commands; six axes reached exact targets",
+    "exit_code": 0,
+    "timing": "Full original recorded timing, 321.787345282 seconds; no acceleration.",
+    "tool": "Unmodified verify.ts with pinned external @eroscripts/osr-emu 15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "binding": "emulator-binding.json",
+    "supervisor": "replay-supervisor-start.json / replay-child.json / replay-supervisor-result.json",
+    "initial_failure": "Earlier exec-session attempt returned 143 with empty output; cause unestablished, possible session lifetime limit. Retained initial-replay-result.json and empty output log; no PASS inferred from it."
+  },
+  "functional_witness": [
+    "Real mpv plays a seekable HTTP WAV from an owned independent HTTP server; remote URL remains unchanged in actual mpv path queries throughout mapping and rule changes.",
+    "Before mapping, output is default L05000. Text fallback file chooser maps the URL to primary mapped.wav, whose local .funscript drives exact low3200/high6799 targets at 5/20 seconds.",
+    "A second GUI-created literal Find/Replace rule maps primary to alternate.wav, with an inverted script. Chaining rules changes output to the opposite target at unchanged media time.",
+    "Moving the second rule above the URL mapping makes it inert and restores primary-script output; deleting that leading rule leaves only the intended URL-to-primary mapping.",
+    "The source player is not instructed to open the local mapped file; actual mpv path remains the original HTTP URL.",
+    "Both normal application lifetimes exit0. Actual saved settings are read and asserted after each close to contain exactly one expected case-sensitive literal Find/Replace mapping, with regex disabled.",
+    "Fresh application restart restores the mapping and local script; actual mpv and serial reconnect; low and high targets are seen again without rebuilding the mapping."
+  ],
+  "visual_evidence": {
+    "restored.png": "MPV and Serial Connected; mapped.funscript shown after restart.",
+    "modifiers-ordered.png": "Two Find/Replace cards and rule controls visible; second Replace field is still painted as a placeholder in this screenshot, so image alone does not establish entered alternate text. Successful subsequent output/order/settings checks supply functional evidence.",
+    "map-file.png": "Text fallback chooser, not an exercised desktop portal."
+  },
+  "aggregate": {
+    "verdict": "FAIL",
+    "failure": "AB Set-end path timed out waiting for media loop dropdown opened in frozen smoke_media_navigation_x11.py line40, called from menu_choice(controls,2) atline74.",
+    "AB_duration_seconds": 302.31,
+    "cleanup_finished_seconds": 992.5,
+    "failed_derivation": "/nix/store/4hrgz3v2khidk4pzrdp8snjy19d52bmm-vm-test-run-multifunplayer-native.drv",
+    "declared_result": "/nix/store/q4c0s5s6g51ydsz1a5w5yggsccfi9l3f-vm-test-run-multifunplayer-native",
+    "retained_artifacts": "failed-navigation-artifacts/mfp-media-navigation-smoke",
+    "observation": "Failure screenshot actually shows AB dropdown open. Recorded wire has five observers plus initial seek6.0000 only. Cause of keyboard selection/paint observation failure is not independently established. No AB PASS inferred.",
+    "cleanup": "runtime-binding.json records no remaining QEMU/test driver."
+  },
+  "limits": [
+    "Only literal case-sensitive Find/Replace and one HTTP URL-to-local mapping are exercised. Regex, multiple axes, all path flavors, plugin mutation and broader modifier grammar are not approved by this receipt.",
+    "DBUS_SESSION_BUS_ADDRESS points to a nonexistent owned address to exercise the text chooser fallback. Desktop-portal/native OS picker integration is outside this run.",
+    "Actual persisted settings were asserted by the successful frozen fixture but are not retained as a separate settings dump. Per-action timestamp markers are absent; associations also rely on exact successful fixture.",
+    "Original I0 commands and all other raw bytes were preserved; no numeric normalization or invented samples. Independent emulator validates the captured six-axis command stream, not physical motion.",
+    "No additional VM, physical serial device, Windows/macOS, full visual parity, full workflow suite, or release approval.",
+    "Historical AB and prior Pipe failures remain unchanged; scoped passes do not retag aggregate failures."
+  ]
+}

@@ -1,0 +1,3705 @@
+[
+  {
+    "Index": 0,
+    "Parent": null,
+    "RuntimeId": [
+      42,
+      196996
+    ],
+    "Name": "MultiFunPlayer",
+    "AutomationId": "",
+    "ClassName": "Window",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        87,
+        105,
+        110,
+        100,
+        111,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Window",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075400000000000",
+        "Text": "340"
+      },
+      "Y": {
+        "Bits": "4063200000000000",
+        "Text": "153"
+      },
+      "Width": {
+        "Bits": "4082c00000000000",
+        "Text": "600"
+      },
+      "Height": {
+        "Bits": "4079800000000000",
+        "Text": "408"
+      }
+    },
+    "Patterns": [
+      "WindowPatternIdentifiers.Pattern",
+      "TransformPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 1,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      622761
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "ScrollViewer",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        83,
+        99,
+        114,
+        111,
+        108,
+        108,
+        86,
+        105,
+        101,
+        119,
+        101,
+        114
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Pane",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075500000000000",
+        "Text": "341"
+      },
+      "Y": {
+        "Bits": "4067400000000000",
+        "Text": "186"
+      },
+      "Width": {
+        "Bits": "4082b00000000000",
+        "Text": "598"
+      },
+      "Height": {
+        "Bits": "4077600000000000",
+        "Text": "374"
+      }
+    },
+    "Patterns": [
+      "ScrollPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 2,
+    "Parent": 1,
+    "RuntimeId": [
+      7,
+      8440,
+      5604850
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "PluginView",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        80,
+        108,
+        117,
+        103,
+        105,
+        110,
+        86,
+        105,
+        101,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": null,
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 3,
+    "Parent": 1,
+    "RuntimeId": [
+      7,
+      8440,
+      50443655
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "MediaSourceView",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        77,
+        101,
+        100,
+        105,
+        97,
+        83,
+        111,
+        117,
+        114,
+        99,
+        101,
+        86,
+        105,
+        101,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4068800000000000",
+        "Text": "196"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "404c000000000000",
+        "Text": "56"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 4,
+    "Parent": 3,
+    "RuntimeId": [
+      7,
+      8440,
+      51339711
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "TabControl",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Tab",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4068800000000000",
+        "Text": "196"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionPatternIdentifiers.Pattern",
+      "ScrollPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern",
+      "ItemContainerPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 5,
+    "Parent": 1,
+    "RuntimeId": [
+      7,
+      8440,
+      59404221
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "ScriptView",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        83,
+        99,
+        114,
+        105,
+        112,
+        116,
+        86,
+        105,
+        101,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4070600000000000",
+        "Text": "262"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 6,
+    "Parent": 5,
+    "RuntimeId": [
+      7,
+      8440,
+      64875945
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "KeyframesHeatmap",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        75,
+        101,
+        121,
+        102,
+        114,
+        97,
+        109,
+        101,
+        115,
+        72,
+        101,
+        97,
+        116,
+        109,
+        97,
+        112
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4072a00000000000",
+        "Text": "298"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 7,
+    "Parent": 5,
+    "RuntimeId": [
+      7,
+      8440,
+      47012596
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "MarkersPreview",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        77,
+        97,
+        114,
+        107,
+        101,
+        114,
+        115,
+        80,
+        114,
+        101,
+        118,
+        105,
+        101,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4075200000000000",
+        "Text": "338"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4032000000000000",
+        "Text": "18"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 8,
+    "Parent": 7,
+    "RuntimeId": [
+      7,
+      8440,
+      20460183
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "ItemsControl",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        73,
+        116,
+        101,
+        109,
+        115,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.List",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4075200000000000",
+        "Text": "338"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4032000000000000",
+        "Text": "18"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern",
+      "ItemContainerPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 9,
+    "Parent": 7,
+    "RuntimeId": [
+      7,
+      8440,
+      49923923
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "ItemsControl",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        73,
+        116,
+        101,
+        109,
+        115,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.List",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4075200000000000",
+        "Text": "338"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4032000000000000",
+        "Text": "18"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern",
+      "ItemContainerPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 10,
+    "Parent": 5,
+    "RuntimeId": [
+      7,
+      8440,
+      46662130
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Expander",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        69,
+        120,
+        112,
+        97,
+        110,
+        100,
+        101,
+        114
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Group",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "ExpandCollapsePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Expanded": "Collapsed"
+    }
+  },
+  {
+    "Index": 11,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      17305987
+    ],
+    "Name": "",
+    "AutomationId": "HeaderSite",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        72,
+        101,
+        97,
+        100,
+        101,
+        114,
+        83,
+        105,
+        116,
+        101
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408be80000000000",
+        "Text": "893"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 12,
+    "Parent": 11,
+    "RuntimeId": [
+      7,
+      8440,
+      21536161
+    ],
+    "Name": "",
+    "AutomationId": "ExpanderButton",
+    "ClassName": "Button",
+    "HelpText": "Open",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        69,
+        120,
+        112,
+        97,
+        110,
+        100,
+        101,
+        114,
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        79,
+        112,
+        101,
+        110
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408be80000000000",
+        "Text": "893"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 13,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      59607724
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "Play",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        80,
+        108,
+        97,
+        121
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4089a80000000000",
+        "Text": "821"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 14,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      66707469
+    ],
+    "Name": "",
+    "AutomationId": "PART_Toggle",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        84,
+        111,
+        103,
+        103,
+        108,
+        101
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408ac80000000000",
+        "Text": "857"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 15,
+    "Parent": 14,
+    "RuntimeId": [
+      7,
+      8440,
+      63496309
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "ProgressBar",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        80,
+        114,
+        111,
+        103,
+        114,
+        101,
+        115,
+        115,
+        66,
+        97,
+        114
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.ProgressBar",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408af80000000000",
+        "Text": "863"
+      },
+      "Y": {
+        "Bits": "4070200000000000",
+        "Text": "258"
+      },
+      "Width": {
+        "Bits": "4038000000000000",
+        "Text": "24"
+      },
+      "Height": {
+        "Bits": "4038000000000000",
+        "Text": "24"
+      }
+    },
+    "Patterns": [
+      "RangeValuePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Range": {
+        "Value": {
+          "Bits": "4059000000000000",
+          "Text": "100"
+        },
+        "Minimum": {
+          "Bits": "0000000000000000",
+          "Text": "0"
+        },
+        "Maximum": {
+          "Bits": "4059000000000000",
+          "Text": "100"
+        },
+        "SmallChange": {
+          "Bits": "fff8000000000000",
+          "Text": "NaN"
+        },
+        "LargeChange": {
+          "Bits": "fff8000000000000",
+          "Text": "NaN"
+        },
+        "IsReadOnly": true
+      }
+    }
+  },
+  {
+    "Index": 16,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      34595869
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "Open media location",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        79,
+        112,
+        101,
+        110,
+        32,
+        109,
+        101,
+        100,
+        105,
+        97,
+        32,
+        108,
+        111,
+        99,
+        97,
+        116,
+        105,
+        111,
+        110
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": false,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 17,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      42927366
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "Script repositories",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        83,
+        99,
+        114,
+        105,
+        112,
+        116,
+        32,
+        114,
+        101,
+        112,
+        111,
+        115,
+        105,
+        116,
+        111,
+        114,
+        105,
+        101,
+        115
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4078300000000000",
+        "Text": "387"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 18,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      50801977
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "Media path modifiers",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        77,
+        101,
+        100,
+        105,
+        97,
+        32,
+        112,
+        97,
+        116,
+        104,
+        32,
+        109,
+        111,
+        100,
+        105,
+        102,
+        105,
+        101,
+        114,
+        115
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407a700000000000",
+        "Text": "423"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 19,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      54564616
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "Map media path to file",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        77,
+        97,
+        112,
+        32,
+        109,
+        101,
+        100,
+        105,
+        97,
+        32,
+        112,
+        97,
+        116,
+        104,
+        32,
+        116,
+        111,
+        32,
+        102,
+        105,
+        108,
+        101
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": false,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407cb00000000000",
+        "Text": "459"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 20,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      21319498
+    ],
+    "Name": "",
+    "AutomationId": "PART_Toggle",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        84,
+        111,
+        103,
+        103,
+        108,
+        101
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407ef00000000000",
+        "Text": "495"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 21,
+    "Parent": 10,
+    "RuntimeId": [
+      7,
+      8440,
+      57657762
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Menu",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        77,
+        101,
+        110,
+        117
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Menu",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4080980000000000",
+        "Text": "531"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 22,
+    "Parent": 21,
+    "RuntimeId": [
+      7,
+      8440,
+      49157816
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "MenuItem",
+    "HelpText": "Media loop",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        77,
+        101,
+        110,
+        117,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": [
+        77,
+        101,
+        100,
+        105,
+        97,
+        32,
+        108,
+        111,
+        111,
+        112
+      ]
+    },
+    "Type": "ControlType.MenuItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4080980000000000",
+        "Text": "531"
+      },
+      "Y": {
+        "Bits": "406f800000000000",
+        "Text": "252"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "ExpandCollapsePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Expanded": "Collapsed"
+    }
+  },
+  {
+    "Index": 23,
+    "Parent": 22,
+    "RuntimeId": [
+      7,
+      8440,
+      39767165
+    ],
+    "Name": "AB",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        65,
+        66
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4080e00000000000",
+        "Text": "540"
+      },
+      "Y": {
+        "Bits": "4070600000000000",
+        "Text": "262"
+      },
+      "Width": {
+        "Bits": "4032000000000000",
+        "Text": "18"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 24,
+    "Parent": 5,
+    "RuntimeId": [
+      7,
+      8440,
+      22360170
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "TabControl",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Tab",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4052000000000000",
+        "Text": "72"
+      }
+    },
+    "Patterns": [
+      "SelectionPatternIdentifiers.Pattern",
+      "ScrollPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern",
+      "ItemContainerPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 25,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      67023809
+    ],
+    "Name": "[L0, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        76,
+        48,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": true
+    }
+  },
+  {
+    "Index": 26,
+    "Parent": 25,
+    "RuntimeId": [
+      7,
+      8440,
+      66343369
+    ],
+    "Name": "L0",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        76,
+        48
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4076e00000000000",
+        "Text": "366"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4030000000000000",
+        "Text": "16"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 27,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      60219412
+    ],
+    "Name": "[L1, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        76,
+        49,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4078d00000000000",
+        "Text": "397"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": false
+    }
+  },
+  {
+    "Index": 28,
+    "Parent": 27,
+    "RuntimeId": [
+      7,
+      8440,
+      5103804
+    ],
+    "Name": "L1",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        76,
+        49
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4079c00000000000",
+        "Text": "412"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4030000000000000",
+        "Text": "16"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 29,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      45934241
+    ],
+    "Name": "[L2, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        76,
+        50,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407bb00000000000",
+        "Text": "443"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": false
+    }
+  },
+  {
+    "Index": 30,
+    "Parent": 29,
+    "RuntimeId": [
+      7,
+      8440,
+      10754988
+    ],
+    "Name": "L2",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        76,
+        50
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407ca00000000000",
+        "Text": "458"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4030000000000000",
+        "Text": "16"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 31,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      29686030
+    ],
+    "Name": "[R0, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        82,
+        48,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407e900000000000",
+        "Text": "489"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": false
+    }
+  },
+  {
+    "Index": 32,
+    "Parent": 31,
+    "RuntimeId": [
+      7,
+      8440,
+      65847680
+    ],
+    "Name": "R0",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        82,
+        48
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407f700000000000",
+        "Text": "503"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 33,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      55758211
+    ],
+    "Name": "[R1, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        82,
+        49,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4080b80000000000",
+        "Text": "535"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": false
+    }
+  },
+  {
+    "Index": 34,
+    "Parent": 33,
+    "RuntimeId": [
+      7,
+      8440,
+      32061857
+    ],
+    "Name": "R1",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        82,
+        49
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4081280000000000",
+        "Text": "549"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 35,
+    "Parent": 24,
+    "RuntimeId": [
+      7,
+      8440,
+      20121257
+    ],
+    "Name": "[R2, MultiFunPlayer.UI.Controls.ViewModels.AxisModel]",
+    "AutomationId": "",
+    "ClassName": "TabItem",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        91,
+        82,
+        50,
+        44,
+        32,
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114,
+        46,
+        85,
+        73,
+        46,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108,
+        115,
+        46,
+        86,
+        105,
+        101,
+        119,
+        77,
+        111,
+        100,
+        101,
+        108,
+        115,
+        46,
+        65,
+        120,
+        105,
+        115,
+        77,
+        111,
+        100,
+        101,
+        108,
+        93
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        73,
+        116,
+        101,
+        109
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.TabItem",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4082280000000000",
+        "Text": "581"
+      },
+      "Y": {
+        "Bits": "4077800000000000",
+        "Text": "376"
+      },
+      "Width": {
+        "Bits": "4047000000000000",
+        "Text": "46"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionItemPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Selected": false
+    }
+  },
+  {
+    "Index": 36,
+    "Parent": 35,
+    "RuntimeId": [
+      7,
+      8440,
+      46873590
+    ],
+    "Name": "R2",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        82,
+        50
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4082980000000000",
+        "Text": "595"
+      },
+      "Y": {
+        "Bits": "4078200000000000",
+        "Text": "386"
+      },
+      "Width": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 37,
+    "Parent": 5,
+    "RuntimeId": [
+      7,
+      8440,
+      19209127
+    ],
+    "Name": "Axis values",
+    "AutomationId": "",
+    "ClassName": "Expander",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        65,
+        120,
+        105,
+        115,
+        32,
+        118,
+        97,
+        108,
+        117,
+        101,
+        115
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        69,
+        120,
+        112,
+        97,
+        110,
+        100,
+        101,
+        114
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Group",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "407ca00000000000",
+        "Text": "458"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "ExpandCollapsePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Expanded": "Collapsed"
+    }
+  },
+  {
+    "Index": 38,
+    "Parent": 37,
+    "RuntimeId": [
+      7,
+      8440,
+      38664423
+    ],
+    "Name": "",
+    "AutomationId": "HeaderSite",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        72,
+        101,
+        97,
+        100,
+        101,
+        114,
+        83,
+        105,
+        116,
+        101
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408be80000000000",
+        "Text": "893"
+      },
+      "Y": {
+        "Bits": "407ca00000000000",
+        "Text": "458"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 39,
+    "Parent": 38,
+    "RuntimeId": [
+      7,
+      8440,
+      12435494
+    ],
+    "Name": "",
+    "AutomationId": "ExpanderButton",
+    "ClassName": "Button",
+    "HelpText": "Open",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        69,
+        120,
+        112,
+        97,
+        110,
+        100,
+        101,
+        114,
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        79,
+        112,
+        101,
+        110
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408be80000000000",
+        "Text": "893"
+      },
+      "Y": {
+        "Bits": "407ca00000000000",
+        "Text": "458"
+      },
+      "Width": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "TogglePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Toggle": "Off"
+    }
+  },
+  {
+    "Index": 40,
+    "Parent": 37,
+    "RuntimeId": [
+      7,
+      8440,
+      44810590
+    ],
+    "Name": "Axis values",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        65,
+        120,
+        105,
+        115,
+        32,
+        118,
+        97,
+        108,
+        117,
+        101,
+        115
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4076b00000000000",
+        "Text": "363"
+      },
+      "Y": {
+        "Bits": "407d400000000000",
+        "Text": "468"
+      },
+      "Width": {
+        "Bits": "4080900000000000",
+        "Text": "530"
+      },
+      "Height": {
+        "Bits": "4031000000000000",
+        "Text": "17"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 41,
+    "Parent": 1,
+    "RuntimeId": [
+      7,
+      8440,
+      642126
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "OutputTargetView",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        79,
+        117,
+        116,
+        112,
+        117,
+        116,
+        84,
+        97,
+        114,
+        103,
+        101,
+        116,
+        86,
+        105,
+        101,
+        119
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Custom",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4080100000000000",
+        "Text": "514"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 42,
+    "Parent": 41,
+    "RuntimeId": [
+      7,
+      8440,
+      5779136
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "TabControl",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        97,
+        98,
+        67,
+        111,
+        110,
+        116,
+        114,
+        111,
+        108
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Tab",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4075f00000000000",
+        "Text": "351"
+      },
+      "Y": {
+        "Bits": "4080100000000000",
+        "Text": "514"
+      },
+      "Width": {
+        "Bits": "4082100000000000",
+        "Text": "578"
+      },
+      "Height": {
+        "Bits": "4042000000000000",
+        "Text": "36"
+      }
+    },
+    "Patterns": [
+      "SelectionPatternIdentifiers.Pattern",
+      "ScrollPatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern",
+      "ItemContainerPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 43,
+    "Parent": 1,
+    "RuntimeId": [
+      7,
+      8440,
+      52012230
+    ],
+    "Name": "",
+    "AutomationId": "PART_VerticalScrollBar",
+    "ClassName": "ScrollBar",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        86,
+        101,
+        114,
+        116,
+        105,
+        99,
+        97,
+        108,
+        83,
+        99,
+        114,
+        111,
+        108,
+        108,
+        66,
+        97,
+        114
+      ],
+      "ClassName": [
+        83,
+        99,
+        114,
+        111,
+        108,
+        108,
+        66,
+        97,
+        114
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.ScrollBar",
+    "IsEnabled": false,
+    "IsOffscreen": true,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": null,
+    "Patterns": [
+      "RangeValuePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {
+      "Range": {
+        "Value": {
+          "Bits": "0000000000000000",
+          "Text": "0"
+        },
+        "Minimum": {
+          "Bits": "0000000000000000",
+          "Text": "0"
+        },
+        "Maximum": {
+          "Bits": "0000000000000000",
+          "Text": "0"
+        },
+        "SmallChange": {
+          "Bits": "3fb999999999999a",
+          "Text": "0.1"
+        },
+        "LargeChange": {
+          "Bits": "3ff0000000000000",
+          "Text": "1"
+        },
+        "IsReadOnly": true
+      }
+    }
+  },
+  {
+    "Index": 44,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      65456887
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Image",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        73,
+        109,
+        97,
+        103,
+        101
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Image",
+    "IsEnabled": true,
+    "IsOffscreen": true,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": null,
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 45,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      52241078
+    ],
+    "Name": "MultiFunPlayer",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        77,
+        117,
+        108,
+        116,
+        105,
+        70,
+        117,
+        110,
+        80,
+        108,
+        97,
+        121,
+        101,
+        114
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4078300000000000",
+        "Text": "387"
+      },
+      "Y": {
+        "Bits": "4064400000000000",
+        "Text": "162"
+      },
+      "Width": {
+        "Bits": "4057400000000000",
+        "Text": "93"
+      },
+      "Height": {
+        "Bits": "4030000000000000",
+        "Text": "16"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 46,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      407659
+    ],
+    "Name": "v1.32.1",
+    "AutomationId": "",
+    "ClassName": "TextBlock",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [
+        118,
+        49,
+        46,
+        51,
+        50,
+        46,
+        49
+      ],
+      "AutomationId": [],
+      "ClassName": [
+        84,
+        101,
+        120,
+        116,
+        66,
+        108,
+        111,
+        99,
+        107
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Text",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "407f100000000000",
+        "Text": "497"
+      },
+      "Y": {
+        "Bits": "4064400000000000",
+        "Text": "162"
+      },
+      "Width": {
+        "Bits": "4046800000000000",
+        "Text": "45"
+      },
+      "Height": {
+        "Bits": "4030000000000000",
+        "Text": "16"
+      }
+    },
+    "Patterns": [
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 47,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      3668935
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4087d00000000000",
+        "Text": "762"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 48,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      33020419
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4086900000000000",
+        "Text": "722"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 49,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      28748320
+    ],
+    "Name": "",
+    "AutomationId": "",
+    "ClassName": "Button",
+    "HelpText": "",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": []
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4085500000000000",
+        "Text": "682"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 50,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      57408296
+    ],
+    "Name": "",
+    "AutomationId": "PART_MinimizeButton",
+    "ClassName": "Button",
+    "HelpText": "Minimize",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        77,
+        105,
+        110,
+        105,
+        109,
+        105,
+        122,
+        101,
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        77,
+        105,
+        110,
+        105,
+        109,
+        105,
+        122,
+        101
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "4089980000000000",
+        "Text": "819"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 51,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      46912618
+    ],
+    "Name": "",
+    "AutomationId": "PART_MaximizeRestoreButton",
+    "ClassName": "Button",
+    "HelpText": "Maximize",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        77,
+        97,
+        120,
+        105,
+        109,
+        105,
+        122,
+        101,
+        82,
+        101,
+        115,
+        116,
+        111,
+        114,
+        101,
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        77,
+        97,
+        120,
+        105,
+        109,
+        105,
+        122,
+        101
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": false,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": false,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408ad80000000000",
+        "Text": "859"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  },
+  {
+    "Index": 52,
+    "Parent": 0,
+    "RuntimeId": [
+      7,
+      8440,
+      19560385
+    ],
+    "Name": "",
+    "AutomationId": "PART_CloseButton",
+    "ClassName": "Button",
+    "HelpText": "Close",
+    "TextUtf16": {
+      "Name": [],
+      "AutomationId": [
+        80,
+        65,
+        82,
+        84,
+        95,
+        67,
+        108,
+        111,
+        115,
+        101,
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "ClassName": [
+        66,
+        117,
+        116,
+        116,
+        111,
+        110
+      ],
+      "HelpText": [
+        67,
+        108,
+        111,
+        115,
+        101
+      ]
+    },
+    "Type": "ControlType.Button",
+    "IsEnabled": true,
+    "IsOffscreen": false,
+    "IsKeyboardFocusable": true,
+    "HasKeyboardFocus": false,
+    "Bounds": {
+      "X": {
+        "Bits": "408c180000000000",
+        "Text": "899"
+      },
+      "Y": {
+        "Bits": "4063400000000000",
+        "Text": "154"
+      },
+      "Width": {
+        "Bits": "4044000000000000",
+        "Text": "40"
+      },
+      "Height": {
+        "Bits": "4040000000000000",
+        "Text": "32"
+      }
+    },
+    "Patterns": [
+      "InvokePatternIdentifiers.Pattern",
+      "SynchronizedInputPatternIdentifiers.Pattern"
+    ],
+    "Values": {}
+  }
+]

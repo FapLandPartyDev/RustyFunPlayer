@@ -1,0 +1,24 @@
+{
+  "archive": ".artifacts/windows-reference-transfer-881/mfp-prior32-complete.tar.xz",
+  "archive_sha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+  "manifest_product": "1.32.1.36c08fb",
+  "dpi": 96,
+  "files": [
+    {
+      "path": "window.png",
+      "sha256": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50"
+    },
+    {
+      "path": "client.png",
+      "sha256": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50"
+    },
+    {
+      "path": "automation.json",
+      "sha256": "ade4698e26cdea30da82550c96c0c7d8aff6a1f9dc83b3c568657f06476bfa5e"
+    },
+    {
+      "path": "state.json",
+      "sha256": "e86708eb1fd5d4e6f0db403932027dfae5b7d6e4f653d106f5b57c64acf5519d"
+    }
+  ]
+}

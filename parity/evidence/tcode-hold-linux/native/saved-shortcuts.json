@@ -1,0 +1,163 @@
+[
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "rising"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::rising",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "falling"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::falling",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "both"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::both",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "button_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "MARK",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "CLICK",
+    "trigger": {
+      "kind": "button_click",
+      "count": 2,
+      "maximum_interval_ms": 400
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::click",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "HOLD",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 300,
+      "maximum_duration_ms": 1000,
+      "mode": "on_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::released",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "TIMED",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 400,
+      "maximum_duration_ms": 500,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::held",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "RETIRING",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 1600,
+      "maximum_duration_ms": -1,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::retired",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

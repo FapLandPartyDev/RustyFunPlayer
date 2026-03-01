@@ -1,0 +1,799 @@
+{
+  "status": "FAIL: engine compatibility still has unsupported original-unobserved NaN payloads",
+  "scope": "Independent research only; no production edits, no variant approvals, no full-product acceptance",
+  "policy": "Only exact NaN bits originally observed for the exact case input and exact trace field may vary; every other bit, error and structure remains exact. Sets are never populated from Rust outputs. New original observations are research candidates, not production acceptance edits.",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+  "original": {
+    "configuration": "Release",
+    "sdk": "9.0.100",
+    "runtime": "9.0.0",
+    "tiering": "default; inherited COMPlus_/DOTNET tiering/TC/Jit/ReadyToRun overrides removed",
+    "algorithm": "EngineSource.cs matches verbatim extraction from unchanged copied reference/upstream; test boundaries provide WPF/property notification and controlled providers only"
+  },
+  "rust": {
+    "compiler": "rustc 1.100.0 (0ef1bc386 2026-11-09), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "profiles": [
+      "debug",
+      "release thin-LTO debug=1"
+    ],
+    "current_core_canonical_manifest_sha256": "5a5fe4a88ffd6488d731d23a1ce093801916e54e1a8d90bff1a43e2dd4e46ea1",
+    "dependency_versions_and_checksums_match_repository_lock": true,
+    "harness_adaptations": "MotionProviders callback and Result, script Resource Arc; isolated workspace with production release profile"
+  },
+  "corpus": {
+    "cases": 7000,
+    "random_pathological_cases": 5000,
+    "finite_reachable_cases": 2000,
+    "requested_ticks": 36000,
+    "sha256": "8a8378c5bb5c55eb44a938aa0dc9092fadae524344a93c07ec774af74cac39f8",
+    "original_observations": "Two natural-order runs, one reverse-order run, one after12,000 finite warmup cases, one after full7,000-case corpus;1,015 originally unsupported cases additionally have independent cold process observations. All original invocations are unmodified default tiering Release."
+  },
+  "broad_summary": {
+    "profiles": {
+      "debug": {
+        "cases": 7000,
+        "strict_mismatch_cases": 923,
+        "allowed_observed_nan_cases": 882,
+        "unobserved_cases": 41,
+        "unobserved_fields": 106,
+        "by_kind": {
+          "NaN_payload": 106
+        },
+        "by_field": {
+          "(0, 'states', 0, 'State', 'Value')": 4,
+          "(1, 'states', 0, 'State', 'Value')": 4,
+          "(0, 'states', 0, 'State', 'AutoHomeTime')": 4,
+          "(2, 'states', 0, 'State', 'Value')": 3,
+          "(3, 'states', 0, 'State', 'Value')": 2,
+          "(0, 'states', 1, 'State', 'ScriptValue')": 5,
+          "(1, 'states', 1, 'State', 'ScriptValue')": 5,
+          "(2, 'states', 1, 'State', 'ScriptValue')": 5,
+          "(3, 'states', 1, 'State', 'ScriptValue')": 4,
+          "(2, 'states', 1, 'State', 'Value')": 2,
+          "(3, 'states', 1, 'State', 'Value')": 2,
+          "(2, 'states', 2, 'State', 'AutoHomeTime')": 4,
+          "(3, 'states', 2, 'State', 'AutoHomeTime')": 3,
+          "(0, 'states', 2, 'State', 'ScriptValue')": 3,
+          "(1, 'states', 2, 'State', 'ScriptValue')": 3,
+          "(3, 'states', 0, 'State', 'AutoHomeTime')": 8,
+          "(0, 'states', 2, 'State', 'AutoHomeTime')": 5,
+          "(0, 'states', 2, 'State', 'Value')": 5,
+          "(1, 'states', 2, 'State', 'Value')": 4,
+          "(2, 'states', 2, 'State', 'Value')": 5,
+          "(3, 'states', 2, 'State', 'Value')": 4,
+          "(2, 'states', 0, 'State', 'AutoHomeTime')": 5,
+          "(3, 'states', 1, 'State', 'AutoHomeTime')": 3,
+          "(0, 'states', 1, 'State', 'AutoHomeTime')": 2,
+          "(0, 'states', 1, 'State', 'Value')": 1,
+          "(1, 'states', 1, 'State', 'Value')": 1,
+          "(2, 'states', 1, 'State', 'AutoHomeTime')": 1,
+          "(1, 'states', 2, 'State', 'AutoHomeTime')": 1,
+          "(1, 'states', 0, 'State', 'AutoHomeTime')": 2,
+          "(0, 'states', 0, 'State', 'ScriptValue')": 1,
+          "(1, 'states', 0, 'State', 'ScriptValue')": 1,
+          "(2, 'states', 0, 'State', 'ScriptValue')": 1,
+          "(3, 'states', 0, 'State', 'ScriptValue')": 1,
+          "(2, 'states', 2, 'State', 'ScriptValue')": 1,
+          "(3, 'states', 2, 'State', 'ScriptValue')": 1
+        }
+      },
+      "release": {
+        "cases": 7000,
+        "strict_mismatch_cases": 958,
+        "allowed_observed_nan_cases": 645,
+        "unobserved_cases": 313,
+        "unobserved_fields": 865,
+        "by_kind": {
+          "NaN_payload": 865
+        },
+        "by_field": {
+          "(1, 'states', 0, 'State', 'Value')": 40,
+          "(0, 'states', 0, 'State', 'ScriptValue')": 37,
+          "(1, 'states', 0, 'State', 'ScriptValue')": 37,
+          "(2, 'states', 0, 'State', 'ScriptValue')": 35,
+          "(3, 'states', 0, 'State', 'ScriptValue')": 32,
+          "(3, 'states', 1, 'State', 'Value')": 37,
+          "(0, 'states', 2, 'State', 'ScriptValue')": 31,
+          "(1, 'states', 2, 'State', 'ScriptValue')": 31,
+          "(3, 'states', 2, 'State', 'Value')": 49,
+          "(0, 'states', 0, 'State', 'AutoHomeTime')": 4,
+          "(1, 'position')": 3,
+          "(2, 'position')": 12,
+          "(0, 'states', 2, 'State', 'Value')": 22,
+          "(1, 'states', 2, 'State', 'Value')": 45,
+          "(2, 'states', 2, 'State', 'Value')": 46,
+          "(2, 'states', 0, 'State', 'Value')": 37,
+          "(3, 'states', 0, 'State', 'Value')": 40,
+          "(0, 'states', 1, 'State', 'ScriptValue')": 32,
+          "(1, 'states', 1, 'State', 'ScriptValue')": 33,
+          "(2, 'states', 1, 'State', 'ScriptValue')": 28,
+          "(3, 'states', 1, 'State', 'ScriptValue')": 27,
+          "(1, 'states', 1, 'State', 'Value')": 32,
+          "(2, 'states', 1, 'State', 'Value')": 35,
+          "(2, 'states', 2, 'State', 'AutoHomeTime')": 4,
+          "(3, 'states', 2, 'State', 'AutoHomeTime')": 3,
+          "(0, 'states', 1, 'State', 'Value')": 17,
+          "(0, 'states', 0, 'State', 'Value')": 22,
+          "(3, 'position')": 14,
+          "(2, 'states', 2, 'State', 'ScriptValue')": 27,
+          "(3, 'states', 2, 'State', 'ScriptValue')": 26,
+          "(3, 'states', 0, 'State', 'AutoHomeTime')": 8,
+          "(0, 'states', 2, 'State', 'AutoHomeTime')": 5,
+          "(2, 'states', 0, 'State', 'AutoHomeTime')": 5,
+          "(3, 'states', 1, 'State', 'AutoHomeTime')": 3,
+          "(0, 'states', 1, 'State', 'AutoHomeTime')": 2,
+          "(2, 'states', 1, 'State', 'AutoHomeTime')": 1,
+          "(1, 'states', 2, 'State', 'AutoHomeTime')": 1,
+          "(1, 'states', 0, 'State', 'AutoHomeTime')": 2
+        }
+      }
+    },
+    "original_changed_cases": 892,
+    "additional_original_observations": 15015,
+    "original_non_nan_changes": 0
+  },
+  "all_non_nan_mismatch_counts": {
+    "finite": 0,
+    "infinity": 0,
+    "signed_zero": 0,
+    "NaN_classification": 0,
+    "errors_structure": 0
+  },
+  "minimized_summary": {
+    "minimal-debug": {
+      "cases": 24,
+      "unobserved_cases": 8,
+      "unobserved_fields": 12,
+      "non_nan_payload_differences": 0
+    },
+    "minimal-release": {
+      "cases": 24,
+      "unobserved_cases": 12,
+      "unobserved_fields": 16,
+      "non_nan_payload_differences": 0
+    },
+    "reduced-debug": {
+      "cases": 30,
+      "unobserved_cases": 8,
+      "unobserved_fields": 12,
+      "non_nan_payload_differences": 0
+    },
+    "reduced-release": {
+      "cases": 30,
+      "unobserved_cases": 13,
+      "unobserved_fields": 17,
+      "non_nan_payload_differences": 0
+    }
+  },
+  "representative_unsupported_cases": [
+    {
+      "input": {
+        "name": "reduced:autohome-add:7ff8000000000042:fff8000000000100",
+        "axes": [
+          {
+            "id": "L0",
+            "settings": {
+              "LinkAxisHasPriority": false,
+              "LinkAxis": null,
+              "SmartLimitInputAxis": null,
+              "SmartLimitPoints": [
+                {
+                  "Input": "4039000000000000",
+                  "Output": "4059000000000000"
+                },
+                {
+                  "Input": "4056800000000000",
+                  "Output": "0000000000000000"
+                }
+              ],
+              "SmartLimitMode": "Value",
+              "SmartLimitTargetValue": "3fe0000000000000",
+              "InterpolationType": "Pchip",
+              "AutoHomeEnabled": true,
+              "AutoHomeDelay": "4014000000000000",
+              "AutoHomeDuration": "4008000000000000",
+              "AutoHomeTargetValue": "3fe0000000000000",
+              "AutoHomeInsideScript": false,
+              "InvertScript": false,
+              "Offset": "0000000000000000",
+              "ScriptScale": "3ff0000000000000",
+              "LockScript": false,
+              "BypassScript": false,
+              "BypassMotionProvider": false,
+              "BypassTransition": false,
+              "MotionProviderBlend": "0000000000000000",
+              "MotionProviderFillGaps": false,
+              "MotionProviderMinimumGapDuration": "4014000000000000",
+              "MotionProviderSpeedLimitWithAxis": true,
+              "UpdateMotionProviderWhenPaused": false,
+              "UpdateMotionProviderWithoutScript": false,
+              "UpdateMotionProviderWithAxis": null,
+              "SelectedMotionProvider": null,
+              "SpeedLimitEnabled": false,
+              "SpeedLimitUnitsPerSecond": "4024000000000000"
+            },
+            "initial": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "fff8000000000000",
+              "InsideGap": false,
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "7ff8000000000042",
+              "AutoHomeStartValue": "fff8000000000000",
+              "EventCount": 0,
+              "Event": null
+            },
+            "frames": null,
+            "provider": "fff8000000000000"
+          }
+        ],
+        "sync": {
+          "Duration": "0000000000000000",
+          "SyncOnMediaResourceChanged": true,
+          "SyncOnScriptResourceChanged": true,
+          "SyncOnScriptStart": false,
+          "SyncOnScriptEnd": false,
+          "SyncOnMediaPlayPause": true,
+          "SyncOnSeek": true,
+          "SyncOnAutoHomeStartEnd": false
+        },
+        "global": "0000000000000000",
+        "position": "3fe0000000000000",
+        "steps": [
+          {
+            "playing": false,
+            "speed": "3ff0000000000000",
+            "elapsed": "fff8000000000100",
+            "provider": "3fe0000000000000"
+          }
+        ]
+      },
+      "case_sha256": "2bf4514c2c30a2d7aa4f3a36b30b9b66296c8f7beeff3ae5a0966a218f77f5b3",
+      "profile": "debug",
+      "path": [
+        0,
+        "states",
+        0,
+        "State",
+        "AutoHomeTime"
+      ],
+      "original_values": [
+        {
+          "run": "cold",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "warm12k",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "paced",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "paced-start",
+          "value": "7ff8000000000042"
+        }
+      ],
+      "rust": "fff8000000000100",
+      "observed_original_variant": false,
+      "kind": "NaN_payload"
+    },
+    {
+      "input": {
+        "name": "reduced:smart-lerp:7ff8000000000042:fff8000000000100",
+        "axes": [
+          {
+            "id": "L0",
+            "settings": {
+              "LinkAxisHasPriority": false,
+              "LinkAxis": null,
+              "SmartLimitInputAxis": "R0",
+              "SmartLimitPoints": [
+                {
+                  "Input": "0000000000000000",
+                  "Output": "7ff8000000000042"
+                },
+                {
+                  "Input": "4059000000000000",
+                  "Output": "fff8000000000100"
+                }
+              ],
+              "SmartLimitMode": "Value",
+              "SmartLimitTargetValue": "3fe0000000000000",
+              "InterpolationType": "Pchip",
+              "AutoHomeEnabled": false,
+              "AutoHomeDelay": "4014000000000000",
+              "AutoHomeDuration": "4008000000000000",
+              "AutoHomeTargetValue": "3fe0000000000000",
+              "AutoHomeInsideScript": false,
+              "InvertScript": false,
+              "Offset": "0000000000000000",
+              "ScriptScale": "3ff0000000000000",
+              "LockScript": false,
+              "BypassScript": false,
+              "BypassMotionProvider": false,
+              "BypassTransition": false,
+              "MotionProviderBlend": "0000000000000000",
+              "MotionProviderFillGaps": false,
+              "MotionProviderMinimumGapDuration": "4014000000000000",
+              "MotionProviderSpeedLimitWithAxis": true,
+              "UpdateMotionProviderWhenPaused": false,
+              "UpdateMotionProviderWithoutScript": false,
+              "UpdateMotionProviderWithAxis": null,
+              "SelectedMotionProvider": null,
+              "SpeedLimitEnabled": false,
+              "SpeedLimitUnitsPerSecond": "4024000000000000"
+            },
+            "initial": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "fff8000000000000",
+              "InsideGap": false,
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "EventCount": 0,
+              "Event": null
+            },
+            "frames": null,
+            "provider": "fff8000000000000"
+          },
+          {
+            "id": "R0",
+            "settings": {
+              "LinkAxisHasPriority": false,
+              "LinkAxis": null,
+              "SmartLimitInputAxis": null,
+              "SmartLimitPoints": [
+                {
+                  "Input": "4039000000000000",
+                  "Output": "4059000000000000"
+                },
+                {
+                  "Input": "4056800000000000",
+                  "Output": "0000000000000000"
+                }
+              ],
+              "SmartLimitMode": "Value",
+              "SmartLimitTargetValue": "3fe0000000000000",
+              "InterpolationType": "Pchip",
+              "AutoHomeEnabled": false,
+              "AutoHomeDelay": "4014000000000000",
+              "AutoHomeDuration": "4008000000000000",
+              "AutoHomeTargetValue": "3fe0000000000000",
+              "AutoHomeInsideScript": false,
+              "InvertScript": false,
+              "Offset": "0000000000000000",
+              "ScriptScale": "3ff0000000000000",
+              "LockScript": false,
+              "BypassScript": false,
+              "BypassMotionProvider": false,
+              "BypassTransition": false,
+              "MotionProviderBlend": "0000000000000000",
+              "MotionProviderFillGaps": false,
+              "MotionProviderMinimumGapDuration": "4014000000000000",
+              "MotionProviderSpeedLimitWithAxis": true,
+              "UpdateMotionProviderWhenPaused": false,
+              "UpdateMotionProviderWithoutScript": true,
+              "UpdateMotionProviderWithAxis": null,
+              "SelectedMotionProvider": null,
+              "SpeedLimitEnabled": false,
+              "SpeedLimitUnitsPerSecond": "4024000000000000"
+            },
+            "initial": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "fff8000000000000",
+              "InsideGap": false,
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "EventCount": 0,
+              "Event": null
+            },
+            "frames": null,
+            "provider": "fff8000000000000"
+          }
+        ],
+        "sync": {
+          "Duration": "0000000000000000",
+          "SyncOnMediaResourceChanged": true,
+          "SyncOnScriptResourceChanged": true,
+          "SyncOnScriptStart": false,
+          "SyncOnScriptEnd": false,
+          "SyncOnMediaPlayPause": true,
+          "SyncOnSeek": true,
+          "SyncOnAutoHomeStartEnd": false
+        },
+        "global": "0000000000000000",
+        "position": "3fe0000000000000",
+        "steps": [
+          {
+            "playing": false,
+            "speed": "3ff0000000000000",
+            "elapsed": "3fa47ae147ae147b",
+            "provider": "3fe0000000000000"
+          }
+        ]
+      },
+      "case_sha256": "c0c9d181b0889c852f25b756168f62175550072c9fef18e078fb540417324f3c",
+      "profile": "debug",
+      "path": [
+        0,
+        "states",
+        0,
+        "State",
+        "Value"
+      ],
+      "original_values": [
+        {
+          "run": "cold",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "warm12k",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "paced",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "paced-start",
+          "value": "fff8000000000100"
+        }
+      ],
+      "rust": "7ff8000000000042",
+      "observed_original_variant": false,
+      "kind": "NaN_payload"
+    },
+    {
+      "input": {
+        "name": "reduced:script-lerp:7ff8000000000042:fff8000000000100",
+        "axes": [
+          {
+            "id": "L0",
+            "settings": {
+              "LinkAxisHasPriority": false,
+              "LinkAxis": null,
+              "SmartLimitInputAxis": null,
+              "SmartLimitPoints": [
+                {
+                  "Input": "4039000000000000",
+                  "Output": "4059000000000000"
+                },
+                {
+                  "Input": "4056800000000000",
+                  "Output": "0000000000000000"
+                }
+              ],
+              "SmartLimitMode": "Value",
+              "SmartLimitTargetValue": "3fe0000000000000",
+              "InterpolationType": "Linear",
+              "AutoHomeEnabled": false,
+              "AutoHomeDelay": "4014000000000000",
+              "AutoHomeDuration": "4008000000000000",
+              "AutoHomeTargetValue": "3fe0000000000000",
+              "AutoHomeInsideScript": false,
+              "InvertScript": false,
+              "Offset": "0000000000000000",
+              "ScriptScale": "3ff0000000000000",
+              "LockScript": false,
+              "BypassScript": false,
+              "BypassMotionProvider": false,
+              "BypassTransition": false,
+              "MotionProviderBlend": "0000000000000000",
+              "MotionProviderFillGaps": false,
+              "MotionProviderMinimumGapDuration": "4014000000000000",
+              "MotionProviderSpeedLimitWithAxis": true,
+              "UpdateMotionProviderWhenPaused": false,
+              "UpdateMotionProviderWithoutScript": false,
+              "UpdateMotionProviderWithAxis": null,
+              "SelectedMotionProvider": null,
+              "SpeedLimitEnabled": false,
+              "SpeedLimitUnitsPerSecond": "4024000000000000"
+            },
+            "initial": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "fff8000000000000",
+              "InsideGap": false,
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "EventCount": 0,
+              "Event": null
+            },
+            "frames": [
+              {
+                "Position": "0000000000000000",
+                "Value": "3fe0000000000000"
+              },
+              {
+                "Position": "3ff0000000000000",
+                "Value": "7ff8000000000042"
+              }
+            ],
+            "provider": "fff8000000000000"
+          }
+        ],
+        "sync": {
+          "Duration": "0000000000000000",
+          "SyncOnMediaResourceChanged": true,
+          "SyncOnScriptResourceChanged": true,
+          "SyncOnScriptStart": false,
+          "SyncOnScriptEnd": false,
+          "SyncOnMediaPlayPause": true,
+          "SyncOnSeek": true,
+          "SyncOnAutoHomeStartEnd": false
+        },
+        "global": "0000000000000000",
+        "position": "fff8000000000100",
+        "steps": [
+          {
+            "playing": false,
+            "speed": "3ff0000000000000",
+            "elapsed": "3fa47ae147ae147b",
+            "provider": "3fe0000000000000"
+          }
+        ]
+      },
+      "case_sha256": "d5c6c47d64affd6aa3bd03b923b851136bb58e1cba7264b36d34ef7e089642cc",
+      "profile": "release",
+      "path": [
+        0,
+        "states",
+        0,
+        "State",
+        "ScriptValue"
+      ],
+      "original_values": [
+        {
+          "run": "cold",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "warm12k",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "paced",
+          "value": "7ff8000000000042"
+        },
+        {
+          "run": "paced-start",
+          "value": "7ff8000000000042"
+        }
+      ],
+      "rust": "fff8000000000100",
+      "observed_original_variant": false,
+      "kind": "NaN_payload"
+    },
+    {
+      "input": {
+        "name": "reduced:home-target:7ff8000000000042:fff8000000000100",
+        "axes": [
+          {
+            "id": "L0",
+            "settings": {
+              "LinkAxisHasPriority": false,
+              "LinkAxis": null,
+              "SmartLimitInputAxis": null,
+              "SmartLimitPoints": [
+                {
+                  "Input": "4039000000000000",
+                  "Output": "4059000000000000"
+                },
+                {
+                  "Input": "4056800000000000",
+                  "Output": "0000000000000000"
+                }
+              ],
+              "SmartLimitMode": "Value",
+              "SmartLimitTargetValue": "3fe0000000000000",
+              "InterpolationType": "Pchip",
+              "AutoHomeEnabled": true,
+              "AutoHomeDelay": "0000000000000000",
+              "AutoHomeDuration": "4008000000000000",
+              "AutoHomeTargetValue": "fff8000000000100",
+              "AutoHomeInsideScript": false,
+              "InvertScript": false,
+              "Offset": "0000000000000000",
+              "ScriptScale": "3ff0000000000000",
+              "LockScript": false,
+              "BypassScript": false,
+              "BypassMotionProvider": false,
+              "BypassTransition": false,
+              "MotionProviderBlend": "0000000000000000",
+              "MotionProviderFillGaps": false,
+              "MotionProviderMinimumGapDuration": "4014000000000000",
+              "MotionProviderSpeedLimitWithAxis": true,
+              "UpdateMotionProviderWhenPaused": false,
+              "UpdateMotionProviderWithoutScript": false,
+              "UpdateMotionProviderWithAxis": null,
+              "SelectedMotionProvider": null,
+              "SpeedLimitEnabled": false,
+              "SpeedLimitUnitsPerSecond": "4024000000000000"
+            },
+            "initial": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "fff8000000000000",
+              "InsideGap": false,
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "7ff8000000000042",
+              "AutoHomeStartValue": "fff8000000000000",
+              "EventCount": 0,
+              "Event": null
+            },
+            "frames": null,
+            "provider": "fff8000000000000"
+          }
+        ],
+        "sync": {
+          "Duration": "0000000000000000",
+          "SyncOnMediaResourceChanged": true,
+          "SyncOnScriptResourceChanged": true,
+          "SyncOnScriptStart": false,
+          "SyncOnScriptEnd": false,
+          "SyncOnMediaPlayPause": true,
+          "SyncOnSeek": true,
+          "SyncOnAutoHomeStartEnd": false
+        },
+        "global": "0000000000000000",
+        "position": "3fe0000000000000",
+        "steps": [
+          {
+            "playing": false,
+            "speed": "3ff0000000000000",
+            "elapsed": "3fa47ae147ae147b",
+            "provider": "3fe0000000000000"
+          }
+        ]
+      },
+      "case_sha256": "220cebf30f78bce51673482ee9057f0f19c30ac5d2b516c9321b3bd7792c7cdd",
+      "profile": "release",
+      "path": [
+        0,
+        "states",
+        0,
+        "State",
+        "Value"
+      ],
+      "original_values": [
+        {
+          "run": "cold",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "warm12k",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "paced",
+          "value": "fff8000000000100"
+        },
+        {
+          "run": "paced-start",
+          "value": "fff8000000000100"
+        }
+      ],
+      "rust": "7ff8000000000042",
+      "observed_original_variant": false,
+      "kind": "NaN_payload"
+    },
+    {
+      "input": {
+        "name": "reduced:media-two-nan",
+        "axes": [],
+        "sync": {
+          "Duration": "0000000000000000",
+          "SyncOnMediaResourceChanged": true,
+          "SyncOnScriptResourceChanged": true,
+          "SyncOnScriptStart": false,
+          "SyncOnScriptEnd": false,
+          "SyncOnMediaPlayPause": true,
+          "SyncOnSeek": true,
+          "SyncOnAutoHomeStartEnd": false
+        },
+        "global": "0000000000000000",
+        "position": "3f947ae147ae147b",
+        "steps": [
+          {
+            "playing": true,
+            "speed": "7ff8000000000000",
+            "elapsed": "fff8000000000000",
+            "provider": "3fe0000000000000"
+          },
+          {
+            "playing": true,
+            "speed": "fff0000000000000",
+            "elapsed": "0000000000000000",
+            "provider": "3fe0000000000000"
+          }
+        ]
+      },
+      "case_sha256": "5eec9afc9e9d02843a2085163976eefd1c23dcee05de30e48f328564ef4bb805",
+      "profile": "release",
+      "path": [
+        1,
+        "position"
+      ],
+      "original_values": [
+        {
+          "run": "cold",
+          "value": "fff8000000000000"
+        },
+        {
+          "run": "warm12k",
+          "value": "fff8000000000000"
+        },
+        {
+          "run": "paced",
+          "value": "fff8000000000000"
+        },
+        {
+          "run": "paced-start",
+          "value": "fff8000000000000"
+        }
+      ],
+      "rust": "7ff8000000000000",
+      "observed_original_variant": false,
+      "kind": "NaN_payload"
+    }
+  ],
+  "strict_per_case_input_validation": true,
+  "production_fixture_changes": false,
+  "limits": [
+    "This compares the kernel with controlled provider outputs and raw state injection; it is not scheduling, provider implementation, output transport, UI or full application acceptance.",
+    "No claim that all possible original tier/CPU/OS payload variants have been enumerated. Unobserved values remain failures.",
+    "Results bind the frozen copied core; future source/compiler/profile changes need revalidation.",
+    "Per-case exact observed variants may explain failures but do not authorize general operand-payload propagation rules or NaN canonicalization."
+  ],
+  "artifacts": {
+    "source_manifest": "final-input-manifest.json",
+    "source_manifest_sha256": "7ea8c37c45eb00661ae741bb437bba4c76e05bbe6581f219e3e4bcda630ca276",
+    "artifact_hashes": "evidence-hashes.json",
+    "broad_unknowns": "unobserved.json",
+    "original_variations": "original-variations.json",
+    "exact_original_membership_candidates": "observed-nan-membership.json",
+    "minimized_inputs": "reduced-cases.jsonl",
+    "minimized_field_observations": "minimized-comparison.json"
+  }
+}

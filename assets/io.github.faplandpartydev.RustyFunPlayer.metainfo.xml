@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.faplandpartydev.RustyFunPlayer</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <name>RustyFunPlayer</name>
+  <summary>Synchronize multi-axis scripts with media playback</summary>
+  <developer id="io.github.faplandpartydev">
+    <name>RustyFunPlayer contributors</name>
+  </developer>
+  <description>
+    <p>
+      RustyFunPlayer is a native Rust rewrite of MultiFunPlayer. It follows the
+      playback position of a media player and drives multi-axis devices from matching scripts.
+    </p>
+    <p>
+      This is an unofficial, independent port. It is not affiliated with, endorsed by or
+      supported by Yoooi, the author of MultiFunPlayer.
+    </p>
+    <ul>
+      <li>Media sources such as mpv, VLC, MPC-HC, OFS, Plex, Jellyfin, Emby and web video</li>
+      <li>Serial, network and Buttplug outputs with per-axis ranges and motion providers</li>
+      <li>EDI games, including games running under Wine and Proton</li>
+      <li>Keyboard, gamepad and desktop portal shortcuts</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.faplandpartydev.RustyFunPlayer.desktop</launchable>
+  <url type="homepage">https://github.com/FapLandPartyDev/RustyFunPlayer</url>
+  <url type="bugtracker">https://github.com/FapLandPartyDev/RustyFunPlayer/issues</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>funscript</keyword>
+    <keyword>TCode</keyword>
+    <keyword>Buttplug</keyword>
+  </keywords>
+  <provides>
+    <binary>rustyfunplayer</binary>
+    <binary>rustyfunplayer-detect</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>gamepad</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-01"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

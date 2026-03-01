@@ -1,0 +1,10 @@
+{
+  "reference": "24c6ddb9690a7523f27c3599a8a5dc8439a1d019",
+  "package": "/nix/store/9shf24lbzba13r03lyssxazsn4jxdh1h-multifunplayer-0.1.0",
+  "package_derivation": "/nix/store/36xbh1bgbc401j4zm5r1r6s6gs2j3ghm-multifunplayer-0.1.0.drv",
+  "package_source": "/nix/store/i9i4pa8ibbf5jcyvw7gy3pqv43zi33rw-source",
+  "package_source_files": 920,
+  "package_source_frozen_differences": [],
+  "wrapper_sha256": "8d66bfafd503ccffff1a6fb2ba2b0fa373c8f08da6cde11883aa7659beee3170",
+  "unwrapped_sha256": "93dc87386e2f46490bea1dc333ae7a4c5994ddbd0040d78688e15c88025043b4"
+}

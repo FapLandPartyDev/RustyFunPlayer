@@ -1,0 +1,20 @@
+{
+  "test_driver_config": "/nix/store/9f635csqa81ndiivcfd9ya47m2nhjvr9-driverConfiguration.json",
+  "test_script": "/nix/store/i64xrmdxsgb11xjingqxdjzxdqvy2rdn-test-script",
+  "vm_start_script": "/nix/store/avjzpy2ngxisqb0v855i5cwbm19b1pcz-nixos-vm/bin/run-machine-vm",
+  "kernel_init_system": "/nix/store/iw4565x5yrsb29pvjmd7bn7mrcl0zf7k-nixos-system-machine-test",
+  "system_sw": "/nix/store/gy846sll4xr69dij1ykil5qf8dwrwb4x-system-path",
+  "app_link": "/nix/store/h7nxrsijv0gjbrm37myq16lqbxnlfzam-multifunplayer-0.1.0/bin/multifunplayer",
+  "vlc_link": "/nix/store/abrrgszr971b27wrwv6lnd813ni8vx5j-vlc-3.0.24/bin/cvlc",
+  "keyring_link": "/nix/store/znbmchghkgwc3wc514kdi7kcc5w7n4h4-gnome-keyring-50.0/bin/gnome-keyring-daemon",
+  "native_elf": {
+    "magic": "7f454c46",
+    "class": 64,
+    "machine": "x86_64 (62)"
+  },
+  "uid_evidence": [
+    "runuser: session opened for user mfp-test(uid=1000) by(uid=0)",
+    "dbus-daemon: session uid=1000"
+  ],
+  "guest_runtime": "Native NixOS Linux6.18.63 in booted QEMU TCG guest; ordinary user actual ELF app, actual VLC3.0.24, GNOME Keyring/Secret Service, Xvfb/Openbox/Vulkan software rendering; no Wine"
+}

@@ -1,0 +1,7 @@
+# Native axis numeric shortcuts
+
+The exact Linux executable `2b9fe560f43dab193ba3a3407098048970aafaa8778fea7c980cf685731c75ba` passed the twenty targeted Set and Offset actions. Independent native GPUI testing verified catalog assignment, both setting orders, in-place stepping and clamping, original units and defaults, invalid text recovery, and normal restart. The fresh Script Scale setter opened at 1%. Entering an out-of-bounds percentage painted the accepted bound immediately. [Independent review](independent-review.md) · [Checksummed raw evidence](independent.tar.gz) · [Native target and time field](axis-and-value.png)
+
+Real mpv and Serial over a kernel PTY verified targeted offset and scale, relative accumulation, untouched axes, speed conversion, and enabled speed limiting with the original unlimited `"Infinity"` value across restart. All twenty same-name scalar C# callbacks preserved their precise bits and order. Independent timed SR6 replay accepted 4,344 commands. The maintained workflow independently replayed another 2,472. Formatting, Clippy and 292 workspace tests passed. [Parent timed replay](formatted-sr6.log) · [Media shortcut regression](media-formatted.log) · [Bypass regression](bypass-formatted.log)
+
+Active smart-limit, auto-home and provider trajectories for each individual shortcut, Polled mode, paired original Windows visuals, and installed and physical-device results for this exact build remain open. This checkpoint does not clear the baseline gate.

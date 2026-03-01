@@ -1,0 +1,82 @@
+[package]
+name = "rfp-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+unicode-general-category.workspace = true
+unicode-normalization.workspace = true
+ryu.workspace = true
+fancy-regex = { version = "=0.20.2", default-features = false, features = ["std", "unicode", "perf"] }
+
+[package.metadata.cargo-shear]
+# Reached through `oracle_modules!`, which cargo-shear cannot expand.
+ignored-paths = [
+    "src/media/uri/*.rs",
+    "src/script/json_buffer.rs",
+    "src/script/json_lex.rs",
+    "src/script/json_number.rs",
+    "src/script/json_string.rs",
+]
+
+[features]
+# Exports internal parser stages to the differential probes in `examples/`.
+oracle = []
+
+[dev-dependencies]
+criterion = { version = "=0.8.2", default-features = false, features = ["cargo_bench_support"] }
+serde_json.workspace = true
+
+# Workloads shared with the upstream harness in `tools/bench`.
+[[bench]]
+name = "upstream"
+harness = false
+
+# Probes that call stages exported only by the `oracle` feature.
+[[example]]
+name = "json_buffer_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_authority_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_components_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_compression_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_dns_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_host_text_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_ipv4_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_ipv6_format_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_ipv6_probe"
+required-features = ["oracle"]
+
+[[example]]
+name = "uri_minimal_probe"
+required-features = ["oracle"]

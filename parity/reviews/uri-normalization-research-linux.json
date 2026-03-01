@@ -1,0 +1,171 @@
+{
+  "scope": "Read-only research for FormC normalization and the URI DnsIri strip-bidi/normalization stage; candidate dependency assessment, not production implementation acceptance.",
+  "verdict": "RESEARCH COMPLETE: unicode-normalization0.1.22 matches measured CLR9/ICU72 NFC data with explicit CLR validation/identity rules. Production implementation unreviewed here; full URI/application parity remains OPEN/FAIL.",
+  "runtime": {
+    "Runtime": "9.0.0",
+    "Compare": 30873,
+    "Maps": [
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+    ]
+  },
+  "icu_data_version": {
+    "ICU": [
+      72,
+      1,
+      0,
+      0
+    ],
+    "Unicode": [
+      15,
+      0,
+      0,
+      0
+    ]
+  },
+  "reference": "Actual String.Normalize(FormC), String.IsNormalized(FormC), UriHelper.StripBidiControlCharacters and Uri.CheckAuthorityHelperHandleDnsIri invoked on pinned.NET9.0.0. No substituted normalization implementation.",
+  "candidate": {
+    "dependency": "unicode-normalization = \"=0.1.22\"",
+    "unicode_version": [
+      15,
+      0,
+      0
+    ],
+    "algorithm": "UnicodeNormalization::nfc plus CLR input validation, separately exercised URI strip/concatenation/error state model. No stream_safe transform.",
+    "source": "/tmp/mfp-cargo/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-normalization-0.1.22",
+    "code": "probe/src/main.rs",
+    "profiles": [
+      "debug, opt0, assertions enabled",
+      "release,opt3,thin-LTO,debug1"
+    ]
+  },
+  "results": {
+    "cases_per_profile": 2672311,
+    "main": {
+      "Cases": 2670774,
+      "Operations": {
+        "Normalize": 2442660,
+        "Strip": 65596,
+        "Authority": 162518
+      },
+      "DifferenceCount": 0,
+      "Examples": [],
+      "DirectNormalizationErrors": {
+        "ArgumentException": 5859
+      },
+      "NotNFCCount": 1177656
+    },
+    "boundaries": [
+      {
+        "Profile": "debug",
+        "Cases": 1537,
+        "Differences": 0,
+        "Examples": []
+      },
+      {
+        "Profile": "release",
+        "Cases": 1537,
+        "Differences": 0,
+        "Examples": []
+      }
+    ],
+    "identity_and_scalar_validation": {
+      "ScalarCount": 1112064,
+      "ScalarNormalizationChanges": 1120,
+      "ScalarNormalizationErrors": [
+        {
+          "Scalar": 65534,
+          "Case": {
+            "Path": [
+              65534
+            ],
+            "Operation": "Normalize"
+          },
+          "Original": {
+            "Text": null,
+            "Error": "ArgumentException",
+            "Param": "strInput",
+            "IsNormalized": null,
+            "IsNormalizedError": "ArgumentException",
+            "Flags": 0,
+            "ParseError": 0,
+            "SameInput": false,
+            "SameEmpty": false,
+            "SamePrefix": true,
+            "SameLocalhost": false
+          }
+        }
+      ],
+      "DirectNormalizeCases": 2442700,
+      "StripCases": 65723,
+      "AuthorityCases": 163888,
+      "IdentityViolations": [],
+      "IsNormalizedRelationViolations": []
+    },
+    "official_unicode15_suite": {
+      "Rows": 19074,
+      "Calls": 95370,
+      "Differences": []
+    },
+    "native_vs_invariant_negative_control": {
+      "calls": 36,
+      "different_outputs": 9,
+      "evidence": "invariant-negative-control.json"
+    },
+    "unicode16_negative_control": "version-control-comparison.json:2/2futureTodhri composition inputs differ with unicode-normalization0.1.24;0.1.22matches actual runtime."
+  },
+  "observed_normalize_contract": [
+    "Reject each isolated high/low surrogate and raw BMPU+FFFE with System.ArgumentException, ParamName=strInput. Validate after bidi stripping for the DnsIri stage, because stripping can join a valid surrogate pair.",
+    "Across all1112064 Unicode scalar inputs,1120 change under NFC and only U+FFFEthrows. All65other noncharacters, including U+FFFF, FDD0..FDEF and supplementary FFFE/FFFF, are accepted. Do not reject all noncharacters.",
+    "Valid inputs use Unicode15 canonical normalization with composition exclusions, combining-order/blocking and Hangul composition. Canonical normalization can expand or shrink UTF16 length. No case conversion, compatibility normalization, stream-safe CGJ insertion or replacement decoding.",
+    "Normalize returns the same input object when raw result is equal, including a separately allocated empty string. A changed nonempty result allocates a new object; it is not interned.",
+    "IsNormalized success equals whether Normalize changes raw code units in every measured case. Both operations reject malformed UTF16/U+FFFE with the same error class/parameter.",
+    "Reference globalization must be enabled. Invariant mode bypasses normalization and invalid-Unicode validation, returning its input and IsNormalized=true."
+  ],
+  "observed_strip_contract": [
+    "Remove exactly U+200E,U+200F,U+202A,U+202B,U+202C,U+202D,U+202E. U+061C, U+200D, U+2029 and U+2066..2069 remain. This is the original helper set, not every Unicode bidi control.",
+    "Raw UTF16 units are preserved until normalization: D800+202E+DC00 strips to a valid pair and then normalizes; direct normalization of the original input throws.",
+    "Without a backing string, stripping allocates a fresh nonempty result even when unchanged, and empty results use String.Empty. With the matching whole-input backing and no removals, retain that exact backing object, including an allocated-empty object."
+  ],
+  "observed_dns_iri_partial_state_contract": [
+    "Set flags|=DnsHostType(0x30000) before any work. If hasUnicode=false, skip stripping and normalization and preserve newHost/error exactly.",
+    "If hasUnicode=true, copy/strip the exact UTF16slice without backing, Normalize(FormC), then String.Concat with the existing prefix. Do not normalize or validate the prefix itself.",
+    "On normalization ArgumentException, report BadHostName(enum8), retain the old newHost value and exact reference, and keep the previously ORed flag bits. Success does not clear a pre-existing parsing error.",
+    "Concat can retain a nonempty prefix when the normalized host is empty; empty/null prefixes plus an empty host produce global String.Empty even if the supplied prefix is an allocated-empty object. Nonempty normalized text from the no-backing strip is fresh; a nonempty prefix plus nonempty suffix allocates."
+  ],
+  "coverage": [
+    "Every Unicode scalar alone and in an ordering/composition context; every raw UTF16codeunit; supplementary pairs, isolated surrogates and bidi-repaired pairs.",
+    "All95370 column inputs from19074rows of official Unicode15 NormalizationTest; all actual outputs also match its prescribed NFC values. All11172 Hangul decomposition sequences.",
+    "Representative pairs from every nonzero canonical-combining class; every canonical decomposition record with extensions; deterministic random combining/raw-unit strings.",
+    "Nonstarter runs through65536units, UTF16 ranges cutting pairs, prefix/context identity, null/empty/allocated-empty/staticlocalhost, unknown flag bits and nonzero/negative error seeds.",
+    "Expansion/shrinkage around512-unit native buffer thresholds with repeated0344,0958,1D15E,2F800 and unchanged00C5, up to65536repetitions. Both debug and thin-LTO Release match."
+  ],
+  "unicode_version_negative_control": {
+    "library": "unicode-normalization0.1.24 / Unicode16",
+    "cases": 2,
+    "differences_from_original": 2,
+    "evidence": "version-control-comparison.json",
+    "examples": [
+      "U+105D2+U+0307 stays unchanged in original/Unicode15; Unicode16 composes U+105C9.",
+      "U+105DA+U+0307 stays unchanged in original/Unicode15; Unicode16 composes U+105E4."
+    ]
+  },
+  "model_corrections": "The initial scratch smoke model used guessed BadHostName7; real method returned8. Corrected before the frozen broad corpus. Historical smoke-rust.jsonl is preserved; no production implementation edits.",
+  "remaining_limits": [
+    "Research assesses candidate data and measured compatibility contracts only. A different reviewer is independently auditing new production normalization.rs.",
+    "ICU72.1/Unicode15 target only; native Windows/NLS, macOS, otherICUversions and other runtime normalization modes are not accepted.",
+    "Full authority parsing, normalization call scheduling/hasUnicode derivation, IDNA/IRI getters, registered custom UriParsers, resource/plugin/UI and complete Linux/NixOS application remain open.",
+    "Valid trusted span bounds only; allocator/OOM/native ICU internal failure injection not covered. Dependency/license approval belongs to parent review."
+  ],
+  "primary_sources": {
+    "Normalization.Icu.cs": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/Normalization.Icu.cs",
+    "Normalization.cs": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/Normalization.cs",
+    "String.cs": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.CoreLib/src/System/String.cs",
+    "pal_normalization.c": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/native/libs/System.Globalization.Native/pal_normalization.c",
+    "Uri.cs": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.Uri/src/System/Uri.cs",
+    "UriHelper.cs": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.Uri/src/System/UriHelper.cs",
+    "NormalizationTest15": "https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt",
+    "candidate_tables": "https://raw.githubusercontent.com/unicode-rs/unicode-normalization/v0.1.22/src/tables.rs"
+  }
+}

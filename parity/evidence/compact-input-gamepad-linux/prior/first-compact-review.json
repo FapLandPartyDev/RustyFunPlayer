@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_INPUT_NUMERIC_HELD_REPEAT_AND_TYPED_LIMITS",
+  "binding": {
+    "worktree": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/source",
+    "app": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/app",
+    "sha256": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+    "launcher_sha256": "f60c7f8f6da93ca8f8e7fa4c7b66e2f6c2dd3363acbb2becc991b11248add495",
+    "source_sha256": {
+      "crates__mfp-ui__src__app__shortcuts__input_editor.rs": "29641556145d32bccead85f98b3c77916ff8639cc61c12ac03d03dbd2b74575b",
+      "crates__mfp-ui__src__app__shortcuts__gamepad__editor.rs": "cb64e2865b2f7c8e073e7f36d3cb56041e7e54b82c53a7b5b76c6a3959c02ecc",
+      "crates__mfp-ui__src__app__shortcuts__mouse__editor.rs": "c2cc61c4ef9bcc42fb2a041c27db184cbac1c5e2e59722ea4c84a3cf25d70fae",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "9ae99442d3377cad17218597b056ee8e583758be11ad12670470fddc6d7326c5",
+      "crates__mfp-ui__src__app__shortcuts.rs": "f54f459c5895b459bb65ae1caf793134806c0089a26c8ce334725a21205489f0",
+      "crates__mfp-ui__src__app__widgets.rs": "7d5358511e235825ffe49d9d74fce70193f9a3d4348756eec2e31d8d7f6647d1"
+    }
+  },
+  "visual_verdict": "PASS_SCOPED_COMPACT_RAWINPUT_XINPUT_DEFAULT_LAYOUT_WITH_MINOR_DEVIATIONS",
+  "findings": [
+    {
+      "id": "INP-001",
+      "summary": "Plus/minus do not repeat while held.",
+      "runtime": "Held plus1.2seconds leaves25.00 unchanged; release changes once to26.00.",
+      "evidence": [
+        "native/held-plus-during.png",
+        "native/held-plus-after.png",
+        "verify-before-settle.py"
+      ],
+      "original_source": "Pinned MahApps.Metro2.4.9 NumericUpDown declares RepeatButton parts and500ms delay, connects Click to ChangeValueWithSpeedUp.",
+      "candidate_source": "input_editor::field uses plain toolbar Button.on_click only."
+    },
+    {
+      "id": "INP-002",
+      "summary": "Typed out-of-range values retain a previous value or prefix instead of original min/max coercion.",
+      "runtime": [
+        "Seed Raw width1001, type0+commit\u21921001; original NumericUpDown.Minimum1 CoerceValue\u21921.",
+        "Seed right25%, type150+commit\u219215.00%, savedlastvalidprefix15%; original P2 parsing divides100 then SetValueTo/CoerceValue withMaximum1\u2192100%."
+      ],
+      "evidence": [
+        "bounds-result.json",
+        "bounds2/raw-zero-committed.png",
+        "bounds2/percent150-committed.png",
+        "bounds-runtime2.log"
+      ],
+      "source": "Mouse/Gamepad valid-range tests reject invalidparsedvalues; source original controls explicitly clamp."
+    }
+  ],
+  "positive_runtime": [
+    "Default RawInput500x280 and XInput500x228 with all fields visible.",
+    "XInput closes/reopens selected with same228height in-session; RawInput return280height.",
+    "Focus/select/copy/blur without edit preserves exact original defaults; both default preference objects omitted in defaults-saved.json.",
+    "First combined run reached held-test after all8clipboard checks: Raw1001\u2192plus1002\u2192Up1003\u2192Down1002\u2192minus1001; right25\u2192plus26\u2192Up27\u2192Down26\u2192minus25. Screenshots retained for each.",
+    "Minimized valid-state restore25% then normalexit persists right.25,left.5,trigger.75 andwidth1001 exactly; app and wrapper exit0."
+  ],
+  "visual": {
+    "measurement": "measurement.json",
+    "reference": "reference/settings-input andreference/settings-input-xinput authenticated captures,35px border removed",
+    "comparisons": [
+      "raw-comparison-2x.png",
+      "gamepad-comparison-2x.png"
+    ],
+    "sizes": {
+      "RawInput": [
+        500,
+        280
+      ],
+      "XInput": [
+        500,
+        228
+      ]
+    },
+    "minor_deviations": [
+      "Navigation ink matches within1px; first labels1px lower and3\u20134px narrower.",
+      "Numeric value right edge6\u20137px left of reference; default XInput numericink37x9 versus38x9.",
+      "Plusglyph10x10 versus original14x14; minus similarly smaller. This is a small glyph difference within matching control placement, not different controls.",
+      "Small card/font raster/color differences."
+    ],
+    "judgment": "Default grouping, compact density, sizing and primary styling are close; residual visual differences individually and together minor in this scoped panel."
+  },
+  "unresolved_combined_sequence_observations": [
+    "First combined run failed its post-hold undo read: minus followed by clipboardread returned26.00 instead of25.00; prior individual minus passed. Not isolated as product or harness issue.",
+    "Settling retry later failed RawInput\u2192XInput click/size wait. Minimized explicit hover-before-click bounds run passed. Do not claim broad fast-sequence control reliability from these attempts."
+  ],
+  "harness_failures": [
+    "Initial private Python syntax error before anyapp; preserved syntax-attempt.log andverify-syntax-attempt.py.",
+    "Initial minimized bounds seed omitted required shortcuts.buttons, so startup correctly rejected invalidfixture; preserved bounds-missing-buttons.log. Corrected seed succeeded."
+  ],
+  "original_numeric_source": {
+    "url": "https://raw.githubusercontent.com/MahApps/MahApps.Metro/2.4.9/src/MahApps.Metro/Controls/NumericUpDown.cs",
+    "local": "reference/Controls__NumericUpDown.cs",
+    "license": "MIT",
+    "sha256": "3a9fc1691d6a8151cdd04fb0ca2c4b0806ef03a3e04b8d611e23bebc7d937485"
+  },
+  "scope_limits": [
+    "No gamepad kernel/hardware tests; overall gamepad review remainsHOLD separately.",
+    "No native original Windows hold experiment; source-backed repeat/coercion contract used.",
+    "No installed NixOS, otherplatform or fullrelease acceptance."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

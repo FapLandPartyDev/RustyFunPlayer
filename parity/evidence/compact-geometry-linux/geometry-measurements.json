@@ -1,0 +1,306 @@
+{
+  "idle-natural": {
+    "dimensions": [
+      600,
+      408
+    ],
+    "card_rows": {
+      "source": {
+        "y": 43,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "media": {
+        "y": 99,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "axis_block": {
+        "y": 223,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          57,
+          589
+        ]
+      },
+      "AxisValues": {
+        "y": 305,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "output": {
+        "y": 361,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      }
+    },
+    "expected_heatmap_y": 145,
+    "expected_markers_y": 185,
+    "geometry_assertions": "PASS"
+  },
+  "mpv-collapsed-natural": {
+    "dimensions": [
+      600,
+      444
+    ],
+    "card_rows": {
+      "source": {
+        "y": 43,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          106,
+          589
+        ]
+      },
+      "media": {
+        "y": 135,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "axis_block": {
+        "y": 259,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          57,
+          589
+        ]
+      },
+      "AxisValues": {
+        "y": 341,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "output": {
+        "y": 397,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      }
+    },
+    "expected_heatmap_y": 181,
+    "expected_markers_y": 221,
+    "geometry_assertions": "PASS"
+  },
+  "mpv-expanded-natural": {
+    "dimensions": [
+      600,
+      581
+    ],
+    "card_rows": {
+      "source": {
+        "y": 43,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          106,
+          589
+        ]
+      },
+      "media": {
+        "y": 272,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "axis_block": {
+        "y": 396,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          57,
+          589
+        ]
+      },
+      "AxisValues": {
+        "y": 478,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "output": {
+        "y": 534,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      }
+    },
+    "expected_heatmap_y": 318,
+    "expected_markers_y": 358,
+    "geometry_assertions": "PASS"
+  },
+  "l0-expanded-natural": {
+    "dimensions": [
+      600,
+      538
+    ],
+    "card_rows": {
+      "source": {
+        "y": 43,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          106,
+          589
+        ]
+      },
+      "media": {
+        "y": 135,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "axis_block": {
+        "y": 259,
+        "height": 72,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          57,
+          589
+        ]
+      },
+      "AxisValues": {
+        "y": 435,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      },
+      "output": {
+        "y": 491,
+        "height": 36,
+        "center_color": [
+          245,
+          245,
+          245
+        ],
+        "center_flat_span": [
+          11,
+          589
+        ]
+      }
+    },
+    "expected_heatmap_y": 181,
+    "expected_markers_y": 221,
+    "geometry_assertions": "PASS"
+  }
+}

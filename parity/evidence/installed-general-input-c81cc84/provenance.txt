@@ -1,0 +1,27 @@
+snapshot test SHA256 b78b22e05c5d901383e3a54a6075a1e191464da1c8299a46b8620b52d03d3c9f integration-test.nix
+snapshot test SHA256 8e9dda5597e6855e86eb7ae4dea2fb07cef13e840cf20bbb606631b15f2201a2 smoke_orientation_x11.py
+snapshot test SHA256 a704141c768ddcc94ab95795456463336db4cae9e220afa94db93cbbc897bb9b smoke_logging_x11.py
+snapshot test SHA256 845f914a3b70c63b2708bf6590e56a85c3910216f03c14e8c266c3bc6fd56b52 smoke_keyboard_x11.py
+snapshot test SHA256 03f4660e1cebd9251aca9b57b9d07b109803bea6dad8e532e30e9ad67bc2b405 smoke_mouse_x11.py
+snapshot test SHA256 4e3e54a03bf3264e445179a6673273a9a54fae084cbeb426b4764f5172104ad9 smoke_error_display_x11.py
+Product source commit c81cc845daef5e05144399d396d0bbd59082ba1b
+Booted system all4afqiv9r4aw7f2n8rjicv26mj7hhk-nixos-system-machine-test system closure x2vlf0rxbf16cdc59yb0q3qqi4md15d1-system-path package 2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0 plugin helper 1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0
+wrapper multifunplayer SHA256 2381f62bdcffe235f59582c0dd6fa5cc44b757e95f8b150c37347fd2784ecd71
+ELF .multifunplayer-wrapped SHA256 5d66621db028c4376470ae167a7ae2cc3871fd2bd15089b01ffd417ef3f404be
+DLL Mfp.PluginHost.dll SHA256 e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716
+compiled Nix driver script p52kfk0zpylainw4jbcp0npnrhcvr03f-test-script SHA256 2e28b1acabac9008b8e3e252b764880b73bee02f40e37bece26aa3f4f354c6d2
+nvmlr2qsfz6irgljyznckqhxv87ka71q-source 1014 byte/mode equal to snapshot, diffs from product git revision []
+9pm2wh6hh6qvif62ww6wwasjxp8jsl3w-source 37 byte/mode equal to snapshot, diffs from product git revision []
+h72vf4cj5jr64lcnjfv4f798v245rsp0-source 36 byte/mode equal to snapshot, diffs from product git revision []
+Failed aggregate is not registered. Partial output exists: rqs0zyd90pw402sxxs5xz47jhzskyshx-vm-test-run-multifunplayer-native 5 directories
+Registered /nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0 sha256:267c410b538f30778746801ae85cc66ea1ccd4717d3d4ec46f929b771e26dd18 /nix/store/wcb6nhijv490lwwhgd70haqmlb83icwg-multifunplayer-0.1.0.drv
+Registered /nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0 sha256:780be5da4178326edfc437aeaf0ffcf965cb157bb93a5c148222e8fab7e167f8 /nix/store/s9ah8npi9f4kc1cpvc2444ak0pffzvas-mfp-plugin-host-0.1.0.drv
+assert machine.succeed("systemctl show -p Result --value register-nix-paths.service").strip() == "success"
+machine.succeed('nix-store --check-validity "$(dirname "$(dirname "$(readlink -f /run/current-system/sw/bin/multifunplayer)")")"')
+user + session + desktop + f"/nix/store/h72vf4cj5jr64lcnjfv4f798v245rsp0-source/{script} --binary /run/current-system/sw/bin/multifunplayer "
+"--timeout 180 --playback", "/tmp/mfp-general-orientation", "native-general-orientation")
+"--timeout 180", "/tmp/mfp-logging", "native-logging")
+"--timeout 180", "/tmp/mfp-error-display", "native-error-display")
+"--timeout 180", "/tmp/mfp-keyboard-x11", "native-keyboard-x11")
+"--timeout 180", "/tmp/mfp-mouse-x11", "native-mouse-x11")
+assert not failures, "\n".join(failures)

@@ -1,0 +1,26 @@
+{
+  "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/error-presentation.mJIEZO74/visibility-app",
+  "sha256": "a740b69fba33e89bcad6a17ed111ce9e7a05cf6718bd1727fa129767aa4f5aca",
+  "size": 114450688,
+  "launcher_sha256": "dd672bd2b6be83e02e6c611badae902f570f7e27a517ea53521a7cf4bd11c41f",
+  "source_sha256": {
+    "crates__mfp-ui__src__app.rs": "2d77d81870dded2f17e14063185c18dc019dbcfc5f32fa8cc4bba085f57a89de",
+    "crates__mfp-ui__src__app__errors.rs": "af4e5c49d5d71237c1b67f02f11ea42c53bd63d6279b3b85b5e8088078b14d00",
+    "crates__mfp-ui__src__app__settings.rs": "2062fb1a563c657d6b0e67495bd3af5b9c74e76589a29fc54a14da64053934b1",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "fed692c0554931f96f6842f384ec772c91c54f6ae7040f4c50a29f2baeec9e14",
+    "vendor__gpui-component__src__root.rs": "9c03de9e6017f40eb00f99fc40c95c33e234e9e6fa734deae870a8ac5b60ed91",
+    "vendor__gpui-base__src__dialog.rs": "950592bd13881d5540885528eb6aa197cf39adcb245109b102ba6abb683e30f1",
+    "crates__mfp-ui__src__app__ofs.rs": "ee62bafad9aa968cee93352b35ad29b30c1a51eb2acd9393c6e2dfa9d2436b30",
+    "crates__mfp-ui__src__app__output.rs": "f74a1053d151adf6f4f24bd35c4834ba2a413835111959926cbe0fdb4770c20f",
+    "crates__mfp-ui__src__app__media_path.rs": "1a343383db86ff26b640eaf44890793ca721a68fb81dd4a9eae6fe309423b5c3",
+    "crates__mfp-ui__src__app__repository.rs": "67116438c7804a91f0379a3b765b2c77e4575df1aa20c253788246ff3aede738",
+    "crates__mfp-ui__src__app__output__handy.rs": "010f36ad08df937070e7b0ac20d5928e9916473e6465ae2b2f534ba43924e3e3",
+    "crates__mfp-ui__src__app__motion.rs": "4da174b3101774be66b0a29d33096f01a8bf4809f213d7a4743c9fc9283e2885",
+    "crates__mfp-ui__src__app__output__network.rs": "98735a7adb78fd2b4cd8d0c9af3f6e7409336ecc9995bd3feeef242aa4dd030b",
+    "crates__mfp-ui__src__app__output__buttplug.rs": "b0a032e2caa9dfc076a11e00619c57a69bead8da4c8239bf2b89ca068c87a025",
+    "crates__mfp-ui__src__app__vlc.rs": "f3d0a8c08de55836b3c9517be951df3b0001f4c3acb815b87d675ec898732611",
+    "crates__mfp-ui__src__app__web_source.rs": "abd6c638263e81c2b454f9df2ade9ed696cb30f5c9e9518584ac8bdf4bdadc43",
+    "crates__mfp-ui__src__app__internal.rs": "4d8394157ff23feea939c94476553afa8e0499fe08b3c6c78c7fd6e575323709",
+    "crates__mfp-ui__src__app__media_server.rs": "b5c40bb984123ac06399dfc609acf2c1cc18084eac579e0527316218d7e31164"
+  }
+}

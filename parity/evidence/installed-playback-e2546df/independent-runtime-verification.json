@@ -1,0 +1,321 @@
+{
+  "verdict": "mpv and OFS PASS; source-scan strict rescan timing FAIL",
+  "revision": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "package": "/nix/store/5f6sj61qv8rffqar35nhwvdmn9bqpcgv-multifunplayer-0.1.0",
+  "elf_sha256": "00dc1fb28b4c92e40032e73fef1cce0f75514b24e1b90cddba2b4322d1b0ffd2",
+  "filtered_files": 3405,
+  "independent_filtered_manifest_sha256": "7afd9e9ce67f5e95fdc899ee77f6294481e7dde481bb26cd9e8e50a29d114210",
+  "passed_nix_tests": 202,
+  "mpv": {
+    "status": 0,
+    "wire": {
+      "frames": 34680,
+      "commands": 208080,
+      "raw_sha256": "83b5681fe9b523c20757bf626f4f6b57cff24b18dbd391699083553a7c004f59",
+      "jsonl_sha256": "84d60961be149fc03048ec5982bbfe51cc0598cabe40c16d9bc441eab036687d",
+      "span_s": 383.57551080999997,
+      "axis_bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      }
+    },
+    "visits": [
+      {
+        "visit": 0,
+        "closedAt": 208.207817614,
+        "requestedAt": 208.87755413,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 230.512097345,
+        "checkedAt": 230.564862152,
+        "exact_consecutive_frames": 382
+      },
+      {
+        "visit": 1,
+        "closedAt": 250.072573604,
+        "requestedAt": 250.572426239,
+        "media": "first.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6799,
+        "paintedAt": 267.855705257,
+        "checkedAt": 267.907652642,
+        "exact_consecutive_frames": 395
+      },
+      {
+        "visit": 2,
+        "closedAt": 287.251809229,
+        "requestedAt": 287.786127138,
+        "media": "second.wav",
+        "peerPosition": 19.827558,
+        "serialCode": 6199,
+        "paintedAt": 305.409061336,
+        "checkedAt": 305.461450676,
+        "exact_consecutive_frames": 385
+      },
+      {
+        "visit": 3,
+        "closedAt": 324.658932477,
+        "requestedAt": 325.176480098,
+        "media": "first.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6799,
+        "paintedAt": 342.371998241,
+        "checkedAt": 342.428736737,
+        "exact_consecutive_frames": 385
+      },
+      {
+        "visit": 4,
+        "closedAt": 361.817570232,
+        "requestedAt": 362.344135759,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 379.339948074,
+        "checkedAt": 379.392900056,
+        "exact_consecutive_frames": 382
+      },
+      {
+        "visit": 5,
+        "closedAt": 398.778866426,
+        "requestedAt": 399.274866057,
+        "media": "first.wav",
+        "peerPosition": 19.826636,
+        "serialCode": 6799,
+        "paintedAt": 416.433711104,
+        "checkedAt": 416.485785879,
+        "exact_consecutive_frames": 403
+      },
+      {
+        "visit": 6,
+        "closedAt": 435.714910528,
+        "requestedAt": 436.218031735,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 456.402576975,
+        "checkedAt": 456.454926366,
+        "exact_consecutive_frames": 247
+      },
+      {
+        "visit": 7,
+        "closedAt": 475.765879292,
+        "requestedAt": 476.305810205,
+        "media": "first.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6799,
+        "paintedAt": 487.060624014,
+        "checkedAt": 487.117605558,
+        "exact_consecutive_frames": 244
+      }
+    ],
+    "parent_sr6_verified": true
+  },
+  "ofs": {
+    "status": 0,
+    "wire": {
+      "frames": 27059,
+      "commands": 162354,
+      "raw_sha256": "766a7e0c75c3dc7ae43a37d61717edf1c99c7e4f13e1035542e4c5b64413357c",
+      "jsonl_sha256": "2d5785a8aa6b77a2e575f07d7c401033043c1f1b1f884ef18ac7ce1c63790289",
+      "span_s": 455.10858609499996,
+      "axis_bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          3749,
+          6065
+        ],
+        "R1": [
+          3576,
+          6711
+        ],
+        "R2": [
+          3152,
+          5641
+        ]
+      }
+    },
+    "official_peer_exact_acknowledgments": [
+      [
+        7.0,
+        7.0
+      ],
+      [
+        9.9654,
+        9.965399742126465
+      ],
+      [
+        20.0346,
+        20.03459930419922
+      ],
+      [
+        9.9654,
+        9.965399742126465
+      ],
+      [
+        15.0,
+        15.0
+      ],
+      [
+        20.0346,
+        20.03459930419922
+      ],
+      [
+        9.9654,
+        9.965399742126465
+      ]
+    ],
+    "exact_serial_seeks": {
+      "imported": [
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 685.843890579,
+          "serialStartFrame": 5644,
+          "phase": "",
+          "paintedAt": 705.385672843,
+          "serialSettledAt": 700.800324985,
+          "serialObservedAt": 705.662367227,
+          "exact_consecutive_frames": 194
+        },
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 718.598616945,
+          "serialStartFrame": 7768,
+          "phase": "",
+          "paintedAt": 744.581883251,
+          "serialSettledAt": 733.606137731,
+          "serialObservedAt": 744.801822377,
+          "exact_consecutive_frames": 188
+        },
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 784.295477292,
+          "serialStartFrame": 12060,
+          "phase": "-after-reconnect",
+          "paintedAt": 803.645690795,
+          "serialSettledAt": 799.164869071,
+          "serialObservedAt": 803.993995956,
+          "exact_consecutive_frames": 193
+        }
+      ],
+      "reopened": [
+        {
+          "seconds": 15,
+          "serialCode": null,
+          "requestedAt": 945.516870775,
+          "serialStartFrame": 20391,
+          "phase": "-reanchor",
+          "paintedAt": 977.767472174
+        },
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 990.647973466,
+          "serialStartFrame": 23310,
+          "phase": "",
+          "paintedAt": 1010.020850743,
+          "serialSettledAt": 1005.524909779,
+          "serialObservedAt": 1010.311858119,
+          "exact_consecutive_frames": 191
+        },
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 1022.779047104,
+          "serialStartFrame": 25379,
+          "phase": "",
+          "paintedAt": 1042.128715845,
+          "serialSettledAt": 1037.776761616,
+          "serialObservedAt": 1042.360607887,
+          "exact_consecutive_frames": 190
+        }
+      ]
+    }
+  },
+  "source_scan": {
+    "status": 1,
+    "timings": {
+      "firstFallbackSeconds": 3.0713070136785063,
+      "rescanAfterDisconnectSeconds": 9.64979013166976,
+      "violations": [
+        "rescan began 9.650s after Internal disconnected"
+      ]
+    },
+    "wire": {
+      "frames": 3277,
+      "commands": 19662,
+      "raw_sha256": "cb8247570f2143cb732cb4c1e2920b03efc1035add809bc5089ec6d5f64f5bb0",
+      "jsonl_sha256": "de79277daab3a620936547ba9b9b9173f334985ecb0b51f44fe6e7c7ef128ae1",
+      "span_s": 35.877047218999905,
+      "axis_bounds": {
+        "L0": [
+          5000,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      }
+    },
+    "frames_in_retry_interval": 880,
+    "max_gap_s": 0.029750148999937664,
+    "median_gap_s": 0.010594643000104043,
+    "first_motion_after_failure_s": 6.056943176678487,
+    "first_high_after_failure_s": 6.451141880678506,
+    "second_paint_after_retry_failure_s": 3.4186196783302876
+  },
+  "console_sha256": "021f60bdf036b3e582d939a855a2cdb213e83727ea2db3dfae09d0aa19df8f45"
+}

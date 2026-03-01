@@ -1,0 +1,169 @@
+{
+  "Scope": "Original source/runtime typed JsonReader API/state-transition and serializer recovery research, no Rust implementation review",
+  "Verdict": "VALIDATED SOURCE-NATIVE RESEARCH; all435 passive-instrumentation paired controls exact on stated comparison fields",
+  "FullProductVerdict": "FAIL / OPEN; no implementation or baseline/commit acceptance",
+  "ProductionEdits": false,
+  "RootOracleBuildsOrEdits": false,
+  "ArchivedPriorReviewEdits": false,
+  "Subagents": false,
+  "OriginalExecutable": {
+    "Path": "/tmp/mfp-typed-json-research/native-original/UpstreamOracle.dll",
+    "Sha256": "a6653a70cf51e59bceeee793bb13ec0e2bd7300fb15471c3c7407a9743cd229e",
+    "Origin": "/tmp/mfp-funscript-stream-review-e271EhgE/executed-binaries/configured/UpstreamOracle.dll",
+    "Model": "Actual unchanged private FunscriptReader.Script via reflection",
+    "Configuration": "Actual archived SourceConfiguredBootstrap.Apply invokes exact source Bootstrapper.ConfigureJson and original NewtonsoftJsonLoggerManager. Original handler retained; no invented replacement error handler. Passive Error appended after it; trace forwarding observer preserves original LevelFilter and Trace invocation.",
+    "Converters": "Prior actual graph proof copied: StringEnum/DeviceAxis/FileSystemInfo/LogLevel converters match no reachable nested model types; remaining app service converters excluded by source graph reasoning. No broader application-converter acceptance."
+  },
+  "Environment": {
+    "NativeRuntime": ".NET9.0.0 x64 --fx-version9.0.0 --roll-forward Disable",
+    "SDK": "9.0.100 pinned disable rollforward",
+    "Build": "Private observer project Release; DebugType none/DebugSymbols false; normal default runtime tiering",
+    "Platform": "Linux6.18.57 x86_64, Debian12 userspace",
+    "Newtonsoft.Json": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef; AssemblyVersion13.0.0.0",
+    "NLog": "5.4.0 copied original dependency",
+    "Culture": "InvariantCulture; ICU72 native libs via /tmp/mfp-native/root/usr/lib/x86_64-linux-gnu; globalization invariant disabled"
+  },
+  "Corpus": {
+    "Payloads": 86,
+    "ChangedPayloads": 55,
+    "Cases": 435,
+    "TargetedNames": [
+      "valid",
+      "duplicate-valid",
+      "number-lexeme-string",
+      "null-action",
+      "null-then-action",
+      "empty-string-collections",
+      "position-null",
+      "position-array",
+      "position-bad-string",
+      "position-object",
+      "position-bool",
+      "duplicate-invalid-first",
+      "duplicate-invalid-last",
+      "unknown-skip",
+      "unknown-malformed",
+      "partial-root",
+      "partial-item",
+      "partial-array-comma",
+      "partial-array-question",
+      "root-double",
+      "time-null",
+      "time-object",
+      "time-number",
+      "name-surrogates",
+      "special-double",
+      "depth-unknown-63",
+      "depth-unknown-64",
+      "depth-unknown-65",
+      "depth-unknown-66",
+      "buffer-unknown-1022",
+      "buffer-unknown-1023",
+      "buffer-unknown-1024",
+      "buffer-unknown-2047"
+    ]
+  },
+  "Results": {
+    "Cases": 435,
+    "DirectWrappedAndTypedControlDifferences": 0,
+    "Differences": [],
+    "Methods": {
+      "Read": 7680,
+      "ReadAsDouble": 283,
+      "ReadAsString": 188
+    },
+    "TypedCalls": 8151,
+    "TypedRecoveries": 295
+  },
+  "Outcomes": {
+    "bare": {
+      "Cases": 141,
+      "DirectResourceSuccesses": 8,
+      "TypedReturnedModel": 11,
+      "TypedReturnedNull": 0,
+      "TypedThrew": 130,
+      "ModelPresentButResourceFailure": 3
+    },
+    "app": {
+      "Cases": 147,
+      "DirectResourceSuccesses": 125,
+      "TypedReturnedModel": 130,
+      "TypedReturnedNull": 13,
+      "TypedThrew": 4,
+      "ModelPresentButResourceFailure": 5,
+      "JsonSerializationException": 119,
+      "JsonReaderException": 23,
+      "IOException": 5
+    },
+    "app-trace": {
+      "Cases": 147,
+      "DirectResourceSuccesses": 122,
+      "TypedReturnedModel": 127,
+      "TypedReturnedNull": 16,
+      "TypedThrew": 4,
+      "ModelPresentButResourceFailure": 5,
+      "JsonSerializationException": 117,
+      "JsonReaderException": 23,
+      "JsonWriterException": 3,
+      "IOException": 5
+    }
+  },
+  "Controls": {
+    "NativeRuns": 1305,
+    "DirectVsWrapped": "Actual unchanged FunscriptReader runs full resource building in both; Completed,Result,Exception,byte position/reads, original Error callback exception/path/member/Handled and trace messages compared exactly.",
+    "TypedVsWrapped": "Actual Serializer.Deserialize(JsonReader,privateType) matches byte/char IO, original recovery fields and trace messages. Model/resource results intentionally not equated.",
+    "Differences": 0,
+    "NoNormalization": "Double bits exact including signedzero/NaN; strings, error messages, paths, read characters and trace messages stored as raw UTF16 integer arrays; input byte chunks base64 exact."
+  },
+  "TraceFields": [
+    "Before/after _currentState and token",
+    "Depth, path, line/column, quote character",
+    "Actual primitive CLR type and IEEE bits/string UTF16/TimeSpan ticks",
+    "JsonTextReader local _charPos/_charsUsed/_lineStartPos/_lineNumber/_isEndOfFile",
+    "Read and every virtual ReadAs* call, return, exception and Json.NET caller stack",
+    "Ordered char+byte source reads and original configured Error callbacks",
+    "Actual original trace-writer calls/messages, and independent private TraceJsonReader writer-state replay"
+  ],
+  "CoreFindings": [
+    "Double fields use ReadAsDouble; strings use ReadAsString; TimeSpan fields use ordinary Read then conversion. A generic value tree before conversion cannot preserve all reader transitions.",
+    "ReadAsDouble can consume a rejected opening bracket while keeping the old PropertyName token/state. Recovery starts from this mutated state, not an accepted generic StartArray token.",
+    "Immutable Action conversion errors escape constructor collection to PopulateList, which discards/skips the whole item. Later valid duplicate properties inside it cannot rescue that item.",
+    "ReadAsString preserves exact numeric lexemes and lowercase boolean strings, independent of floating conversion.",
+    "Handled partial EOF can leave a false Read return with stale EndObject token and permit a partial model; real trace mirroring can then fail and replace it with null.",
+    "Actual list recovery guards repeated error array indices after HandleError/Skip. The guard is not an arbitrary global retry count.",
+    "A completed non-null DTO model can still fail original resource building (e.g. null Action). Research keeps these outcomes separate.",
+    "Exact ConfigureJson handles JsonSerializationException,JsonReaderException,JsonWriterException; IOException is not marked handled."
+  ],
+  "MinimalTraceCounterexample": {
+    "Utf8": "{\"actions\":[{},",
+    "NoTrace": "Original resource succeeds with partial Action(0,0). Unexpected-end array/object errors are handled.",
+    "Trace": "Read false leaves EndObject token; actual TraceJsonReader writes it and writer Top goes2\u21920. The next false Read writes stale EndObject again and throws JsonWriterException No token to close. Original configured outer recovery returns null, resource fails.",
+    "IndependentWriterEvidence": "trace-writer-replay.json calls0..6, actual private TraceJsonReader and actual JsonTextWriter through reflection; no substitute writer.",
+    "FullSerializerEvidence": "changed-52-app[-trace]-chunk2147483647 in observations.jsonl/witnesses.json"
+  },
+  "SourceAnchors": {
+    "ReaderConstruction": "pristine Script/IScriptReader.cs AbstractTextScriptReader.FromStream and FunscriptReader.FromStream",
+    "DefaultPolicy": "pristine Bootstrapper.cs ConfigureJson",
+    "TypedCreatorReads": "JsonSerializerInternalReader.cs ResolvePropertyAndCreatorValues around2202..2280",
+    "ListRecoveryGuard": "JsonSerializerInternalReader.cs PopulateList around1627..1720",
+    "SkipRecovery": "JsonSerializerInternalReader.cs HandleError around2627",
+    "TraceWrapperSelection": "JsonSerializer.cs DeserializeInternal around899..908",
+    "TraceFalseMirroring": "TraceJsonReader.cs Read and WriteCurrentToken around65..70/134"
+  },
+  "ImplementationDecisionTable": "/tmp/mfp-typed-json-research/DECISIONS.md",
+  "Replay": "/tmp/mfp-typed-json-research/REPLAY.md",
+  "SelectedWitnesses": "/tmp/mfp-typed-json-research/witnesses.json",
+  "Limits": [
+    "Research does not implement or approve Rust typed parsing/recovery; no production candidate compared in this scope",
+    "Typed diagnostic omits resource building and its errors; direct/wrapped original results are separate evidence, not inferred from typed model completion",
+    "Only scoped primitive and nested FunscriptReader contracts/configuration; not general JsonSerializer converter/reference/type-name/subclass behavior",
+    "Source I/O errors, JsonException paths and trace serialization examined; NLog file-target failures, disposal, allocation failure, threading/async and full application services excluded",
+    "Read/ReadAs transitions captured through a derived observing JsonTextReader; observer noninterference established on435 paired cases, not universal proof",
+    "Actual .NET9.0.0/Newtonsoft13.0.3/Linux x64 only; no other runtimes/platform acceptance",
+    "FinalReader field follows disposal; per-call before/after snapshots are authoritative parse-state observations"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-typed-json-research/hashes.json",
+    "Sha256": "7a123cf9c5ea8836440ed368facb9669e8d055fe4d4daf3153808282118792f2"
+  }
+}

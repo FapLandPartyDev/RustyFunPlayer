@@ -1,0 +1,19 @@
+   Compiling mfp-adapters v0.1.0 (/home/node/.t3/projects/multifunplayer-linux/crates/mfp-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.76s
+     Running tests/native_mpv.rs (target/debug/build/mfp-adapters/7e48304d7eb718ff/out/native_mpv-7e48304d7eb718ff)
+
+running 1 test
+
+thread 'native_mpv_restores_unchanged_controls_after_stopping_and_loading_next_media' (1015367) panicked at crates/mfp-adapters/tests/native_mpv.rs:370:5:
+reloaded media is playing in actual mpv
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test native_mpv_restores_unchanged_controls_after_stopping_and_loading_next_media ... FAILED
+
+failures:
+
+failures:
+    native_mpv_restores_unchanged_controls_after_stopping_and_loading_next_media
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.49s
+
+error: test failed, to rerun pass `-p mfp-adapters --test native_mpv`

@@ -1,0 +1,18 @@
+udp Hold disconnected in 7.318940535s (margin 0.681059465s), no stale 'retired' marker
+first Drive/Offset log matched exact bits, including signed zero; 3 neutral-window offset ticks
+SHA256 ddf6bf6c6021d351c6b8783fae92512c8a8666a10109e8248aae5a21ca52c931 retirement-first.json
+SHA256 581616ae1e29382db2c03e9430c113bc38fc3987b5c7a946d6f717f5a4106d2d app-first.log
+SHA256 79544b57d716a89cea78741dda5cfe629b3c64ecf2d1ef7e41dc99e1668b8891 observations-first.json
+SHA256 d8ca46f3568305717d5fea041ce6c9e0db2fa20447267af2498c1eb989b97611 axis-values-first.json
+SHA256 e5cd7fe1ba220bf6518d3bbf059a70917fb4bd7612f5dfc1b68fccc22da608e5 axis-offset-values-first.json
+SHA256 e465e33cc5419cdbfe8a2367cea7d3ad313de2b3b8463959ba9ab99535cd64ec settings-first.png
+udp Offset armed and disconnected in 9.867999702s, no additional markers in the verified 450ms post-paint window
+restarted Drive/Offset log matched exact bits, including signed zero; 3 neutral-window offset ticks
+SHA256 4f0ad07e811047a4379469801696b59dc77795120cb2cabee598de41be51b8f5 retirement-restarted.json
+SHA256 d0e1229191d48818db5d32b303c59e5f935bd67e663816b2c393cdf7eab1b3e0 app-restarted.log
+SHA256 1406e95de23f16a2ee250db56aba322949222ab081a493571e1a78bbd14cb5ed observations-restarted.json
+SHA256 d8ca46f3568305717d5fea041ce6c9e0db2fa20447267af2498c1eb989b97611 axis-values-restarted.json
+SHA256 e5cd7fe1ba220bf6518d3bbf059a70917fb4bd7612f5dfc1b68fccc22da608e5 axis-offset-values-restarted.json
+SHA256 e465e33cc5419cdbfe8a2367cea7d3ad313de2b3b8463959ba9ab99535cd64ec settings-restarted.png
+preserved exact committed shortcut settings 80 rows SHA256 cda26811265541abb3dde2e42ffb980a522f2c9d71cdd28d8342ed4e03b7ce61
+fresh UDP loopback peers [['127.0.0.1', 60801], ['127.0.0.1', 43999]] no datagram wire capture was recorded

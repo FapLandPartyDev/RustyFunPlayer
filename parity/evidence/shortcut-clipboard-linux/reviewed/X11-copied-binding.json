@@ -1,0 +1,21 @@
+{
+  "button": "CLIPBOARD",
+  "trigger": {
+    "kind": "button_press"
+  },
+  "name": "Portable shortcut",
+  "enabled": false,
+  "handle_repeating": false,
+  "actions": [
+    {
+      "name": "Media::Position::Percent::Set",
+      "value": 0.75,
+      "enabled": true
+    },
+    {
+      "name": "Independent::Unavailable",
+      "value": -0.0,
+      "enabled": false
+    }
+  ]
+}

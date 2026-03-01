@@ -1,0 +1,12 @@
+   Compiling mfp-adapters v0.1.0 (/home/node/.t3/projects/multifunplayer-linux/crates/mfp-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.99s
+     Running tests/native_mpv.rs (target/debug/build/mfp-adapters/7e48304d7eb718ff/out/native_mpv-7e48304d7eb718ff)
+
+running 5 tests
+test native_mpv_load_pause_seek_rate_disconnect_and_reconnect ... ok
+test native_mpv_ordered_initial_events_controls_seek_and_terminal_reset ... ok
+test native_mpv_preserves_legacy_path_failures_and_utf16_disposal_side_effect ... ok
+test native_mpv_restores_unchanged_controls_after_stopping_and_loading_next_media ... ok
+test native_source_launches_without_media_and_player_survives_disconnect ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.28s

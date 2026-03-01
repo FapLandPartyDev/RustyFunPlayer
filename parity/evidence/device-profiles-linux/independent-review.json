@@ -1,0 +1,128 @@
+{
+  "scope": "Independent read-only scoped native device profile/editor milestone review",
+  "verdict": "SCOPED PASS; broader Device editor CRUD, matched visual parity and release remain HOLD",
+  "production_edits_by_reviewer": false,
+  "binding": {
+    "source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/source",
+    "field_lab": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/fields.5GZ1ApJ6",
+    "HEAD": "0e3326b7b36910a909aae41038be5260b4129e7b",
+    "crates_diff_sha256": "7dedc0287c9164826f865c82d8bfe60b4ba89a2d2ba940fb4e63a8f800742d33",
+    "diff_note": "Full working-tree diff additionally contains docs/evidence preparation; application crates subset exactly matches supplied build hash.",
+    "artifacts": {
+      "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/fields.5GZ1ApJ6/device-app": {
+        "sha256": "a9cf7c5c8a35eb2a46f69e6b59649a70bf81f41c053cbd032bd3da0a6eb3e908",
+        "bytes": 1258416672
+      },
+      "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/fields.5GZ1ApJ6/device-launcher": {
+        "sha256": "c5a2cbd55db111d07d0c3fe234c832a220bdc3465789b2ac1494038ddfc1f7b8",
+        "bytes": 4764
+      },
+      "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/fields.5GZ1ApJ6/desktop.py": {
+        "sha256": "93990dd49450fe79acede5d9defb7dd90f86386ea1382c4ef735a1a4049c9c06",
+        "bytes": 7343
+      },
+      "/home/node/.t3/projects/multifunplayer-linux/.artifacts/device-integrated.NxubzLmF/fields.5GZ1ApJ6/serial_probe.py": {
+        "sha256": "d18723cc5c21c90b7e9e1a9e6c6b52a418b5c3d8069fc86dc74203ed3017ad29",
+        "bytes": 29874
+      }
+    }
+  },
+  "subject_source_hashes": {
+    "crates/mfp-core/src/device.rs": "32645af73131e156a1bd795f42bc93aac2ff1fa725e3a46d595a3b78e7904182",
+    "crates/mfp-ui/src/app/device_catalog.rs": "c3ae2217c84202989d13845e9b1dfb3619a1f9b37ddaa70f7c6fd67576fd8dce",
+    "crates/mfp-ui/src/app/device_editor.rs": "46eda72d097310bc7cd5d070312b454ce68865af0a817c4c9259750e31b3815c",
+    "crates/mfp-ui/src/app/output/buttplug.rs": "cbde4b9880322d0e6980f7c930cf47ce7e7f3f42695bfe9d98c2be3f0a94ed99",
+    "crates/mfp-ui/src/app/output/file.rs": "6c212266a02fffa20dfd7c8a926cf0693266b94928bc78df6c849e35d8088e4c",
+    "crates/mfp-ui/src/app/output/handy.rs": "0c416443347ddd66669442445afa0f24626b0892cd75e2bc14f4c7aadd863e15",
+    "crates/mfp-ui/src/app/output/network.rs": "0014520f1285a68380833972106c6f594e831843fb8d632b48e26ee12e41a0b5",
+    "crates/mfp-ui/src/app/output.rs": "27085ef29aa2584e441e9d8a7bd748ed17562deca94a4d4505193b58a8fe5bb5",
+    "crates/mfp-ui/src/app/playback.rs": "7660c190e4ec61a0113dc8a5b18649b5fb4108d8ebf1d6a54ffb12e7b4b0eb03",
+    "crates/mfp-ui/src/app/repository.rs": "e80f52a7999fd6f3d46a81b9c5fdd60fec3fe2c3b0ba22061804f406f087136a",
+    "crates/mfp-ui/src/app/shortcuts/editor.rs": "bce7567e486dc2dc6b4b8293855558787551af794229cd3b246c27a908838698",
+    "crates/mfp-ui/src/app.rs": "55ef25a08f7ff6096784c8eea33aec16a8a259fc4934980ba031101e5b6333f4"
+  },
+  "runtime_environment": "Native Linux GPUI/X11 with Nix-provided runtime dependencies and owned PTY/local mpv. Not a booted NixOS or physical-device acceptance test.",
+  "accepted_scopes": [
+    "Usable preselected custom profile activates its configured axis/default/alias, and the first-party Serial path emits the configured three-digit TCode.",
+    "Axisless selected profile uses explicit recovery preview without activating preview motion outputs. Native witness covers attempted manual Serial and auto-connect TCP; guards for the other first-party output startup paths were inspected in source.",
+    "Untouched 1/3 default value and padded friendly name survive focus/blur and save; a genuine FriendlyName edit persists. Strict saved-object assertions in the hash-bound native driver passed."
+  ],
+  "checks": {
+    "parent_native_precision_log": "final-fields/precision/workflow.log",
+    "parent_native_axisless_log": "final-fields/axisless/workflow.log",
+    "reviewer_wire_checks": {
+      "frames": 127,
+      "raw_equals_JSONL": true,
+      "only_L0_three_digit_newline_frames": true,
+      "minimum": 320,
+      "maximum": 679,
+      "durations": [
+        0,
+        10
+      ],
+      "trace_seconds": 1.2596859759651124,
+      "exact320_and679_seen": true,
+      "axisless_wire_bytes": 0,
+      "both_PASS": true,
+      "finite_value_asserted_by_bound_driver": {
+        "value": 0.3333333333333333,
+        "bits": "3fd5555555555555"
+      },
+      "actual_FriendlyName_edit_and_padded_unchanged_asserted": true
+    },
+    "independent_emulator_replay": {
+      "result": "PASS",
+      "commands": 127,
+      "original_timing": true,
+      "axis": "L0",
+      "final": 0.679,
+      "observed": 0.679
+    },
+    "emulator_revision": "15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "emulator_installed_file_integrity": "emulator/current-files-check.json",
+    "build_clippy_model_evidence": "final-fields/check.log: Clippy/build passed and 3 targeted model tests passed; inspected, not rebuilt by reviewer",
+    "primary_saved_settings_limit": "Saved settings JSON was asserted exactly by the bound successful native driver but was not separately retained in these run artifacts.",
+    "screenshot_limit": "device-after-fields.png is a transitional capture: it does not independently prove the newly edited FriendlyName painted. Persistence is established by the subsequent strict saved-object assertion, not that screenshot."
+  },
+  "historical_findings_retained": [
+    {
+      "finding": "Axisless/missing selected profile silently activated fully enabled fallback motion axes",
+      "resolution": "Explicit recovery flag and all first-party output startup guards; native manual Serial and auto TCP negative witnesses passed."
+    },
+    {
+      "finding": "Invalid/duplicate custom definitions were silently discarded by catalog persistence",
+      "resolution": "Unavailable definitions retained with visible status; targeted model regression passed."
+    },
+    {
+      "finding": "Missing icon asset paths produced empty controls and native log errors",
+      "resolution": "Final toolbar/axis controls render existing pinned assets; final app logs contain no missing-asset errors."
+    },
+    {
+      "finding": "Untouched default 1/3 was changed by one ULP on Blur; padded text could be trimmed without an edit",
+      "resolution": "Committed-text guards suppress unchanged model rewrites. Exact native saved-value and unchanged padded-text assertions passed; real FriendlyName edit still persists."
+    },
+    {
+      "finding": "Initial axisless fixture clicked the wrong footer location",
+      "resolution": "Preserved failed attempt; successor uses actual painted Serial header, witnesses attempted startup and TCP listener silence."
+    },
+    {
+      "finding": "Initial precision fixture expected four digits or I0 only",
+      "resolution": "Preserved earlier test failures; final independent guard accepts the valid optional integer I duration and confirms every frame contains exactly one three-digit L0 command."
+    }
+  ],
+  "source_comparison": [
+    "Original DeviceSettingsView.xaml, DeviceSettingsViewModel.cs, DeviceAxis.cs, DeviceSettings.cs and FunscriptNameListToStringConverter.cs retained under reference/.",
+    "Alias normalization now follows comma/final-dot normalization and ordinal-ignore-case duplicate filtering in source; full alias dialog CRUD was not exercised.",
+    "Final Funscript names header contains an accessible question-mark help control and explanatory tooltip; no claim that the original matched help rendering has been proven."
+  ],
+  "open_limits": [
+    "No blocker found for this narrowly described component commit. This is not full Device editor or full application acceptance.",
+    "Whole UI clone/rename/delete/import/export and axis/alias add/remove/reorder workflows have not all been independently exercised.",
+    "Precision was preseeded to 3; the GUI precision editing flow and every precision/axis/output combination are not covered.",
+    "Recovery-to-valid-selection-and-restart is supported by source and separate valid startup, but the entire interactive repair sequence is not a single native witness.",
+    "No matched authenticated original Device editor screenshot; chip aliases, visible number steppers, warning style and substitute icons remain visual differences requiring review.",
+    "No new installed NixOS, Windows or macOS receipt; no physical serial hardware or firmware equivalence claim.",
+    "Full legacy settings/import coercion, arbitrary malformed schema, live plugin/device graph identity and application feature parity are outside this milestone."
+  ],
+  "evidence_preservation": "Historical failed inputs, logs, source snapshots and successor native artifacts retained in this collection; none retagged as passing."
+}

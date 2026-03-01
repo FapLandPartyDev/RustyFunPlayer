@@ -1,0 +1,9 @@
+PASS native C# media controls → mpv → TCode L2=6799
+PASS native X11 GPUI smoke: rendering, connect, play, pause, heatmap, file drop, grouped scripts and marker seeks
+PASS native C# media controls → OFS → TCode L0=3200 and 6799
+PASS native GPUI OFS source: original peer, exact PTY seeks, play/pause and settings
+==> .artifacts/plugin-lifecycle/all-media-reviewed-mpv-emulator.log <==
+PASS independent SR6 emulator: 40252 serial commands; six axes reached exact targets
+
+==> .artifacts/plugin-lifecycle/all-media-reviewed-ofs-emulator.log <==
+PASS independent SR6 emulator: 15306 serial commands; six axes reached exact targets

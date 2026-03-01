@@ -1,0 +1,7 @@
+{
+  "input_axis": "L1",
+  "full_speed_target": 6799,
+  "zero_speed_emission": "L06799I1000\n",
+  "zero_speed_preserved_programmed_position": true,
+  "full_speed_resumed": 4400
+}

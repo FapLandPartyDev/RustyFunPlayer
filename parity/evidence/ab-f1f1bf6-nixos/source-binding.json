@@ -1,0 +1,10 @@
+{
+  "ref": "f1f1bf6921dab353089fdcfa704ed15f6140d40a",
+  "git_entries": 2481,
+  "differences": [
+    "nix/integration-test.nix",
+    "tools/gui/smoke_media_navigation_x11.py"
+  ],
+  "production_source_differences": [],
+  "frozen_manifest_entries": 2481
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "case": "whole",
+    "frames": 10000,
+    "seconds": 0.14204445003997535,
+    "result": "PASS background drain without GUI calls"
+  },
+  {
+    "case": "partial",
+    "result": "correct rejection",
+    "errors": [
+      "AssertionError:Stream disconnected in the middle of a frame",
+      "AssertionError:Stream disconnected in the middle of a frame",
+      "AssertionError:Stream disconnected in the middle of a frame"
+    ]
+  },
+  {
+    "case": "malformed",
+    "result": "correct rejection",
+    "errors": [
+      "AssertionError:Invalid stream frame 'bad'",
+      "AssertionError:Invalid stream frame 'bad'",
+      "AssertionError:Invalid stream frame 'bad'"
+    ]
+  },
+  {
+    "case": "unexpected_range",
+    "result": "correct rejection",
+    "errors": [
+      "AssertionError:Stroke outside configured range 'L00000I15 L15000I15 L25000I15 R05000I15 R15000I15 R25000I15'",
+      "AssertionError:Stroke outside configured range 'L00000I15 L15000I15 L25000I15 R05000I15 R15000I15 R25000I15'",
+      "AssertionError:Stroke outside configured range 'L00000I15 L15000I15 L25000I15 R05000I15 R15000I15 R25000I15'"
+    ]
+  },
+  {
+    "case": "reconnect",
+    "result": "second-session exact high value after fresh index; old low not reused"
+  }
+]

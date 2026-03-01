@@ -1,0 +1,25 @@
+{
+  "initial_index": 2,
+  "initial_command_chain": [
+    24.0,
+    11.0
+  ],
+  "typed_fraction": 1.6,
+  "persisted_index_after_reject": 2.0,
+  "command_chain_after_edit": [
+    24.0,
+    11.0
+  ],
+  "exact_next_boundary": [
+    14.5,
+    16.0
+  ],
+  "exact_previous_boundary": [
+    17.5,
+    5.0
+  ],
+  "ordinal_accent": [
+    1.0,
+    16.0
+  ]
+}

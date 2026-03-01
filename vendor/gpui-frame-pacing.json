@@ -1,0 +1,13 @@
+{
+  "Reason": "Limit background FPS changes the inactive-window frame interval at runtime. Window::set_inactive_frame_interval replaces the fixed interval chosen at window creation and refreshes the window; None removes the limit. Window::element_opacity and Window::with_element_opacity are public, so the mixer's live layer draws its moving parts at the opacity of the cached view they stand over. The renderer rasterizes each path batch into an intermediate texture of about its own size before the main pass, instead of clearing and resolving a window-sized multisampled texture and splitting the main pass for every batch.",
+  "Patches": {
+    "gpui-pre": {
+      "File": "vendor/gpui-pre-frame-pacing.patch",
+      "Sha256": "5a32826f534395c301cdbd9f44a741a1f3a1a1c7a2b7a13e11412655c6707cca"
+    },
+    "gpui-pre-wgpu": {
+      "File": "vendor/gpui-pre-wgpu-frame-pacing.patch",
+      "Sha256": "999f9e58be95c737362ba8ad13b1058d4d18a376faece6b87368c101705e63c6"
+    }
+  }
+}

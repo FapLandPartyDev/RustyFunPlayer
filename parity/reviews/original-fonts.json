@@ -1,0 +1,227 @@
+{
+  "Scope": "Actual shipped font extraction/provenance,TTF metrics/source weight requirements and scoped pinned Linux font matching",
+  "FontDataVerdict": "PASS:18/18 actual shipped TTFs byte-identical to officialv4.7.0 tree and Gitblob hashes",
+  "FontSelectionVerdict": "FAIL/OPEN: deterministic embedded selection is not guaranteed by current GPUI add_fonts; first-loaded conflicting Roboto wins controlled probe",
+  "FullVisualProductVerdict": "FAIL/OPEN; no first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuilds": false,
+  "Subagents": false,
+  "OriginalRelease": {
+    "ArchiveSha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "MfpDllSha256": "17fe2172b49590e67f588f2a3fee7ffd23341bc8faa0866efeb983f6cfea292c",
+    "ToolkitDllSha256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+    "HashesMatchVerifiedWindowsReference": true,
+    "MfpCosturaPayload": false,
+    "ActualToolkit": "External DLL; its own.g.resources18TTF streams; original project pins MaterialDesignThemes4.7.0",
+    "RuntimeAssemblyVersion": "1.0.1.0; File/Informational1.0.1, separate from NuGet package identity"
+  },
+  "Extraction": "Private .NET9 SDK9.0.100 Release PEReader/MetadataReader and ResourceReader; Windows assemblies not loaded/executed",
+  "TagTreeSha": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "OriginalFontsDirectory": "/tmp/mfp-original-font-review/embedded-fonts",
+  "CanonicalFontsDirectory": "/tmp/mfp-original-font-review/tag-fonts",
+  "RequiredSourceWeights": [
+    300,
+    400,
+    500,
+    700,
+    900
+  ],
+  "NoExplicitCondensedUsageInMfpXaml": true,
+  "RecommendedFamilyScope": "12Roboto faces including upright/italic;6Condensed fonts retained as extracted provenance but not needed by currently inspected explicit MFP family selection",
+  "MetricsEvidence": "/tmp/mfp-original-font-review/font-tables.json",
+  "UsageEvidence": "/tmp/mfp-original-font-review/font-usage.json",
+  "PriorAsset": {
+    "Bytes": 515100,
+    "Sha256": "56a45233d29f11b4dfb86d248e921939d115778f87325e7ae8cc108383d6664d",
+    "HheaLineSpacing": 1.31884765625,
+    "OriginalHheaLineSpacing": 1.171875,
+    "GreaterByPercent": 12.541666666666673
+  },
+  "CurrentAssets": {
+    "Compared": 12,
+    "Exact": 12,
+    "SourceChangedByParent": true,
+    "RendererSelectionNotApproved": true
+  },
+  "EmptyDatabaseLookup": {
+    "DatabaseInitialization": "Database::new; no system fonts loaded",
+    "LoadedFaces": 12,
+    "Queries": [
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 250,
+        "PostScript": "Roboto-Thin",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 100
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 250,
+        "PostScript": "Roboto-ThinItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 100
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 250,
+        "PostScript": "Roboto-Thin",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 250
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 250,
+        "PostScript": "Roboto-ThinItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 250
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 300,
+        "PostScript": "Roboto-Light",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 300
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 300,
+        "PostScript": "Roboto-LightItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 300
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 400,
+        "PostScript": "Roboto-Regular",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 400
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 400,
+        "PostScript": "Roboto-Italic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 400
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 500,
+        "PostScript": "Roboto-Medium",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 500
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 500,
+        "PostScript": "Roboto-MediumItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 500
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 700,
+        "PostScript": "Roboto-Bold",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 700
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 700,
+        "PostScript": "Roboto-BoldItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 700
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Normal",
+        "MatchedWeight": 900,
+        "PostScript": "Roboto-Black",
+        "RequestedStyle": "Normal",
+        "RequestedWeight": 900
+      },
+      {
+        "Families": [
+          "Roboto"
+        ],
+        "MatchedStyle": "Italic",
+        "MatchedWeight": 900,
+        "PostScript": "Roboto-BlackItalic",
+        "RequestedStyle": "Italic",
+        "RequestedWeight": 900
+      }
+    ]
+  },
+  "CollisionProbe": {
+    "Runs": [
+      {
+        "Candidates": 12,
+        "ChosenBytes": 162876,
+        "ChosenIndex": 9,
+        "ChosenIsOriginal": true,
+        "ChosenIsPrior": false,
+        "PostScript": "Roboto-Regular",
+        "PriorFaceLoadedFirst": false
+      },
+      {
+        "Candidates": 13,
+        "ChosenBytes": 515100,
+        "ChosenIndex": 0,
+        "ChosenIsOriginal": false,
+        "ChosenIsPrior": true,
+        "PostScript": "Roboto-Regular",
+        "PriorFaceLoadedFirst": true
+      }
+    ],
+    "Scope": "PinnedGPUI fontdb family enumeration+actual font_kit matching; no system fonts loaded"
+  },
+  "Report": "/tmp/mfp-original-font-review/REVIEW.md",
+  "Gaps": [
+    "Deterministic embedded face preference and family-cache behavior with conflicting installedRoboto",
+    "Actual WPF/GPUI selected line spacing,baselines,shaping,rasterization,DPI rounding",
+    "Explicit originalConsolas controls and missing-glyph fallback",
+    "Full light/disabled/alpha typography and all GUI states",
+    "Whole application/plugin/Linux/NixOS parity"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-original-font-review/hashes.json",
+    "Sha256": "cf8dfb662486c99339aba3c6e7fb3851512001796c67cf95d805c06d1e5abb38"
+  }
+}

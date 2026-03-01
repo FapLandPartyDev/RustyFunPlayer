@@ -1,0 +1,10 @@
+{
+  "exact_speed_commands": [
+    "1.2500",
+    "1.5000",
+    "0.0100",
+    "1.0000"
+  ],
+  "raw_matches_timed_frames": true,
+  "serial_frames": 1826
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "DeviceDefinition.active_axes selection and defaultTCode0.3desktop metadata/engine wiring",
+  "verdict": "Scoped selection and default metadata/engine checks PASS; no new concrete defect found",
+  "product_verdict": "FAIL",
+  "full_device_activation_verdict": "NOT ACCEPTED",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "subject_sha256": {
+    "crates/rfp-core/src/device.rs": "d9c3137ae01f9530af0f3b6d532b5d8859a141cd48fd01fc9ef8f64bb7f1e31b",
+    "crates/rfp-core/src/axis.rs": "14eccdbb9f4352f9980d67b84fc3e770dae76ed1d7ee310789cd7471da1351b5",
+    "crates/rfp-ui/src/app/playback.rs": "673fd698184121a7c4f7acfad3eb1896b8cce2a4ef73f72d7cbdff9d865846dc",
+    "crates/rfp-ui/src/app.rs": "2fdb97ff820f13a777336c89992e18c7245a09e3d052e67d7c0230bd5d43cd75",
+    "parity/fixtures/upstream-devices.json": "ce7ae8b851feaee3e0a9fa4de6804f406484335b2e67c9d251b1eb21c864faac",
+    "tools/oracle/DeviceFixtures.cs": "1b90b42a56d71fcc0b17c741a7c05fab76919b75e829c8654d63deb1c6bcd910"
+  },
+  "production_end_hashes": {
+    "crates/rfp-core/src/device.rs": "d9c3137ae01f9530af0f3b6d532b5d8859a141cd48fd01fc9ef8f64bb7f1e31b",
+    "crates/rfp-core/src/axis.rs": "14eccdbb9f4352f9980d67b84fc3e770dae76ed1d7ee310789cd7471da1351b5",
+    "crates/rfp-ui/src/app/playback.rs": "673fd698184121a7c4f7acfad3eb1896b8cce2a4ef73f72d7cbdff9d865846dc",
+    "crates/rfp-ui/src/app.rs": "48a56375ecf19bcd70cb199dea4c4c127d1d3de62f16690a36e205be340ee113",
+    "parity/fixtures/upstream-devices.json": "ce7ae8b851feaee3e0a9fa4de6804f406484335b2e67c9d251b1eb21c864faac",
+    "tools/oracle/DeviceFixtures.cs": "1b90b42a56d71fcc0b17c741a7c05fab76919b75e829c8654d63deb1c6bcd910"
+  },
+  "stable_reviewed_subjects": [
+    "crates/rfp-core/src/device.rs",
+    "crates/rfp-core/src/axis.rs",
+    "crates/rfp-ui/src/app/playback.rs"
+  ],
+  "concurrent_app_changes": "app.rs2fdb97snapshot became48a563 during review: rootaddedAxisSettings/newaxiscontrols. Ordered IDs/friendlyname projection remainsunchanged; newUIcontrols/settings excluded.",
+  "source_contract": {
+    "original": "UnchangedDeviceAxis.InitializeFromDevice: formatsetup, Where(s.Enabled&&Regex.IsMatch), DistinctBy(Name,OrdinalIgnoreCase), constructorselect, ToImmutableArray, name map.",
+    "selection": "Nullcollection\u2192ArgumentNull; nullentry\u2192NullReference beforeEnabled; disabledentries skipName entirely; enablednullName\u2192ArgumentNull; invalidName ignored.",
+    "order_duplicates": "Retain source order and firstadmitted duplicate; admittednamesASCIIcapital/digit withoptionalLF mean IDexactequality equals originalOrdinalIgnoreCase. PlainL0 andL0LF aredistinct.",
+    "ownership": "Returnactual borroweddefinition, so aliases/default/friendly/name are readwithoutclone or extra validation. Rustprobe requires pointeridentity to an originalslot. Native originalconstructors preserve string/listreferences.",
+    "nullable_nonfinite": "Admittednullaliases accepted; friendlynamenull accepted; defaultbitsincludingnegativezero, infinities, NaNpayload/signalingpatterns areunchanged byselection."
+  },
+  "independent_checks": {
+    "native": "Private.NET9.0.0/ICU72reflection directlycalls unchanged originalInitializeFromDevice in frozen source-linkedUpstreamOracle. Privateglobal fieldsreset only betweenindependentcases. No rootoraclebuilds.",
+    "inputs": {
+      "fixture_inputs": 1849,
+      "synthetic_inputs": 2400,
+      "total_per_profile": 4249,
+      "excluded_fixture": "OneOutputPrecision-1configuration throws during newString formatsetup beforeselection; not a selectionboundary input."
+    },
+    "profiles": [
+      "debug",
+      "thin-LTO Release"
+    ],
+    "results": {
+      "debug": {
+        "Cases": 4249,
+        "DifferenceCases": 0,
+        "SelectedAxes": 2443,
+        "Errors": {
+          "ArgumentNullException": 278,
+          "none": 3672,
+          "NullReferenceException": 299
+        }
+      },
+      "release": {
+        "Cases": 4249,
+        "DifferenceCases": 0,
+        "SelectedAxes": 2443,
+        "Errors": {
+          "ArgumentNullException": 278,
+          "none": 3672,
+          "NullReferenceException": 299
+        }
+      }
+    },
+    "native_selected_instances_per_profile": 2443,
+    "native_error_categories_per_profile": {
+      "ArgumentNullException": 278,
+      "NullReferenceException": 299
+    },
+    "identity": "Nativewinnerindex and Name/FriendlyName/Aliasidentity compared; Rustwinner must be borrowed originalstruct pointer (therefore fields/aliaslists belongto the same object).",
+    "fixture_tests": "All4current upstream_devices tests passed bothprofiles in privateworkspace. These are supplementary;4249nativecases independentlyinvoke actualmethod.",
+    "desktop": "Actualfrozen DesktopPlayback.start in privatecompiledmodule startsowner; metadata exactlyL0,L1,L2,R0,R1,R2 with Up/Down,Forward/Backward,Left/Right,Twist,Roll,Pitch; eachdefaultbits3fe0000000000000. Owner IDs/order/count match and AutoHomeTargetbits match defaults.",
+    "seeds": "Sourceinspection confirms oneindependent rejection-sampled native seed per selectedaxis, using the sameaxes vector. Statisticalrandomness and priorseedboundproof not rerun/reapproved here.",
+    "ui": "FrozenUIuses desktop.axes tocreate IDs and friendlylabels; defaultTCode0.3 values exact. No nativeGUIrendering acceptance from thisslice."
+  },
+  "unclaimed_original_behaviors": {
+    "format_initialization": "OutputMaximum/CompositeFormat initialization precedes selection. Helper intentionally does not execute it; negativeprecision exceptionprecedence retained asboundarywitness.",
+    "partial_error_state": "Originalconstructor increments_count before a laterenablednullName failure; synthetic1witness retainsNativeAllocatedCount1. Originalone-time guard, partialAll/map state and retry behavior are notimplemented by stateless helper.",
+    "live_aliases": "Originalactivated DeviceAxis snapshots Name/DefaultValue/FriendlyName but retains settings.FunscriptNames collection identity. Desktop currentlyclones builtin definitions; it cannotbe extendedas if thiswere an approved live customdevice registry.",
+    "registry": "Activatedglobalregistry, importer/migrations/editor/persistence, live aliasidentity and concurrentCLRcollection semantics remainOPEN.",
+    "string_boundary": "CurrentDeviceDefinition uses UTF8String; rawunpairedUTF16 settings/friendly/aliasinterop is not newlyaccepted. Admittedaxisnames areASCII(+LF), so selectedIDs have no such ambiguity.",
+    "default_only": "Desktop constructs onefresh TCode0.3 preset; no previouslysaved/customdevice selection or automaticdeviceactivation claimed."
+  },
+  "binding": {
+    "original_assembly_sha256": "a6653a70cf51e59bceeee793bb13ec0e2bd7300fb15471c3c7407a9743cd229e",
+    "Newtonsoft_release_sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+    "NLog_release_sha256": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+    "limits": "Source-linked original oracle retained from prior resource review; method/definition source provenancereferenced throughhistorical frozenoracle. This is not direct WPFexecutable activation or observablecollectionthreading approval."
+  },
+  "evidence_manifest_sha256": "3fb787585e4b2320dcac718defd182c21c6fbc8fd5597c5b314ea60c0f17ecb5"
+}

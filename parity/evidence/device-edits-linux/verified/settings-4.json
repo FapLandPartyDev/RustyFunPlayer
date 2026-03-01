@@ -1,0 +1,39 @@
+{
+  "selected": "Cloned pending",
+  "custom": [
+    {
+      "Name": "CRUD seed",
+      "IsDefault": false,
+      "OutputPrecision": 5,
+      "Axes": [
+        {
+          "Name": "R0",
+          "FriendlyName": "Clone captured",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.25,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "Name": "Cloned pending",
+      "IsDefault": false,
+      "OutputPrecision": 5,
+      "Axes": [
+        {
+          "Name": "R0",
+          "FriendlyName": "Clone captured",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.25,
+          "Enabled": true
+        }
+      ]
+    }
+  ],
+  "unavailable": [],
+  "enabled": {}
+}

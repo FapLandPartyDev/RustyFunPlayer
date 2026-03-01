@@ -1,0 +1,9 @@
+# Linux USB Serial discovery
+
+Independent scoped review passed for the exact native ELF SHA-256 `278cea658ce0d7fb981b7cfbb5bca4180286e0fbbf9c8c2e5d9278e7d525674b`. The review reproduced its sources from `745e965` and the candidate patch. Both the reviewer and maintained fixture used Nix umockdev to control Linux sysfs enumeration, then used real mpv and kernel PTYs for playback. [Independent review and captures](review.tar.gz) · [Maintained run](maintained.tar.gz) · [Umockdev project](https://github.com/martinpitt/umockdev)
+
+- The native chooser displayed the USB product and port name, manufacturer, and stable ID in three lines. Selection persisted the exact by-id path. After a restart the application opened the saved alias and delivered the same bounded motion target to a kernel PTY. The reviewer captured 441 complete frames in the two sessions and replayed 2,646 commands at the captured timing in the pinned SR6 emulator.
+- Manual Connect, the port input and the chooser stayed disabled while enumeration was blocked. The target removal and normal shutdown tests each reaped the corresponding blocked child in 26 ms. A separate startup test reached the discovery deadline and then connected automatically, preserving exact playback over the PTY.
+- The candidate shares its binary with work on media shortcuts. The evidence here covers Serial discovery and connection admission. The populated menu was exercised with controlled USB metadata. A matched Windows populated menu, physical USB and this exact installed configuration are pending. Devices without a stable by-id alias still save the numeric tty path.
+
+The review archive retains the exploratory failures and their corrected reruns. The maintained workflow explicitly waits for the painted Disconnected state after the PTY closes. [Checksums](SHA256SUMS)

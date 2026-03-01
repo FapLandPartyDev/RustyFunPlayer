@@ -1,0 +1,7 @@
+{
+  "crates/mfp-adapters/src/playback.rs": "11b4679c169df4d5f4b1be73201371a0b3edfe2bd827000cb6f342c1cdec1dce",
+  "crates/mfp-adapters/src/script_directory.rs": "9e4759537def793ef7eaefae2d055e3a557c0bc386111461b6c9b84bbf9fd4b0",
+  "crates/mfp-ui/src/app.rs": "f0dc730ac0b319eef79c2af464d7bff5dce1765eb31abfd02ea4ded7325263a9",
+  "crates/mfp-ui/src/app/repository.rs": "3c43b3758e8482b74bb1fdf613a1fd13e8983b7677484767cb22beaf84847b3f",
+  "tools/gui/smoke_x11.py": "d0aa1db9bd630b8d5fed075c975fd18ec83695ceed766594b1c240e1bf63278e"
+}

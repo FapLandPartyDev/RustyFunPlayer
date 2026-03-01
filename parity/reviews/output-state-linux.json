@@ -1,0 +1,150 @@
+{
+  "scope": "Pure fixed/polled serial TCode output mapping,dirty filtering,cache commit and failure state only",
+  "verdict": "SCOPED PASS: no implementation discrepancy found in reviewed scope; full-product FAIL",
+  "production_edits": false,
+  "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "source_sha256": {
+    "crates/rfp-core/src/output.rs": "225085ade330901b4aa38f4ccd2a7fcc744f918741aad549b1cea9c0561e6628",
+    "crates/rfp-core/tests/upstream_output.rs": "07aa779a284154f13620230109bf1c123cc826af208532401c72c3bdc85ce9ef",
+    "crates/rfp-core/src/tcode.rs": "83316cfe5fc3e52868df3d2504a5bd82bd5f47767f0054ff97fe975a1ce200dd",
+    "crates/rfp-core/src/math.rs": "de288ccf422b047043c276c992deb89143bd9bdc71fb77c662a468657cef3126",
+    "tools/oracle/extract_output.py": "643aa95f008d4607d43c26b7842439f0e0469f1c630d3a9ff2212b40de38aa77",
+    "tools/oracle/OutputSource.cs": "b834fb530cc63c0520af2805656d0e64e134c213cb5442feab0e3e493a0f6660",
+    "tools/oracle/OutputFixtures.cs": "f4020fcd9f340f7e53b80fd85df0943f87ec9bcddf3d72a4038e618c7100a8c2",
+    "tools/oracle/Program.cs": "eff0f56e9a538c5eb92d78f8256c0f9a2448e624bbf7e1694c20530d10d3e943",
+    "tools/oracle/regenerate.py": "652fcede71f6edf675d5852c117133107ccd0e86e546421d27ff9b88b171666b",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/AbstractOutputTarget.cs": "0b45f13b5b9f9ce4ac4871df677569d61fead8a3621c272639f582ca1cad52fe",
+    "reference/upstream/Source/MultiFunPlayer/OutputTarget/ViewModels/SerialOutputTarget.cs": "af1e4f5512d6786e117d151dc65b75cf39bea850de6e07b2a192c8aee106551d",
+    "reference/upstream/Source/MultiFunPlayer/Common/Extensions.cs": "8c275fe3b490b9b100e697abab88a9644d1f70cfa613d0c80ccd02752577ea02",
+    "parity/fixtures/upstream-output-3.json": "d780045462f216acf8494c3c94e75992b2bdc882bc94c1f1e2f33e9df9823fa4",
+    "parity/fixtures/upstream-output-4.json": "ac821ed59168f1e7892abb47f29f7b8c1b77fb44833b2aff8d29deb63d48f0a3"
+  },
+  "oracle_assembly_sha256": "e278e6baf14da763a09dd11e0fae7d95a407b1fba76b48d5fbb8e259f6530983",
+  "independent_evidence_sha256": {
+    "generate.py": "2b2d9898d7d473f29815a76ed96fa7a040ec133e2c7deee102ddaed4470f41a1",
+    "cases.jsonl": "e6f85a167f0110a357c937d0ca66a57e010293d2e6df3559f6c303b916b52c37",
+    "original.jsonl": "0f182e0bd1f2fa1ef1471a2476771b1adfc2b6a1010990d026e3d0133abaa600",
+    "rust.jsonl": "d492848590943348d836ed8478d986c86f85dcfba5f5d48e174aaad90c803a93",
+    "rust-thin-lto.jsonl": "d492848590943348d836ed8478d986c86f85dcfba5f5d48e174aaad90c803a93",
+    "dotnet/Program.cs": "b6ffc0090c527324f8329c6f47c60a1577fcf57b06e13d2b2c5ae0eef5ce3bb4",
+    "dotnet/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "dotnet/bin/Release/net9.0/Review.dll": "fddce54ea110f74bc590074b9664e989eab04042317177838c1bdad9a3b958ff",
+    "rust/src/main.rs": "d2605698e49697e704ef9c53badd6d96eaee3752c97f04c42fc3ca6342531d96",
+    "rust/Cargo.toml": "58a03591afb66df7feb00b7989702afd3c9ad3d6986544741aef60474da1b4b3",
+    "rust/Cargo.lock": "c63efc51fae7deaecdd81f2a258b8dd1fc9baee38383cf06d71bf9fd13891d7e",
+    "rust/target/release/output-review": "c4e76155e7b95f0f61b233c65686d6bc79773007dcd81fd56f4d6c7cc714f335"
+  },
+  "checks": {
+    "extraction": "extract_output.check passes: mapping,serialfixed,serialpolled and Merge blocks match untouched upstream source",
+    "fixture_reproduction": [
+      {
+        "precision": 3,
+        "bytes_equal": true,
+        "generated_sha256": "d780045462f216acf8494c3c94e75992b2bdc882bc94c1f1e2f33e9df9823fa4"
+      },
+      {
+        "precision": 4,
+        "bytes_equal": true,
+        "generated_sha256": "ac821ed59168f1e7892abb47f29f7b8c1b77fb44833b2aff8d29deb63d48f0a3"
+      }
+    ],
+    "independent_randomized_comparison": {
+      "cases": 1100,
+      "steps": 4118,
+      "strict_case_mismatches": 0,
+      "finite_only_input_scenarios": 500,
+      "special_value_input_scenarios": 600,
+      "errors": {
+        "write": 43,
+        "InvalidOperationException": 55
+      },
+      "polled_scenarios": 158,
+      "during_write_scenarios": {
+        "": 275,
+        "enable": 275,
+        "disable": 275,
+        "range": 275
+      },
+      "fixture_reproduction": [
+        {
+          "precision": 3,
+          "bytes_equal": true,
+          "generated_sha256": "d780045462f216acf8494c3c94e75992b2bdc882bc94c1f1e2f33e9df9823fa4"
+        },
+        {
+          "precision": 4,
+          "bytes_equal": true,
+          "generated_sha256": "ac821ed59168f1e7892abb47f29f7b8c1b77fb44833b2aff8d29deb63d48f0a3"
+        }
+      ]
+    },
+    "matching_workspace_release_profile": {
+      "cases": 1100,
+      "steps": 4118,
+      "strict_mismatches": 0,
+      "profile": "release,thin LTO,debug=1,matching workspace"
+    },
+    "recorded_repository_tests": "Inspected parent phase-separated golden debug/release logs; both pass unchanged-source precision3/4fixtures including change-after-sampling. External challenge independently compares actual productionAPI to actual original-assembly OutputOracle.",
+    "comparison_method": "Strict JSON comparison of every mapped current/last-sent IEEE754bit string,orderedprovider read,attempted wirewrite and error/partial state; no float tolerance or NaN normalization."
+  },
+  "reviewed_behaviors": [
+    {
+      "area": "mapping",
+      "result": "Every configured axis is read/mapped in supplieddefinition order,including disabledaxes. Nonfiniteprovider values fall back once to axisdefault before rangeLerp. Original Lerp clamps providerfraction,not min/max ranges. Specialrange NaNs/infinities/overflow/signedzero and negative/out-of-range values matched exactly in challenge."
+    },
+    {
+      "area": "phaseorder",
+      "result": "New API correctly separates sample_values from prepare_fixed so inboundgesture updates can disableaxes/change ranges after cachedmapping but before filtering. prepare_fixed filters using currentenabled flags and cachedmapped values; it does not remap updatedranges."
+    },
+    {
+      "area": "dirtyfilter",
+      "result": "SendDirtyValuesOnly and OffloadElapsedTime selection match original predicates/wireinterval behavior. Default allaxiscurrent/lastsent NaNs and finitefallback behavior match. Polled path has no fixed dirtycache effects."
+    },
+    {
+      "area": "successcommit",
+      "result": "Original lazy filter is re-enumerated after successfulwrite. acknowledge_fixed repeats the predicate against currentenabled flags and cached values. Disabling duringWrite preserves oldlastsent; newlyenabling can update lastsent for an axis absent from the emittedframe. This surprising original behavior is preserved rather than replaced by snapshot-of-sent-membership logic."
+    },
+    {
+      "area": "errors",
+      "result": "55independent providerfailures preserved orderedreads and earlier mappedpartialcache updates;43writefailures preserved attemptedwrites and left lastsent uncommitted. Polled nonfinite targets skipwrites; finite targets use range mapping and eventDuration directly,including negative/nonfinite duration conversion through existingTCode encoder."
+    },
+    {
+      "area": "ownership",
+      "result": "Preparedbytes borrow the private reusableString. Pendingfixed frame blocks resampling/preparing another fixed/polled frame until acknowledged. Caller must acknowledge only after complete successfulwrite;failed/cancelledwrites require discarding transport+state,as documented. Currentmodule does not implement transport or claim failure recovery."
+    },
+    {
+      "area": "allocation",
+      "result": "Axisstorage and frameString allocate during construction; normal sample/prepare/ack paths use direct loops and stack/iterator formatting into reusedcapacity. No explicit per-frameheapallocation appears in module.384bytes/axis covers 309digit finiteformatted magnitude,sign,axis/interval/separators. No independent allocatorcounter measurement was performed."
+    }
+  ],
+  "nonblocking_scope_limits": [
+    {
+      "topic": "coerceValue",
+      "note": "Original GetValues has optionalcoercion before range mapping. Current TCodeOutput implements serial use with coerceValue=null;this is not acceptance of every future sharedmapping caller such as device-specificoutputs requiring coercion."
+    },
+    {
+      "topic": "callerphasecontract",
+      "note": "Caller must sample successfully before preparation,apply input-phase updates at thecorrect point,write/flush completeframe then acknowledge. APIownership checks prevent overwriting pendingfixedframes but cannot prove that externalI/O succeeded;nativeworker integration still needs its own acceptance."
+    },
+    {
+      "topic": "sourceboundary",
+      "note": "Fake serial IsOpen is always true. ReadExisting is modeled only by controlledsettings changes between sampling/preparation. Actual serialclosure/race/receiveeventdelivery,buffering,pacing,pollbroadcast,cancellation/reconnect are excluded."
+    },
+    {
+      "topic": "precisioncoverage",
+      "note": "Goldenmapping fixturescover baseline3/4digitdeviceprecisions;independentchallengeused4digits. ExistingTCodeformatter tests provide separate otherprecision evidence,not a new mappingprecision1..10acceptance in thisreview."
+    },
+    {
+      "topic": "fullproduct",
+      "note": "No UI,plugins,mediaadapter,nativeoutputorchestration,scheduling orNixOScompletion is accepted. All broaderfailures and firstcommitgate remain unchanged."
+    }
+  ],
+  "environment": {
+    "os": "Linux",
+    "dotnet": "Originalcurrent ReleaseUpstreamOracle loaded and invoked by an externalreflectiondriver under pinned.NET9.0.0,roll-forwarddisabled",
+    "rust": "1.100.0 release; repeated with workspace-equivalentthinLTO/debug1",
+    "culture": "Invariantculture in original oracle;localDOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 because systemICUabsent",
+    "external_original_probe": "Reflectioninvokes existing OutputOracle and originalextracted methods; no originalalgorithm rewritten or productionfixture changed",
+    "external_rust_probe": "Calls real mfp-core TCodeOutput methods through pathdependency;no productionimplementation replaced"
+  }
+}

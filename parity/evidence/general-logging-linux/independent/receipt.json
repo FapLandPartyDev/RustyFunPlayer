@@ -1,0 +1,16 @@
+{
+  "candidate": "262f57fd86a9164829e4c3a6570a14ba8b99919f0452ebc99bc8228b91ee6792",
+  "one_error_with_display_none": true,
+  "off_suppresses_error": true,
+  "trace_success_once": true,
+  "info_suppresses_trace": true,
+  "retained_private_canary_absent_at_trace_json_read_write": true,
+  "private_TZ": "Pacific/Honolulu",
+  "UTC_stamps_match_actual_epoch": true,
+  "records": 16,
+  "permissions": {
+    "file": "0600",
+    "new_directory": "0700"
+  },
+  "PASS": true
+}

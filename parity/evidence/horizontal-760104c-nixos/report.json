@@ -1,0 +1,244 @@
+{
+  "scope": "Independent read-only audit of installed booted NixOS horizontal orientation, retained settings/natural geometry and observed real-mpv\u2192kernel-PTY Serial workflow. No guest/application launched by reviewer.",
+  "verdict": "PASS scoped installed Horizontal workflow and complete saved screenshot geometry/paint evidence. Full parity, complete General Settings and release acceptance remain OPEN/FAIL.",
+  "source_binding": {
+    "ref": "760104c29efda82f216a23793826b74891a20c41",
+    "Git_entries": 2490,
+    "differences": [
+      "nix/integration-test.nix"
+    ],
+    "mode_differences": [],
+    "manifest_entries_verified": 2490
+  },
+  "package_binding": {
+    "package_source": "/home/node/.nix-portable/nix/store/f77lz0ndf52wg72p0n46wlh01gfp8wwv-source",
+    "files": 942,
+    "frozen_differences": [],
+    "vm": "/home/node/.nix-portable/nix/store/xr2npz9xfmyv9k1gb518l74xbj2bp15m-nixos-vm",
+    "system": "/home/node/.nix-portable/nix/store/7sgmkwr18mkxndywhk3i1id389hqh5k8-nixos-system-machine-test",
+    "wrapper": "/home/node/.nix-portable/nix/store/g6bk9dnhls9rxsnf0237wrapij8z2sy6-multifunplayer-0.1.0/bin/multifunplayer",
+    "wrapper_sha256": "56705aa9bf43128b8825683b83e4186b869f4142e1a7b7f373ca59781a7097ac",
+    "ELF_sha256": "a6c99d59c5c640c71fca0d6f260144ec301af9afee03aebdd192d6c332377192",
+    "vm_start_sha256": "4f199a631b7089e66ba4107db7cd9eddd07ca3946ba742c699b1e127793b0aea"
+  },
+  "fixture_binding": {
+    "count": 22,
+    "differences": [],
+    "details": "installed-fixtures.json",
+    "script": "smoke_orientation_x11.py; exact committed760104c script, no fixture patch beyond narrowed Nix test selection"
+  },
+  "runtime": {
+    "result": "/nix/store/i071kvc89zk8ild5dls8l0h7zqsj7lz4-vm-test-run-multifunplayer-native",
+    "subtest": "Native GPUI orientation with live mpv and Serial",
+    "user": "mfp-test",
+    "UID": 1000,
+    "runuser_pid": 1020,
+    "guest_kernel_session_seconds": [
+      140.404545,
+      364.540996
+    ],
+    "driver_subtest_seconds": [
+      327.46,
+      552.23
+    ],
+    "duration_seconds": 224.77,
+    "cleanup_finished_seconds": 553.24,
+    "native_stack": "GPUI, Nix-installed mpv, owned kernel pseudo-terminal, Xvfb/Openbox and Mesa lavapipe; noWine",
+    "desktop_fixture": "1280\u00d71024; guest DPI/rootposition not retained as metadata. Pixel comparison is to authenticated96DPI reference."
+  },
+  "observed_orientation_workflow": [
+    "Fresh empty profile opens600\u00d7408vertical.",
+    "Actual GeneralSettings switches to1200\u00d7316horizontal; Source/Outputleft and Script/Axis/AxisValuesright.",
+    "MPVpresent/L0expanded naturally fits1200\u00d7410, matching authenticated original state.",
+    "Normalclose persists horizontal; freshprocess restores1200\u00d7410 withL0/source state; collapse gives1200\u00d7316.",
+    "ActualGeneralSettings returnsto600\u00d7444verticalwithMPV, hideMPVrestores600\u00d7408; persistedorientationverticalasserted.",
+    "Bothorientationonlyapp lifetimes exit0."
+  ],
+  "screenshots_and_geometry": {
+    "horizontal-mpv-and-l0.png": {
+      "size": [
+        1200,
+        410
+      ],
+      "black_full_rows": []
+    },
+    "horizontal.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "black_full_rows": []
+    },
+    "playback/horizontal-playing.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "black_full_rows": []
+    },
+    "playback/vertical-setting.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "settings-horizontal.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "settings-vertical.png": {
+      "size": [
+        590,
+        496
+      ],
+      "black_full_rows": []
+    },
+    "vertical.png": {
+      "size": [
+        600,
+        408
+      ],
+      "black_full_rows": []
+    }
+  },
+  "matched_card_edges": {
+    "left_output": {
+      "x_span": [
+        11,
+        591
+      ],
+      "y_span": [
+        135,
+        171
+      ]
+    },
+    "right_media": {
+      "x_span": [
+        611,
+        1191
+      ],
+      "y_span": [
+        43,
+        79
+      ]
+    },
+    "right_AxisValues": {
+      "x_span": [
+        611,
+        1191
+      ],
+      "y_span": [
+        343,
+        379
+      ]
+    }
+  },
+  "matched_bottom_gap": 31,
+  "reference": {
+    "version": "Authenticated native Windows1.32.1.36c08fb/.NETWPF9.0.0 at96DPI; no1.32.0 reference used",
+    "state": "MPVdisconnected andL0expanded, inversionfalse, no media/plugins/connections",
+    "size": [
+      1200,
+      410
+    ],
+    "card_width": 580,
+    "AxisValues_bottom_gap": 31,
+    "integrity": "Copied authenticated prior32 manifest/automation/state/clientPNG and archive/filehash verification retained."
+  },
+  "observed_playback_workflow": [
+    "Separatefixture profile configures only actual mpv endpoint, native SerialPTY path and outputranges; no fake production data source.",
+    "Realmpv starts paused; nativecards connect mpv and Serial beforeorientation change.",
+    "Actualmpv speed0.0100 andpausefalse are queried; realfunscript producesL03200 beforeorientation.",
+    "GeneralSettings switches1200px whilempv remainsunpaused andSerialcard remainsConnected.",
+    "Clicking the horizontal heatmap emits exacttypedseek15.0000 andL0 subsequently reaches6799 inactual Serialwire;mpv staysunpaused.",
+    "Saved horizontal-playing.png visibly showsMPVConnected,SerialConnected,Pauseglyph andloadedorientation.funscript;app exits0."
+  ],
+  "serial_capture": {
+    "frames": 3787,
+    "commands": 22722,
+    "raw_bytes": 227214,
+    "raw_sha256": "75d64eb3e2efa341e65be93051fdcfc0fe2243209041146aa09b933f958649d6",
+    "JSONL_matches_raw_bin": true,
+    "arrival_span_seconds": 40.64014587999998,
+    "max_recorded_arrival_gap_seconds": 0.06308231899998873,
+    "duration_ms_range": [
+      1,
+      20
+    ],
+    "low3200_frames": 2281,
+    "high6799_frames": 249
+  },
+  "mpv_capture": {
+    "bytes": 389,
+    "sha256": "ddf7fe8b683aad54c2db799438cbee554e90f9b88130373de71a5273b23b1cb1",
+    "exact_commands": [
+      [
+        "observe_property_string",
+        1,
+        "pause"
+      ],
+      [
+        "observe_property_string",
+        2,
+        "duration"
+      ],
+      [
+        "observe_property_string",
+        3,
+        "time-pos"
+      ],
+      [
+        "observe_property_string",
+        4,
+        "path"
+      ],
+      [
+        "observe_property_string",
+        5,
+        "speed"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "5.0000"
+      ],
+      [
+        "set_property",
+        "time-pos",
+        "15.0000"
+      ]
+    ],
+    "seek15_count": 1,
+    "observer_registration_count": 5
+  },
+  "independent_emulator": {
+    "result": "PASS independent SR6 emulator: 22722 serial commands; six axes reached exact targets",
+    "exit_code": 0,
+    "timing": "All3787captured frames at original40.64014588second arrival span; no accelerated timing.",
+    "commands": 22722,
+    "tool": "Unmodified verify.ts and pinnedexternalEroscripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "bindings": [
+      "emulator-binding.json",
+      "external-emulator-binding.json"
+    ],
+    "log": "emulator.log"
+  },
+  "prior_failure_caveats": [
+    "Priorcompact/ABcheckpoint accepted growthcaptures withblackbottomrows. That independentcompact-paintFAIL remainsunchanged, retainedhereasprior-incomplete-compact-evidence-report.json. Thisnewreceipt isHorizontalonly, notaretroactivecompactretest.",
+    "Currentinstalledorientationlayout() checks a lowerpaintwitness inadditiontosize/header. EveryretainedPNG independentlyhasnoall-blackrows; matchedAxisValues andbottomtail also passpixelchecks, andkeyimageswerevisuallyinspected. Acceptedhorizontalimagesarefullypainted.",
+    "Earlier20pxmissinghorizontalScriptmarginand578vs580cardwidthdefects areclosedforthisinstalledcheckpoint: actualclient1200\u00d7410, cards580, expectededgecoordinates and31pxgap allmatch.",
+    "GeneralSettings is stillincomplete; title/source-toolbar/endpoint/shadow andother visualdifferences remainopen. Matchinggeometry isnota completevisualparityPASS."
+  ],
+  "capture_limits": [
+    "No per-action timestamp markers or savedsettingsdump are retained. Exactsuccessfulfixture suppliesaction/persistenceassociation; actualrestart/geometry andcapturedwirewere independentlychecked.",
+    "Capturedmpvwire is exactly389bytes, fiveobserverregistrations then5.0000and15.0000seeksonceeach. Playbackfixture doesnotexplicitlywaitforproxyEOF beforesaving; no whole-post-shutdownsilenceclaim.",
+    "Serial.bin andJSONL matchall227214retainedbytes exactly withcompleteframes. Thisworkflowdoesnotassertcapturedclosed-sessioncounter or finalcapturethreaderror afterlasttarget; nospecificEOF/unplug/reconnectgate isclaimed.",
+    "ThisisI-commandSerialworkflowonly, notGgradient/v0.4firmwarenegotiation orphysicalhardware.",
+    "NoAB, fullcompactexpansionmatrix, Wayland/narrowerdesktops, allsettings or releaseapproval isadded."
+  ],
+  "reviewer_actions": "Read source/artifacts and execute external emulator only; no production edit, new VM, installed app interaction or source rebuild."
+}

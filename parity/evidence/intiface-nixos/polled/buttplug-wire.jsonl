@@ -1,0 +1,74 @@
+{"time": 135.506747564, "direction": "client", "messages": [{"RequestServerInfo": {"Id": 1, "ClientName": "MultiFunPlayer", "MessageVersion": 3}}]}
+{"time": 135.650761957, "direction": "server", "messages": [{"ServerInfo": {"Id": 1, "MaxPingTime": 10000, "MessageVersion": 3, "ServerName": "MFP NixOS fixture"}}]}
+{"time": 135.670353832, "direction": "client", "messages": [{"Ping": {"Id": 2}}]}
+{"time": 135.684794215, "direction": "server", "messages": [{"Ok": {"Id": 2}}]}
+{"time": 135.696941289, "direction": "client", "messages": [{"RequestDeviceList": {"Id": 3}}]}
+{"time": 135.746523289, "direction": "server", "messages": [{"DeviceList": {"Devices": [{"DeviceIndex": 0, "DeviceMessageTimingGap": 100, "DeviceMessages": {"LinearCmd": [{"ActuatorType": "Position", "FeatureDescriptor": "", "StepCount": 999}], "ScalarCmd": [{"ActuatorType": "Position", "FeatureDescriptor": "", "StepCount": 999}], "StopDeviceCmd": {}}, "DeviceName": "TCode v0.3 (Single Linear Axis)"}], "Id": 3}}]}
+{"time": 135.777140589, "direction": "client", "messages": [{"StartScanning": {"Id": 4}}]}
+{"time": 135.800422039, "direction": "server", "messages": [{"Ok": {"Id": 4}}]}
+{"time": 140.673728283, "direction": "client", "messages": [{"Ping": {"Id": 5}}]}
+{"time": 140.682138011, "direction": "server", "messages": [{"Ok": {"Id": 5}}]}
+{"time": 141.111045595, "direction": "client", "messages": [{"LinearCmd": {"Id": 6, "DeviceIndex": 0, "Vectors": [{"Index": 0, "Duration": 10000, "Position": 0.32000000000000006}]}}]}
+{"time": 141.14703313, "direction": "server", "messages": [{"Ok": {"Id": 6}}]}
+{"time": 145.678719699, "direction": "client", "messages": [{"Ping": {"Id": 7}}]}
+{"time": 145.691685872, "direction": "server", "messages": [{"Ok": {"Id": 7}}]}
+{"time": 148.155048114, "direction": "client", "messages": [{"LinearCmd": {"Id": 8, "DeviceIndex": 0, "Vectors": [{"Index": 0, "Duration": 10000, "Position": 0.32000000000000006}]}}]}
+{"time": 148.175026352, "direction": "server", "messages": [{"Ok": {"Id": 8}}]}
+{"time": 150.678907432, "direction": "client", "messages": [{"Ping": {"Id": 9}}]}
+{"time": 150.691686151, "direction": "server", "messages": [{"Ok": {"Id": 9}}]}
+{"time": 155.679716472, "direction": "client", "messages": [{"Ping": {"Id": 10}}]}
+{"time": 155.690012474, "direction": "server", "messages": [{"Ok": {"Id": 10}}]}
+{"time": 160.684572396, "direction": "client", "messages": [{"Ping": {"Id": 11}}]}
+{"time": 160.703947205, "direction": "server", "messages": [{"Ok": {"Id": 11}}]}
+{"time": 165.68185557, "direction": "client", "messages": [{"Ping": {"Id": 12}}]}
+{"time": 165.686878555, "direction": "server", "messages": [{"Ok": {"Id": 12}}]}
+{"time": 165.77749482, "direction": "client", "messages": [{"StopScanning": {"Id": 13}}]}
+{"time": 165.793136473, "direction": "server", "messages": [{"Ok": {"Id": 13}}]}
+{"time": 169.52735381, "direction": "client", "messages": [{"LinearCmd": {"Id": 14, "DeviceIndex": 0, "Vectors": [{"Index": 0, "Duration": 15000, "Position": 0.6800000000000002}]}}]}
+{"time": 169.53691564, "direction": "server", "messages": [{"Ok": {"Id": 14}}]}
+{"time": 170.687793195, "direction": "client", "messages": [{"Ping": {"Id": 15}}]}
+{"time": 170.697715686, "direction": "server", "messages": [{"Ok": {"Id": 15}}]}
+{"time": 175.687007061, "direction": "client", "messages": [{"Ping": {"Id": 16}}]}
+{"time": 175.69579924, "direction": "server", "messages": [{"Ok": {"Id": 16}}]}
+{"time": 180.687972547, "direction": "client", "messages": [{"Ping": {"Id": 17}}]}
+{"time": 180.699568713, "direction": "server", "messages": [{"Ok": {"Id": 17}}]}
+{"time": 182.783646438, "direction": "client", "messages": [{"LinearCmd": {"Id": 18, "DeviceIndex": 0, "Vectors": [{"Index": 0, "Duration": 15000, "Position": 0.6800000000000002}]}}]}
+{"time": 182.788464369, "direction": "server", "messages": [{"Ok": {"Id": 18}}]}
+{"time": 185.688968483, "direction": "client", "messages": [{"Ping": {"Id": 19}}]}
+{"time": 185.696657728, "direction": "server", "messages": [{"Ok": {"Id": 19}}]}
+{"time": 190.688417015, "direction": "client", "messages": [{"Ping": {"Id": 20}}]}
+{"time": 190.699514236, "direction": "server", "messages": [{"Ok": {"Id": 20}}]}
+{"time": 195.548300603, "direction": "client", "messages": [{"StopDeviceCmd": {"Id": 21, "DeviceIndex": 0}}]}
+{"time": 195.555592592, "direction": "server", "messages": [{"Ok": {"Id": 21}}]}
+{"time": 195.692864228, "direction": "client", "messages": [{"Ping": {"Id": 22}}]}
+{"time": 195.705644065, "direction": "server", "messages": [{"Ok": {"Id": 22}}]}
+{"time": 200.697372622, "direction": "client", "messages": [{"Ping": {"Id": 23}}]}
+{"time": 200.707877029, "direction": "server", "messages": [{"Ok": {"Id": 23}}]}
+{"time": 205.700869993, "direction": "client", "messages": [{"Ping": {"Id": 24}}]}
+{"time": 205.713108979, "direction": "server", "messages": [{"Ok": {"Id": 24}}]}
+{"time": 210.698882868, "direction": "client", "messages": [{"Ping": {"Id": 25}}]}
+{"time": 210.70729567, "direction": "server", "messages": [{"Ok": {"Id": 25}}]}
+{"time": 215.701503871, "direction": "client", "messages": [{"Ping": {"Id": 26}}]}
+{"time": 215.707529218, "direction": "server", "messages": [{"Ok": {"Id": 26}}]}
+{"time": 220.702337496, "direction": "client", "messages": [{"Ping": {"Id": 27}}]}
+{"time": 220.707354335, "direction": "server", "messages": [{"Ok": {"Id": 27}}]}
+{"time": 225.706954004, "direction": "client", "messages": [{"Ping": {"Id": 28}}]}
+{"time": 225.718118272, "direction": "server", "messages": [{"Ok": {"Id": 28}}]}
+{"time": 230.705892696, "direction": "client", "messages": [{"Ping": {"Id": 29}}]}
+{"time": 230.712121141, "direction": "server", "messages": [{"Ok": {"Id": 29}}]}
+{"time": 235.707923679, "direction": "client", "messages": [{"Ping": {"Id": 30}}]}
+{"time": 235.715541687, "direction": "server", "messages": [{"Ok": {"Id": 30}}]}
+{"time": 240.712626791, "direction": "client", "messages": [{"Ping": {"Id": 31}}]}
+{"time": 240.725410538, "direction": "server", "messages": [{"Ok": {"Id": 31}}]}
+{"time": 245.716882359, "direction": "client", "messages": [{"Ping": {"Id": 32}}]}
+{"time": 245.73390212, "direction": "server", "messages": [{"Ok": {"Id": 32}}]}
+{"time": 250.715747298, "direction": "client", "messages": [{"Ping": {"Id": 33}}]}
+{"time": 250.722475807, "direction": "server", "messages": [{"Ok": {"Id": 33}}]}
+{"time": 255.716154612, "direction": "client", "messages": [{"Ping": {"Id": 34}}]}
+{"time": 255.726696734, "direction": "server", "messages": [{"Ok": {"Id": 34}}]}
+{"time": 260.722348136, "direction": "client", "messages": [{"Ping": {"Id": 35}}]}
+{"time": 260.728017851, "direction": "server", "messages": [{"Ok": {"Id": 35}}]}
+{"time": 265.720508795, "direction": "client", "messages": [{"Ping": {"Id": 36}}]}
+{"time": 265.728883882, "direction": "server", "messages": [{"Ok": {"Id": 36}}]}
+{"time": 270.722507931, "direction": "client", "messages": [{"Ping": {"Id": 37}}]}
+{"time": 270.730777139, "direction": "server", "messages": [{"Ok": {"Id": 37}}]}

@@ -1,0 +1,30 @@
+{
+  "offset": 0.0,
+  "scale": 1.0,
+  "lock_script": false,
+  "link_axis": "L0",
+  "link_axis_has_priority": false,
+  "interpolation": "linear",
+  "speed_limit_enabled": false,
+  "speed_limit": 10.0,
+  "auto_home_enabled": false,
+  "home_delay": 5.0,
+  "home_duration": 3.0,
+  "home_target": 0.5,
+  "home_inside_script": false,
+  "smart_limit": {
+    "input": null,
+    "mode": "value",
+    "points": [
+      {
+        "input": 25.0,
+        "output": 100.0
+      },
+      {
+        "input": 90.0,
+        "output": 0.0
+      }
+    ],
+    "target": 0.5
+  }
+}

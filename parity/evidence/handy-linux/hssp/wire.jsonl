@@ -1,0 +1,11 @@
+{"path": "connected", "data": null, "time": 886370.253020028}
+{"path": "info", "data": null, "time": 886370.254811269}
+{"path": "upload", "data": {"actions": [{"at": 0, "pos": 32}, {"at": 10000, "pos": 32}, {"at": 15000, "pos": 68}, {"at": 30000, "pos": 68}]}, "time": 886370.258640295}
+{"path": "hssp/setup", "data": {"url": "https://www.handyfeeling.com/api/hosting/v2/download/fixture"}, "time": 886370.260123742}
+{"path": "hssp/play", "data": {"start_time": 2134, "server_time": 1795113472601, "playback_rate": 1.0, "loop": false}, "time": 886370.463311925}
+{"path": "hssp/play", "data": {"start_time": 20079, "server_time": 1795113472701, "playback_rate": 1.0, "loop": false}, "time": 886370.557847945}
+{"path": "hssp/pause", "data": {}, "time": 886370.657656348}
+{"path": "hssp/stop", "data": {}, "time": 886370.696621838}
+{"path": "mode2", "data": {"mode": 7}, "time": 886370.697941295}
+{"path": "connected", "data": null, "time": 886371.177332035}
+{"path": "info", "data": null, "time": 886371.178695843}

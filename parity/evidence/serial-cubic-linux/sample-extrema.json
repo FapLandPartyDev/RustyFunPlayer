@@ -1,0 +1,50 @@
+{
+  "first-at-center": {
+    "samples": 4582,
+    "position_range": [
+      5000,
+      6599
+    ],
+    "peak_position_codes_per_second": 1190
+  },
+  "first-after-active-ramp": {
+    "samples": 4401,
+    "position_range": [
+      5000,
+      7667
+    ],
+    "peak_position_codes_per_second": 3800
+  },
+  "boundary-24ms": {
+    "samples": 4222,
+    "position_range": [
+      5000,
+      10000
+    ],
+    "peak_position_codes_per_second": 75160
+  },
+  "boundary-25ms": {
+    "samples": 4223,
+    "position_range": [
+      5000,
+      10000
+    ],
+    "peak_position_codes_per_second": 75160
+  },
+  "boundary-26ms": {
+    "samples": 4224,
+    "position_range": [
+      5000,
+      6879
+    ],
+    "peak_position_codes_per_second": 75160
+  },
+  "continuously-playing": {
+    "samples": 20184,
+    "position_range": [
+      3620,
+      6198
+    ],
+    "peak_position_codes_per_second": 520
+  }
+}

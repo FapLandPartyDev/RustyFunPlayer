@@ -1,0 +1,9 @@
+# Mixed output tabs on Linux
+
+The original 1.32.1 output model appends targets and restores them in that order. Its pinned Stylet 1.3.7 conductor selects the left neighbor on active close, or the right neighbor if the closed tab was first. The Windows evidence verifies duplicate Serial tabs and index reuse. The mixed ordering rules come from the original model and its exact dependency. [Original output model](../../../reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/OutputTargetViewModel.cs) · [Pinned Stylet](https://github.com/canton7/Stylet/blob/v1.3.7/Stylet/ConductorOneActive.cs#L125-L165)
+
+The exact native candidate ELF `81ae5b0288fdc11e99da5187888b13513e21aff14bd7b81cd448e02c1e76ebc7` kept visible target IDs in creation order. Native tests verified new and reused owners, normalized missing and duplicate saved IDs, retained the typed selection, and selected the adjacent tab on close. A clipped File tab became fully visible when clicked. The final build also revealed an offscreen selected tab before the first interaction after restart. The initial candidate lost its startup scroll before GPUI had measured the layout. Both runs and the dependency evidence are preserved. [Independent test archive](independent.tar.gz)
+
+The maintained duplicate TCP, duplicate Serial and TCP reconnect fixtures passed with real mpv and native transport peers. The SR6 emulator accepted 21,659 commands at their recorded timing. Workspace Clippy with warnings denied and all 306 workspace tests passed. The original pre-change binary failed to append Serial after TCP in the same fixture. [Maintained tests and negative runs](maintained.tar.gz)
+
+NixOS and Linux CI now schedule the mixed tab fixture. Installed testing and paired Windows mixed-tab visuals for this milestone remain open.

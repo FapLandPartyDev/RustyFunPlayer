@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "source_visible": true,
+  "source_expanded": false,
+  "mpv_endpoint": "/tmp/mfp-gui-bfcgt7bt/gui.sock",
+  "mpv_executable": "/nix/store/ww0a6i47hj0gw2ax0bkf4n8n1si036qa-mpv-with-scripts-0.42.0/bin/mpv",
+  "mpv_arguments": "--keep-open --pause",
+  "mpv_auto_start": true,
+  "inverted_axes": [],
+  "serial": {
+    "visible": true,
+    "expanded": false,
+    "path": "/dev/pts/0",
+    "baud_rate": 115200,
+    "preserve_pins": true,
+    "interval_ms": 10,
+    "precise": true,
+    "offload_elapsed_time": false,
+    "dirty_only": true,
+    "axes": {
+      "L0": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "L1": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "L2": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R0": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R1": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      },
+      "R2": {
+        "enabled": true,
+        "minimum": 0.2,
+        "maximum": 0.8
+      }
+    }
+  }
+}

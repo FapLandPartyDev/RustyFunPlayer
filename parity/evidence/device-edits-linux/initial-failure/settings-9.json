@@ -1,0 +1,40 @@
+{
+  "selected": "Renamed profile",
+  "custom": [
+    {
+      "Name": "CRUD seed",
+      "IsDefault": false,
+      "OutputPrecision": 3,
+      "Axes": [
+        {
+          "Name": "L0",
+          "FriendlyName": "Seed stroke",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.3333333333333333,
+          "Enabled": true
+        }
+      ]
+    },
+    {
+      "Name": "Renamed profile",
+      "IsDefault": false,
+      "OutputPrecision": 4,
+      "Axes": [
+        {
+          "Name": "L0",
+          "FriendlyName": "Edited stroke",
+          "FunscriptNames": [
+            "stroke",
+            "twist"
+          ],
+          "DefaultValue": 0.25,
+          "Enabled": true
+        }
+      ]
+    }
+  ],
+  "unavailable": [],
+  "enabled": {}
+}

@@ -1,0 +1,24 @@
+Independent SR6 replays on the frozen Linux Internal playlist capture
+Node v24.22.1
+External emulator pin 15a0c58793ebecba599a2c2cd9e2a12166ce6353
+verify.ts SHA-256 27f1eb8c5f2f09999d66fe8ca4930afd23e3c8edc81528358d737a3fe1102de0
+package-lock.json SHA-256 3e51e763f76afb73f4700e75d44bcdb264c836859b4c871768ae2f05460bb419
+Input serial-wire.jsonl SHA-256 29cb6e25eb2c231edce0d6a6cdd301c6139666d7736e35e464e08485760bebb5
+Input serial-wire.bin SHA-256 cf3410353806fc3271a1149a790e3eb3e66384931088fc9239b37b00fe4b9255
+Exact JSONL-to-binary comparison passed for 846 frames, 50,748 bytes
+Commands ran from tools/emulator. The split retains exact JSONL records and captured times.
+
+[complete]
+$ ./node_modules/.bin/tsx verify.ts ../../.artifacts/internal-duration-gui-retest/serial-wire.jsonl --live
+PASS independent SR6 emulator: 5076 serial commands; six axes reached exact targets
+Exit 0
+
+[first-session]
+$ ./node_modules/.bin/tsx verify.ts <(sed -n '1,802p' ../../.artifacts/internal-duration-gui-retest/serial-wire.jsonl) --live
+PASS independent SR6 emulator: 4812 serial commands; six axes reached exact targets
+Exit 0
+
+[reopened-session]
+$ ./node_modules/.bin/tsx verify.ts <(sed -n '803,846p' ../../.artifacts/internal-duration-gui-retest/serial-wire.jsonl) --live
+PASS independent SR6 emulator: 264 serial commands; six axes reached exact targets
+Exit 0

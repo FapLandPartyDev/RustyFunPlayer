@@ -1,0 +1,53 @@
+# Independent review of GUI maintenance step 1
+
+Scoped result: PASS for the actual native clock/macro substitutions and the tested native regression. The new standalone vendor verifier has a concrete fail-closed gap described below, so its complete-entry verification is not approved in this snapshot. Full dependency quality, full widget/visual compatibility, Linux/NixOS product acceptance and commit approval remain FAIL/open. Seven active maintenance advisories still block quality. No production/vendor/manifest/lock edits or root builds were performed by this reviewer.
+
+## Frozen inputs and provenance
+
+The reviewer's scratch copy of RustyFunPlayer's vendored dependencies is under `vendor/`. Root Cargo.toml SHA256 is 8f31702c222867035467c94290103fea76d639f898f739e7a1b6a26d748b89d8; Cargo.lock is 0a69fb2f688a603ad4db500589a69a93bf9f38390e46acb8dbfbc3fac9b69235. All dependency/policy/metadata/checker inputs and all vendored source files remained unchanged through final-source-comparison.json. The review copies the original registry archives and compares them independently of the new verifier.
+
+- gpui-base 0.10.0 archive SHA256 4f4e5aff50636223b268a687ad5788ec54fa77c8e57ca9e53d158f19e0425d95: 231 regular files, 10 changed.
+- gpui-component 0.10.0 archive SHA256 607c90f6985ac2b96e54102338994eaea143aff521375c6f9e7fc7ecb3ba3646: 288 regular files, 14 changed.
+
+Both hashes match the independently downloaded official crates.io metadata from the prior dependency refresh. All 519 file paths and contents were checked; every other file is byte-identical. comparison.json lists every changed file; diffs/ retains every complete diff. These packages preserve their actual names and versions with documented source patches; they are not renamed abandoned libraries. Root workspace excludes and patch paths select these two crates, and the application lockfile records that choice.
+
+Only the intended implementation changes exist: normalized Cargo manifests replace instant with exact web-time 1.1.0, gpui-base reuses its existing web-time dependency, component replaces paste with exact pastey 0.2.3, and Rust files rename the affected prefixes. Every changed file has a modification notice. The two theme macro bodies change only paste::paste! to pastey::paste!; their field access, scale conversion, fallback and function names remain otherwise identical. There are no hidden timing-formula, widget-state, animation, styling, rendering, locale or palette edits in these 24 files.
+
+Original Apache-2.0 licenses/copyright notices remain byte-identical. Original manifests/lockfiles including Cargo.toml.orig are preserved as provenance, while normalized Cargo.toml and the application Cargo.lock govern these workspace builds; vendor/README.md explains this. The modification notices satisfy the changed-file identification requirement. The maintained replacement packages have their own MIT OR Apache-2.0 licenses; the application's MIT license does not relicense their code. No additional NOTICE file was present in either original archive. This is a source/license-preservation check, not legal advice.
+
+The lock diff is contained: the two GUI packages become path patches, instant's dependency/package disappears, component gains web-time, pastey 0.2.3 is added, and existing av1-grain pastey 0.1.1 references gain version disambiguation. A paste 1.0.15 entry still exists in the lock as part of an unselected rav1e optional closure; its presence must not be described as complete physical deletion. Current all-target inverse-tree lookup has no active paste path, and instant no longer resolves. Root cargo-deny now reports the other seven active advisories, with bans/licenses/sources passing. This is not full quality approval or permission to activate the remaining optional paste path later without rechecking.
+
+## Native clock identity and independent helpers
+
+Actual instant 0.1.13 native.rs defines Instant as a type alias to std::time::Instant, while lib.rs reexports std::time::Duration. Actual web-time 1.1.0 reexports std::time::* outside wasm/unknown. Therefore the affected native Linux, Windows and macOS source uses identical underlying clock and duration types, not a new clock implementation with different precision or arithmetic. Native field types also remain identical to the web-time already used elsewhere in gpui-base and GPUI scheduler. This source argument covers type/clock semantics, not actual unexecuted Windows/macOS runtime integration.
+
+The private probe compiles exact original and maintained UndoHistory source modules and extracted original/maintained color macro bodies and invocations. Both debug and thin-LTO Release pass 31 tests:
+
+- Fourteen unchanged upstream UndoHistory tests per version, including explicit/timed grouping, undo/redo branch boundaries, ignore/clear and max limits.
+- A compile-time assignment proof that old/new Instant and Duration values are the same std types.
+- 2,048 independently generated 200-step undo scenarios per profile (409,600 steps), comparing undo/redo transaction contents, results, ignore/group flags and availability. The private harness seeds last-change time far inside/outside the one-second threshold to avoid treating scheduler timing noise as a type-identity test. It does not alter production code or prove exact scheduler timing at the boundary.
+- 484 color-function results per profile: every generated fixed-scale function plus dynamic valid/invalid scales for all 22 color names. Both actual macro implementations resolve the same original JSON HSL values and fallback bits. The harness uses a transparent four-u32 color carrier and the unchanged f32 HSL conversion formula, rather than a fake GPU or a new expected palette. This is recompiled pure macro/helper evidence, not actual GPUI Hsla layout/raster or complete serializer approval.
+
+probe_setup.py documents source extraction and carrier boundaries; probe/ retains source and lockfile; probe-debug.log and probe-release.log retain results. No production use of legacy paste::expr! exists in these changed files. The prior maintained-primitives smoke exercised that additional compatibility form; it is not needed for these two actual theme call sites.
+
+Browser semantics remain outside approval. The old instant and new web-time use different browser implementations/target conditionals and have browser-specific sleep/worker/atomics constraints. No browser, asm.js, WASI or JS runtime equivalence was executed here. Do not extrapolate native type identity into a browser claim.
+
+## Independent native regression
+
+A private regular copy of the actual maintenance application binary was hashed before and after copying: SHA256 2aa9962736d8bb75b0d4641ecb56961b9d1410749c496774b285de110dde68ec, 1,055,796,592 bytes. It is retained at native/multifunplayer. The test does not execute the mutable root target binary. Root build, Clippy, complete workspace-test and unchanged-policy dependency logs are copied under root-run-evidence/; they are parent-run evidence, distinguished from this reviewer's run.
+
+The existing native X11/GPUI smoke passed independently against the frozen binary, using Mesa25 software rendering, Xvfb/Openbox and real native mpv. The source helper SHA256 is e6fe7cc6ca982af7458bad88305b5d5badcf126a937369e755ae4ad6f21e40c0. Its private copy SHA256 is 7f72d4de8f66ea7cea60e859f46e03d65c569b4d013183ea8bc24a3bb104b220; its only change adds one second of Openbox startup readiness before app creation, preventing the previously observed harness race. Product/wire/GUI assertions are unchanged. Native display range 301–350 avoids the parent's normal display range.
+
+The native run exercises endpoint text typing/focus, source settings/connect/status, play/pause, heatmap mouse seek, keyboard axis selection, native file drop, chapter-start/end and bookmark seek, empty-marker non-seek, live axis bars and inversion, source removal/re-add/disconnect, normal shutdown and exact accepted wire-control bytes. Screenshots, peer/application logs, backend observations and captured wire bytes are in native/output/; native-run.log records PASS. The actual expanded-axis-values frame was inspected and contains the expected live application content. The backend warning about no XInput scroll pointers did not prevent tested pointer/key interaction.
+
+This is not a dedicated native hover-card/caret-blink/undo-shortcut/progress-animation test, an independent old/new screenshot comparison, or an end-to-end test of every imported timer call. For those imported clock operations the same native std types and unchanged source supply the scoped reasoning; unrelated widget bugs are not waived. Native Windows/macOS/browser, high DPI, Nix runtime and full raster acceptance are not established. The current 600×480 GUI state is not the matched original 600×408 idle or 600×545 expanded reference, and this report does not approve full UI parity.
+
+## Concrete verifier hardening finding
+
+The snapshot tools/parity/check_ui_vendor.py SHA256 is 71c73ce34720b59dfbfa21139d848f776c42c94f8a3e3cfe2f9ddc6ffa7aca25. It correctly rejects changed/missing/extra regular-file content and directly symlinked files, but its `actual` map includes only entries for which Path.is_file() is true. Directory symlinks and non-regular files are silently omitted.
+
+A disposable private copy reproduces three cases in checker-repro.json: clean 519 files passes; adding vendor/gpui-base/ignored-directory as a symlink to /tmp still prints the same success; adding an extra FIFO also still prints the same success. Both injected entries were removed after the probe. No current production vendor file or archive contains those injected entries.
+
+This is a standalone-verifier fail-closed gap, not a demonstrated whole-release-gate bypass: tools/parity/subject.py independently enumerates directory symlinks and rejects directory aliases and special files, binding regular-file modes as well. Nevertheless a verifier claiming a complete untouched vendor tree should reject all symlinks/non-regular entries (including directory entries) and propagate walk errors. Add regression cases for both reproductions. Do not silently follow directory aliases or trust omitted entries. This snapshot's complete-entry verifier claim remains FAIL until corrected/reviewed; the concrete maintained substitutions themselves passed the source/type/helper/native scope above.
+
+Earlier archives and failed-check evidence are preserved. Seven remaining dependency advisories, font-parser/SVG compatibility findings, the connected D-Bus/AccessKit migration, the complete GUI/plugin/application scope and final product review remain open. No first-commit approval is granted.

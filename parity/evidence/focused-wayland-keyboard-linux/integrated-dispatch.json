@@ -1,0 +1,16 @@
+{
+  "actions": [
+    "ready",
+    "left",
+    "release",
+    "right",
+    "bare",
+    "repeat",
+    "repeat",
+    "repeat",
+    "barrier",
+    "hold",
+    "bare"
+  ],
+  "leave_seconds_after_press": 0.10251189593691379
+}

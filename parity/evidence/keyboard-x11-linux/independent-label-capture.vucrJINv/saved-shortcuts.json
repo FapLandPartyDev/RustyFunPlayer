@@ -1,0 +1,132 @@
+[
+  {
+    "button": "65478",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::probe",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65478,65507",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::probe",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "97,65507",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::left",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "98,65507",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "97,65508",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::right",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "97",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "KeyboardProbe::bare",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65479",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": true,
+    "actions": [
+      {
+        "name": "KeyboardProbe::repeat",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65477,65508",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": []
+  }
+]

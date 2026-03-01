@@ -1,0 +1,11 @@
+{
+  "wrapper_exec": "exec -a \"$0\" \"/nix/store/rpwkl8991r6yydibbdx9lcc4jvbf1y95-multifunplayer-0.1.0/bin/.multifunplayer-wrapped\"  \"$@\" ",
+  "elf_magic": "7f454c46",
+  "elf_class": 2,
+  "elf_machine": 62,
+  "mpv_link": "/nix/store/ww0a6i47hj0gw2ax0bkf4n8n1si036qa-mpv-with-scripts-0.42.0/bin/mpv",
+  "uid_evidence": [
+    "runuser[958]: session opened for user mfp-test(uid=1000)",
+    "runuser[1068]: session opened for user mfp-test(uid=1000)"
+  ]
+}

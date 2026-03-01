@@ -1,0 +1,24 @@
+{
+  "app": {
+    "action-split-bounded-app": {
+      "sha256": "d649a6fc0b51d15d99e1aecb4cbe5c1d1f23b334a9c18d421c6b16f81ec75b6a",
+      "bytes": 112554856
+    },
+    "action-split-bounded-launcher": {
+      "sha256": "4d972d5e99518f5bf30e8c6f280621652498d1e9c745ad4ba2ada2e6c24a703e",
+      "bytes": 4757
+    }
+  },
+  "managed_dll_hashes": {
+    "Mfp.PluginHost.dll": "6fa1d0a806aea3c6279e28aca4ab0e878ba9858cc1bb84858f0c2b0bef8872a2",
+    "Microsoft.CodeAnalysis.CSharp.dll": "36f5ac8da30a6107f53a2ca6509b61e284c08eb59aa1b22956d4e200e4514aa5",
+    "Mfp.PluginHost.deps.json": "2fca2d557d6c685b388ea311be93111b2278ecdc8135b70fd2edb1b812c0df2a",
+    "Mfp.PluginHost.runtimeconfig.json": "3c2d4cd37230e3f8b964d0913b8a32aff6d3965777ba6a493c4314ef8d1734fb",
+    "Microsoft.CodeAnalysis.dll": "10f489db67b8ac7489e58d392166c928302ba5698506dd652311da5d89f0a0f8",
+    "NLog.dll": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+    "Newtonsoft.Json.dll": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+  },
+  "fixture_sha256": "7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45",
+  "runtime": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+  "managed": "/nix/store/l2nywv5s02mpawfr05rmwkqr48bg9hii-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll"
+}

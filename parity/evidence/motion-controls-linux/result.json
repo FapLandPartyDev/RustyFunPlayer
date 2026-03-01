@@ -1,0 +1,14 @@
+{
+  "binary": "330dc70ecf7e88a822cf901e285786e0daaaf5c5c5af80f5050f63ce305a5ed4",
+  "motion": {
+    "offset": 0.0,
+    "scale": 1.0,
+    "speed_limit_enabled": false,
+    "speed_limit": 2.4456789,
+    "auto_home_enabled": true,
+    "home_delay": 6.123456789,
+    "home_duration": 3.0,
+    "home_target": 0.21000000000000002,
+    "home_inside_script": false
+  }
+}

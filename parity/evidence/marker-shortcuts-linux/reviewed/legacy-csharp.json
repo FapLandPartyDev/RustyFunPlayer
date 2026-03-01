@@ -1,0 +1,28 @@
+{
+  "previous": {
+    "plugin_invoked_with_exact_fractional_bits": true,
+    "modal_left_inset_pixel": [
+      216,
+      222,
+      225
+    ]
+  },
+  "final": {
+    "plugin_invoked_with_exact_fractional_bits": true,
+    "modal_left_inset_pixel": [
+      216,
+      222,
+      225
+    ],
+    "modal_comparison": {
+      "differing_pixels": 0,
+      "compared_pixels": 9310,
+      "alignment": [
+        0,
+        0
+      ]
+    },
+    "plugin_invoked_edited_value_bits": "3FE0000000000000",
+    "edited_value_persisted": 0.5
+  }
+}

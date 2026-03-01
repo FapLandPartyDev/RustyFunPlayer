@@ -1,0 +1,480 @@
+{
+  "Scope": "TextReader synchronous read_line and empty-output buffered refill blocked flag; existing read/span regression",
+  "Verdict": "SCOPED PASS: no observable difference in tested original .NET9 synchronous boundary",
+  "FullProductVerdict": "FAIL / OPEN; no commit or application parity approval",
+  "ProductionEditedByReviewer": false,
+  "RootOracleBuildsByReviewer": false,
+  "SubagentsSpawned": false,
+  "OtherWriterAttribution": "No evidence identifying another production writer. Review cannot attribute changes outside frozen sources.",
+  "ProductionSources": {
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/text_reader.rs": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/text_reader/decoder.rs": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+  },
+  "ImmutableSnapshots": "snapshot/text_reader.rs and snapshot/decoder.rs match final production hashes",
+  "DecoderChangedFromPriorReview": false,
+  "Environment": {
+    "Architecture": "x86_64-unknown-linux-gnu",
+    "OS": "Debian GNU/Linux12 userspace; Linux6.18.57 kernel",
+    "Rust": "1.100.0 (0ef1bc386059596dada8fb65b50425aab2ea637a;2026-11-09), LLVM23.1.5",
+    "RustProfiles": [
+      "debug",
+      "release thin-LTO, debug=1"
+    ],
+    "DotnetSDK": "9.0.100 pinned disabled rollforward",
+    "DotnetRuntime": ".NET9.0.0 actual System.Private.CoreLib StreamReader",
+    "DotnetBuild": "Release; DebugType none; DebugSymbols false; normal default runtime tiering",
+    "DotnetInvocation": "/tmp/mfp-dotnet/dotnet --fx-version 9.0.0 --roll-forward Disable dotnet/bin/Release/net9.0/Review.dll cases.jsonl native.jsonl",
+    "LD_LIBRARY_PATH": "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu",
+    "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "0",
+    "Culture": "InvariantCulture explicitly set; actual ICU72.1 runtime loaded"
+  },
+  "Oracle": "Private harness calls actual new StreamReader(source, Encoding.UTF8), actual ReadLine, Read(char[],2,count), Read(Span<char>); no extracted/reimplemented .NET expectation",
+  "NewIndependentCorpus": {
+    "Cases": 56421,
+    "DifferencesCaptured": 0,
+    "Categories": {
+      "small-raw": 22143,
+      "operation-plans": 9216,
+      "buffer-boundary-recovery": 4320,
+      "error-at": 646,
+      "long-lines": 96,
+      "generated-mixed": 20000
+    },
+    "OriginalOperationErrors": 15474,
+    "ReadLineOperations": 158536
+  },
+  "FocusedCases": 20,
+  "FrozenReadSpanRegression": {
+    "debug": [
+      {
+        "Phase": "pairs",
+        "Profile": "debug",
+        "Cases": 131072,
+        "Differences": 0,
+        "Seconds": 36.66157438897062,
+        "Examples": []
+      },
+      {
+        "Phase": "utf16",
+        "Profile": "debug",
+        "Cases": 393216,
+        "Differences": 0,
+        "Seconds": 86.63333922799211,
+        "Examples": []
+      },
+      {
+        "Phase": "unicode",
+        "Profile": "debug",
+        "Cases": 5,
+        "Differences": 0,
+        "Seconds": 2.5836779940873384,
+        "Examples": []
+      },
+      {
+        "Phase": "targeted",
+        "Profile": "debug",
+        "Cases": 5640,
+        "Differences": 0,
+        "Seconds": 4.778442890034057,
+        "Examples": []
+      },
+      {
+        "Phase": "random",
+        "Profile": "debug",
+        "Cases": 16000,
+        "Differences": 0,
+        "Seconds": 10.380459871026687,
+        "Examples": []
+      },
+      {
+        "Phase": "smoke",
+        "Profile": "debug",
+        "Cases": 1648,
+        "Differences": 0,
+        "Seconds": 1.6473104180768132,
+        "Examples": []
+      },
+      {
+        "Phase": "eof",
+        "Profile": "debug",
+        "Cases": 1724,
+        "Differences": 0,
+        "Seconds": 0.5678846130613238,
+        "Examples": []
+      }
+    ],
+    "release": [
+      {
+        "Phase": "pairs",
+        "Profile": "release",
+        "Cases": 131072,
+        "Differences": 0,
+        "Seconds": 6.605694402940571,
+        "Examples": []
+      },
+      {
+        "Phase": "utf16",
+        "Profile": "release",
+        "Cases": 393216,
+        "Differences": 0,
+        "Seconds": 20.88859612599481,
+        "Examples": []
+      },
+      {
+        "Phase": "unicode",
+        "Profile": "release",
+        "Cases": 5,
+        "Differences": 0,
+        "Seconds": 0.43583614903036505,
+        "Examples": []
+      },
+      {
+        "Phase": "targeted",
+        "Profile": "release",
+        "Cases": 5640,
+        "Differences": 0,
+        "Seconds": 0.6274936370318756,
+        "Examples": []
+      },
+      {
+        "Phase": "random",
+        "Profile": "release",
+        "Cases": 16000,
+        "Differences": 0,
+        "Seconds": 1.5961328600533307,
+        "Examples": []
+      },
+      {
+        "Phase": "smoke",
+        "Profile": "release",
+        "Cases": 1648,
+        "Differences": 0,
+        "Seconds": 0.24646347505040467,
+        "Examples": []
+      },
+      {
+        "Phase": "eof",
+        "Profile": "release",
+        "Cases": 1724,
+        "Differences": 0,
+        "Seconds": 0.12090494809672236,
+        "Examples": []
+      }
+    ]
+  },
+  "TotalCasesPerRustProfile": 605746,
+  "DifferencesPerRustProfile": 0,
+  "Comparisons": [
+    "ReadLine exact UTF16 units and null-vs-empty",
+    "Read count, error category and recovery state",
+    "Entire read destination including guard units via SHA256 plus readable head/tail",
+    "Every underlying byte-read request size, position, return count, exception, buffer mutation and source advancement",
+    "Final stream position and into_inner ownership identity"
+  ],
+  "Coverage": [
+    "Every raw byte sequence length0..4 from NUL/CR/LF/A/EF/BB/BF/FF/FE at chunk1,2,1024",
+    "UTF8 plus UTF8/16LE/16BE/32LE/32BE BOM detection and fragmented preambles",
+    "Exhaustive selected mixed three-operation plans; zero/short/large Read array/span calls",
+    "CR/LF/CRLF at character/byte buffer boundaries and EOF",
+    "Repeated transient zero reads and IOException recovery, including destructive failed reads with/without source advancement",
+    "Malformed UTF8 and unpaired UTF16 encoded input, supplementary characters and embedded NUL",
+    "Line growth through65536 UTF16 units and127-byte source fragmentation",
+    "Old immutable549305 read/span cases replayed against new production in both profiles"
+  ],
+  "FocusedOriginalWitnesses": {
+    "BlockedCarry": {
+      "Input": "a\\nbcdef",
+      "MaxChunk": 4,
+      "Observed": "ReadLine returns a after one4-byte read. Following Read(1025) returns bc with no new byte read, preserving buffered blocked flag.",
+      "Trace": {
+        "Id": 0,
+        "Operations": [
+          {
+            "Line": true,
+            "Returned": 1,
+            "Error": null,
+            "Chars": [
+              97
+            ],
+            "At": 4,
+            "ReadCalls": 1
+          },
+          {
+            "Requested": 1025,
+            "Returned": 2,
+            "Error": null,
+            "DestinationSha256": "a7c9b01cdb5137b454d5d743d819f9e391b237aa95855565aa16a5690c52abd4",
+            "Head": [
+              98,
+              99,
+              42515,
+              42552,
+              42589,
+              42626,
+              42663,
+              42700,
+              42737,
+              42774,
+              42811,
+              42848,
+              42885,
+              42922,
+              42959,
+              42996
+            ],
+            "Tail": [
+              14534,
+              14571,
+              14608,
+              14645,
+              14682,
+              14719,
+              14756,
+              14793
+            ],
+            "At": 4,
+            "ReadCalls": 1
+          },
+          {
+            "Line": true,
+            "Returned": 3,
+            "Error": null,
+            "Chars": [
+              100,
+              101,
+              102
+            ],
+            "At": 7,
+            "ReadCalls": 3
+          },
+          {
+            "Requested": 1,
+            "Returned": 0,
+            "Error": null,
+            "DestinationSha256": "b7b6ff06db9f88494e3953f40b6d05fb89d8af438fa723df593a84926ccadeb4",
+            "Head": [
+              42515
+            ],
+            "Tail": [
+              42515
+            ],
+            "At": 7,
+            "ReadCalls": 4
+          },
+          {
+            "Line": true,
+            "Returned": null,
+            "Error": null,
+            "Chars": [],
+            "At": 7,
+            "ReadCalls": 5
+          }
+        ],
+        "Position": 7,
+        "Reads": [
+          {
+            "Call": 0,
+            "Requested": 1024,
+            "Start": 0,
+            "Returned": 4,
+            "End": 4
+          },
+          {
+            "Call": 1,
+            "Requested": 1024,
+            "Start": 4,
+            "Returned": 3,
+            "End": 7
+          },
+          {
+            "Call": 2,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          },
+          {
+            "Call": 3,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          },
+          {
+            "Call": 4,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          }
+        ]
+      }
+    },
+    "TerminalCrReadError": {
+      "Input": "a\\r\\nTAIL",
+      "MaxChunk": 2,
+      "ThrowCalls": [
+        1
+      ],
+      "Observed": "First ReadLine throws IOException after consuming a+CR; following recovery sees LF+T. Failure is not hidden by returning the completed line.",
+      "Trace": {
+        "Id": 1,
+        "Operations": [
+          {
+            "Line": true,
+            "Returned": null,
+            "Error": "System.IO.IOException",
+            "Chars": [],
+            "At": 2,
+            "ReadCalls": 2
+          },
+          {
+            "Requested": 1025,
+            "Returned": 2,
+            "Error": null,
+            "DestinationSha256": "f1dccc8f93e3833659b7f0409aa9622c6d59a16cc5d5465e16727cff50d47334",
+            "Head": [
+              10,
+              84,
+              42515,
+              42552,
+              42589,
+              42626,
+              42663,
+              42700,
+              42737,
+              42774,
+              42811,
+              42848,
+              42885,
+              42922,
+              42959,
+              42996
+            ],
+            "Tail": [
+              14534,
+              14571,
+              14608,
+              14645,
+              14682,
+              14719,
+              14756,
+              14793
+            ],
+            "At": 4,
+            "ReadCalls": 3
+          },
+          {
+            "Line": true,
+            "Returned": 3,
+            "Error": null,
+            "Chars": [
+              65,
+              73,
+              76
+            ],
+            "At": 7,
+            "ReadCalls": 6
+          },
+          {
+            "Requested": 1,
+            "Returned": 0,
+            "Error": null,
+            "DestinationSha256": "b7b6ff06db9f88494e3953f40b6d05fb89d8af438fa723df593a84926ccadeb4",
+            "Head": [
+              42515
+            ],
+            "Tail": [
+              42515
+            ],
+            "At": 7,
+            "ReadCalls": 7
+          },
+          {
+            "Line": true,
+            "Returned": null,
+            "Error": null,
+            "Chars": [],
+            "At": 7,
+            "ReadCalls": 8
+          }
+        ],
+        "Position": 7,
+        "Reads": [
+          {
+            "Call": 0,
+            "Requested": 1024,
+            "Start": 0,
+            "Returned": 2,
+            "End": 2
+          },
+          {
+            "Call": 1,
+            "Requested": 1024,
+            "Start": 2,
+            "Error": "System.IO.IOException",
+            "Mutated": 0,
+            "End": 2
+          },
+          {
+            "Call": 2,
+            "Requested": 1024,
+            "Start": 2,
+            "Returned": 2,
+            "End": 4
+          },
+          {
+            "Call": 3,
+            "Requested": 1024,
+            "Start": 4,
+            "Returned": 2,
+            "End": 6
+          },
+          {
+            "Call": 4,
+            "Requested": 1024,
+            "Start": 6,
+            "Returned": 1,
+            "End": 7
+          },
+          {
+            "Call": 5,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          },
+          {
+            "Call": 6,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          },
+          {
+            "Call": 7,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          }
+        ]
+      }
+    },
+    "OtherCharacters": "U0085,U2028,U2029,VT,FF,NUL remain in line until CR/LF across all six encodings and three chunk sizes"
+  },
+  "ReadabilityPerformance": "No serious defect found. One buffered scan per consumed region, amortized Vec growth, no repeated string concatenation or iterator cloning. Empty-output overload distinction is locally documented. Allocation-failure semantics/resource exhaustion were not claimed.",
+  "Findings": [],
+  "Limits": [
+    "Default synchronous UTF8 constructor with BOM autodetection and1024-byte buffer only; not all StreamReader constructors/encodings/subclasses",
+    "Tested IOException category and recovery; arbitrary exception subclasses, panics, concurrent use, async/cancellation, disposal and allocation failure excluded",
+    "No Windows/ARM/NixOS execution in this scoped run",
+    "No CSV, JSON.NET parser, ZIP/inflater, filesystem/FileStream orchestration, locale integration, plugin or GUI approval",
+    "Exact .NET internal implementation tested here is runtime9.0.0; no claim for other runtime versions"
+  ],
+  "HistoricalEvidence": "Old /tmp/mfp-text-reader-review-JQ17pZxU read only, never modified; its input/original hashes recorded in hashes.json",
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-read-line-review/hashes.json",
+    "Sha256": "68d9c02fbf1ef0bd4983b57cbf9b56f987fa3912814bb1d4dff214d4629fd002"
+  }
+}

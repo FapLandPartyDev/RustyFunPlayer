@@ -1,0 +1,13 @@
+{
+  "Reason": "Software adapters (llvmpipe, lavapipe) redraw only the damaged region of a retained frame. Scene primitives compare by value, and the atlas reports a revision so changed sprites invalidate the retained frame.",
+  "Patches": {
+    "gpui-pre": {
+      "File": "vendor/gpui-pre-software.patch",
+      "Sha256": "5e9b843759ee8c52f0dd0897b5b21185d8a21a325e68312212237098b2fadb70"
+    },
+    "gpui-pre-wgpu": {
+      "File": "vendor/gpui-pre-wgpu-software.patch",
+      "Sha256": "77920df4eb53c4867f69a07305d1a1dbb159fe68543a6ec4727902ea6cc512c2"
+    }
+  }
+}

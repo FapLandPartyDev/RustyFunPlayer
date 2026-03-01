@@ -1,0 +1,24 @@
+{
+  "opened_before_hold_seconds": 0.1381383140105754,
+  "hold_minimum_seconds": 0.85,
+  "normal_exits": 2,
+  "wheel": "[MouseAxis:MouseWheel:3FA999999999999A:0000000000000000:False]",
+  "first_markers": [
+    "ready",
+    "barrier",
+    "press",
+    "barrier",
+    "captured",
+    "press",
+    "release",
+    "press",
+    "held",
+    "release"
+  ],
+  "restarted_markers": [
+    "ready",
+    "barrier",
+    "captured"
+  ],
+  "independent_xdg_state": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-mouse.2ZFzXmkL/independent-integrated.3UNGwlBG/xdg-state"
+}

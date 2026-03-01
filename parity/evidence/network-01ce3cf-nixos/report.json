@@ -1,0 +1,142 @@
+{
+  "scope": "Independent read-only source/package/booted NixOS guest artifact audit and real-time firmware replay for native TCP FixedUpdate and UDP checkpoint01ce3cf. No production edits, builds, VM rerun or whole-suite approval.",
+  "reviewer": "/root/parity_review",
+  "date": "2026-11-19",
+  "verdict": "PASS_SCOPED_BOOTED_NIXOS_TCP_UDP_CHECKPOINT",
+  "git_reference": "01ce3cff2d22998e8d43114a3622cf6b80757045",
+  "result": "/nix/store/k835s90g056ya3nyh5vk7zpxf3wzkxp1-vm-test-run-multifunplayer-native",
+  "provenance_checks": [
+    {
+      "name": "Frozen application identity",
+      "result": "PASS",
+      "detail": "Only tracked difference from01ce3cf is nix/integration-test.nix removing unrelated test invocations. All938 application/native/vendor/assets/license/fixture inputs match Git blobs exactly.",
+      "evidence": [
+        "source-binding.json",
+        "application-inputs.json",
+        "test-selection-only.diff"
+      ]
+    },
+    {
+      "name": "Actual Nix package source",
+      "result": "PASS",
+      "detail": "41i99q8pz3yvpqnii0cxggp5fv5zfxf6 package derivation selects5c58vcifivhddqa4dm4fjbv1bv8hdhbl-source; all917 actual packaged source files match frozen source.",
+      "evidence": "package-source-files.json"
+    },
+    {
+      "name": "Stored guest fixtures",
+      "result": "PASS",
+      "detail": "Every actual kv5y0jzgfy5ifbqq51677xsszal02ms3-source fixture matches frozen tools/gui file.",
+      "evidence": "stored-fixture-binding.json"
+    },
+    {
+      "name": "Installed executable chain",
+      "result": "PASS",
+      "detail": "Bootlog selects qp1ws2hyn NixOS system; its sw selects zia812f21 system path; executable symlink selects rpwkl899 package. Native ELF64 x86_64 wrapper directly execs packaged binary; actual native MPV0.42.0.",
+      "evidence": [
+        "source-binding.json",
+        "runtime-chain.json",
+        "nixos-focused.log"
+      ]
+    },
+    {
+      "name": "Executable hashes",
+      "result": "PASS",
+      "package": "/nix/store/rpwkl8991r6yydibbdx9lcc4jvbf1y95-multifunplayer-0.1.0",
+      "wrapper_sha256": "ccedf7bb24941689ab332ed2885fdb4f52a974883fdb7ad77db993f1deba7828",
+      "unwrapped_sha256": "abb32c517160820791d3bf6b742d1829bb6c220be5b597c2dfcf8a51b27ad6f7"
+    },
+    {
+      "name": "Ordinary-user execution",
+      "result": "PASS",
+      "detail": "Both workflows execute through runuser-u mfp-test; separate PAM sessions explicitly show uid1000. Driver asserts dialout membership and exclusion for unrelated user."
+    }
+  ],
+  "tcp_workflow": {
+    "result": "PASS_SCOPED",
+    "evidence": [
+      "frozen/tools/gui/smoke_tcp_x11.py",
+      "guest-tcp/tcp-connected.png",
+      "guest-tcp/tcp-reconnected.png",
+      "nixos-focused.log"
+    ],
+    "observed_contract": [
+      "Actual GPUI edits host tolocalhost and port to actual ephemeral IPv4 loopback listener; native TCP toolbar connects.",
+      "Real paused MPV seeks5\u219220seconds drive exact stroke3200\u21926799 in parsed complete six-axis TCP frames.",
+      "User enables auto-connect; peer shuts down only its write half. App detects remote EOF, closes first stream and establishes second accepted stream. Fixture requires sessions==2 and closed==1 before proceeding.",
+      "A new MPV seek5seconds reaches exact3200 after reconnect. Closing app while connected exits0; fixture requires both sessions closed and asserts no pending partial frame at each EOF.",
+      "Saved JSON assertions require selected_output=tcp, hostlocalhost, exact ephemeral port, auto_connect=true, additional_elapsed_ms14.375; UDP default endpoint remains tcode.local:8000."
+    ],
+    "independent_capture": {
+      "frames": 2125,
+      "commands": 12750,
+      "duration_seconds": 27.31627874200001,
+      "first_low3200_frame": 0,
+      "later_high6799_frame": 959,
+      "later_low3200_frame": 1939,
+      "consistent_intervals_minimum14": true,
+      "reconstructed_bytes": 127500,
+      "reconstructed_sha256": "8050e70661e7af82c694825363def8141eb82b779d204367bd9662d8652ea4ee",
+      "original_independent_raw_log_available": false
+    },
+    "independent_firmware": "PASS12750commands; all six final targets exact, replaying original27.316s captured gaps"
+  },
+  "udp_workflow": {
+    "result": "PASS_SCOPED",
+    "evidence": [
+      "frozen/tools/gui/smoke_udp_x11.py",
+      "guest-udp/udp-connected.png",
+      "guest-udp/udp-axis-disabled.png",
+      "guest-udp/udp-timing-settings.png",
+      "guest-udp/udp-timing-stretched.png",
+      "nixos-focused.log"
+    ],
+    "observed_contract": [
+      "Actual GPUI adds UDP output, expands settings, edits hostlocalhost and exact ephemeral loopback receiver port, and connects. First datagram contains all six configured axes.",
+      "Real MPV plays at0.01 speed; manual script drop and seeks5\u219220seconds drive exact stroke3200\u21926799.",
+      "DisablingR1 removes it from later datagrams. Independent capture inspection confirms exactly the other five axes in every subsequent captured frame.",
+      "Native timing popup switches from offloaded/no interval fields to interval fields, edits additional duration24.375ms, rejectsNaN while retaining finite output, then removes interval fields on offload again.",
+      "Disconnect reaches disconnected UI; fixture verifies no new datagrams over a subsequent250ms window. App exits0.",
+      "Saved JSON assertions require selected_output=udp, visibleUDP, hostlocalhost, exact receiver port, R1enabled=false, additional_elapsed_ms24.375 and offload_elapsed_time=true."
+    ],
+    "independent_capture": {
+      "frames": 3978,
+      "commands": 21817,
+      "duration_seconds": 63.088574658,
+      "first_low3200_frame": 914,
+      "later_high6799_frame": 1714,
+      "first_R1_omitted_frame": 1927,
+      "first_interval_frame": 2555,
+      "first_stretched_frame": 3253,
+      "later_offloaded_frame": 3753,
+      "reconstructed_bytes": 170689,
+      "reconstructed_sha256": "480f5d502c024d0949f32dc188c131db21d6c84a40c6ef5150ee3f97385610e4",
+      "original_independent_raw_log_available": false
+    },
+    "independent_firmware": "PASS21817commands; all six last-known axis targets exact, replaying original63.089s captured gaps"
+  },
+  "independent_validation": {
+    "result": "PASS",
+    "evidence": [
+      "verify_capture.py",
+      "verify-capture.log",
+      "independent-capture-validation.json",
+      "independent-emulator-tcp.log",
+      "independent-emulator-udp.log"
+    ],
+    "details": "Independently parse every JSONL frame, enforce ASCII/newline framing, unique axes, common interval within each frame, valid configured value ranges, monotonic timestamps and low\u2192high\u2192low(TCP)/low\u2192high(UDP) order. TCP requires six axes and intervals>=14; UDP initial6\u2192later5axes and offload/interval pattern are checked. Reconstructed bytes are explicitly derived from captured JSONL, not labeled independently retained raw socket data."
+  },
+  "evidence_limits": [
+    "Neither capture includes a separate original raw TCP stream or UDP datagram byte log. Reviewer reconstructed byte-exact payloads from JSONL for audit, but cannot cross-check them against independent raw bytes or prove uncaptured UDP delivery/no loss. TCP fixture itself asserts complete stream EOF and empty pending tail for both sessions.",
+    "TCP reconnect witness is remote write-half EOF on loopback, not reset, cable unplug, unreachable host, DNS failure, backpressured peer, or every automatic reconnect race.",
+    "UDP tests one disconnect/no-new-datagrams250ms window; no UDP reconnect or restart is claimed.",
+    "Both persistence checks inspect saved settings only; temporary settings are cleaned and no restart/restore assertion is performed. TCP checks preservation of UDP defaults, not retention of a previously customized UDP endpoint in the same profile.",
+    "UDP>=25ms interval witness under TCG jitter does not independently prove exact live elapsed-plus24.375ms arithmetic. It validates observed fields and persisted edit; exact timing math remains a separate component-oracle scope.",
+    "TCP/UDP focus is implemented FixedUpdate. PolledUpdate, arbitrary devices/protocols, physical hardware, IPv6/remote LAN and wall-clock rate/latency guarantees are not approved.",
+    "Focused test omits MPV general, plugins, VLC, Zoom, multi-drop and File output suites. It cannot clear separate full-suite failures or prove those workflows on this package.",
+    "Booted QEMU uses TCG/software graphics; app is native Linux ELF and no Wine is involved. No matched visual, Windows/macOS, full feature/plugin or release approval.",
+    "Source/package relationship uses actual Nix derivation/source/output links and reviewer hashes, not independent reproducible build or VM rerun."
+  ],
+  "warnings": "PeerMPV log includes transient IPC Broken-pipe lines; no cause is inferred from those lines alone and all inspected explicit target assertions passed. User D-Bus warns about inaccessible root profile services; ordinary-user workflow completed.",
+  "reported_vm_runtime_seconds": 497.98,
+  "production_edits": false
+}

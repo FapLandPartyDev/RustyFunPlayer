@@ -1,0 +1,13 @@
+{
+  "retained_controls": 2143,
+  "controls_without_implementation": 2143,
+  "controls_without_evidence": 2143,
+  "retained_workflow_status": {
+    "missing": 61
+  },
+  "workflows_without_evidence": 61,
+  "all_historical_workflow_ids_match": true,
+  "review_verdict": "fail",
+  "required_visual_states": 14,
+  "accepted_artifacts": 0
+}

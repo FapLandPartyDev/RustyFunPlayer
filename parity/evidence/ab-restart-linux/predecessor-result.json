@@ -1,0 +1,14 @@
+{
+  "pass": false,
+  "seeks_before_real_ack": [
+    6.0,
+    6.0,
+    6.0
+  ],
+  "seeks_after_real_ack_and_new_crossing": [
+    6.0,
+    6.0,
+    6.0,
+    6.0
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "source": "/home/node/.nix-portable/nix/store/sv2x1ldzx0bif52zlbsb9rn9c5nd8bla-source",
+  "files": [
+    {
+      "path": "mpv.py",
+      "sha256": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622"
+    },
+    {
+      "path": "serial_probe.py",
+      "sha256": "e3dc85138356c626ef9751d84ef917ebdaecd87d8479786b08702c092dcb0010"
+    },
+    {
+      "path": "smoke_media_navigation_x11.py",
+      "sha256": "53354f81e43140accee5bb25a6438bed7cebe7ee8b4cad9716e3befc28e271c6"
+    },
+    {
+      "path": "smoke_media_path_x11.py",
+      "sha256": "7d825f9a6ca11bc60f379ecba61fe18687fc7fb4806d779c8ed16e9867925e97"
+    },
+    {
+      "path": "smoke_pipe_x11.py",
+      "sha256": "63bcaf03759de30fead5e4ac12c817ec373055adf5b34c02ae07dbc403b18263"
+    },
+    {
+      "path": "smoke_plugin_x11.py",
+      "sha256": "52cac48a31f8ccbcdbf284f88759f7dd00f4d6593d5dec5a64f18ad954e9b859"
+    },
+    {
+      "path": "smoke_recording_x11.py",
+      "sha256": "5abc31222c0b916057785afbfd4f7e1d2bdf022559400c61b587458abe6d1972"
+    },
+    {
+      "path": "smoke_script_drop_x11.py",
+      "sha256": "881dec0ee6b16934552ad843b489e9983113c8d3b5b328a61d17588b7210e6b2"
+    },
+    {
+      "path": "smoke_shortcut_x11.py",
+      "sha256": "ddf6fde9324bd658b8fce1d48638abd414ab850999d09b0957bc201c28423dfe"
+    },
+    {
+      "path": "smoke_sync_x11.py",
+      "sha256": "1574ecb7bb45789529f7947041ca601894d44c51654a1c802870da8252e256e4"
+    },
+    {
+      "path": "smoke_tcp_x11.py",
+      "sha256": "fa32c4a9b77fab1cc0e43e0397e528e2f743cb1ef298c449efafb4286df308d6"
+    },
+    {
+      "path": "smoke_udp_x11.py",
+      "sha256": "f5e2cee107d20857db7d99182bab83e4b4fc35d41a427cdbabd2ff39912cbc5a"
+    },
+    {
+      "path": "smoke_view_x11.py",
+      "sha256": "063fff132d74d17a147e05d43a0f9cf95c7df1108b326c3f327e116475536444"
+    },
+    {
+      "path": "smoke_vlc_x11.py",
+      "sha256": "e7ca0e0d41fabe030d99e0ad78316e4ed2fc453b00a81e99875ec13ca9809000"
+    },
+    {
+      "path": "smoke_websocket_x11.py",
+      "sha256": "63bd00844afbfd07a651c12bd8af6730ee7de98ea8670539fb94f2c0efbb1020"
+    },
+    {
+      "path": "smoke_x11.py",
+      "sha256": "5222d9b3aaafff3cf9a2da0e10e4f409eee9ba4746dfb076345bd7da2b216379"
+    },
+    {
+      "path": "smoke_zoom_x11.py",
+      "sha256": "45dfd3d4564b38a812c3869cd360c90238ceec56605bfb57ded0ddc4c13b4610"
+    },
+    {
+      "path": "with_secret_service.sh",
+      "sha256": "2f14c4f8058d681f058d1829a92e10732023afb3b9c2abc892428c1a0605286b"
+    }
+  ],
+  "differences": []
+}

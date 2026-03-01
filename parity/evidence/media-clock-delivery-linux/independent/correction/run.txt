@@ -1,0 +1,1 @@
+{"mode": "correction", "held_current_moves_after_release": ["L03200I2000\n"], "all_frames": ["D1\n", "L06799I2000\n", "L03200I2000\n", "L05000I2000\n"], "retained_current_move": true}

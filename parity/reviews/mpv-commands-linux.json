@@ -1,0 +1,105 @@
+{
+  "scope": "Read-only independent follow-up: invariant .NET9 F4 formatting, outgoing MPV command JSON values, seconds-to-TimeSpan seek conversion shared by paired callers, real native pause/seek/rate. No full command encoding acceptance.",
+  "baseline": "public1.32.1 / 36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 / .NET9.0.0",
+  "verdict": {
+    "invariant_F4_numeric_text": "PASS",
+    "tested_outgoing_command_values": "PASS",
+    "paired_seconds_seek_callers": "PASS",
+    "native_Linux_mpv_new_control_helpers": "PASS",
+    "full_mpv_command_encoding": "FAIL / OPEN",
+    "full_product": "FAIL",
+    "first_commit_authorized": false
+  },
+  "independent_evidence": {
+    "f4": {
+      "cases": 86039,
+      "family_counts": {
+        "exact-binary-half-and-integer": 24003,
+        "decimal-half-neighbors": 12003,
+        "extreme": 33,
+        "random-bits": 50000
+      },
+      "comparisons": [
+        "Original .NET9 Double.ToString(F4).Replace(comma,dot) versus actual production number::display_fixed(input,4), exact text",
+        "Original TimeSpan.FromSeconds(input).TotalSeconds F4 versus actual production TimeSpan::from_seconds/input.seconds/display_fixed, exact text and error class"
+      ],
+      "result": "Zero differences; includes finite exact binary halfways and both neighbors, decimal-half neighbors, signed zero, tiny signed subnormals, infinities and multiple NaN bit patterns, maximum finite magnitudes, TimeSpan range edges. Rust harness was built Release with thin LTO."
+    },
+    "capture": {
+      "frames": 1321,
+      "inputs": 531,
+      "frame_counts": {
+        "('observe_property_string', '')": 5,
+        "('set_property', 'pause')": 2,
+        "('set_property', 'speed')": 531,
+        "('set_property', 'time-pos')": 780,
+        "('loadfile', '')": 3
+      },
+      "speed_commands": 531,
+      "queue_seek_commands": 390,
+      "async_seek_commands": 390,
+      "invalid_seek_inputs_per_caller": 141,
+      "result": "Every captured JSON command value matches independently computed .NET9 text; request IDs stay sequential. queue_seek and async seek agree for each valid input. Both reject invalid TimeSpan inputs before emitting frames. pause true/false -> yes/no. load has exactly two arguments after backslash normalization. Three load cases include spaces/Unicode/quotes; checking JSON values does not claim original raw quoting equivalence."
+    },
+    "caller_inspection": "queue_seek and async seek share seek_command, which first constructs TimeSpan then formats TotalSeconds. This matches the supplied-seconds path used by upstream ScriptViewModel SeekMediaToPercent/SeekMediaToTime. GPUI slider calls queue_seek synchronously before spawning reply waiting; therefore this caller does not accidentally defer enqueue order. Current caller guards/clamping/f32 slider precision and complete ordered engine/message integration are not accepted by this scope. queue_pause takes paused, correctly inverting original ShouldBePlaying. queue_speed has no completed user-facing speed workflow yet.",
+    "native": "Fresh external test copy drives actual production queue_pause/queue_speed and async seek against native mpv0.35.1. Load quoted Unicode WAV, pause/resume, seek, rate, rejected unknown property, shutdown, reconnect and peer death all pass, including reset clearing assertions. Native timing uses a tolerance and is not an exact engine timing proof.",
+    "fixture_regeneration": {
+      "result": "Fresh .NET9 Release oracle bytes equal current fixture exactly",
+      "sha256": "a697981597c3867dc06e2f828be625b56eb037927e9c8716e227978ce1f67796",
+      "cases": 8219,
+      "fields": "InputF4 plus converted SecondsF4 match strict existing golden test."
+    },
+    "repository_tests": "Independently reran all8 mpv_ipc tests and upstream_time; pass.",
+    "existing_native_test_limit": "Repository native_mpv test still calls generic set(pause,bool) and set(speed,number). Its pass alone does not test new pause/speed helpers. External native_commands copy explicitly uses queue_pause/queue_speed.",
+    "tick_handoff_probe": "Additional original-side sweep of2,000,001 tick values at decimal F4 midpoint boundaries found no F4 change after TotalSeconds->FromSeconds roundtrip. This is limited evidence, not acceptance of a future serialized plugin TimeSpan contract."
+  },
+  "open_requirements": [
+    "Original raw CreateMessage directly interpolates arguments without JSON escaping. serde_json quoting is observably different for quotes/control characters, so captured JSON-value equality does not close raw path quoting/error behavior.",
+    "Original WriteAsync publishes control messages and writes without waiting for peer acknowledgements. Current API awaits ACK/status/timeouts and exposes Busy/backpressure; complete caller/error completion contract remains open.",
+    "Original ToString(F4) uses current culture then replaces comma; this test uses invariant culture only. Other culture-specific signs and Infinity/NaN symbols remain unaccepted.",
+    "Ordered incoming engine event consumer remains absent; watch coalescing is not equivalent to message sequence consumption.",
+    "The previous15 JSON.NET conversion mismatches, complete grammar/dates, executable discovery/startup/download/configuration, application disposal suppression, Windows/macOS/NixOS native package execution and full UI/feature parity remain open."
+  ],
+  "production_source_sha256": {
+    "crates/rfp-core/src/number.rs": "3fed5e96a28f70d4651f925b5ca38b217b9dd74550eafb6819c3b9d1e2b5cbd7",
+    "crates/rfp-core/src/time.rs": "fb9d194edaec0c7c9e7e62c7406b9d64c45e251ecbd91c446da320189d3d6754",
+    "crates/rfp-adapters/src/mpv.rs": "ecf48fae589095776ac6ea8730d1123d6b229a11e3ca54706c8f8220d33cfb8e",
+    "crates/rfp-ui/src/app.rs": "4099268574f679de4a75579db50eadedaf8b6ff961181dfe42ae7033f31e7733",
+    "crates/rfp-core/tests/upstream_time.rs": "4cb43150bbe593d8452965b5b4ea1bc30b6a0607328409b85be4a9d9f01a46d3",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "06603c4082704dc98763925fa8152dadb687141cfd043dc77ff093471230afb0",
+    "crates/rfp-adapters/tests/native_mpv.rs": "f7ec7bcaf939b214a2de02490fe4930cc6eff60820a386d2cf078621bbe76aea",
+    "tools/oracle/MpvFixtures.cs": "2c5dc79f06b2cc831e5e81f4b0c73904849d357d328b94c5f21495e33b6395cc",
+    "tools/oracle/extract_mpv.py": "b20d7f5fc8895b429cd640a641cb543976d02dd142a137326efc8bf6a23b41ce",
+    "tools/oracle/MpvSource.cs": "40ded55d6b70058cbb6b054ed8864c92ea6ed8af19f2e9da3266bfae45ea6dec",
+    "parity/fixtures/upstream-mpv.json": "a697981597c3867dc06e2f828be625b56eb037927e9c8716e227978ce1f67796",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/ScriptViewModel.cs": "3104cecc1510ef394a786c04239bafc58d33af4465d2b3c04b0409995c19debe"
+  },
+  "evidence_sha256": {
+    "generate.py": "8fd6a13257df50e39bb909fa26c518341cb7c61ad14babe1e816d72eb917e596",
+    "cases.jsonl": "02d138f8b3201a5d1aa232a89a3ad1bd17d1ca084536cfe59af7424e486d055e",
+    "rust-build.log": "c61f1177819f36ccbb5b519a87e6b9edc2c87baea7f31c0084526a54942e24db",
+    "dotnet-build.log": "2ad737a21b3fc3e5e065a88df9df362230d6b72fa95a3553182af46239850037",
+    "original.jsonl": "ea6b8cde9a726c2a3b95b5a72cbe3daec51ef3792a2e81c8f11ad3c1bdf81f03",
+    "rust.jsonl": "134c9426bb8fa0de12322625754a72fce8f24589f85cc005bc6df60cdb2cb139",
+    "differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "commands.log": "c916e9ddd1351bb730211653f192c9ba1b5118977547ffdce253fcd9936702ac",
+    "captured-commands.jsonl": "f4974774489529ea16f3b0f671b8dd77e5ec26493e267c24572e1c12b3cc752a",
+    "native-commands.log": "e217e06281bc94c52a9848a5d66a902a9aa89c8f879c181681232a073a843f6c",
+    "tick-handoff.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "regenerated.json": "a697981597c3867dc06e2f828be625b56eb037927e9c8716e227978ce1f67796",
+    "repository-tests.log": "5e1e9b20d20ceccd35b75cb3228cdd94a5105f10d2ff18c7a05e578616d8c3fc",
+    "dotnet/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "dotnet/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "dotnet/Program.cs": "0c2293328040b03b1de5b79fa288c92d2fbc4e2bff999b65eb6d67d6a161c1dc",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/Cargo.lock": "ead089d983005118a1150a826525ed000d71b68dcb049fb9c8b75ff7a5da77cb",
+    "rust/src/main.rs": "f5513542c9702931c6ac9291c346155616e304dc02e739a5b1281e81c4e05b7a",
+    "rust/tests/commands.rs": "f24390ad4f34439b65dc329384e2e3ac22b43775e427043b928f83ee918d5589",
+    "rust/tests/native_commands.rs": "0e7a6ed091dee1bef23970dd36024060beebbddba8451928ffea04296b7fb135",
+    "tick-handoff/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "tick-handoff/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "tick-handoff/Program.cs": "4728df329267543f0b5550ea43b4d0cc392519165bcaf31da4f40e45d5ec8f22"
+  },
+  "reviewer_production_edits": []
+}

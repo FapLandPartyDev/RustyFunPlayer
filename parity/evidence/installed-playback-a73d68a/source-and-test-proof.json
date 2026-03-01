@@ -1,0 +1,10 @@
+{
+  "source_pin": "a73d68a74a37ef7d9ca0f445ab6cbd0b54e888ae",
+  "filtered_source": "/nix/store/9nrcl6i9zjv9w41ija37vdk4ykvh9hhy-source",
+  "files_match_snapshot": 3405,
+  "manifest_sha256": "217e3dc87fd547871340a5a072e6ec8e8bd2664bc83d0710b9915c3f8ce23f06",
+  "nix_test_runs": 28,
+  "nix_test_total_passed": 202,
+  "nix_test_total_ignored": 0,
+  "nix_test_total_failed": 0
+}

@@ -1,0 +1,134 @@
+{
+  "scope": "Independent read-only final review of the single-socket ordered MPV transport: bounded FIFO/backpressure, typed-control write completion, explicit correlated queries, EOF, cancellation, consumer/owner lifetime and path sharing. Media ResourceInfo was not reviewed in this scope.",
+  "baseline": "public1.32.1 /36c08fbb99ac9398a63ff1cca1bbf68cd2228a94. Native process tested: mpv0.35.1 on Linux.",
+  "verdict": {
+    "tested_single_socket_ordered_transport": "PASS",
+    "tested_written_control_completion_and_no_request_id": "PASS",
+    "tested_cancellation_and_ownership": "PASS after fixes",
+    "native_ACK_before_properties_regression": "PASS",
+    "complete_MPV_compatibility": "FAIL / OPEN",
+    "full_product_and_first_commit_gate": "FAIL; no commit approval"
+  },
+  "outstanding_scoped_implementation_defects": [],
+  "resolved_findings": [
+    {
+      "issue": "Two IPC sockets allowed command EOF to preempt buffered observations. A later query drain boundary could precede native pending property events.",
+      "resolution": "Both dual-socket orchestration and every drain query/fence have been removed. One socket owns read/write/EOF, as upstream.100EOF trials retain all8 buffered events;20 actual native ACK-before-property schedules retain pause/speed then terminal Reset.",
+      "failed_reports_retained": [
+        "/tmp/mfp-mpv-ordered-review/report.json",
+        "/tmp/mfp-mpv-ordered-followup/barrier-review.json"
+      ]
+    },
+    {
+      "issue": "Dropping event consumer while writer.write_all was blocked did not cancel the connection until request timeout.",
+      "resolution": "Inner write select now observes consumer closure as well as owner stop. Independent1MiB stalled-write probe now disconnects within500ms; explicit stop also interrupts."
+    },
+    {
+      "issue": "Unbiased selects could write queued controls even when owner cancellation had already been requested before the worker first ran.",
+      "initial_probe": {
+        "trials": 100,
+        "trials_with_post_stop_commands": 53,
+        "commands_written_after_stop": 113,
+        "maximum_commands_per_trial": 11
+      },
+      "resolution": "Already-cancelled/consumer-closed guards run before loop work; inner write select prioritizes stop/consumer closure while ordinary read/write selection remains fair.100independent stop/drop trials now write0 commands."
+    },
+    {
+      "issue": "Dropped completion receivers must not retract legacy queued controls.",
+      "resolution": "Closed completion receiver skip applies only to explicit correlated queries. Captured queued pause remains written after its completion receiver is dropped."
+    }
+  ],
+  "independent_verification": {
+    "test_functions": 13,
+    "transport_tests": [
+      "100fresh single-socket EOF trials:8 valid events in order followed by exactly1 final Reset and repeated None.",
+      "Idle/full event-consumer drop: owner closes peer socket, clears connected state and reports EventConsumerClosed.",
+      "Cancellation of a genuinely pending recv,3-byte fragmented lines, duplicate path/speed events, repeated resets and seek-marker retention all preserve order.",
+      "32pending unacknowledged correlated queries fill capacity; next query returns Busy while typed pause/seek/speed/load/asyncseek still complete on write without request_id or ACK.",
+      "64full event queue plus pending65th event pauses reads but typed writes remain live; draining later recovers all96 peer values through EOF.",
+      "Peer half-close and final valid JSON line without newline are consumed before terminal Reset. Arc path identity survives cloned presentation state.",
+      "Oversized line and TimeSpan conversion failure terminate after preceding published messages; errors and final Reset are preserved.",
+      "With event consumption stalled, an explicit query times out even when its ACK is buffered. This documented usage limit does not kill the connection: typed writes remain live, drain restores all96 events, and a new correlated query succeeds."
+    ],
+    "cancellation_tests": [
+      "Dropped typed completion still writes accepted control.",
+      "Dropping receiver interrupts blocked1MiB socket write.",
+      "Explicit owner shutdown and Drop close a full-queue connection and drain64 already-published events plus one Reset.",
+      "100fresh trials alternate shutdown/drop before worker first poll with32queued controls:zero writes after cancellation."
+    ],
+    "native_proxy": {
+      "trials": 20,
+      "result": "All20deliver Playing(false),Speed(1.0),Reset. Proxy forwards actual5 observer commands plus an unrelated read-only query to native mpv in one batch, capturing query replies before initial properties. The adapter ignores unrelated replies and retains property events through the actual single-socket EOF. No fence assumptions are used.",
+      "trace_file": "native-ack-before-properties-results.json"
+    },
+    "repository": "Current16mpv_ipc tests and2actual native mpv tests independently pass. Native tests cover actual load, pause/resume, seek, speed, initial event values, forced-seek flag, reconnect and final resets.",
+    "source_binding": "Final hashes captured before last test runs and verified unchanged afterwards. External Rust tests use actual production path dependencies; no production algorithms substituted."
+  },
+  "architecture_and_remaining_limits": [
+    "A64-event channel plus one decoded pending event bounds unread application events. Reads pause while a pending event waits, preserving FIFO. Select can service typed writes concurrently. Explicit Stop/Drop can discard the unpublished pending event; published events drain before final Reset without needing another queue slot.",
+    "Original typed control APIs complete after bytes are written and omit request_id. Explicit generic command/get/set are additional correlated-ACK operations requiring concurrent event consumption in ordered mode; they must not silently replace original engine actions.",
+    "Original AbstractMediaSource control channel is unbounded. Adapter32request admission/Busy and3s deadlines are bounded transport behavior; complete original admission/backpressure/error parity is not accepted. Engine/action caller integration must resolve accepted-action preservation/retry semantics.",
+    "Presentation connect/watch remains coalesced. Engine consumption must use ordered events; actual engine integration and observer callback order/effects remain unimplemented/unaccepted.",
+    "Full JSON.NET source grammar/scalar/date coercion, replacement decoding/framing equivalence, raw outgoing path quoting and culture, application disposal reset suppression, discovery/startup/download/settings and all missing UI/feature workflows remain OPEN.",
+    "Only the pinned native Linux mpv binary was executed. This does not establish current/all mpv versions, Windows/macOS native runtime behavior, NixOS packaging, physical devices or whole-product parity.",
+    "watch borrow guards must be released before awaits/operations needing producer writes. Path Arc sharing avoids path-byte cloning; it does not change watch locking or ordered-event ownership requirements."
+  ],
+  "source_sha256": {
+    "crates/rfp-adapters/src/mpv.rs": "5bfe99bfc2114929cf0fd1abf68314a4e602b25a7a36f618a773b870abfbcd81",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "crates/rfp-adapters/tests/mpv_ipc.rs": "7597414e32b7d2b81bd89931412ff503a6bf6bee8eae0f5424e502aae5c07c73",
+    "crates/rfp-adapters/tests/native_mpv.rs": "6c0188cd7b890e210fa5a977240c841f16226c23faf8e208b3e64f863e2ef2de",
+    "crates/rfp-core/src/time.rs": "fb9d194edaec0c7c9e7e62c7406b9d64c45e251ecbd91c446da320189d3d6754",
+    "crates/rfp-core/src/number.rs": "3fed5e96a28f70d4651f925b5ca38b217b9dd74550eafb6819c3b9d1e2b5cbd7",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858"
+  },
+  "evidence_sha256": {
+    "transport.log": "540153a536829320ce1057e5c75f52d095c90b4e6fc33c8978627852498074ae",
+    "eof-counts.json": "6b1dc9d54936c468b7cc5563286dc4ffc66cd783b561bce7ef9140e4f6d635ab",
+    "cancellation.log": "7c4a0627986ba5740fa4b666a0fa8b3b17df8f04ea4e6161f63b5b59f084b8e5",
+    "dropped-control-completion.json": "2861f0a3b316a2b4e18876586c610c88767128bb6917bec3c4c32b9ac237fd8a",
+    "blocked-write-consumer-drop.json": "dd8746c06095c61e2dab6f9be449d537afc48f35999a64b09639f36ed0cbf2bc",
+    "native-proxy.log": "2071cb184eb88999cad04a0c8706dc1426949e3b7beef6cae90c1347f22e5c61",
+    "native-ack-before-properties-results.json": "70b064306981c4087ff28b45acfe785c6b8bbe444507de7f0f770a3fe08fdbf9",
+    "repository-native.log": "cd069c8cc2a8e95575d6ce2bf1232cf5ab085404260910a2d27ccb62ee286fb4",
+    "initial-source-hashes.json": "4f8b1747b2880e7c8ebb21c250dd3f29325353feb9bfb40aae0de2d15b5aafd2",
+    "transport-expanded.log": "04777708d34b713e8f3fd8da62667744461edf7ecc63f6fb8560fefca40623c0",
+    "stop-priority.log": "c10703bcb3ebb74054023a55244ef2466ec33462695996beb0e9a29290d2b4fe",
+    "stop-priority-counts.json": "e490e712624aea9e7de66937911c1f55fbb3c1c0ca270f8eabc4818e63f6609a",
+    "stop-failure-source.rs": "0250899c3213b77d5843e92feb30cdfab8064cfa870758df456e49d78e2ea617",
+    "stop-failure-source.sha256": "3a00695c6f91829b21ab5c957ced35d7b34c2fe9a4eb3f1702eff39bb4f5a5cb",
+    "cancellation-recheck.log": "baf0fe146154c64bd9d190c6fd5662319e98aa3df56c4a1595f2a1d491d1fe39",
+    "final-source-hashes.json": "70535d1ceb953349ab274ee59d5f19f864a08950c5bff9498a30eec5d1606515",
+    "reviewer-final-independent.log": "6bde0f416e3e64578719ceab3816bb47412b9ec7b53cbbc53d0236e7e8780743",
+    "reviewer-final-repository-native.log": "cdec07cc9337175a1581861d433546ead2ed58cfc7cdde2904069ab388f25e93",
+    "mpv-version.log": "3d1548815ef612c49f92f78ed6d1977e85747b446520dc5fd748812727948682",
+    "native-executable.json": "d8dea392ec7b37fca58e1a52fc440a59dca8c93a06ad838bb4feb5da986c4a4f",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/Cargo.lock": "ead089d983005118a1150a826525ed000d71b68dcb049fb9c8b75ff7a5da77cb",
+    "rust/src/main.rs": "536e506bb90914c243a12b397b9a998f85ae2cbd9ba02dfd03a9e155ca5ca0f4",
+    "rust/tests/transport.rs": "de95780517976b9f8dd428481da2e90aac3d81fa19140c55932873266ba54d34",
+    "rust/tests/cancellation.rs": "a31976997d3a0b57748886efe2e2fb3334a7db3d7c05456bbe3bab6710eea46b",
+    "rust/tests/native_events.rs": "971eb72609cdb6625d34676345c94452561070e5fe443fbdfa6e7507c94d12bd",
+    "rust/tests/stop_priority.rs": "a18abdb4beaa6c21633fd0414fabc2e55039bb4a0f2769332665c358dff5768c",
+    "initial-source/crates/rfp-adapters/src/mpv.rs": "6c8479a632b7e8864ef5d1253ade75c95595e5b7969b5a2de2c7beda96e6d069",
+    "initial-source/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "initial-source/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "initial-source/crates/rfp-adapters/tests/mpv_ipc.rs": "5c4f41e0c9f7f9f2e2e124bdc508d5e2d4a51ac66fc231862e6569608331506b",
+    "initial-source/crates/rfp-adapters/tests/native_mpv.rs": "6c0188cd7b890e210fa5a977240c841f16226c23faf8e208b3e64f863e2ef2de",
+    "failures-before-fixes/stop-priority-counts.json": "670e5938587e848e281a9ae61085dd04903d1f1b5c9adef78c8924cccefce0c5",
+    "failures-before-fixes/stop-priority.log": "c10703bcb3ebb74054023a55244ef2466ec33462695996beb0e9a29290d2b4fe",
+    "failures-before-fixes/mpv-stop-failure.rs": "0250899c3213b77d5843e92feb30cdfab8064cfa870758df456e49d78e2ea617",
+    "final-source/crates/rfp-adapters/src/mpv.rs": "5bfe99bfc2114929cf0fd1abf68314a4e602b25a7a36f618a773b870abfbcd81",
+    "final-source/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "final-source/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "final-source/crates/rfp-adapters/tests/mpv_ipc.rs": "7597414e32b7d2b81bd89931412ff503a6bf6bee8eae0f5424e502aae5c07c73",
+    "final-source/crates/rfp-adapters/tests/native_mpv.rs": "6c0188cd7b890e210fa5a977240c841f16226c23faf8e208b3e64f863e2ef2de",
+    "final-source/crates/rfp-core/src/time.rs": "fb9d194edaec0c7c9e7e62c7406b9d64c45e251ecbd91c446da320189d3d6754",
+    "final-source/crates/rfp-core/src/number.rs": "3fed5e96a28f70d4651f925b5ca38b217b9dd74550eafb6819c3b9d1e2b5cbd7",
+    "final-source/reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858",
+    "final-source/reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258"
+  },
+  "reviewer_production_edits": []
+}

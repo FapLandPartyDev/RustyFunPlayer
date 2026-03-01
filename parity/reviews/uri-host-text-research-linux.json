@@ -1,0 +1,151 @@
+{
+  "scope": "Read-only DNS/UNC validation, canonical-name and simple lowercase runtime research; no production implementation edits.",
+  "overall_product_verdict": "FAIL; full URI/resource builder, plugin/UI and Linux product acceptance remain unapproved. No first commit authorization.",
+  "scoped_verdict": {
+    "dns_unc_validation": "PASS for frozen source hashes on native .NET9 Linux and tested raw UTF16 values.",
+    "canonical_name_and_casing": "RESEARCH COMPLETE; proposed algorithm measured, production canonical/casing not reviewed or accepted.",
+    "full_uri": "RESEARCH ONLY; public getter samples are negative controls and design guidance, not full parser acceptance.",
+    "other_os": "UNEXECUTED: native Windows/NLS, macOS, non-72 ICU versions."
+  },
+  "runtime": {
+    "Runtime": "9.0.0",
+    "Invariant": false,
+    "Compare": 30873,
+    "Maps": [
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+      "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+    ]
+  },
+  "rust": {
+    "toolchain": "1.100.0",
+    "char_unicode_version": [
+      18,
+      0,
+      0
+    ],
+    "general_category_crate": "0.6.0, Unicode15.0"
+  },
+  "provenance": {
+    "manifest": "source-and-evidence-hashes.json",
+    "manifest_sha256": "ee7a09a5e2a6010d5e8a83953259ca0e66c632977d814cea2cd3b9f97e594576",
+    "source_urls": {
+      "DomainNameHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/DomainNameHelper.cs",
+      "UncNameHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UncNameHelper.cs",
+      "UriHelper.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UriHelper.cs",
+      "Uri.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/Uri.cs",
+      "pal_casing.c": "https://github.com/dotnet/runtime/blob/v9.0.0/src/native/libs/System.Globalization.Native/pal_casing.c",
+      "InvariantModeCasing.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/InvariantModeCasing.cs",
+      "GlobalizationMode.Unix.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/GlobalizationMode.Unix.cs",
+      "TextInfo.Icu.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/TextInfo.Icu.cs",
+      "TextInfo.Nls.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/Globalization/TextInfo.Nls.cs",
+      "String.Manipulation.cs": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.CoreLib/src/System/String.Manipulation.cs",
+      "UnicodeData-15.0.0.txt": "https://www.unicode.org/Public/15.0.0/ucd/UnicodeData.txt"
+    },
+    "source_license": "dotnet/runtime v9.0.0 MIT; UnicodeData is separately licensed Unicode data, not relicensed by this report.",
+    "runtime_private_methods": "Typed delegates to actual System.Private.Uri methods; pointer methods accept only validated ranges in pinned string buffers. No copied-source runtime stand-ins.",
+    "raw_utf16": "All input/output text uses arrays of u16 numeric units; invalid surrogates are preserved.",
+    "source_snapshots": "production-source/dns.rs and unc.rs matched repository when frozen before any parent canonical/casing additions; only these frozen production files were compared."
+  },
+  "evidence": {
+    "full_helper_corpus": {
+      "Counts": {
+        "lower": 144632,
+        "canonical": 67281,
+        "unc-canonical": 176,
+        "unc": 144304,
+        "valid": 48000,
+        "uri": 162
+      },
+      "Differences": 0,
+      "Exceptions": []
+    },
+    "production_differential": {
+      "Cases": 192304,
+      "Kinds": {
+        "unc": 144304,
+        "valid": 48000
+      },
+      "Differences": 0
+    },
+    "scalar_lowercase": {
+      "scalar_values_enumerated": 1112064,
+      "icu72_mappings": 1432,
+      "unicode15_plus_u0130_differences": 0,
+      "filtered_rust_differences": 0,
+      "rust_plain_differences": 76,
+      "all_other_75_plain_differences": "Post-Unicode15 Unassigned characters; using category0.6 filter removes all.",
+      "invariant_mode_scalar_negative_control_differences": 0
+    },
+    "distinct_empty_native": {
+      "InputIsGlobalEmpty": false,
+      "CanonicalIsInput": false,
+      "CanonicalIsGlobalEmpty": true,
+      "LowerIsInput": false,
+      "LowerIsGlobalEmpty": true,
+      "Substring2IsInput": false,
+      "Substring1IsInput": true
+    },
+    "getter_order": {
+      "pairs": 162,
+      "comparisons": 324,
+      "differences": 0
+    },
+    "reproduction": "Rebuilt latest external probe reproduces original 404555-line transcript byte-for-byte.",
+    "research_model_correction": "Four initial model-only empty-substring identity expectations corrected; original mismatch JSON retained, no production defect involved."
+  },
+  "canonical_contract": [
+    "Input offsets are UTF16 start/end-exclusive, not scalar/UTF8 offsets; this helper assumes validated bounds and valid caller host/port layout.",
+    "Find last ASCII uppercase or colon. A final colon trims numeric port and re-scans host for ASCII uppercase. This is not a port, DNS, authority or URI validator.",
+    "Only an ASCII uppercase trigger causes full-span invariant Unicode simple lowercase; Unicode-only uppercase remains unchanged.",
+    "Check exact localhost/loopback aliases, ignoring ASCII case only when uppercase branch runs, BEFORE lowercasing. Either alias returns global localhost constant and sets loopback=true.",
+    "Non-alias never resets loopback; preserve true incoming seed.",
+    "No-uppercase entire input Substring returns original reference; proper nonempty substring allocates; lower helper allocates fresh nonempty string even if value equal; aliases share global localhost; empty substring shares String.Empty, not a nonempty backing input.",
+    "Direct LOOPBAC-KELVIN becomes loopback without alias/loopback flag, while lowercase loopbac-KELVIN is unchanged. Full System.Uri normalizes Kelvin earlier and recognizes localhost; these are distinct stages.",
+    "UncNameHelper.ParseCanonicalName delegates directly to DomainNameHelper."
+  ],
+  "lowercase_contract": [
+    "UriHelper.SpanToLowerInvariantString allocates exact UTF16 length via string.Create and span.ToLowerInvariant; all measured results preserve unit count.",
+    "Native ICU path decodes valid surrogate pairs, invokes simple u_tolower, preserves U+0130 for invariant culture, and preserves isolated raw surrogates. No multi-scalar expansion, locale/context-sensitive final sigma, Unicode normalization or replacement decoding.",
+    "Frozen Unicode15 simple lowercase plus preserve U+0130 exactly matches pinned ICU72.1 over every scalar. Equivalent measured alternative: preserve Unicode15 GeneralCategory::Unassigned plus U+0130 then Rust1.100 char::to_lowercase (all remaining outputs are single scalar).",
+    "The filtered Rust approach binds BOTH Unicode category crate and Rust casing tables. A future Rust upgrade can change mappings for previously assigned characters; retain exhaustive differential/version checks.",
+    "The System.Uri method is not universally tied to Unicode15: default ICU loaded by CLR varies by OS/app-local configuration; NLS casing delegates to Windows LCMapStringEx. Frozen behavior is a pinned compatibility target, not proof against every native .NET9 installation.",
+    "To promise agreement with the deployed helper, ensure app/runtime ICU closure and Rust table target agree, or explicitly version the compatibility contract and verify other platform baselines. Merely pinning net9.0 does not pin ICU."
+  ],
+  "unc_contract": [
+    "First segment needs a BMP Unicode Letter or hyphen or underscore; all-ASCII-digit first segment rejects. Source comments saying Latin1 digit or lone Unicode letter restriction are not authoritative: actual implementation uses ASCII digits and accepts one Unicode letter.",
+    "First-dot branch preserves validShortName: a.- and a._ ACCEPT; a.b.- and a.b._ REJECT. Do not reset state at first dot despite the subsequent-segment comment.",
+    "Subsequent general dot branch resets state, disallows empty/interior doubled dots; trailing dot can succeed. There is no DNS63 label cap in UNC helper.",
+    "char.IsLetter(char) classifies each UTF16 unit independently using Unicode general category L; supplementary pairs and lone surrogates reject rather than decoding to scalar letters.",
+    "Slash/backslash delimit in both modes; :?# only when notImplicitFile=true. returnedEnd changes only on success; on failure original end survives, even after internal delimiter truncation.",
+    "MaximumInternetNameLength=256 belongs to the authority caller; helper itself accepts longer strings."
+  ],
+  "dns_contract": [
+    "IRI validation accepts >=U00A0 raw units including isolated surrogates; actual Uri can reject them later.",
+    "IRI label heuristic is unit length +4 for any nonASCII label +1 per unit >00FF; it is not Punycode/IDNA encoding. Surrogate pairs count two units and two additional units.",
+    "Valid terminators truncate before label checks; illegal units return length0, whereas later label shape/length failures retain scanned host length.",
+    "DNS helper has no full253/256-host cap; trailing dot allowed, initial ASCII label unit must be alphanumeric, Unicode IRI first unit>=A0 allowed."
+  ],
+  "getter_constraints": [
+    "Host/DnsSafeHost/IdnHost differ; preserve staged lazy getter behavior and exception timing. All162 cases had same output whether IdnHost was requested before Host or after in this corpus only.",
+    "\u00c9 remains \u00c9 in Host but IdnHost=xn--9ca; A\u00c9 Host=a\u00e9. Deseret uppercase alone stays uppercase, with ASCII A trigger becomes lowercase. Do not globally normalize/case all host outputs.",
+    "IRI alternate dots can survive Host but IdnHost replaces them with ASCII dots. Plain ACE Host stays ACE in measured default HTTP/file/FTP parsers.",
+    "Selected bidi controls U200E/U202E are stripped early, while U2066 survives Host and later IdnHost throws UriFormatException; do not strip all Unicode bidi controls.",
+    "Leading combining mark and U2066 URIs can construct and expose Host yet throw on IdnHost; isolated surrogates rejected during construction in measured samples despite DomainNameHelper validation allowing them.",
+    "Basic-host fallback accepts _abc, -abc and64-ASCII-character labels although DNS helper rejects; helpers must not directly decide public URI acceptance.",
+    "All-digit and dotted numeric host strings can be IPv4 aliases:123=>0.0.0.123,123.456=>123.0.1.200,0177.0.0.1=>127.0.0.1 loopback; do not feed all of these through DNS canonicalization."
+  ],
+  "remaining_requirements": [
+    "Complete authority/host parser and fallback decision tree.",
+    "IDNA/normalization/bidi and lazy getter exception compatibility.",
+    "Native Windows NLS and macOS/default ICU execution.",
+    "Registered custom UriParser callbacks and their effects remain outside scope.",
+    "Resource identity/plugin/UI/full native Linux parity remain open."
+  ],
+  "production_defects_found": [],
+  "production_hashes": {
+    "dns.rs": "c37f290df33203ed4d405f7dfe2b367240d099bece506738fb166876eaa59d78",
+    "unc.rs": "3b37dd4785a166dafe50bd9006f337f63eec4698d6ee05b4d03b34b135384eff"
+  },
+  "repository_files_modified_by_reviewer": []
+}

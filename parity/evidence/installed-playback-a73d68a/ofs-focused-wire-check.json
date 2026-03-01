@@ -1,0 +1,44 @@
+{
+  "allBytesMatch": true,
+  "frames": 22048,
+  "commands": 132288,
+  "durationSeconds": 362.396217634,
+  "rawSha256": "e4ac8399e09ae7421a0492f253e56c0d3e344ca75f0ead4266312f472a676bb1",
+  "seeksAndLongestPlateaus": [
+    [
+      "imported",
+      10,
+      3200,
+      195
+    ],
+    [
+      "imported",
+      20,
+      6799,
+      201
+    ],
+    [
+      "imported",
+      10,
+      3200,
+      193
+    ],
+    [
+      "reopened",
+      15,
+      "acknowledged ramp"
+    ],
+    [
+      "reopened",
+      20,
+      6799,
+      200
+    ],
+    [
+      "reopened",
+      10,
+      3200,
+      190
+    ]
+  ]
+}

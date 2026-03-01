@@ -1,0 +1,4 @@
+44b04c66a985bbcac32760075c6b2087a62d7d3d563cfa84bdb5bec76ed25965  crates/mfp-ui/src/app/shortcuts.rs
+e146d80a1dad282f19d25d0f48fd9ca2e235bebc26c1d3e95c9f95759053da89  crates/mfp-ui/src/app/shortcuts/click.rs
+7549896cb42319b6e26c7247160e4f037857f63cdaa173534c44f655b161ff39  crates/mfp-ui/src/app/shortcuts/editor.rs
+203bac3213e4b6259406acbe05e38072b833334dedaa267ee0354d82ae2a55dc  tools/gui/smoke_tcode_gestures_x11.py

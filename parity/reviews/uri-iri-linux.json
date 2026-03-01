@@ -1,0 +1,251 @@
+{
+  "scope": "Read-only Rust IRI ranges, transformation gate, raw/percent UTF16 transformation and shared bounded percent decoder as used by IRI",
+  "verdict": "PASS within frozen tested helper boundary; full URI/authority/LocalPath/plugin/UI/Linux product acceptance remains OPEN/FAIL",
+  "source_sha256": {
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/media/uri/iri.rs": "94ee6ff74b44862ad11cbb64612820cef4fdc8a9af9b09937b5c63a9aa01944c",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/media/uri/percent.rs": "2ccda0d0e4cb67d4904dc9fa84dfc9a51a0f5da3786ab912d31e6e8404125020"
+  },
+  "reference": {
+    "runtime": {
+      "Runtime": "9.0.0",
+      "Compare": 30873,
+      "Maps": [
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+      ]
+    },
+    "sdk": "9.0.100, probe-root global.json disables rollforward",
+    "execution": "--fx-version9.0.0 --roll-forwardDisable; Environment.Version checked9.0.0",
+    "configuration": "Release Optimize default DebugType=None DebugSymbols=false; default tiering; native globalization enabled with ICU72 library path",
+    "methods": [
+      "System.IriHelper.EscapeUnescapeIri(char*,int,int,UriComponents)",
+      "System.IriHelper.CheckIriUnicodeRange(uint,bool)",
+      "System.Uri.CheckForUnicodeOrEscapedUnreserved(string)"
+    ],
+    "oracle": "Actual runtime private methods via typed delegates; trusted pointer bounds and raw UTF16 numeric arrays. No copied C# algorithms generate expected outputs."
+  },
+  "rust": {
+    "toolchain": "1.100.0(0ef1bc3862026-11-09), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "debug": "unoptimized with debug assertions",
+    "release": "opt3 thin-LTO debug1"
+  },
+  "comparison": {
+    "Cases": 3209328,
+    "Groups": {
+      "every-valid-scalar-escaped": 1112064,
+      "private-range-opposite-query": 137472,
+      "raw-unit-surrogate-slices": 196608,
+      "invalid-percent-raw-first": 65536,
+      "invalid-percent-raw-second": 65536,
+      "every-u16-component": 65536,
+      "component-high-bits": 78,
+      "all-two-escaped-byte-combinations": 131072,
+      "three-byte-malformations": 491520,
+      "four-byte-malformations": 346112,
+      "uint32-range-high-words": 524288,
+      "malformed-token-products": 22222,
+      "malformed-token-truncation": 11110,
+      "global-empty-versus-distinct": 14,
+      "mixed-raw-percent-random-slices": 40000,
+      "long-boundary-text": 160
+    },
+    "Differences": {},
+    "Fields": {},
+    "Examples": []
+  },
+  "iterator_coverage": "Every differential case compares raw borrowed units, ClrString unit ranges and a deliberately non-Clone owned iterator; all3transforms agree. Gate checks whole/slice across borrowed/ClrString/non-Clone owned inputs. Native oracle fields include exact text, both gates, uint range result and fresh/global-empty identity.",
+  "linear_cursor_evidence": {
+    "debug": {
+      "CounterScenarios": 48,
+      "LargestInputUnits": 786432,
+      "ReadBoundViolations": 0,
+      "Timings": [
+        {
+          "Kind": "Timing",
+          "Triples": 1024,
+          "Owned": false,
+          "NanosecondsPerCall": 54888
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 1024,
+          "Owned": true,
+          "NanosecondsPerCall": 54812
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 2048,
+          "Owned": false,
+          "NanosecondsPerCall": 109163
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 2048,
+          "Owned": true,
+          "NanosecondsPerCall": 113761
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 4096,
+          "Owned": false,
+          "NanosecondsPerCall": 220150
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 4096,
+          "Owned": true,
+          "NanosecondsPerCall": 225744
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 8192,
+          "Owned": false,
+          "NanosecondsPerCall": 441931
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 8192,
+          "Owned": true,
+          "NanosecondsPerCall": 450727
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 16384,
+          "Owned": false,
+          "NanosecondsPerCall": 876830
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 16384,
+          "Owned": true,
+          "NanosecondsPerCall": 903514
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 32768,
+          "Owned": false,
+          "NanosecondsPerCall": 1758396
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 32768,
+          "Owned": true,
+          "NanosecondsPerCall": 1804295
+        }
+      ]
+    },
+    "release": {
+      "CounterScenarios": 48,
+      "LargestInputUnits": 786432,
+      "ReadBoundViolations": 0,
+      "Timings": [
+        {
+          "Kind": "Timing",
+          "Triples": 1024,
+          "Owned": false,
+          "NanosecondsPerCall": 2452
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 1024,
+          "Owned": true,
+          "NanosecondsPerCall": 2695
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 2048,
+          "Owned": false,
+          "NanosecondsPerCall": 4634
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 2048,
+          "Owned": true,
+          "NanosecondsPerCall": 8538
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 4096,
+          "Owned": false,
+          "NanosecondsPerCall": 9409
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 4096,
+          "Owned": true,
+          "NanosecondsPerCall": 16818
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 8192,
+          "Owned": false,
+          "NanosecondsPerCall": 19372
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 8192,
+          "Owned": true,
+          "NanosecondsPerCall": 32543
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 16384,
+          "Owned": false,
+          "NanosecondsPerCall": 38701
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 16384,
+          "Owned": true,
+          "NanosecondsPerCall": 64904
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 32768,
+          "Owned": false,
+          "NanosecondsPerCall": 77675
+        },
+        {
+          "Kind": "Timing",
+          "Triples": 32768,
+          "Owned": true,
+          "NanosecondsPerCall": 130838
+        }
+      ]
+    }
+  },
+  "resolved_finding": {
+    "id": "IRI-PERF-1",
+    "status": "CLOSED on final frozen source",
+    "historical_report": "interim-report.json",
+    "historical_sha256": "d86ec63e5ed6333ba89b169cf1fcd55259ecfbdafa25617f88ea73e903a5f943",
+    "historical_behavior": "Values matched, but repeated iterator cloning caused quadratic work for a valid Vec<u16>::IntoIter caller. needs_transform(%2F repeated16384times) took15.351ms owned vs41.357us borrowed; doubling size gave4x owned time.",
+    "fix": "Gate now reads once without Clone. Transform uses a fixed11-unit lookahead with bounded peek/commit and no replay heap/iterator clone.",
+    "verification": "Non-Clone inputs compile and match the entire frozen corpus. Instrumented underlying input reads stay at most n+1 across48scenarios perprofile, through786432units. In illustrative final Release measurements, owned gate takes~64.9us at16384triples and130.8us at32768, consistent with linear scaling; entry owned-vector copy is included.",
+    "measurement_limit": "Timing varies with scheduling; bounded11-unit buffer and instrumented read counts establish the asymptotic result."
+  },
+  "observed_contract": [
+    "Malformed complete percent triples are copied as3rawunits; an inner percent is not retried. Such triples may retain raw unpaired surrogates. Incomplete percent sequences process their remaining units normally.",
+    "Valid percent UTF8 uses strict decoding. Invalid UTF8 and disallowed IRI scalars retain original percent text and hex case; generated escapes for raw disallowed Unicode use uppercase hex.",
+    "Raw unpaired surrogates become percent-encoded replacement UTF8; valid disallowed pairs encode their real scalar. Raw ASCII, including C0/NUL/DEL, is copied by this helper.",
+    "Only exact UriComponents.Query32 enables query-private ranges. The reserved predicate is subsumed by the unconditional unsafe RFC set, so every other raw component value has Path-equivalent behavior; all65536low-component values plus high-bit/negative/composite samples agree.",
+    "The uint range helper intentionally is not scalar validity validation: some uintvalues above10FFFFare allowed in query mode. Every high16-bit word with low0/FFFD/FFFE/FFFF and both query booleans matches.",
+    "The gate is not a no-op predicate: %20 has gatefalse but directtransform returns space; %%41 has gatetrue but unchanged text. Whole-string and selected-slice gates may differ, so preserve original scheduling.",
+    "Nonempty transform outputs are fresh; empty results share String.Empty. A separately allocated empty input therefore does not retain its own identity."
+  ],
+  "source_audit": "No remaining concrete correctness, panic, state, alias or serious readability/performance defect found in this scope. Peek capacity11 covers the two first-byte hex units and three continuationtriplets; successful UTF8 discards3*width-1units, while failure leaves future buffered units for the outer loop.",
+  "quality_checks": "Parent local workspace Clippy-Dwarnings log finished successfully and is copied as fixed-clippy.log. Hosted CI and other targets are not claimed.",
+  "coverage_notes": [
+    "Every1112064valid scalar percent-encoded with mixed hexcase and hostile outside-range prefix/suffix; both query choices for every private-use scalar.",
+    "Every65536raw unit in malformed triples and surrogate-cut ranges; all65536two-byte percent combinations in both query modes; dense3/4byte UTF8 boundary and invalid combinations.",
+    "Malformed token products, sliced prefixes, embedded NUL, isolated surrogates, partial sequences, rawcomponent flags, global/allocatedempty inputs and40000deterministic random mixed slices.",
+    "Long texts across15/16/17,31/32/33,63/64/65,255/256/257,511/512/513 and65536repetitions; both profiles plus owned/non-Clone iterator assertions."
+  ],
+  "limits": [
+    "Shared percent decoder accepted only for the reviewed IRI call paths. Full unescape retry/append modes are independently reviewed elsewhere; this report cannot approve them transitively.",
+    "Trusted valid pointer/slice bounds and finite unit iterators; arbitrary invalid bounds, OOM injection and hostile iterator implementations are outside this helper contract.",
+    "Native Linuxx64actual.NET9 execution only; no Windows/macOS/ARM execution in this review.",
+    "IRI scheduling in full constructor/authority parsing, escaping policy of complete URI outputs, LocalPath, resource/plugin/UI and complete native Linux/NixOS product remain open. No first commit approval."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "all_files_match_registered_result": true,
+  "files": {
+    "app-first.log": "8eae1c8370b9ce080e201635a6a2e3158fe2547d00795121736a76bef60fe1b7",
+    "keyboard-captured-menu.png": "8bfea0ed9ffdc6d75155742e6bc626450548c52b84812f293deac7d0082c130b",
+    "saved-shortcuts.json": "019bab455836f945f44b504721b0c05a459fcd84f47a3ca9001d42ecbef37b41",
+    "openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "settings-restarted.png": "f47a2565c482fcac0dd832fa11856816c73dfd2f5143ca2a95c0153714257991",
+    "settings-first.png": "b557fbf5e2c9ae46aa79f758fd19c9dc45b1e09cabd8d896df98e5841496070d",
+    "keyboard-captured-gesture.png": "76e1eba1cd729a20ece330fe64c8425aa5dcd586bfa80d144eff5b6984699819",
+    "keyboard-chord-selected.png": "c3d9a6d69bc20ce1589db62955166be2e4d3ed1453ecf511656cdd3770b0fd48",
+    "app-restarted.log": "81ae6d00df6da7c0c4aa4b1ec088d81f50e67a7e19395f74421592a44f34e419",
+    "keyboard-press-selected.png": "b557fbf5e2c9ae46aa79f758fd19c9dc45b1e09cabd8d896df98e5841496070d",
+    "keyboard-types.png": "6c58d2ad76e55d34a7865575eb2d629864e32a49b42a422c3209c10389b671a2"
+  }
+}

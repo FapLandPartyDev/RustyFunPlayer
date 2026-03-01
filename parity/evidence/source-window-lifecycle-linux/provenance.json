@@ -1,0 +1,21 @@
+{
+  "base": "a5971912380717cf3f243f7b74c70bb6232b5e5c",
+  "sourceManifest": "source.sha256",
+  "dependencyDonor": "5bc03c08ab44894c81a2eb1d1090f4e45d952fb7",
+  "applicationSha256": "23044e14085cb94cbc78bc241754434f6364b7a9d05fabf25f86be771d5fd7a3",
+  "nativeHost": "x86_64 Debian 12, UID 1000; pinned Nix toolchain, 96-DPI Xvfb, Openbox",
+  "transport": [
+    "127.0.0.1 synthetic MPC HTTP and VLC HTTP API 4",
+    "Linux kernel Serial PTY"
+  ],
+  "sourceCompiled": [
+    "Current mfp-adapters",
+    "Current mfp-ui"
+  ],
+  "linkScope": "Frozen unchanged third-party dependency artifacts; direct rustc with -D warnings",
+  "outstanding": [
+    "Canonical integrated Cargo and installed NixOS",
+    "Physical Serial hardware",
+    "Server and Web popup runtime coverage"
+  ]
+}

@@ -1,0 +1,19 @@
+# Independent review of legacy File import and Internal playlist edges
+
+**Scoped PASS** on native GPUI ELF `a606f9000d226642ed1a9e02902872964e6ca93a0b40fdb66dc4d64ee790a25f`, launcher `56234c47ca1f450964dc3ba18572e47be20789421d9d2af5d0b1010c8d9d72d3`, base `75e7acffead8505796ecf980a54ea22afbfebccf`. Verified all eight supplied source hashes and the ELF and launcher hashes before testing. The three independent fixtures used separate native X11/Openbox 96 DPI displays. No tracked files changed during this review.
+
+## Legacy File settings and recording
+
+Original public `FileOutputTarget.cs:23–49,118–132` persists directory and format, validates directory and enabled axes, and exits without opening any files on an automatic run. `AbstractOutputTarget.cs:156–184` persists the inherited auto-connect flag, axes, and typed timing. `IUpdateContext.cs:47–73` defines fixed timing. Original `FileSystemInfoConverter.cs:8–15` gives the stored path string; `IScriptReader.cs:10–14` supplies enum order.
+
+An alternate v44 fixture carried UTF-8 BOM/CRLF, two File IDs, ordinal 0 for Funscript and a named Csv selection. The app restored the original selected File/4 and order, exact 14 ms precise timing, L1-only enablement and its [0.30, 0.90] range, and a Unicode absolute recording directory. File/0 retained Csv and requests a new Linux folder for the original Windows UNC path. The original and the single archived copy were byte-identical at both launches and closes. The archive and native settings measured mode 0600. True File auto-connect persisted before and after restart. The application remained visually disconnected with an empty folder through automatic scans, including after real mpv connected. Manually starting and stopping the imported output wrote only a native L1 Funscript. The actions were 45 at 0 ms and 75 at 647 ms, in order, matching the authored MPV plateaus and imported range. See `file-retry.log` and `file-retry/`.
+
+The previously sealed `9ea650a1…` retained CSV behavior but discarded the saved true File flag. Exact prior parent snapshots, CSV and runtime receipt remain under `negative-file/`. The first independent run on corrected ELF reached manual recording and then hit a test helper hardcoded to L0. Its capture and traceback remain under `file-final/` and `file-final.log`. The independent retry used an L1 filename assertion on the same ELF.
+
+## Internal duplicate selection and pending disconnect
+
+Original public `InternalMediaSource.cs:191–202,583–588` samples existing entries and resolves the selected entry to the first matching case-insensitive name or full path. `Playlist::advance` now keeps that two-step rule, including an unavailable first match. The prior reviewed build had reached the second row for duplicate basenames by its 13th attempt. Preserved reproduction artifacts are in `negative-internal/`. On the corrected ELF explicit index selection still reached the second duplicate on the kernel PTY at L0 6799. Returning to the first reached L0 3200. All 24 subsequent shuffled Next gestures stayed on the first duplicate, with 639 frame events sampled. See `duplicate-final/`.
+
+For shutdown, the interposer held the real underlying open of an owned replacement TXT playlist in the live Internal worker. The UI received Loop Set, entered Disconnecting, then accepted a Shuffle Toggle. The test sent WM_DELETE_WINDOW while the read remained held. The process was still alive 280 ms later. Releasing the file allowed normal exit. The saved native profile retained the replacement playlist path, Shuffle true and Looping false. This checks the worker’s accepted mutation, later UI mutation ordering, and shutdown coordination. See `close-final/`, `held_read.c` and `held_read.so`.
+
+These checks cover the exact combined Linux development candidate and the three named workflows. Matched Windows captures, an installed NixOS run, physical hardware, and full product acceptance are outside this review.

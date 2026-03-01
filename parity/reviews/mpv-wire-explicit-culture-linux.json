@@ -1,0 +1,28 @@
+{
+  "scope_result": "PASS_TESTED_OUTGOING_EXPLICIT_SYMBOLS_NATIVE_NEWLINE_SCOPE",
+  "full_mpv_adapter": "FAIL_OPEN_REQUIREMENTS",
+  "full_product": "FAIL",
+  "main_cases": 72239,
+  "supplemental_carry_cases": 240,
+  "total_original_observations_per_profile": 72479,
+  "debug_mismatches": 0,
+  "thin_lto_release_mismatches": 0,
+  "ipc_tests_per_profile": 19,
+  "native_tests_per_profile": 3,
+  "independent_native_injection_profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "production_edits": false,
+  "acceptance_waivers": false,
+  "open": [
+    "automatic culture discovery/updates",
+    "admission/deadlines/cancellation/I/O failures",
+    "inbound JSON.NET grammar",
+    "CLR/plugin interop",
+    "complete lifecycle",
+    "GUI",
+    "complete MPV adapter",
+    "full Linux/NixOS/product release"
+  ]
+}

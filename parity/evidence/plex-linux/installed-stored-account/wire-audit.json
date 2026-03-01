@@ -1,0 +1,9 @@
+{
+  "frames": 13459,
+  "commands": 80754,
+  "fixture_uid": 1000,
+  "package_source": "630355f",
+  "independent_review": "pass for seeded account",
+  "raw_matches_jsonl": true,
+  "sr6_replay_at_capture_timing": "pass"
+}

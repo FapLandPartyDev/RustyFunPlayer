@@ -1,0 +1,2 @@
+test script_directory::tests::desktop_search_cancellation_discards_discovered_candidates ... ok
+Workspace totals recorded by the passing run: 144 passed, 0 failed, 6 ignored.

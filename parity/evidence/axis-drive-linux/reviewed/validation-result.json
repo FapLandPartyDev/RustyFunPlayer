@@ -1,0 +1,102 @@
+{
+  "PASS": true,
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/typed-shortcuts-integrated.uuFCYt1R/integrated-app",
+    "sha256": "dfd40ba31989b63f716257defd3e556ba4ee3e5b7073912112f3418174a48d3b",
+    "size": 113903664,
+    "mtime_ns": 1795132016277918107,
+    "launcher_sha256": "55ad7c603c1d600f6abf0417e3f4dd101956acd9fc781658b9a0df82e168f957",
+    "helper_sha256": "c7b1811f41ef02bd0bbeeeb40f7d45a27561f6b9d1aa14571d634e1082751d72"
+  },
+  "settings": {
+    "6": {
+      "button": "REVIEW",
+      "trigger": {
+        "kind": "axis_drive",
+        "mode": "absolute",
+        "invert": true
+      },
+      "name": null,
+      "enabled": true,
+      "handle_repeating": false,
+      "actions": [
+        {
+          "name": "DriveReview::B0_Any",
+          "value": null,
+          "enabled": true
+        },
+        {
+          "name": "DriveReview::B1_Axis",
+          "value": 0.25,
+          "enabled": true
+        }
+      ]
+    },
+    "13": {
+      "button": "REVIEW",
+      "trigger": {
+        "kind": "axis_drive",
+        "mode": "absolute",
+        "invert": true
+      },
+      "name": null,
+      "enabled": true,
+      "handle_repeating": false,
+      "actions": [
+        {
+          "name": "DriveReview::B0_Any",
+          "value": null,
+          "enabled": true
+        },
+        {
+          "name": "DriveReview::B1_Axis",
+          "value": 0.125,
+          "enabled": true
+        }
+      ]
+    },
+    "14": {
+      "button": "REVIEW",
+      "trigger": {
+        "kind": "axis_drive",
+        "mode": "absolute",
+        "invert": true
+      },
+      "name": null,
+      "enabled": true,
+      "handle_repeating": false,
+      "actions": [
+        {
+          "name": "DriveReview::B0_Any",
+          "value": null,
+          "enabled": true
+        },
+        {
+          "name": "DriveReview::B1_Axis",
+          "value": 0.125,
+          "enabled": true
+        }
+      ]
+    }
+  },
+  "expected": "[DriveReview:Axis:3FCFFF9FFF9FFFA0:0000000000000000:True:False:3FD0000000000000]",
+  "custom": "[DriveReview:Axis:3FCFFF9FFF9FFFA0:0000000000000000:True:False:3FC0000000000000]",
+  "capture": {
+    "frames": 20866,
+    "commands": 125196,
+    "raw_bytes": 1251942,
+    "span_seconds": 221.74202894908376,
+    "intervals": {
+      "0": 18,
+      "10": 121386,
+      "11": 2988,
+      "13": 234,
+      "14": 72,
+      "12": 474,
+      "15": 6,
+      "16": 12,
+      "18": 6
+    }
+  },
+  "display_cleaned_up": true
+}

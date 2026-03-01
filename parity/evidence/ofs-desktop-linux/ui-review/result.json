@@ -1,0 +1,241 @@
+{
+  "initial": {
+    "/home/node/.t3/projects/multifunplayer-linux/target/debug/multifunplayer": "c5d4335845a4529ccadb9c497915a1f7d13ce9d20a292a4d9431c820c07ddfa3",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui/src/app/source.rs": "ef884da2502d20c4bf4ff24f040e5ca3f62fb6d9fd4797daf8026ce3c594aeb8",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui/src/app/ofs.rs": "0c9668c446feaf81d3ddd32815df978aa33bd960278e1c7974e1b0debc9f41d5"
+  },
+  "final": {
+    "/home/node/.t3/projects/multifunplayer-linux/target/debug/multifunplayer": "c5d4335845a4529ccadb9c497915a1f7d13ce9d20a292a4d9431c820c07ddfa3",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui/src/app/source.rs": "ef884da2502d20c4bf4ff24f040e5ca3f62fb6d9fd4797daf8026ce3c594aeb8",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/mfp-ui/src/app/ofs.rs": "0c9668c446feaf81d3ddd32815df978aa33bd960278e1c7974e1b0debc9f41d5"
+  },
+  "host_home_switches_source": false,
+  "settings": {
+    "schema": 1,
+    "source_visible": true,
+    "source_expanded": true,
+    "mpv_endpoint": "/tmp/mpv.sock",
+    "mpv_executable": null,
+    "mpv_arguments": "--keep-open --pause",
+    "mpv_auto_start": true,
+    "selected_source": "ofs",
+    "source_scan": {
+      "delay_ms": 2600,
+      "interval_ms": 5100
+    },
+    "ofs": {
+      "visible": true,
+      "endpoint": "ws://127.0.0.2:45678/ofs",
+      "force_seek": false,
+      "auto_connect": false
+    },
+    "inverted_axes": [],
+    "motion": {
+      "L0": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      },
+      "L1": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      },
+      "L2": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      },
+      "R0": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      },
+      "R1": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      },
+      "R2": {
+        "offset": 0.0,
+        "scale": 1.0,
+        "interpolation": "pchip",
+        "speed_limit_enabled": false,
+        "speed_limit": 10.0,
+        "auto_home_enabled": true,
+        "home_delay": 5.0,
+        "home_duration": 3.0,
+        "home_target": 0.5,
+        "home_inside_script": false,
+        "smart_limit": {
+          "input": null,
+          "mode": "value",
+          "points": [
+            {
+              "input": 25.0,
+              "output": 100.0
+            },
+            {
+              "input": 90.0,
+              "output": 0.0
+            }
+          ],
+          "target": 0.5
+        }
+      }
+    },
+    "serial": {
+      "visible": false,
+      "expanded": false,
+      "path": "",
+      "baud_rate": 115200,
+      "preserve_pins": false,
+      "interval_ms": 10,
+      "precise": true,
+      "offload_elapsed_time": false,
+      "dirty_only": true,
+      "axes": {
+        "L0": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "L1": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "L2": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "R0": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "R1": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "R2": {
+          "enabled": true,
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    }
+  }
+}

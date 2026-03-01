@@ -1,0 +1,19 @@
+tree-index	function	description	window rectangle	classification	direct parent	source	UIA lookup
+7	Media source membership	Toggle media source	[517, 43, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	source.rs:465	—
+8	Media source settings	Common settings	[553, 43, 36, 36]	click	/org/a11y/atspi/accessible/0/0	source.rs:489	—
+9	Connect/Disconnect selected media source	Connect	[11, 79, 36, 36]	click	/org/a11y/atspi/accessible/0/0	source.rs:508	—
+12	Media source details	Open	[553, 79, 36, 36]	click	/org/a11y/atspi/accessible/0/0	source.rs:590	—
+13	Open media location	Open media location	[11, 135, 36, 36]	disabled	/org/a11y/atspi/accessible/0/0	media_card.rs:68	16
+14	Script repositories	Script repositories	[47, 135, 36, 36]	click	/org/a11y/atspi/accessible/0/0	repository_settings.rs:494	17
+15	Media path modifiers	Media path modifiers	[83, 135, 36, 36]	click	/org/a11y/atspi/accessible/0/0	media_path.rs:379	18
+16	Map media path to file	Map media path to file	[119, 135, 36, 36]	disabled	/org/a11y/atspi/accessible/0/0	media_path.rs:392	19
+30	Script menu	Script	[11, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	app.rs:2347	—
+33	Link script	Link script	[119, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	motion/link.rs:29	—
+35	Smart limit	Smart limit	[191, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	motion/smart_limit.rs:40	—
+36	Speed limit	Speed limit	[227, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	motion.rs:587	—
+37	Interpolation	Interpolation	[263, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	motion/interpolation.rs:41	—
+38	Auto-home	Auto-home	[299, 295, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	motion.rs:607	—
+39	Axis settings	Open axis settings	[553, 295, 36, 36]	click	/org/a11y/atspi/accessible/0/0	app.rs:2752	—
+40	Axis values	Open	[553, 341, 36, 36]	click	/org/a11y/atspi/accessible/0/0	values.rs:39	38,39
+41	Add output	Add output	[517, 397, 36, 36]	popup	/org/a11y/atspi/accessible/0/0	output.rs:1637	—
+42	Output settings	Common settings	[553, 397, 36, 36]	click	/org/a11y/atspi/accessible/0/0	output.rs:1757	—

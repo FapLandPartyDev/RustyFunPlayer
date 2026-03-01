@@ -1,0 +1,93 @@
+{
+  "scope_verdict": "FAIL for full original MediaResourceInfo value domain: UTF16 strings are not representable; valid-Unicode behavior matches",
+  "overall_verdict": "FAIL: no complete application/plugin/Linux parity established",
+  "reviewed_at_utc": "2026-11-17T13:27:07.365286+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "source_sha256": {
+    "crates/rfp-core/src/media.rs": "0972d1876cd2092f688da767566eda4a133af35accdcee573348d431ec546afe",
+    "crates/rfp-core/tests/upstream_media_identity.rs": "2d3b0d33462565d631551f6aba27be9db7849e7a1668710f57b36084900941e4",
+    "tools/oracle/MediaIdentityFixtures.cs": "9516a436c811354ee8cc4f0cfad3da6abe27441be6eba0d1951fa88c049e60f1",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/MediaResourceInfo.cs": "443b2feac2b58e66eaa61dc54c3ef01606711b2348635b58fc82e84eab7c12bd"
+  },
+  "evidence_sha256": {
+    "source-hashes.json": "685ce8a9c68267cc5f8c366f438a08c3faab48bc14ed991790b3a7764ee29158",
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "a40af1aec730552a4869a33f7368c65f625cea4fdf9cb7053046a1f63755f688",
+    "cases.jsonl": "3538291f416f7719a0cef59eddadd9a00c04073f7dc3f5ed824eb2d9f922018b",
+    "original.jsonl": "b87fa1f010c7da47032197562c2d1ba81481fc9afa4074115cdf08458e91aaa5",
+    "rust-debug.jsonl": "41b194e7596c72d7d693ff50823e12f2f512824df5c06da0319940014630366f",
+    "rust-release.jsonl": "41b194e7596c72d7d693ff50823e12f2f512824df5c06da0319940014630366f",
+    "original-utf16.jsonl": "5fe3eceedfaf457daaec8d1d0b6399106ad3a86285f9f2d812a231f75c66d138",
+    "results.json": "e04e44a2d325ba6e9b79d6f0acbf45d246a2a7ad76316e1c0928bbd0db46b2ed",
+    "dotnet/Probe.csproj": "e0279ac5e2feacd8698a3e83aa1b8e247ca1cdf5bb3dd7e4df8c19f79e87f232",
+    "dotnet/Program.cs": "dd0f477190097d8a3896f46c13014327a694df13e7e7cbe5a019970c49a2c2f7",
+    "dotnet/bin/Release/net9.0/Probe.dll": "614bf8dd2df8088dc8ab65d84e2ca2d8ac775350d8e9f5d2b46a15ac71eb3132",
+    "dotnet-build.log": "409e3fcf7118a2409991c487b87c8b55dd694caf57dc47acc1b31d9ca6d256da",
+    "rust/Cargo.toml": "410c8b2f6aaf299816ef69162dff6ac2fc814134729fb088bd381b65954354d1",
+    "rust/Cargo.lock": "c12703c4979c068816b08b84424564c31b4523fde4fe6a3278ddee9694d9b85c",
+    "rust/src/main.rs": "9661ef5208ac9762b8e241819251b0dfdb95fde38f607f9fe5f3bd1d9e1326c7",
+    "rust/target/debug/media-identity-probe": "ad880b73c7783a21499a690fce2291f63de81a6122a0d2b444f03d3900c5beff",
+    "rust/target/release/media-identity-probe": "4042cb8c593f443858bfb59c0fdadfa2cfa14a1d7f28509b7df894e7000bd6a6",
+    "debug-build.log": "1a90977bf4cbbdb8f8089f2363e9c2dc52f4e2ed54befc5ad0f023ded2f6d3c0",
+    "release-build.log": "85eed0b99f82b066df08c52859a0ea077b95b65628f76526ebe18760d3250a55",
+    "repo-debug-test.log": "0c941f60225175cc586f75cc4518bc6028b5758207758660b0f0177290344b35",
+    "repo-release-test.log": "a1af20e67302f58169e95ba06781e7962cc4bb437ae23e0b6c11d7f684ea95a5"
+  },
+  "golden_fixture_sha256": "15f8f81bd956be8766d1dde4e2c4468437a512356b4c208dc21f3dc6c2b01356",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "rust": "1.100.0; LLVM23.1.5; x86_64-unknown-linux-gnu",
+    "rust_profiles": "default Cargo dev; release lto=thin debug=1",
+    "dotnet": "SDK9.0.100 external global.json; .NET9.0.0 --fx-version9.0.0 --roll-forward Disable; Release DebugType none/DebugSymbols false; invariant culture",
+    "coreclr_sha256": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9",
+    "oracle_boundary": "untouched original MediaResourceInfo.cs linked directly; no builder/URI or field algorithm substitutes"
+  },
+  "independent_results": {
+    "debug": {
+      "original_count": 12968,
+      "rust_count": 12968,
+      "mismatches": []
+    },
+    "release": {
+      "original_count": 12968,
+      "rust_count": 12968,
+      "mismatches": []
+    }
+  },
+  "repository_tests": {
+    "debug": "1 passed;0 failed",
+    "release": "1 passed;0 failed",
+    "command": "cargo test --locked -p mfp-core [--release] --test upstream_media_identity",
+    "fixture_cases": 4096
+  },
+  "coverage": [
+    "12968 valid-Unicode scenarios; random plus exhaustive nullable/empty/Unicode source/name pairs and modified/original path-choice pairs.",
+    "Unknown signed32bit enum values and extrema; URL0/File1 booleans; null-versus-empty modified path; exact unnormalized ordinal equality (case, composed/decomposedUnicode, NUL, separators, emoji, noncharacters).",
+    "Clone snapshots, shared opaque-context pointer identity including null, ignored path/kind/context fields for equality, hash consistency for equal records and clones.",
+    "Hash numerical outputs are not treated as cross-runtime wire data; only equal-value consistency and declared source/name field participation were assessed."
+  ],
+  "findings": [
+    {
+      "severity": "representation blocker",
+      "paths": [
+        "crates/rfp-core/src/media.rs:29",
+        "crates/rfp-core/src/media.rs:31",
+        "crates/rfp-core/src/media.rs:32"
+      ],
+      "title": "Arc<str> cannot retain the original UTF16 string domain",
+      "original_source": "MediaResourceInfo accepts unrestricted string constructor arguments and compares Source/Name with StringComparison.Ordinal.",
+      "minimal_original": "Left Source codeunits[D800], Right Source codeunits[D801], same Name: original Equals=false, getters preserve the exact distinct units.",
+      "observed_serialization": "Default System.Text.Json serializes both malformed strings as the same replacement character escape\\uFFFD. Snapshotting those strings loses distinctions even though original equality remains false.",
+      "rust_limit": "Rust str must contain valid UTF8 scalars; neither lone surrogate is representable. A lossy bridge collapses identities, while rejection loses originally accepted values.",
+      "recommendation": "Preserve rawUTF16 codeunits (or another lossless .NET-string carrier) for stored identity/path fields and oracle inputs/outputs. Use a separate display conversion where UTF8 is needed. Add lone high/low surrogate and mixed valid/invalid cases with raw-unit snapshots."
+    }
+  ],
+  "source_quality_assessment": "For representable valid Unicode values, getters, equality/hash field selection and manual shallow Clone are compact and correct. Manual Clone avoids imposing C:Clone and retains shared context identity. No additional serious readability/performance defect identified.",
+  "limits": [
+    "Original URI/path builder, modifiers, filesystem canonicalization and platform differences were explicitly outside this review.",
+    "The actual unchanged-C# plugin boundary, object context transport/downcasting and media lifecycle/reload integration are not implemented/approved by this evidence.",
+    "Different Rust context parameter types require an erased common context type or an explicit cross-type identity comparison at integration time; that API design was not exercised here.",
+    "No original Windows execution or complete UI/nativeLinux/NixOS parity is established.",
+    "No production files were edited, no approval sets expanded, no first-commit authorization supplied."
+  ]
+}

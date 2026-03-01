@@ -1,0 +1,14 @@
+{
+  "subject": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/theme-device-native.wFWWmoys",
+  "artifacts": {
+    "theme-app": {
+      "sha256": "a3b85829b6a1c93ccb2933f447cee10f6b1251624bfd1ae9eca2a465c211fef7",
+      "bytes": 112335816
+    },
+    "theme-launcher": {
+      "sha256": "6aa02d0c02c385050ff18050536cde3c13c2951b987f5fd3170371939f03c9f4",
+      "bytes": 4749
+    }
+  },
+  "scope_diff": "Source patch delta independently compared to da31d713: axis status color mapping, Device warning/alias background tones, Shortcut row backgrounds only. Three theme module hashes identical."
+}

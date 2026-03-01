@@ -1,0 +1,9 @@
+# Installed native C# shortcuts and catalog at e49e138
+
+Independent review verified 1,005 application inputs and 37 native helper inputs against `e49e1387f9dbe07de338298bfc9e5f5b0c168e38`. The installed package was `/nix/store/ri69q32f20yhzki011mydv00688rkm13-multifunplayer-0.1.0`. The guest registered the package successfully and ran the desktop workflows as UID 1000. The only GUI test difference from that commit was the readiness probe, which matches `6681348`. [Source and image provenance](source.txt)
+
+With the unchanged author C# plugin, the installed desktop saved the rebound Serial gesture, disabled state and exact numeric argument 6.25. After restart it invoked the re-enabled action, sought real mpv and drove L0 to 3200. The unchanged SR6 emulator replayed 244,656 commands at their original timing. The open Settings action catalog separately showed registration, removal, re-registration and one native Serial invocation. Its output replayed 27,234 commands and reached the exact targets on all six axes. [Shortcut capture](shortcuts/receipt.txt) · [Shortcut replay](shortcuts/replay.log.gz) · [Catalog capture](catalog/receipt.txt) · [Catalog replay](catalog/replay.log.gz)
+
+Serial and UDP each reached exact typed Click, Hold, Drive and Offset observations and resumed input after closing Settings. The combined retirement fixture exceeded its four-second Hold deadline before the observed disconnect on both transports. Both runs recorded the Hold action and stopped before restart. The captures establish the first-session behavior up to that point. Retirement and restart remain open in this run. [Serial observations](gestures/serial-prefix.log.gz) · [UDP observations](gestures/udp-prefix.log.gz) · [Guest lifecycle](guest.log.gz)
+
+The revised fixture subsequently passed both transports on the same installed package. [Retirement and restart retest](../installed-tcode-retirement-e49e138/README.md)

@@ -1,0 +1,88 @@
+{
+  "serialWireSha256": "5e458634944dc13c55567cb28096e2f559e27bf86dcec30feeba38a3f56576d2",
+  "packets": 5735,
+  "commands": 34410,
+  "popupDismissals": 8,
+  "visits": [
+    {
+      "visit": 0,
+      "closedAt": 995099.099624658,
+      "requestedAt": 995099.160948711,
+      "media": "second.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6199,
+      "paintedAt": 995099.300807247,
+      "checkedAt": 995101.245260612
+    },
+    {
+      "visit": 1,
+      "closedAt": 995104.389469312,
+      "requestedAt": 995104.422125681,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 995104.529669166,
+      "checkedAt": 995106.500680985
+    },
+    {
+      "visit": 2,
+      "closedAt": 995108.786303567,
+      "requestedAt": 995108.879101562,
+      "media": "second.wav",
+      "peerPosition": 19.809355,
+      "serialCode": 6199,
+      "paintedAt": 995109.014965756,
+      "checkedAt": 995110.961931974
+    },
+    {
+      "visit": 3,
+      "closedAt": 995113.237655203,
+      "requestedAt": 995113.296806048,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 995113.43905549,
+      "checkedAt": 995115.38569848
+    },
+    {
+      "visit": 4,
+      "closedAt": 995118.2069477,
+      "requestedAt": 995118.267342364,
+      "media": "second.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6199,
+      "paintedAt": 995118.388234918,
+      "checkedAt": 995120.341059706
+    },
+    {
+      "visit": 5,
+      "closedAt": 995123.66589199,
+      "requestedAt": 995123.698406999,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 995126.977154227,
+      "checkedAt": 995127.02739573
+    },
+    {
+      "visit": 6,
+      "closedAt": 995143.900327336,
+      "requestedAt": 995144.223686528,
+      "media": "second.wav",
+      "peerPosition": 19.835501,
+      "serialCode": 6199,
+      "paintedAt": 995144.771025832,
+      "checkedAt": 995146.532853954
+    },
+    {
+      "visit": 7,
+      "closedAt": 995149.601487188,
+      "requestedAt": 995149.660987244,
+      "media": "first.wav",
+      "peerPosition": 20.0,
+      "serialCode": 6799,
+      "paintedAt": 995149.788149597,
+      "checkedAt": 995151.811134873
+    }
+  ]
+}

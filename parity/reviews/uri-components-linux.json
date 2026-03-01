@@ -1,0 +1,161 @@
+{
+  "scope": "Read-only adversarial Rust CreateUriInfo/ParseRemaining default built-in absolute constructor parsing, and parameterized CheckCanonical kernel",
+  "verdict": "PASS within frozen tested boundary after typed-exception fix. Full URI/getters/LocalPath/relative promotion/plugin/UI/Linux product acceptance remains OPEN/FAIL.",
+  "source_sha256": {
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/media/uri/components.rs": "6fd7b4c34a26fd5e5a993123c48a66ba73c652ca97a0a8ae5788d1d724e239bd",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/media/uri/canonical.rs": "aabb188b111b8d0110c50bd7f3b00d21e9f1a1118849ce8b6e8225f9e1e5ab52"
+  },
+  "resolved_finding": {
+    "verdict": "FAIL on initial source: ordinary input causes a Rust panic rather than a typed native-compatible exception; initial oracle also fails to classify the original unexpected exception.",
+    "components_source_sha256": "ed9ee84dd72df81905a37e6bbf545f848b315078d43c7264e070847063b453a0",
+    "canonical_source_sha256": "aabb188b111b8d0110c50bd7f3b00d21e9f1a1118849ce8b6e8225f9e1e5ab52",
+    "input": "file://U+200E (literal LEFT-TO-RIGHTMARK)",
+    "units": [
+      102,
+      105,
+      108,
+      101,
+      58,
+      47,
+      47,
+      8206
+    ],
+    "original": "Actual Uri.TryCreate(...Absolute...) throws System.IndexOutOfRangeException in Uri.CreateUriInfo during constructor-triggered ParseRemaining.",
+    "rust": "Panics at components.rs107: normalized workinglength7, attempted index7, original hostend8, retainedUNC flag. Both debug/release old binaries exit101.",
+    "initial_full_corpus_stop_index": 1027872,
+    "evidence": [
+      "crash-case.jsonl",
+      "initial-failure/crash-runs.json",
+      "initial-failure/crash-debug.stderr",
+      "initial-failure/crash-release.stderr",
+      "initial-failure/original.jsonl",
+      "initial-failure/rust-debug.jsonl"
+    ],
+    "resolution": "ComponentError::IndexOutOfRange and checked working-string accesses preserve native exceptioncategory without panicking. Native/Rust probe schema distinguishes exceptions from normal rejection."
+  },
+  "reference": {
+    "runtime": {
+      "Runtime": "9.0.0",
+      "Compare": 30873,
+      "Maps": [
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicui18n.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicudata.so.72.1",
+        "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu/libicuuc.so.72.1"
+      ]
+    },
+    "sdk": "9.0.100, probe-root global.json rollForward=disable",
+    "execution": "--fx-version9.0.0 --roll-forwardDisable; Environment.Version checked9.0.0; native globalization enabled, ICU72 library closure",
+    "configuration": "Release Optimize default DebugType=None DebugSymbols=false; default runtime tiering",
+    "constructor_oracle": "Actual Uri.TryCreate(original,UriKind.Absolute), then actual EnsureParseRemaining; constructor and Ensure exceptions classified separately from ordinary rejected return. Reflection reads raw flags, working string identity/rawUTF16 and every Offset field incl PortValue.",
+    "canonical_oracle": "DynamicMethod bridge calls unchanged actual private CheckCanonical on a controlled fresh Uri/GenericUriParser context. Only input flags/implicit/HasUnicode and trusted string pointer/ranges are supplied; no copied scanner algorithm generates outputs. Generic contexts are not registered globally."
+  },
+  "rust": {
+    "toolchain": "1.100.0(0ef1bc3862026-11-09), LLVM23.1.5 x86_64-unknown-linux-gnu",
+    "profiles": [
+      "debug unoptimized assertions enabled",
+      "release opt3 thin-LTO debug1"
+    ]
+  },
+  "cases_per_profile": 2916669,
+  "constructor_cases_per_profile": 1096515,
+  "canonical_kernel_cases_per_profile": 1820154,
+  "comparison": {
+    "components": {
+      "Cases": 1086519,
+      "Groups": {
+        "every-raw-unit-position": 983040,
+        "scheme-path-tail-matrix": 37440,
+        "unicode-authority-port-offsets": 24192,
+        "filelike-drive-forms": 10140,
+        "long-scheme-leading-lws": 108,
+        "component-expansion-threshold": 1155,
+        "raw-total-size-boundary": 84,
+        "long-port-offsets": 360,
+        "random-mixed": 30000
+      },
+      "Exceptions": {
+        "IndexOutOfRangeException": 14
+      },
+      "Differences": {},
+      "Fields": {},
+      "Examples": []
+    },
+    "edge": {
+      "Cases": 9996,
+      "Groups": {
+        "invalid-minimal-unicode": 9600,
+        "leading-lws-offsets": 196,
+        "bidi-only-host-exceptions": 200
+      },
+      "Exceptions": {
+        "IndexOutOfRangeException": 188
+      },
+      "Differences": {},
+      "Fields": {},
+      "Examples": []
+    },
+    "canonical": {
+      "Cases": 1820154,
+      "Groups": {
+        "all-unit-iri-flags": 262144,
+        "every-valid-pair": 1048576,
+        "ascii-precedence-state-matrix": 161472,
+        "percent-hex-fallback": 327680,
+        "random-bounded": 20000,
+        "cut-ranges-and-postend-lookahead": 282
+      },
+      "Exceptions": {},
+      "Differences": {},
+      "Fields": {},
+      "Examples": []
+    }
+  },
+  "constructor_classification": {
+    "classified-original": {
+      "Accepted": 1045147,
+      "Rejected": 41358,
+      "Exception": 14
+    },
+    "edge-original": {
+      "Rejected": 6632,
+      "Accepted": 3176,
+      "Exception": 188
+    }
+  },
+  "invalid_minimal_and_stale_offset_checks": {
+    "Counts": {
+      "Cases": 9996,
+      "InvalidMinimalWithUnicode": 6632,
+      "NativeExceptions": 188
+    },
+    "NativeExceptionCasesWithInvalidMinimalAndUnicode": []
+  },
+  "coverage": [
+    "983040raw-unit cases: everyUTF16unit separately in path/query/fragment acrossHTTP,file,vsmacros,news,custom; plus fullscheme/path/tail, authority/NFC/userinfo/port and File-vsFileLike matrices.",
+    "UTF16paired and isolated surrogates, malformed percenttext/UTF8, query-private Unicode, rawASCIIcontrols, slash/dot/escaped-dot flags, case/leading/trailingLWS and fresh/equal string identity.",
+    "Longscheme/leading whitespace/portzeros, initial65520-character boundary and transformed65535-unit boundaries, including expansion in path/query/fragment and NFC/IRI authority offset changes.",
+    "9996targeted edgeinputs include6632 actual minimal-error+HasUnicode states. Native constructor still runs remaining parsing on these states but returns ordinary rejection; corrected Rust classification matches all.202 unexpected native IndexOutOfRangeException cases across both constructor corpora match typed errors.",
+    "Direct canonical1820154cases:262144single-unit/modecases, every1048576valid surrogatepair,161472delimiter/flag/ASCII precedence cases,327680percent fallback inputs,20000random bounded scans,282cut-range/post-end-lookahead cases."
+  ],
+  "observed_contract_and_integration_traps": [
+    "Port parsing reads original-string positions, while host/user/path offsets may refer to rewritten working text. Compare raw Offset.PortValue, not the public Port getter.",
+    "After file IRIreset, valid original Scheme/User/Host offsets may exceed rewritten Workinglength. Example4leading spaces+/\u00e9 has Working/\u00e9(length2) but Scheme/User/Host4. Do not reject based on invented monotonicity or all-offsets-within-working invariants.",
+    "CheckCanonical advances oneUTF16unit even after recognizing a valid surrogatepair; the low unit is visited again and sets NotIriCanonical. Preserve this observed source behavior.",
+    "Complete valid percenttriples skip their payload units; malformed percenttext resumes ordinary canonical scanning. IRI transformation itself has different malformed-triple consumption semantics.",
+    "Trailing-LWS trimming after path/query rewriting depends on raw-value equality with the original string, not reference equality. Fragment trimming is unconditional. File handling uses actual effective File parser identity/name, not every FileLike syntax.",
+    "The file/vsmacros/UNC bidi-only-host constructor exception is upstream behavior, not ordinary invalid-URI rejection. Returning false or breaking the slash loop to silently accept would lose the required category; typed error preserves it."
+  ],
+  "quality_and_bounds": "No remaining concrete correctness, panic, serious performance/readability or reachable unsafe-offset defect found for the reviewed fresh/default minimal stage. Checked reads cover working-string authority/scheme/user scans that can shorten. Remaining loops are bounded; at most path/query/fragment passes/concatenations occur, so materialization remains linear with a fixed number of component passes.",
+  "limits": [
+    "Fresh minimal-stage results for the exact original string only. Forged/reused minimal states and mismatched originals are outside the documented input contract.",
+    "Default string+UriKind.Absolute constructor policy only. DontEscape/UserEscaped constructors, UriCreationOptions.DisablePathAndQueryCanonicalization and registered custom-parser callbacks are not accepted by this review.",
+    "No public getter/property-string, LocalPath/compression output, relative promotion or resource-builder/application approval follows from raw constructor/offset evidence.",
+    "Native Linuxx64.NET9/ICU72 target only; Windows/NLS, macOS, ARM and other globalization/runtime versions unexecuted here.",
+    "Managed constructor exception objects/stacktraces and inaccessible partial-instance state are not recreated; errorcategory and application fallback behavior are separate adapter responsibilities. Full product remains FAIL; no first commit approval."
+  ],
+  "previous_iri_evidence_preserved": {
+    "path": "/tmp/mfp-uri-iri-review/report.json",
+    "sha256": "aa1e8b42c3b7bdb12e867ce65ce5bdbe2a28d1dd222f63a952fc12ec038a98fc"
+  },
+  "reproduction": "generate.py, edge_generate.py and canonical_generate.py produce frozen inputs. Build own C#/Rust probes with pinned toolchains, execute native.NET9 reference with ICU72, then compare all fields using compare_all.py. Minimal metadata probe verifies actual invalid-stage flag coverage. All inputs, outputs, source snapshots, failure binaries and evidence hashes retained."
+}

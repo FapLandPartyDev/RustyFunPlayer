@@ -1,0 +1,87 @@
+{
+  "status": "PASS for the frozen engine arithmetic regression scope only",
+  "full_product_status": "FAIL / not accepted; UI, plugin and complete Linux/NixOS parity remain outside this arithmetic review",
+  "production_edits": false,
+  "new_original_observations": false,
+  "allowance_edits": false,
+  "reviewed_files": {
+    "crates/rfp-core/src/math.rs": "de288ccf422b047043c276c992deb89143bd9bdc71fb77c662a468657cef3126",
+    "crates/rfp-core/src/math/nan.rs": "e8dd58ec0f62f49ed894e9094aaa1abdb9278049dbd35462b02c036b587a515c",
+    "crates/rfp-core/src/playback/engine.rs": "4b98248e2d80e207aed6bc9b14b597421ea14349c1f699e58dade80c226ff70d"
+  },
+  "methods": [
+    "Copied current core into a new external workspace and independently rebuilt the existing API-adapted engine harness.",
+    "Used production-matching dependency versions/checksums and Release profile lto=thin, debug=1 with pinned rustc1.100.0 / LLVM23.1.5 / x86_64-unknown-linux-gnu.",
+    "Verified frozen original input/output hashes against the previous evidence manifest. Additional original traces were checked for exact input identity before per-field variant membership.",
+    "Compared full ordered traces for all7,000 cases /36,000 requested ticks in debug and Release.",
+    "Compared all30 reduced inputs against the existing original cold, finite-warmed and paced cold/warmed observations.",
+    "Reviewed the diff of math.rs and engine.rs against the previously failed frozen core and read the new math/nan.rs implementation."
+  ],
+  "results": {
+    "debug": {
+      "cases": 7000,
+      "strict_mismatch_cases": 0,
+      "strict_mismatch_fields": 0,
+      "observed_variant_fields": 0,
+      "unsupported_cases": 0,
+      "unsupported_fields": 0
+    },
+    "release": {
+      "cases": 7000,
+      "strict_mismatch_cases": 0,
+      "strict_mismatch_fields": 0,
+      "observed_variant_fields": 0,
+      "unsupported_cases": 0,
+      "unsupported_fields": 0
+    },
+    "reduced": {
+      "debug": {
+        "cases": 30,
+        "unsupported_cases": 0,
+        "unsupported_fields": 0,
+        "observed_variant_fields": 0
+      },
+      "release": {
+        "cases": 30,
+        "unsupported_cases": 0,
+        "unsupported_fields": 0,
+        "observed_variant_fields": 0
+      }
+    }
+  },
+  "analysis": [
+    "Both profiles match the complete original first-run traces bit for bit. No finite, infinity, signed-zero, NaN-payload/classification, error, event, provider-call or structural differences. No observed-variant allowance was needed.",
+    "The previously unsupported arithmetic families (auto-home addition, smart-limit lerp, script interpolation, auto-home lerp and the two-step media-clock case) now match exactly in both profiles.",
+    "Finite formulas and their operation order are retained. Explicit payload preference is selected only after an arithmetic NaN result; Hermite replays original FullOpts operand order in its NaN-only slow path.",
+    "No immediate source correctness issue was identified within the reviewed changes."
+  ],
+  "findings": [],
+  "limits": [
+    "This scope establishes regression compatibility for the frozen corpus and reduced cases on this recorded Linux toolchain; it does not prove all IEEE754 inputs or platforms.",
+    "The independent19,556 interpolation and40,000 finite direct-case evidence reported by the parent/other reviewer was not rerun here and is not counted as this reviewer execution evidence.",
+    "Controlled providers and raw state injection do not establish provider implementation, scheduling, outputs, UI, plugin or whole-product acceptance.",
+    "Changing reviewed source, dependencies, compiler or build profile requires revalidation."
+  ],
+  "evidence": {
+    "original_review": "/tmp/mfp-engine-nan-review/review.json",
+    "original_evidence_manifest_sha256": "997905a0eff944c56008ed06ce18abdfa602ba8a28bd645dfdaa87122bf530d0",
+    "source_manifest_sha256": "146203f289ca1515b57c78d5c6c955085835eaf6d4b32f4efcdbe6934fe0277d",
+    "comparison_script_sha256": "da7ab67bd0491d664d1b7e505899aed3152254668a5851b82cca61cef106619b",
+    "broad_case_sha256": "8a8378c5bb5c55eb44a938aa0dc9092fadae524344a93c07ec774af74cac39f8",
+    "reduced_case_sha256": "ca3643bb9415f1b8b38c7672c7e43377bd64eae08db45652cbcfd0ef7abb7970",
+    "new_artifact_hashes": {
+      "target/debug/engine-nan-probe": "94915608f10b257b8f8203826120b2d29bfc101e697ac4a2228f59b87f6e2b82",
+      "target/release/engine-nan-probe": "ef4788537fd5595fc619d06e73e244dbdb50e7aa1bc834a8f14ad7d47ddced31",
+      "broad-debug.jsonl": "ad17557cc9c3d300bca5c55268245b5c1b2ba348007e395e1c0b19066ec837c1",
+      "broad-release.jsonl": "ad17557cc9c3d300bca5c55268245b5c1b2ba348007e395e1c0b19066ec837c1",
+      "reduced-debug.jsonl": "bbd6573e3c922d6a5eb17263ce866cdf15486c5f1cd8e43c330ebb5220eea52d",
+      "reduced-release.jsonl": "bbd6573e3c922d6a5eb17263ce866cdf15486c5f1cd8e43c330ebb5220eea52d",
+      "comparison.json": "6082fd3ee75cd26c39112753fb319e5fed35e91a31e053294840551482e45201",
+      "comparison.log": "4071333d55b817cb1a6e946424fcf7031038ab3fc064a39502939df5c674a4a3",
+      "unsupported.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "observed-memberships.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "build-debug.log": "925d806f7b6d9c20c02be689bf48db21bd8af97c399798cb8e9a0691fa34e636",
+      "build-release.log": "a672d9fc055d8964d06d757a3550d721411761f857a954e8701901387affc909"
+    }
+  }
+}

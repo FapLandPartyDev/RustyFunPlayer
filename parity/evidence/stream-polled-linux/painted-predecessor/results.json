@@ -1,0 +1,12 @@
+{
+  "mode": "disable",
+  "pass": false,
+  "seconds_to_confirm_and_release": 0.08390809502452612,
+  "frames_before_fresh_move": [
+    "L06799I2050\n"
+  ],
+  "all_frames": [
+    "L06799I2050\n",
+    "L03200I2050\n"
+  ]
+}

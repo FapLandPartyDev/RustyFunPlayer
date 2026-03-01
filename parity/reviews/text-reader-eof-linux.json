@@ -1,0 +1,12 @@
+[
+  {
+    "profile": "debug",
+    "cases": 1724,
+    "differences": 0
+  },
+  {
+    "profile": "release",
+    "cases": 1724,
+    "differences": 0
+  }
+]

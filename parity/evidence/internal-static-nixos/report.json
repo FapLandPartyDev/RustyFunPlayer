@@ -1,0 +1,359 @@
+{
+  "schema": "mfp-independent-installed-internal-midpoint-review-v1",
+  "scope": "Fixture-only corrected installed Internal playlist workflow on unchanged6f7cb7f application; portable aggregate of prior mpv/static evidence and both historical Internal failures",
+  "verdict": {
+    "corrected_installed_Internal_workflow": "SCOPED PASS",
+    "retained_installed_static_workflows": "SCOPED PASS, both previous guests",
+    "retained_mpv_regression": "Previous guest fixturePASS plus complete rawguard; no full20min emulator replay",
+    "original_visual_parity_full_product_release": "NOT APPROVED"
+  },
+  "binding": {
+    "base_tree": "c64bace9bd41b442c313c2aad558d64a27cfbc42",
+    "base_files": 3094,
+    "only_changes": [
+      "nix/integration-test.nix",
+      "tools/gui/smoke_internal_x11.py"
+    ],
+    "package_source_files_unchanged": 965,
+    "installed_GUI_files": 27,
+    "installed_GUI_source": "/nix/store/0jxz35hw8c4rwk2rv7id8nylg13hkvz7-source",
+    "app_package": "/nix/store/j1286zzhcngzq1cfa7cli16gw6da7d0c-multifunplayer-0.1.0",
+    "ELF_SHA256": "c207e47a5e4c620f92919408ca9e9f1b4cf74531106d3df97b544fcb9f5da6bd",
+    "application_unchanged_from_prior_failures": true,
+    "registered_result": "/nix/store/rswfgxslci36pbwfb37rxq1krqdyrq9j-vm-test-run-multifunplayer-native"
+  },
+  "guest": {
+    "UID": 1000,
+    "user": "mfp-test",
+    "platform": "Booted native x86_64 NixOS, X11/Xvfb/Openbox/Mesa llvmpipe, kernelPTY",
+    "subtest_seconds": 224.76,
+    "test_script_seconds": 388.65,
+    "cleanup": "completed388.91s; successful immutable result registered",
+    "result": "PASS native Internal playlist, repository and manual selection, cleanup, restart and Serial TCode"
+  },
+  "fixture_corrections": {
+    "production_changes": 0,
+    "files": [
+      "nix/integration-test.nix",
+      "tools/gui/smoke_internal_x11.py"
+    ],
+    "detail": [
+      "Guest selection narrowed to Internal only.",
+      "Second item now has its own8s L1 surge script starting30%; fixture requires L06799/L13800 before manualL0 drop, avoiding retained20s L1 ambiguity.",
+      "Manual20\u219280 script lasts8s; fixture observes hover before pointer press and captures the4s position.",
+      "Restart observes actual redDisconnectedSerial card and painted buttonhover before press; reopenedfailure screenshot now available."
+    ],
+    "diffs": [
+      "freeze/smoke_internal_x11.py.diff",
+      "freeze/integration-test.nix.diff"
+    ],
+    "qualification": "The implementation is unchanged. These observations resolve acceptance gaps; they do not prove the historical click failures were solely caused by a test race."
+  },
+  "exact_midpoint": {
+    "inputs": "ManualL0 linear20%\u219280% over8s; second-itemL1 linear30%\u219245% over8s; output range20%\u219280%. Both attached scripts have8s duration.",
+    "expected_at4s": {
+      "L0": 5000,
+      "L1": 4250
+    },
+    "observed": {
+      "pair": [
+        5000,
+        4250
+      ],
+      "first": 211.439843261,
+      "last": 228.746595375,
+      "frames": 1641,
+      "seconds": 17.306752114000005
+    },
+    "evidence": [
+      "guest/native-internal/mfp-internal-smoke/manual-script-halfway.png",
+      "wire-check.json"
+    ],
+    "qualification": "Bound fixture checks L0within4980..5020; independent rawanalysis establishes exactL05000/L14250 for17.306752114s, not only a tolerance crossing. Halfway screenshot shows00:00:04.000 hover. Earlier manual-script-hover screenshot is transitional and does not itself show the tooltip."
+  },
+  "workflow_observed": [
+    "Invalid playlist track files obtain scripts from the separate configured library.",
+    "InitialL03200/L16499 group, Shuffle/Loop exclusion, Next/Prev skipping missing row, internal play/pause and advancing motion.",
+    "Second playable row replaces both scripts; manualL0 override preserves second-item8s L1; exact4s midpoint drives both axes.",
+    "Cleanup removes missing UI row but leaves original playlist file unchanged.",
+    "First app exits0 and Serial session closes; saved playlist path/Shuffle/Loop preferences retained.",
+    "Restart reconnects saved playlist and Shuffle, paints redDisconnectedSerial before click, then connectsSerial and produces valid repository target; second app exits0 and secondSerial session closes."
+  ],
+  "wire": {
+    "frames": 11449,
+    "commands": 68694,
+    "seconds": 153.591020629,
+    "raw_equals_JSONL": true,
+    "strict_six_axis_intervals": true,
+    "minimums": {
+      "L0": 3200,
+      "L1": 3800,
+      "L2": 5000,
+      "R0": 4886,
+      "R1": 4893,
+      "R2": 4930
+    },
+    "maximums": {
+      "L0": 6799,
+      "L1": 6499,
+      "L2": 5000,
+      "R0": 5024,
+      "R1": 5059,
+      "R2": 5046
+    },
+    "intervals": [
+      0,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "distinct_pairs": 942,
+    "top_pairs": [
+      {
+        "pair": [
+          6799,
+          3800
+        ],
+        "frames": 2947
+      },
+      {
+        "pair": [
+          3200,
+          6499
+        ],
+        "frames": 2813
+      },
+      {
+        "pair": [
+          5000,
+          4250
+        ],
+        "frames": 1641
+      },
+      {
+        "pair": [
+          5000,
+          5000
+        ],
+        "frames": 1395
+      },
+      {
+        "pair": [
+          3200,
+          3800
+        ],
+        "frames": 816
+      },
+      {
+        "pair": [
+          3729,
+          5944
+        ],
+        "frames": 791
+      },
+      {
+        "pair": [
+          4999,
+          4250
+        ],
+        "frames": 10
+      },
+      {
+        "pair": [
+          3201,
+          6498
+        ],
+        "frames": 4
+      },
+      {
+        "pair": [
+          6795,
+          3803
+        ],
+        "frames": 2
+      },
+      {
+        "pair": [
+          6798,
+          3801
+        ],
+        "frames": 2
+      },
+      {
+        "pair": [
+          3202,
+          6497
+        ],
+        "frames": 2
+      },
+      {
+        "pair": [
+          3203,
+          6496
+        ],
+        "frames": 2
+      }
+    ],
+    "longest_plateaus": [
+      {
+        "pair": [
+          3200,
+          6499
+        ],
+        "first": 130.988636204,
+        "last": 156.790877827,
+        "frames": 2417,
+        "seconds": 25.802241623000015
+      },
+      {
+        "pair": [
+          5000,
+          4250
+        ],
+        "first": 211.439843261,
+        "last": 228.746595375,
+        "frames": 1641,
+        "seconds": 17.306752114000005
+      },
+      {
+        "pair": [
+          5000,
+          5000
+        ],
+        "first": 115.678014325,
+        "last": 130.51569956,
+        "frames": 1395,
+        "seconds": 14.837685234999995
+      },
+      {
+        "pair": [
+          6799,
+          3800
+        ],
+        "first": 157.175882345,
+        "last": 171.884769088,
+        "frames": 1383,
+        "seconds": 14.708886743000022
+      },
+      {
+        "pair": [
+          3200,
+          3800
+        ],
+        "first": 202.232765547,
+        "last": 210.91901757,
+        "frames": 816,
+        "seconds": 8.68625202299998
+      },
+      {
+        "pair": [
+          6799,
+          3800
+        ],
+        "first": 260.682851236,
+        "last": 269.269034954,
+        "frames": 812,
+        "seconds": 8.58618371800003
+      },
+      {
+        "pair": [
+          3729,
+          5944
+        ],
+        "first": 185.074807485,
+        "last": 193.529784583,
+        "frames": 791,
+        "seconds": 8.454977098
+      },
+      {
+        "pair": [
+          6799,
+          3800
+        ],
+        "first": 193.966553781,
+        "last": 201.844729638,
+        "frames": 752,
+        "seconds": 7.878175857000002
+      },
+      {
+        "pair": [
+          3200,
+          6499
+        ],
+        "first": 172.281739652,
+        "last": 176.39000397,
+        "frames": 396,
+        "seconds": 4.1082643180000105
+      },
+      {
+        "pair": [
+          4999,
+          4250
+        ],
+        "first": 211.332645559,
+        "last": 211.427556784,
+        "frames": 10,
+        "seconds": 0.09491122499997573
+      },
+      {
+        "pair": [
+          3201,
+          6498
+        ],
+        "first": 176.400108606,
+        "last": 176.426902235,
+        "frames": 3,
+        "seconds": 0.0267936289999966
+      },
+      {
+        "pair": [
+          3361,
+          6330
+        ],
+        "first": 178.939443913,
+        "last": 178.957919445,
+        "frames": 2,
+        "seconds": 0.01847553199999652
+      }
+    ],
+    "strict_configured_bounds": true
+  },
+  "restart_raw_evidence": "Longest finalL06799/L13800 plateau8.586183718s with812frames; capture has a session gap after midpoint/normal first close. Exact bound driver also asserts closed_sessions==2.",
+  "emulator": {
+    "command": "/usr/local/bin/node --import /home/node/.t3/projects/multifunplayer-linux/tools/emulator/node_modules/tsx/dist/loader.mjs /home/node/.t3/projects/multifunplayer-linux/tools/emulator/verify.ts /tmp/mfp-internal-midpoint-installed-review-svu5s7sh/guest/native-internal/mfp-internal-smoke/serial-wire.jsonl --live",
+    "exit": 0,
+    "result": "PASS independent SR6 emulator:68694serialcommands;six axes reached exact targets",
+    "timing": "Original captured relative gaps retained",
+    "source": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "source_proof": "historical/emulator/upstream-files.json and integrity-verified original archive; unchanged runtime sources",
+    "limits": "I-command parser/interpolation/final captured target, no actualdevice/G-mode/physical timing guarantee"
+  },
+  "preserved_history": {
+    "report": "historical/report.json",
+    "report_SHA256": "b0d532a3c4840ac1035a743b894471ea7b4980fcbc43d5bbdd1804a02d709264",
+    "manifest": "historical/SHA256SUMS",
+    "status": "Original combined and focused Internal FAILs remain unchanged; original aggregates remainFAIL. Their static-libraryPASS and mpvPASS are retained rather than retagged.",
+    "summary": {
+      "combined_Internal": "RestoredSerial timeout after first normal exit; no reopenedfailureimage",
+      "focused_Internal": "Manualhalfway timeout;20s L1 retained, no hover/admission witness",
+      "static": "PASS twice; accepted independent focusedstaticSR6 exit0/109104commands",
+      "mpv": "PASS fixture;106458frames/638748commands complete rawguard",
+      "earlier_failed_workflow_Internal_trace": "Original-timingSR6 exit0/75888commands, not wholeworkflowPASS",
+      "interrupted_replays": "Original143processstatuses and logs retained; not converted to passes"
+    }
+  },
+  "collection": {
+    "paths": "All raw frames/JSONL/screenshots/logs/fixtures/binding maps for corrected and historical runs retained with relative names. No generated production binaries.",
+    "historical_manifest_verified": true
+  },
+  "limits": [
+    "Scoped functional checkpoint only; matched original Internal/static visual parity remains pending.",
+    "Not arbitrary playlist/error/shuffle distributions, verylarge or remote libraries, hardware, Windows/macOS, general plugin or release acceptance.",
+    "StoreELF and source/VM closure/package binding verified; guest does not separately emit runningELF hash.",
+    "Reviewer used only read-only source/store/DB inspection, private copies and external host emulator. No production edits/builds/guestactions."
+  ],
+  "reviewed_at_UTC": "2026-11-19T15:53:26.343312+00:00"
+}

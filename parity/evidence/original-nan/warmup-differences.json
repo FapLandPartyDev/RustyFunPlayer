@@ -1,0 +1,702 @@
+[
+  {
+    "name": "script-scale:7ff8000000000042:fff8000000000100",
+    "before": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000100",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "7ff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ],
+    "after": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "7ff8000000000042",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "7ff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ]
+  },
+  {
+    "name": "script-scale:fff8000000000100:7ff8000000000042",
+    "before": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "7ff8000000000042",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "fff8000000000100"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ],
+    "after": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000100",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "fff8000000000100"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ]
+  },
+  {
+    "name": "script-scale:7ff8000000000042:7ff8000000000100",
+    "before": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "7ff8000000000100",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "7ff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ],
+    "after": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "7ff8000000000042",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "7ff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ]
+  },
+  {
+    "name": "script-scale:fff8000000000042:fff8000000000100",
+    "before": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000100",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "fff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ],
+    "after": [
+      {
+        "error": null,
+        "dirty": false,
+        "position": "3fe0000000000000",
+        "states": [
+          {
+            "Axis": "L0",
+            "State": {
+              "Index": 0,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000042",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 1,
+              "Event": {
+                "Kind": "DeviceAxisScriptEvent",
+                "Target": "3fe0000000000000",
+                "Duration": "3ff0000000000000",
+                "SpeedLimit": null,
+                "From": {
+                  "Position": "0000000000000000",
+                  "Value": "fff8000000000042"
+                },
+                "To": {
+                  "Position": "3ff0000000000000",
+                  "Value": "3fe0000000000000"
+                }
+              }
+            }
+          },
+          {
+            "Axis": "R0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          },
+          {
+            "Axis": "V0",
+            "State": {
+              "Index": -2147483648,
+              "Value": "3fe0000000000000",
+              "ScriptValue": "fff8000000000000",
+              "MotionProviderValue": "fff8000000000000",
+              "TransitionValue": "fff8000000000000",
+              "Speed": "0000000000000000",
+              "InsideGap": false,
+              "SyncTime": "0000000000000000",
+              "AutoHomeTime": "0000000000000000",
+              "AutoHomeStartValue": "fff8000000000000",
+              "IsDirty": false,
+              "IsAutoHoming": false,
+              "IsSpeedLimited": false,
+              "IsSmartLimited": false,
+              "EventCount": 0,
+              "Event": null
+            }
+          }
+        ],
+        "calls": []
+      }
+    ]
+  }
+]

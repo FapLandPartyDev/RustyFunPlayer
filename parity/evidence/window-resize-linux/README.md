@@ -1,0 +1,9 @@
+# Native X11 window resizing
+
+General's Allow window resize controls interactive height changes. X11 keeps the orientation widths at 600 and 1200 logical pixels. The native app preserves a manually chosen height through panel changes and restart, then restores automatic fitting when resizing is disabled.
+
+On application ELF `2a311ffbbecd73a8417528b7142c4e577ec0484c7088c714620578327d9ad472`, real Openbox corner drags and normal restarts verified the default lock, enabling, resizing, persistence and restoration. Placement and Always on top continued to work. Playing mpv and Serial stayed connected through orientation changes. [Native placement receipt](maintained/positions.json) · [Native resizing](maintained/resize.txt) · [Playback](maintained/orientation.txt)
+
+The first build used Motif's ALL bit with exclusions. Openbox treated ALL as permission for every function, so the disabled resize check failed. The successor supplies the allowed functions explicitly. An early test then sent an artificial EWMH resize message under an implicit pointer grab. The maintained test now uses a real window-manager drag. [Initial permission failure](initial/openbox-resize-disallowed-check.txt) · [Initial drag failure](initial/synthetic-drag.txt) · [Openbox window-manager code](https://sources.debian.org/src/openbox/3.6.1-12/openbox/client.c/)
+
+The functional successor initially placed the General rows 31 px apart. Independent review of the compact build measured the original 18 px spacing and label origins within 1 px. It also verified minimum-height scrolling and settled repaint after restoring automatic height. The full General dialog remains larger, and native Wayland and installed NixOS checks for this feature remain open. [Original General capture](../../../reference/windows-1.32.1/native-initial/settings-general/client.png) · [Initial spacing review](previous/report.json) · [Compact review](reviewed/report.json)

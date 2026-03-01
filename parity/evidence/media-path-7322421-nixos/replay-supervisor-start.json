@@ -1,0 +1,11 @@
+{
+  "supervisor_pid": 1341674,
+  "start_time_unix": 1795076467.8914232,
+  "command": [
+    "node",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/emulator/node_modules/tsx/dist/cli.mjs",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/emulator/verify.ts",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/guest-media-path/serial-wire.jsonl",
+    "--live"
+  ]
+}

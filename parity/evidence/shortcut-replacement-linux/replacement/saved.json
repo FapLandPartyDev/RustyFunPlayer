@@ -1,0 +1,15 @@
+[
+  {
+    "button": "REBOUND",
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "HelloWorld::ResetAfter::Set",
+        "value": 6.25,
+        "enabled": false
+      }
+    ]
+  }
+]

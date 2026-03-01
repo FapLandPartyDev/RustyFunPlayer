@@ -1,0 +1,71 @@
+{
+  "PASS": true,
+  "screenshots": {
+    "vertical-manual504-settled.png": {
+      "size": [
+        600,
+        504
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-natural316-settled.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-natural410-expanded-settled.png": {
+      "size": [
+        1200,
+        410
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-recovered410-settled.png": {
+      "size": [
+        1200,
+        410
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-collapsed316-settled.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-recovered408-settled.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom_pixel": [
+        250,
+        250,
+        250
+      ]
+    }
+  }
+}

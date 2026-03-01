@@ -1,0 +1,144 @@
+{
+  "sourceCommit": "cdfaf0c5ac59b8f3c124300ffd05f2cb56b50fa5",
+  "guestCasePassed": true,
+  "guestUid": 1000,
+  "reapedObservedPids": {
+    "virtiofs_nix-store": 410587,
+    "virtiofs_shared": 410588,
+    "virtiofs_xchg": 410589,
+    "qemu": 410596
+  },
+  "qemuCleanupPid": 410570,
+  "result": {
+    "path": "/nix/store/haji8xw9jly8y7sxf8123jv3bsapj38w-vm-test-run-multifunplayer-native",
+    "bytes": 2563960,
+    "sha256": "9e7178765f61a358d2218972abe893e0f1dab3a000aa095438d084686ccd69f2",
+    "deriver": "/nix/store/flrk082j79qyx1hbsfmqxn705zvhm5fp-vm-test-run-multifunplayer-native.drv"
+  },
+  "wire": {
+    "frames": 14459,
+    "commands": 86754,
+    "bytes": 867588,
+    "frameWidths": {
+      "6": 14459
+    },
+    "rawSha256": "ba03950e40c4082f95398934ceae6c689c6d8ab6bacc2129c1126e7bd3fc488c",
+    "jsonlSha256": "be59955f48ff42fe72d7e3e41bdc77c710d5e100f66c0dfec7687e10292d452b",
+    "spanSeconds": 180.970631722,
+    "bounds": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        3200,
+        6799
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        3500,
+        6499
+      ],
+      "R1": [
+        2000,
+        6799
+      ],
+      "R2": [
+        3200,
+        6799
+      ]
+    },
+    "intervalMillis": {
+      "0": 12,
+      "10": 3060,
+      "11": 74502,
+      "12": 5694,
+      "13": 1836,
+      "14": 648,
+      "15": 192,
+      "16": 114,
+      "17": 84,
+      "18": 24,
+      "19": 48,
+      "20": 24,
+      "21": 12,
+      "22": 18,
+      "23": 30,
+      "24": 12,
+      "25": 18,
+      "26": 12,
+      "27": 6,
+      "28": 18,
+      "29": 18,
+      "31": 6,
+      "32": 6,
+      "33": 12,
+      "34": 12,
+      "35": 18,
+      "36": 6,
+      "37": 24,
+      "38": 18,
+      "39": 6,
+      "41": 6,
+      "42": 6,
+      "43": 12,
+      "44": 18,
+      "49": 12,
+      "51": 24,
+      "53": 6,
+      "55": 6,
+      "57": 6,
+      "58": 18,
+      "59": 6,
+      "61": 6,
+      "62": 12,
+      "65": 12,
+      "70": 6,
+      "74": 6,
+      "75": 6,
+      "77": 6,
+      "81": 6,
+      "86": 6,
+      "89": 6,
+      "90": 6,
+      "98": 6,
+      "109": 6,
+      "110": 12,
+      "111": 6,
+      "115": 6,
+      "132": 6,
+      "146": 6,
+      "162": 6,
+      "182": 6,
+      "316": 6
+    },
+    "final": {
+      "L0": 3200,
+      "L1": 3200,
+      "L2": 5000,
+      "R0": 3500,
+      "R1": 3200,
+      "R2": 6799
+    },
+    "orderedPhases": [
+      556,
+      11763,
+      12113,
+      12583,
+      12801,
+      13422,
+      13456
+    ],
+    "capturedSettingsEqual": true
+  },
+  "replayExit": 0,
+  "images": {
+    "script-path-empty.png": "21a4993ac568afae13eac0b39b085871fde17852e2337fb19380767462ff23b7",
+    "script-axis-assigned.png": "086a350e0092ddb41ffdb4b000b9a3a9205dae1b9d86697a33fa97e84c73b20c",
+    "script-path-ready.png": "46ec79fa9a66ab9e3ce7b03f9d45eedf2d570f0ada9d3777985506a6f1b05742"
+  },
+  "captureFiles": 14
+}

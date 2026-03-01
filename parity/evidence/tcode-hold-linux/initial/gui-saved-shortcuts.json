@@ -1,0 +1,37 @@
+[
+  {
+    "button": "SAME",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "SAME",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 575,
+      "maximum_duration_ms": 1325,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::held",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

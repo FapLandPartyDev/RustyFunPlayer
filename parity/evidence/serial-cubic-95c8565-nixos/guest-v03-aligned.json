@@ -1,0 +1,98 @@
+[
+  {
+    "observed_segment": [
+      0,
+      2
+    ],
+    "source_sample_count": 32,
+    "source_first_time": 532.790308844,
+    "source_first_observed_end_time": 549.976561285,
+    "expected_target": 4220,
+    "pty_read_capture": {
+      "time": 544.960440801,
+      "data": "L04220I2050\n"
+    },
+    "pty_read_seconds_relative_to_observed_start": 12.170131956999967,
+    "pty_read_seconds_relative_to_observed_end": -5.016120483999998,
+    "latest_source_position_when_pty_read": 0.0
+  },
+  {
+    "observed_segment": [
+      2,
+      4
+    ],
+    "source_sample_count": 30,
+    "source_first_time": 549.976561285,
+    "source_first_observed_end_time": 551.965581956,
+    "expected_target": 5419,
+    "pty_read_capture": {
+      "time": 551.93605027,
+      "data": "L05419I2050\n"
+    },
+    "pty_read_seconds_relative_to_observed_start": 1.9594889850000072,
+    "pty_read_seconds_relative_to_observed_end": -0.02953168600004119,
+    "latest_source_position_when_pty_read": 3.940483
+  },
+  {
+    "observed_segment": [
+      4,
+      6
+    ],
+    "source_sample_count": 33,
+    "source_first_time": 551.965581956,
+    "source_first_observed_end_time": 554.018908007,
+    "expected_target": 6199,
+    "pty_read_capture": {
+      "time": 556.030666764,
+      "data": "L06199I2050\n"
+    },
+    "pty_read_seconds_relative_to_observed_start": 4.065084807999938,
+    "pty_read_seconds_relative_to_observed_end": 2.0117587569999387,
+    "latest_source_position_when_pty_read": 8.058396
+  },
+  {
+    "observed_segment": [
+      6,
+      8
+    ],
+    "source_sample_count": 30,
+    "source_first_time": 554.018908007,
+    "source_first_observed_end_time": 555.93982114,
+    "expected_target": 5239,
+    "pty_read_capture": null,
+    "pty_read_seconds_relative_to_observed_start": null,
+    "pty_read_seconds_relative_to_observed_end": null,
+    "latest_source_position_when_pty_read": null
+  },
+  {
+    "observed_segment": [
+      8,
+      10
+    ],
+    "source_sample_count": 32,
+    "source_first_time": 555.93982114,
+    "source_first_observed_end_time": 557.993703407,
+    "expected_target": 4580,
+    "pty_read_capture": {
+      "time": 556.034389583,
+      "data": "L04580I2050\n"
+    },
+    "pty_read_seconds_relative_to_observed_start": 0.09456844299995737,
+    "pty_read_seconds_relative_to_observed_end": -1.9593138239999917,
+    "latest_source_position_when_pty_read": 8.058396
+  },
+  {
+    "observed_segment": [
+      10,
+      12
+    ],
+    "source_sample_count": 31,
+    "source_first_time": 557.993703407,
+    "source_first_observed_end_time": 559.968037016,
+    "expected_target": 3620,
+    "pty_read_capture": null,
+    "pty_read_seconds_relative_to_observed_start": null,
+    "pty_read_seconds_relative_to_observed_end": null,
+    "latest_source_position_when_pty_read": null
+  }
+]

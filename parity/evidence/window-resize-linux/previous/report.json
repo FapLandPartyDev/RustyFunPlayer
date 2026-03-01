@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_X11_FUNCTIONAL; HOLD_CLOSE_GENERAL_VISUAL_POSITIONING",
+  "full_release": "OPEN / not approved",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/successor-app",
+    "sha256": "8d7ea05b0c7bcea64d59548ea5ddc1b552872fc994a6adf73280a9a9c361ffaf",
+    "size": 114184208,
+    "mtime_ns": 1795134940345223814,
+    "launcher_sha256": "e29d1228c5c11f9c83f57a61292d3c3b6f5a1f908a83791f74875b9dc2902f2a"
+  },
+  "source_sha256": {
+    "crates__mfp-ui__src__app.rs": "76f263bd17e8becc0006680c6ff26a400571e2adf44af07e9ac301dac599be06",
+    "crates__mfp-ui__src__main.rs": "5ea2c17851c4621e611cf8d077864195a82298a9e5b193e7717e11074f3aee02",
+    "crates__mfp-ui__src__app__x11.rs": "2889b24863c325c0d6f313eb76f01e91ab577da139f072f45fffe3db19f1bd42",
+    "crates__mfp-ui__src__app__window_resize.rs": "70cd8b883b89b329f0ef7c4b2eb989017cc6677497c5e69f64c0cae6a8bc5dc3",
+    "crates__mfp-ui__src__app__settings.rs": "2102818b9fd6dac98de14bde11127c58ba6208b1bb3272a7e3e34204270c6b9a",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "552261c3e85bfa3681b635280f9a33237db47b301ac232e1b21358d8f372cce0"
+  },
+  "scope": "Allow window resize on owned native X11/Openbox desktops, real WM corner drags, fixed widths, compact sizing/manual sizing, both orientations, scrolling, normal restarts, placement/topmost regression and narrow General control comparison.",
+  "runtime": {
+    "display": ":173",
+    "screen": [
+      1280,
+      1024
+    ],
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "normal_app_exits": 7,
+    "additional_failed_startup_attempts": 1,
+    "x173_cleaned_up": true
+  },
+  "functional_checks": [
+    {
+      "result": "PASS",
+      "check": "Maintained fixture independently executed on exact successor with evidence-only private additions. Default600x408 cannot be resized using actual Alt+right corner drag. Enabled drag reaches600x504 while width stays600. MPV add/remove retain manual height. Normal restart retains manual height, remembered location and topmost. Disable restores408; clearing placement/topmost persists and recenters.",
+      "evidence": [
+        "runtime.log",
+        "out/positions.json",
+        "out/first-settings.json",
+        "out/second-settings.json",
+        "out/initial-idle.png",
+        "out/centered.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Independent orientation probe: manual600x504 becomes1200x504; horizontal drag reaches1200x600; disable returns natural1200x316; re-enable and shrink to300. Actual horizontal origin79+width1200=1279 fits1280px desktop.",
+      "evidence": [
+        "orientation-events.jsonl",
+        "orientation/vertical-manual-settled.png",
+        "orientation/horizontal-manual504.png",
+        "orientation/horizontal-manual600.png",
+        "orientation/horizontal-compact.png",
+        "orientation/horizontal-min300.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "At1200x300 expanded L0 extends below viewport. Real wheel scrolling exposes File/Offset/Scale plus Axis Values. Normal close+restart retains horizontal300 and L0 expansion. Disable returns expanded410; collapse316; switch vertical408.",
+      "evidence": [
+        "orientation/horizontal-min300-expanded-cutoff.png",
+        "orientation/horizontal-min300-scrolled-bottom.png",
+        "orientation/settings-3.json",
+        "orientation/horizontal-min300-restored.png",
+        "orientation/horizontal-collapsed-autofit.png",
+        "orientation/vertical-return-autofit.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Vertical minimum600x300 also scrolls to lower Output content. Disable returns600x408; normal restart remains disabled and408; actual WM drag is blocked again.",
+      "evidence": [
+        "orientation/vertical-min300.png",
+        "orientation/vertical-min300-scrolled-bottom.png",
+        "orientation/settings-4.json",
+        "orientation/settings-5.json",
+        "orientation/vertical-disabled-restored.png",
+        "orientation/vertical-disabled-drag-blocked.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Focused settled-paint recapture waits after resize/auto-fit: complete backgrounds and content paint at600x504,1200x316,1200x410. Recovering410 after scrolling the300px viewport restores full top and bottom content without a lasting clipped offset.",
+      "evidence": [
+        "paint-events.jsonl",
+        "paint-validation.json",
+        "paint/vertical-manual504-settled.png",
+        "paint/horizontal-natural410-expanded-settled.png",
+        "paint/horizontal-recovered410-settled.png",
+        "paint/vertical-recovered408-settled.png"
+      ]
+    }
+  ],
+  "visual_finding": {
+    "id": "WRX-VIS-001",
+    "result": "HOLD / materially different General row density",
+    "details": "Authenticated1.32.1 WPF UIA labelY392\u2192410 is18px interval. Native Always/Allow controls center near102\u2192133 is31px. After removing original35px popup shadow inset, the Allow row is about16px too low relative to original compact General.",
+    "inline_control": "Same exact label and approximate13px typography. Actual native text ink width116 vs original120, both ink height10. Native checkbox approximately2px left after aligning original shadow inset. Narrow inline control is close; full row positioning is not.",
+    "additional_known_difference": "Original visible inner General panel500x275 inside570x345 shadow-bearing client; native590x496. Error/log controls absent. No full-General visual acceptance.",
+    "evidence": [
+      "reference/client.png",
+      "reference/manifest.json",
+      "reference/automation.json",
+      "reference/UI__Controls__Views__GeneralSettingsView.xaml",
+      "out/resize-disabled.png",
+      "out/resize-enabled.png",
+      "image-analysis.json"
+    ],
+    "successor": "Parent is preparing18px row-density successor; not reviewed here."
+  },
+  "source_review": [
+    "Original OnAllowWindowResizeChanged switches CanResize/Manual versus CanMinimize/Height. Original root min/maxwidth600, minheight300, and orientation changes fixed width. Successor implements functional height-only resizing with orientation widths600/1200 and automatic fitting when disabled.",
+    "X11 successor writes explicit MOVE|MINIMIZE|CLOSE functions when disabled, ALL when enabled; retains other motif fields, fixes normal-hint min/maxwidth to orientation width, and caches applied policy. Actual WM tests validate the result, rather than trusting property values alone.",
+    "Manual height is recorded only while enabled/supported and outside maximized/fullscreen state. Startup restores finite savedheight>=300 within visible-height bounds. Disabling clears saved height and fitted-size cache; canvas can restore natural content height. Actual tests cover normal paths, not every maximized/display-change ordering.",
+    "workspace remains vertically scrollable and horizontal layout can scroll horizontally. Actual300px tests verify lower controls are reachable. No general narrow-display/multi-monitor/HiDPI claim.",
+    "Native Wayland path is unsupported and disabled; resize row currently has no explanatory tooltip. This remains outside X11 acceptance. Windows/macOS are unverified.",
+    "Lab source snapshot is authoritative for this ELF. Root editor has later unrelated Axis Offset additions; lab snapshot was copied before subsequent General spacing edits. Maintained current test driver was copied privately and only augmented with screenshots/full settings preservation."
+  ],
+  "preserved_failures_and_evidence_limits": [
+    {
+      "kind": "UNEXPLAINED_PRIVATE_STARTUP_TIMEOUT",
+      "evidence": [
+        "orientation-attempt1/orientation-runtime.log",
+        "orientation-attempt1/app-0.log",
+        "orientation-attempt1/openbox.log"
+      ],
+      "details": "First additional orientation launch timed out finding any native app window. App log only usual Xvfb xinput pointer warning. Exact unchanged retry succeeded across3 sessions, followed by focused paint session; initial maintained3sessions had succeeded. Cause unresolved; no general startup-reliability approval or product-cause assertion."
+    },
+    {
+      "kind": "EARLY_UNPAINTED_CAPTURE",
+      "evidence": [
+        "out/resized.png",
+        "orientation/horizontal-expanded-autofit.png"
+      ],
+      "details": "Immediate geometry-only screenshots contain black newly exposed strips. These are not credited as visual passes. Settled focused captures on same ELF prove eventual complete repaint. Future maintained screenshot assertions should wait for painted enlarged area."
+    },
+    {
+      "kind": "PRIVATE_ANALYSIS_DRAFT_ERRORS",
+      "details": "An initial image-color scan included the original RGBA alpha channel and was corrected to RGB; an initial validator used a nonexistent axis_settings_expanded key and was corrected to actual axis_expanded after inspecting persisted JSON. Neither affected GUI execution nor changes the application."
+    }
+  ],
+  "validation": {
+    "PASS": true,
+    "binding": {
+      "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/successor-app",
+      "sha256": "8d7ea05b0c7bcea64d59548ea5ddc1b552872fc994a6adf73280a9a9c361ffaf",
+      "size": 114184208,
+      "mtime_ns": 1795134940345223814,
+      "launcher_sha256": "e29d1228c5c11f9c83f57a61292d3c3b6f5a1f908a83791f74875b9dc2902f2a"
+    },
+    "positions": {
+      "initial": [
+        340,
+        315
+      ],
+      "saved": [
+        121,
+        175
+      ],
+      "first_settings": {
+        "remember": true,
+        "origin": [
+          121.0,
+          175.0
+        ]
+      },
+      "disabled_settings": {
+        "remember": false,
+        "origin": null
+      },
+      "default_size": [
+        600,
+        408
+      ],
+      "resized": [
+        600,
+        504
+      ]
+    },
+    "vertical_manual_height": 504.0,
+    "horizontal_manual_height": 300.0,
+    "horizontal_manual_orientation": "horizontal",
+    "final_allow_resize": false,
+    "final_height": null,
+    "x173_cleaned_up": true
+  },
+  "paint_validation": {
+    "PASS": true,
+    "screenshots": {
+      "vertical-manual504-settled.png": {
+        "size": [
+          600,
+          504
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-natural316-settled.png": {
+        "size": [
+          1200,
+          316
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-natural410-expanded-settled.png": {
+        "size": [
+          1200,
+          410
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-recovered410-settled.png": {
+        "size": [
+          1200,
+          410
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "horizontal-collapsed316-settled.png": {
+        "size": [
+          1200,
+          316
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      },
+      "vertical-recovered408-settled.png": {
+        "size": [
+          600,
+          408
+        ],
+        "bottom_pixel": [
+          250,
+          250,
+          250
+        ]
+      }
+    }
+  },
+  "limits": [
+    "No installed NixOS guest/build, no physical device or output protocol change/replay in this window-management scope.",
+    "No Wayland/macOS/Windows, multi-monitor, compositor variety, HiDPI, maximize/fullscreen lifecycle or startup reliability acceptance.",
+    "Original private1.34.6 visuals unavailable; authenticated1.32.1 reference and original MIT source used.",
+    "Full General, UI, plugin and release acceptance remain open."
+  ],
+  "reproduction": [
+    "run.sh executes private preserved maintained fixture on X173",
+    "orientation-run.sh plus orientation-commands001..005 exercises both orientations, min-height scroll and restart",
+    "paint-run.sh plus paint-commands001 performs settled-paint recapture",
+    "python3 validate.py; pinned Nix Python/Pillow paint_validate.py"
+  ],
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  }
+}

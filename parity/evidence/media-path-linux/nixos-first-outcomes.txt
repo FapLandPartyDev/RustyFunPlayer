@@ -1,0 +1,5 @@
+2220:vm-test-run-multifunplayer-native> machine #     raise AssertionError(f"Timed out waiting for {description}")
+2221:vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for media loop command painted
+2246:vm-test-run-multifunplayer-native> machine #     raise AssertionError(f"Timed out waiting for {description}")
+2247:vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for first script target 3200
+2275:vm-test-run-multifunplayer-native> AssertionError: Native GPUI Auto-skip and AB loop with real mpv: exit 1

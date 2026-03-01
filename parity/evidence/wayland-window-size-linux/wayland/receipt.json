@@ -1,0 +1,46 @@
+{
+  "main": "17",
+  "dialog": "64",
+  "parented": true,
+  "transitions": [
+    {
+      "tab": "raw-input",
+      "geometry": [
+        500,
+        280
+      ],
+      "bounds": [
+        417,
+        142
+      ],
+      "after_trace_offset": 282483
+    },
+    {
+      "tab": "shortcuts",
+      "geometry": [
+        590,
+        496
+      ],
+      "bounds": [
+        417,
+        142
+      ],
+      "after_trace_offset": 329650
+    },
+    {
+      "tab": "general-returned",
+      "geometry": [
+        500,
+        275
+      ],
+      "bounds": [
+        417,
+        142
+      ],
+      "after_trace_offset": 370539
+    }
+  ],
+  "last_general_checkbox_persisted": true,
+  "dialog_close_proved": true,
+  "main_exit": 0
+}

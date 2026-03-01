@@ -1,0 +1,22 @@
+{
+  "wrapper": {
+    "path": "/home/node/.nix-portable/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0/bin/multifunplayer",
+    "sha256": "2381f62bdcffe235f59582c0dd6fa5cc44b757e95f8b150c37347fd2784ecd71",
+    "size": 5271
+  },
+  "elf": {
+    "path": "/home/node/.nix-portable/nix/store/2gq7339y4vi350i17ssj9g6cznp5izsh-multifunplayer-0.1.0/bin/.multifunplayer-wrapped",
+    "sha256": "5d66621db028c4376470ae167a7ae2cc3871fd2bd15089b01ffd417ef3f404be",
+    "size": 79528704
+  },
+  "helper": {
+    "path": "/home/node/.nix-portable/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+    "sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+    "size": 255488
+  },
+  "fixture": {
+    "path": "/home/node/.nix-portable/nix/store/5mm1a7lj51ps7pldyx7zpjrqyqwpvsnr-source/smoke_keyboard_x11.py",
+    "sha256": "82e3c4ed5a0e12941003dc8943e72d7b0b14b6ec051669bd5d15761736b0a98a",
+    "size": 10560
+  }
+}

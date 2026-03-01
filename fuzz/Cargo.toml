@@ -1,0 +1,86 @@
+[package]
+name = "rfp-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# cargo-fuzz builds on nightly, so these targets stay outside the pinned workspace.
+[workspace]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rfp-adapters = { path = "../crates/rfp-adapters", features = ["fuzz"] }
+rfp-core = { path = "../crates/rfp-core" }
+
+[[bin]]
+name = "funscript"
+path = "fuzz_targets/funscript.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "csv"
+path = "fuzz_targets/csv.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "media_resource"
+path = "fuzz_targets/media_resource.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tcode_input"
+path = "fuzz_targets/tcode_input.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tcode_command"
+path = "fuzz_targets/tcode_command.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ofs_message"
+path = "fuzz_targets/ofs_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ive_page"
+path = "fuzz_targets/ive_page.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "faptap_csv"
+path = "fuzz_targets/faptap_csv.rs"
+test = false
+doc = false
+bench = false
+
+# The same patched crates as the application workspace, which rfp-adapters needs.
+[patch.crates-io]
+serialport = { path = "../vendor/serialport" }
+zbus-secret-service-keyring-store = { path = "../vendor/zbus-secret-service-keyring-store" }

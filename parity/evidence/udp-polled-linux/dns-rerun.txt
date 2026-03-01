@@ -1,0 +1,6 @@
+{"mode": "timeout", "configured_lookup_delay_seconds": 12, "lookup_calls_before_exit": 1, "close_elapsed_seconds": 4.18093647796195, "close_requested_seconds_after_lookup_entered": 5.071404218673706, "settings_saved": true, "exit_code": 0}
+Traceback (most recent call last):
+  File "/tmp/mfp-udp-polled-review.rIWf6Wtq/dns-rerun.py", line 89, in <module>
+    assert close_elapsed<2.3, results
+           ^^^^^^^^^^^^^^^^^
+AssertionError: {'mode': 'timeout', 'configured_lookup_delay_seconds': 12, 'lookup_calls_before_exit': 1, 'close_elapsed_seconds': 4.18093647796195, 'close_requested_seconds_after_lookup_entered': 5.071404218673706, 'settings_saved': True, 'exit_code': 0}

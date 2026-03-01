@@ -1,0 +1,42 @@
+{
+  "MetadataUrl": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/9.0/releases.json",
+  "MetadataSha256": "7cc4de7ebb00fa4f4c35fe2df0af4b94e90c6590e6e3514f35b57c235c6b02e1",
+  "PackageVersion": "9.0.0",
+  "Rid": "win-x64",
+  "Packages": [
+    {
+      "Family": "runtime",
+      "Url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.0/dotnet-runtime-9.0.0-win-x64.zip",
+      "Sha512": "23ae6ce34fe1271a5a48675a9cb7ed728af4be4014a7ee4a6a60a84fc23e55b50a5cafd7ec20197bd73ee47901e4239e0c4cd8fd0f5deeb34cc3da1de3960e46",
+      "Bytes": 35994848
+    },
+    {
+      "Family": "windowsdesktop",
+      "Url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.0/windowsdesktop-runtime-9.0.0-win-x64.zip",
+      "Sha512": "b1c4a49d33cebaee3abcec44d151ba49784a5f221daaba3fc16249386fbd285a97bdd29124dc290b5615071a1f45be9bb0fd8c173626de20a0b7d2e399880d13",
+      "Bytes": 39141752
+    }
+  ],
+  "NativeModules": {
+    "clrjit.dll": {
+      "Entry": "shared/Microsoft.NETCore.App/9.0.0/clrjit.dll",
+      "Sha256": "fd1a7c2382d7e9184c8eccecd3b40222875303ec23c7555cc4bfba869602862f",
+      "Package": "runtime"
+    },
+    "coreclr.dll": {
+      "Entry": "shared/Microsoft.NETCore.App/9.0.0/coreclr.dll",
+      "Sha256": "8324c9324006bd22f33ad109f8d30d677c349942ae322a5612599908d2ed8663",
+      "Package": "runtime"
+    },
+    "PresentationNative_cor3.dll": {
+      "Entry": "shared/Microsoft.WindowsDesktop.App/9.0.0/PresentationNative_cor3.dll",
+      "Sha256": "55795fe646eb3fcd6388ae50fdab844f51ed44df286289d320e1976b3ef70653",
+      "Package": "windowsdesktop"
+    },
+    "wpfgfx_cor3.dll": {
+      "Entry": "shared/Microsoft.WindowsDesktop.App/9.0.0/wpfgfx_cor3.dll",
+      "Sha256": "8742dabb23d84d79c08013a04a52904e8157278c7257e61ecc5689ff462abe10",
+      "Package": "windowsdesktop"
+    }
+  }
+}

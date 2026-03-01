@@ -1,0 +1,6 @@
+{
+  "minimum": 0.575,
+  "disconnected_seconds": 0.051438597962260246,
+  "stale_action_seconds": 0.593113716924563,
+  "transport": "serial"
+}

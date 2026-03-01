@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-udp-polled-review.rIWf6Wtq/dns.py", line 65, in <module>
+    assert 4.8 <= time.time() - lookup_started <= 6.9
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

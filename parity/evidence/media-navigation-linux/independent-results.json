@@ -1,0 +1,18 @@
+{
+  "binary": "corrected",
+  "startup_and_replacement_seeks_before_explicit_loop": [
+    6.0,
+    15.8
+  ],
+  "b_then_a_loop_seek": 6.0,
+  "snapped_and_focused_only_wheel_offset": -2.2,
+  "outside_loop_cleared_at": 13.25,
+  "disconnect_suppressed_pending_old_generation": true,
+  "new_generation_auto_skip": 5.8,
+  "disabled_pending_timer_emitted_no_seek": true,
+  "abrupt_eof_reconnected_with_single_click_and_disabled_skip": true,
+  "saved_auto_skip": {
+    "enabled": false,
+    "offset": -2.2
+  }
+}

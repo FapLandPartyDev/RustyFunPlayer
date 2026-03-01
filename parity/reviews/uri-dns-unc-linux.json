@@ -1,0 +1,21 @@
+{
+  "scope_result": "PASS_TESTED_DNS_UNC_VALIDATION_AND_TRUSTED_OFFSETS",
+  "full_uri": "FAIL_NOT_APPROVED",
+  "full_product": "FAIL",
+  "original_runtime": ".NET9.0.0 Release native Linux x86_64",
+  "comparisons_per_profile": 867300,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "mismatches": 0,
+  "production_edits": false,
+  "comparison_relaxations": false,
+  "open": [
+    "canonical name/casing",
+    "IDNA/normalization",
+    "full URI dispatch/caller restrictions",
+    "native Windows/NixOS integration",
+    "plugin/GUI/product acceptance"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "Pinned MaterialDesignThemes 4.7.0 source geometry and public artwork authors",
+  "sourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "sourceEnumSHA256": "a56a327ec684e09d5fa48bc3e75e601395bf6a868bf884d84f66d5962594b88f",
+  "sourceCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "observed": [
+    {
+      "Group": "buttplug-mapping",
+      "Requested": "PowerPlugOff",
+      "EnumValue": 5228,
+      "Path": "M20.84 22.73L15.31 17.2L14.5 18V21H9.5V18L6 14.5V9C6 8.7 6.1 8.41 6.25 8.14L1.11 3L2.39 1.73L22.11 21.46L20.84 22.73M18 14.5V9C18 8 17 7 16 7V3H14V7H10.2L17.85 14.65L18 14.5M10 3H8V4.8L10 6.8V3Z",
+      "Canonical": "PowerPlugOff",
+      "PathSHA256": "59e1409d4454cd97170b77c1d10f9055bcc4d11148caf1e21e7a870b4b511a90",
+      "Author": "Simran"
+    },
+    {
+      "Group": "buttplug-mapping",
+      "Requested": "TransferRight",
+      "EnumValue": 6697,
+      "Path": "M3,8H5V16H3V8M7,8H9V16H7V8M11,8H13V16H11V8M15,19.25V4.75L22.25,12L15,19.25Z",
+      "Canonical": "TransferRight",
+      "PathSHA256": "6351861a42542798740fd9bcebed4f9c0b5e24b8ca219a55145d21202153fce1",
+      "Author": "Austin Andrews"
+    }
+  ]
+}

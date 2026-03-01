@@ -1,0 +1,11 @@
+{
+  "LOCKED": {
+    "chained_seek_reached_peer": true,
+    "stroke": [
+      3200
+    ],
+    "replacement_absent": true,
+    "lock_setting_validated": true
+  },
+  "unknown_action_stored_negative_zero": true
+}

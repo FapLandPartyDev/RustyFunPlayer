@@ -1,0 +1,45 @@
+{
+  "verdict": "PASS_SCOPED_RAW_SCANNERS_AND_INTERNAL_LINE_COUNTER",
+  "full_product": "FAIL",
+  "cases_per_profile": 538640,
+  "operations_per_profile": 1631020,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "differences": 0,
+  "scope": {
+    "json_buffer.rs": {
+      "frozen": "9aacdffc7f3bb50d1f1c8c8030fc000f736ac6196326b3a68780b444d24d3920",
+      "current": "9aacdffc7f3bb50d1f1c8c8030fc000f736ac6196326b3a68780b444d24d3920"
+    },
+    "json_string.rs": {
+      "frozen": "e30bc16cf9d77f0d786f6fb138bc48eb3d187091bb961112379db81e2e5fde1d",
+      "current": "e30bc16cf9d77f0d786f6fb138bc48eb3d187091bb961112379db81e2e5fde1d"
+    },
+    "json_number.rs": {
+      "frozen": "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd",
+      "current": "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd"
+    },
+    "text_reader.rs": {
+      "frozen": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+      "current": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e"
+    },
+    "text_reader/decoder.rs": {
+      "frozen": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c",
+      "current": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c"
+    }
+  },
+  "native_runtime": "9.0.0",
+  "sdk": "9.0.100",
+  "json_net": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "excluded": [
+    "full Read/token-state/public initial-line-info",
+    "date/typed numeric conversion and native exception display",
+    "configured recovery/TraceJsonReader/application/plugin integration",
+    "reference allocation identity, custom pools, async/disposal/huge allocation/OOM",
+    "Windows/ARM/NixOS runtime"
+  ]
+}

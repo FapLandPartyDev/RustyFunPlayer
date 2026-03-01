@@ -1,0 +1,10 @@
+# Nested Motion provider native accessibility replay
+
+**Scoped PASS on native X11.** The exact `e2546df31525a14e9d2e6ca16960a9d1f98b77f0` developer ELF had SHA-256 `a3c32b04e241c438c05f74ef51b617e846b6c229d9e609d948b05bcc8d72a243`. The independent runner verified the sealed launcher, clean worktree source manifest and debug assets. Both launches ran directly on native x86-64 as UID 1000 with the native Nix-linked runtime, a private AT-SPI 2.62.0 registry and 96 DPI Xvfb/Openbox at X635.
+
+- The nested selector keeps its baseline rectangle `[270, 346, 131, 22]`. It gains one Click action. The preserved `37eeeb9` live witness had only Accessible and Component interfaces for that same button.
+- A real AT-SPI Click on the selector opened and focused the menu with Custom Curve, Looping Script, Pattern and Random. A real AT-SPI Click on Pattern closed the nested menu, restored focus to the same parent Motion provider dialog and changed the inner selector’s name to `Motion provider, Pattern`. Escape dismissed the outer dialog and restored the prior Internal tab focus.
+- Normal app exit persisted `motion.L0.provider.name = Pattern` in the isolated profile. A new process of the exact same ELF registered a new accessibility application. Opening the Motion provider dialog through AT-SPI showed the restored `Motion provider, Pattern` label. Both processes returned 0 and withdrew their registry applications. The test sent no commands to a device.
+- All 26 focusable idle dashboard push buttons still expose Click. The two inert media controls still omit Action. All 18 names, exact baseline rectangles, and earlier Speed limit, Source membership, Information, Auto-skip, Media loop, and Bypass journeys passed again.
+
+No missing icons appeared. Both owned process lifecycles and private display cleanup were checked. The observed scope covers this nested chooser, selected provider persistence and the named X11 dashboard cases. Other nested widgets, Wayland and a human screen-reader session remain outside this receipt.

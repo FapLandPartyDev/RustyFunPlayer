@@ -1,0 +1,14 @@
+{
+  "runtime_files": 41,
+  "pinned_metadata": {
+    "version": "1.0.0",
+    "resolved": "https://github.com/Eroscripts/osr-emu/archive/15a0c58793ebecba599a2c2cd9e2a12166ce6353.tar.gz",
+    "integrity": "sha512-SaPgFCO7jlhRSLew60swFGCElV2xuWITZwJgSoDBvEVFVhu/y1k5ziD6MmswduLay4Unc42V+7NWuHtwNKM17Q==",
+    "license": "MIT",
+    "dependencies": {
+      "three": "^0.176.0"
+    }
+  },
+  "prior_independent_runtime_manifest": "/tmp/mfp-d7fb542-mpv-nixos-review-wwbw6gp1/emulator-dependency-files.json",
+  "verifier_sha256": "27f1eb8c5f2f09999d66fe8ca4930afd23e3c8edc81528358d737a3fe1102de0"
+}

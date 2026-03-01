@@ -1,0 +1,1250 @@
+{
+  "fixture_source": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "terminal": true,
+  "group_exit": 1,
+  "guest_console_sha256": "25f959b7a544d562f2acd44665733ce93c927b794760ff50514c2f25956a1db1",
+  "cases": [
+    {
+      "case": "Native MPV automatic attachment and launch through Serial",
+      "fixture_sha256": "0cdcea03a102a16d15a72e734c7694cea158dfc19a5bd17061599b360be04cf7",
+      "artifact": "native-mpv-auto",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 63.15,
+      "elapsed_seconds": 168.45,
+      "copied_files": 12,
+      "pty": [
+        {
+          "relative_path": "native-mpv-auto/mfp-mpv-auto/serial-wire.jsonl",
+          "jsonl_sha256": "d2760ed7421bfb86bf1935cb5cb2b47eab8b69d1dd7c4e1c39a6792a8679da4d",
+          "binary_sha256": "98e14eb994aa21c2b72a249856a2dcbf275aab6c7720472dc458ec5beb1ada4c",
+          "binary_matches_timeline": true,
+          "frames": 5726,
+          "commands": 34356,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              5000,
+              5000
+            ],
+            "R1": [
+              5000,
+              5000
+            ],
+            "R2": [
+              5000,
+              5000
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 567,
+            "4100": 1,
+            "5000": 2202,
+            "6799": 2362
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 15,
+          "largest_recorded_frame_gap_seconds": 53.62233635199999,
+          "capture_span_seconds": 115.10200568899998
+        }
+      ],
+      "screenshots": {
+        "native-mpv-auto/mfp-mpv-auto/attached.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "cfeaa46d367b935c7df835e457a0a9d47096b846090a4910ded50ee4219c849c"
+        },
+        "native-mpv-auto/mfp-mpv-auto/disabled.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "7c2512b5eeb85368f3620a88ade74d29cd09a7b9069aac3a034e721dab031c81"
+        },
+        "native-mpv-auto/mfp-mpv-auto/launched.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "00be483f6980a2f300092c377025799b6b1393fce969ab52db19ddde5c82e1f7"
+        },
+        "native-mpv-auto/mfp-mpv-auto/restart-attached.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "f593507eb6334402f5ca3d9562b8ae846c3c7e93aea9326519b36b991ea39a6f"
+        }
+      },
+      "end_seconds": 231.6,
+      "guest_test_user": "uid=1000",
+      "failure_signals": [
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # [  200.397503] dbus-daemon[1152]: [session uid=1000 pid=1150 pidfd=4] Cannot set up inotify for '/root/.nix-profile/share/dbus-1/services': Permission denied"
+      ]
+    },
+    {
+      "case": "Real mpv and Serial after closing owned settings",
+      "fixture_sha256": "9edc841d574014facb54b67936544aa79d3d7ab09e4d5cd35ff2668e40ee8a3e",
+      "artifact": "native-mpv-owned-window",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 231.6,
+      "elapsed_seconds": 397.73,
+      "copied_files": 17,
+      "pty": [
+        {
+          "relative_path": "native-mpv-owned-window/mfp-mpv-owned-window/serial-wire.jsonl",
+          "jsonl_sha256": "232f5766f618c0110a28f12f3dab2fe2784d1e0b0a1d1049874b3b9434b97d90",
+          "binary_sha256": "2342ffc8f97d245864db08e6d8e075fe44493f390253f5c4d88ae7c74d13e49c",
+          "binary_matches_timeline": true,
+          "frames": 32797,
+          "commands": 196782,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              5000,
+              5000
+            ],
+            "R1": [
+              5000,
+              5000
+            ],
+            "R2": [
+              5000,
+              5000
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 27199,
+            "4100": 2,
+            "4400": 1,
+            "5999": 2,
+            "6199": 952,
+            "6499": 1,
+            "6799": 1535
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 32797,
+          "interval_ms_minimum": null,
+          "interval_ms_maximum": null,
+          "largest_recorded_frame_gap_seconds": 0.7539371620000566,
+          "capture_span_seconds": 355.34693567299996
+        }
+      ],
+      "screenshots": {
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-0.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "4cdfebe2b930cf87dcc8e0d2757ff3956bd60486982e8b1bc534fd76db8e365e"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-1.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "0d9890d748c68c3cbba7d7ee38d3e8175c75a4208c96d3e1c10377e7b2eb318c"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-2.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "917d55fb1ad8f524cce79ab67ed27ab3bd11134f1e9dd7c8ca2450553b0f63e1"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-3.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "85220a15adbff2a09555da55708e65807381ca97c662feaf4efeb5aa08c5e736"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-4.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "4cdfebe2b930cf87dcc8e0d2757ff3956bd60486982e8b1bc534fd76db8e365e"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-5.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "53efe8557d975a37ec0346d4ae516ffbf8dadd18bc2e3282fa562eb034772556"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-6.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "917d55fb1ad8f524cce79ab67ed27ab3bd11134f1e9dd7c8ca2450553b0f63e1"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/after-popup-7.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "85220a15adbff2a09555da55708e65807381ca97c662feaf4efeb5aa08c5e736"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/before-popup.png": {
+          "size": [
+            600,
+            920
+          ],
+          "sha256": "338f28d9f9b5959ac9ed71f59fc6aa74ff13eb9134ff7eb4eab873bab35cb572"
+        },
+        "native-mpv-owned-window/mfp-mpv-owned-window/serial-popup.png": {
+          "size": [
+            175,
+            276
+          ],
+          "sha256": "5599495aade639dcc960aa745808d0427226e7d2f5ed6e560507aaaaa0e7c1a2"
+        }
+      },
+      "end_seconds": 629.33,
+      "guest_test_user": "uid=1000",
+      "failure_signals": [],
+      "popup_visits": {
+        "stages": [
+          {
+            "visit": 0,
+            "closedAt": 315.904874038,
+            "requestedAt": 316.576703558,
+            "media": "second.wav",
+            "peerPosition": 20.0,
+            "serialCode": 6199,
+            "paintedAt": 333.868657143,
+            "checkedAt": 333.920881098,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 396
+          },
+          {
+            "visit": 1,
+            "closedAt": 353.939086203,
+            "requestedAt": 354.505064561,
+            "media": "first.wav",
+            "peerPosition": 19.838467,
+            "serialCode": 6799,
+            "paintedAt": 381.021620712,
+            "checkedAt": 381.074600909,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 276
+          },
+          {
+            "visit": 2,
+            "closedAt": 401.162719648,
+            "requestedAt": 401.676172056,
+            "media": "second.wav",
+            "peerPosition": 20.0,
+            "serialCode": 6199,
+            "paintedAt": 412.979056919,
+            "checkedAt": 415.018655806,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 5
+          },
+          {
+            "visit": 3,
+            "closedAt": 432.881105641,
+            "requestedAt": 433.414831575,
+            "media": "first.wav",
+            "peerPosition": 19.832509,
+            "serialCode": 6799,
+            "paintedAt": 446.143802714,
+            "checkedAt": 446.20210342,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 401
+          },
+          {
+            "visit": 4,
+            "closedAt": 466.439492527,
+            "requestedAt": 466.962672987,
+            "media": "second.wav",
+            "peerPosition": 19.837077,
+            "serialCode": 6199,
+            "paintedAt": 484.893857535,
+            "checkedAt": 484.946074507,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 429
+          },
+          {
+            "visit": 5,
+            "closedAt": 504.922135708,
+            "requestedAt": 505.47951828,
+            "media": "first.wav",
+            "peerPosition": 19.835472,
+            "serialCode": 6799,
+            "paintedAt": 523.488048133,
+            "checkedAt": 523.540008089,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 355
+          },
+          {
+            "visit": 6,
+            "closedAt": 541.649817574,
+            "requestedAt": 542.15248146,
+            "media": "second.wav",
+            "peerPosition": 19.824387,
+            "serialCode": 6199,
+            "paintedAt": 556.800024651,
+            "checkedAt": 558.824598724,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 7
+          },
+          {
+            "visit": 7,
+            "closedAt": 574.78965294,
+            "requestedAt": 575.277467173,
+            "media": "first.wav",
+            "peerPosition": 20.0,
+            "serialCode": 6799,
+            "paintedAt": 587.73986337,
+            "checkedAt": 587.791979771,
+            "exact_peer_time_pos": "20.000000",
+            "longest_exact_serial_plateau_frames": 401
+          }
+        ],
+        "observerClosedBeforeDesktop": false,
+        "observerFailure": null
+      }
+    },
+    {
+      "case": "Native compact MPV settings and Unix socket selection",
+      "fixture_sha256": "ab376bf551f3d2f2bcefbe9163a79728eb749ff0d213cdaa096f84d1d68c1e65",
+      "artifact": "native-mpv-settings",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 629.33,
+      "elapsed_seconds": 89.32,
+      "copied_files": 7,
+      "pty": [],
+      "screenshots": {
+        "native-mpv-settings/mfp-mpv-settings/connected.png": {
+          "size": [
+            600,
+            545
+          ],
+          "sha256": "384ece4ed05c90677c7fa6a4c781fee69eb8ceeeac4c36885d7ac182733aa599"
+        },
+        "native-mpv-settings/mfp-mpv-settings/expanded.png": {
+          "size": [
+            600,
+            545
+          ],
+          "sha256": "9ecba5d7f61a07644c4f6724ee5dbdde31e94828f905879dd99047a88b9c81af"
+        },
+        "native-mpv-settings/mfp-mpv-settings/ipc-dialog.png": {
+          "size": [
+            600,
+            545
+          ],
+          "sha256": "e8c940fe55dc921e7c31557d57b2c6044494aa0f2b036a8cd94ecc229142085c"
+        }
+      },
+      "end_seconds": 718.65,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI Internal playlist and Serial shortcuts",
+      "fixture_sha256": "0353cecc34a5c087b917f49c15245f94233a6e6ef9570b65ee1a07409bdec6e7",
+      "artifact": "native-internal",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 718.65,
+      "elapsed_seconds": 352.53,
+      "copied_files": 14,
+      "pty": [
+        {
+          "relative_path": "native-internal/mfp-internal-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "df2d9a3f79159d3cf12eb236cc160ab6735552232c1283f33763b5f1af0ffb0c",
+          "binary_sha256": "ec7ccf22df211cd55446af32edff4c7018fa1bf71032a1aea9c5b128ffed529f",
+          "binary_matches_timeline": true,
+          "frames": 25610,
+          "commands": 153660,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              3800,
+              6499
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4882,
+              5000
+            ],
+            "R1": [
+              4923,
+              5063
+            ],
+            "R2": [
+              4907,
+              5004
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 14391,
+            "3800": 1,
+            "5000": 4444,
+            "6799": 4385
+          },
+          "l0_l1_fixture_pair_counts": {
+            "(3200, 6499)": 11155,
+            "(6799, 3800)": 4385,
+            "(3200, 3800)": 1657
+          },
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 123,
+          "largest_recorded_frame_gap_seconds": 21.17792847699991,
+          "capture_span_seconds": 296.87440271800006
+        }
+      ],
+      "screenshots": {
+        "native-internal/mfp-internal-smoke/cleared-by-shortcut.png": {
+          "size": [
+            600,
+            590
+          ],
+          "sha256": "0f44ae52a4056a028d26333b371e2cd6a785f137e391e11e16a9c8cbe7d59517"
+        },
+        "native-internal/mfp-internal-smoke/empty-playlist.png": {
+          "size": [
+            600,
+            590
+          ],
+          "sha256": "0e08459427f5ea331739c1fb6209c60dcea7f079fa3f601804add6016b2ccb34"
+        },
+        "native-internal/mfp-internal-smoke/first-playlist-item.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "bb9cf8d5cb5a81886d02f217f4419993fb624c1ff568c03b0243a606fea07ec5"
+        },
+        "native-internal/mfp-internal-smoke/manual-script-halfway.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "d0fbd2dc879604b79209a7de9ab577a4a3225418d4a341aa6c079a85abf2f6e8"
+        },
+        "native-internal/mfp-internal-smoke/manual-script-hover.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "8b0650572c7ade307cf769b413000d8864d2c9e8d4a26a0a8aa105f105c3e133"
+        },
+        "native-internal/mfp-internal-smoke/paused-playlist.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "48b8ebb8fd089583257014089bd97c04afe1fcdf0d1fa25eae3d9ee527b52a96"
+        },
+        "native-internal/mfp-internal-smoke/reopened-before-serial.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "fcc59dafaeb7510167f10202324e5fc17c87aa6af37ae3a1eae0e1f691a63271"
+        },
+        "native-internal/mfp-internal-smoke/selected-file-only.png": {
+          "size": [
+            600,
+            603
+          ],
+          "sha256": "e91b04af69e39a46c26307eb35671e397d85fd09eb113f7a70fb1f59bc720698"
+        }
+      },
+      "end_seconds": 1071.18,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI static script library and real mpv",
+      "fixture_sha256": "2c20c886aed3cdbe3b8113b566d8276d394e57fae8c2b5c3ea10722d30039c32",
+      "artifact": "native-static-library",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 1071.18,
+      "elapsed_seconds": 223.83,
+      "copied_files": 12,
+      "pty": [
+        {
+          "relative_path": "native-static-library/mfp-static-library-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "5998cdf4498264bf74784606c02b485548b93cefe5a2011d40307343c5f6ad62",
+          "binary_sha256": "2da3a126d8a8eeda96c2e458d5a08a473fa0359917c833d699aa7ae9ab80a8c4",
+          "binary_matches_timeline": true,
+          "frames": 15035,
+          "commands": 90210,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              5000,
+              5000
+            ],
+            "R1": [
+              5000,
+              5000
+            ],
+            "R2": [
+              5000,
+              5000
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 150,
+            "4400": 1,
+            "5000": 12730,
+            "6499": 1,
+            "6799": 1096
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 46,
+          "largest_recorded_frame_gap_seconds": 16.80458521799983,
+          "capture_span_seconds": 194.04718362800008
+        }
+      ],
+      "screenshots": {
+        "native-static-library/mfp-static-library-smoke/index-menu.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "ef9411c56f71001ede2ff4dfa1a9ed56c40b12816627455f40021d50ab5bb2c5"
+        },
+        "native-static-library/mfp-static-library-smoke/indexed-library.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "9d9b7635264a8a109838cb37df2b0616bacc0363b238bd39f18313bde5b1de5c"
+        },
+        "native-static-library/mfp-static-library-smoke/indexed-script-playing.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "91f69e7f03cfc7dd26aff97de9ee7d33b2ed09c47642776479eb0f2ee9969716"
+        },
+        "native-static-library/mfp-static-library-smoke/missing-index-menu.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "ef9411c56f71001ede2ff4dfa1a9ed56c40b12816627455f40021d50ab5bb2c5"
+        }
+      },
+      "end_seconds": 1295.01,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI VLC credentials, playback and serial TCode",
+      "fixture_sha256": "0b7f5907f7dec31a7c6e13bef94e0e774760db0434c1a850001e3cdb41d2ec30",
+      "artifact": "native-vlc",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 1295.01,
+      "elapsed_seconds": 202.15,
+      "copied_files": 12,
+      "pty": [
+        {
+          "relative_path": "native-vlc/mfp-vlc-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "056a88290d2912ea239739e09e89c3b1e3fdfff5e01c4bb9476447c8ee6c2de4",
+          "binary_sha256": "34fe670eaad65c7f4af8ec5c3e9bda32162507feb17a4862ff44a0fd27c40b35",
+          "binary_matches_timeline": true,
+          "frames": 2770,
+          "commands": 16620,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4415,
+              5987
+            ],
+            "R1": [
+              3638,
+              5406
+            ],
+            "R2": [
+              4256,
+              6034
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 275,
+            "4100": 1,
+            "5000": 898,
+            "6799": 948
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 16,
+          "largest_recorded_frame_gap_seconds": 0.10033370099995409,
+          "capture_span_seconds": 29.790745189000063
+        }
+      ],
+      "screenshots": {
+        "native-vlc/mfp-vlc-smoke/vlc-auto-connect-disabled.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "4c586205937353f3cfb221c9c00421581063eff1cceeb26a6acc40202243b4a8"
+        },
+        "native-vlc/mfp-vlc-smoke/vlc-connected.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "f6047eef1f46161d50fd604fd32cac76bb20a984e9d3c6dbad0f9fab834e0cf9"
+        },
+        "native-vlc/mfp-vlc-smoke/vlc-empty-password.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "a7a5616358931bb95ff086ec75c8a4bad0977c185a4206b88decb8ea55687dbe"
+        },
+        "native-vlc/mfp-vlc-smoke/vlc-endpoint-round-trip.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "06a77f8a920807fc509bc8f0b28d2ea07ba049297f92e33e358f5a81a3bdc826"
+        },
+        "native-vlc/mfp-vlc-smoke/vlc-playing-serial.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "675f487b3c771b51505143c394a90a1ddc82e5d3eac7fdc7e5d3e54fbbf964b2"
+        },
+        "native-vlc/mfp-vlc-smoke/vlc-restored.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "002a1e9bebff4842f8d13f497a1f8704edfb251555ac118bab9d4d7ff74eddde"
+        }
+      },
+      "end_seconds": 1497.16,
+      "guest_test_user": "uid=1000",
+      "failure_signals": [
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # dbus-daemon[1856]: [session uid=1000 pid=1856 pidfd=5] Cannot set up inotify for '/root/.nix-profile/share/dbus-1/services': Permission denied"
+      ]
+    },
+    {
+      "case": "Native Chromium HTML video through Serial",
+      "fixture_sha256": "cffb073b261b932e2536e34c99de9d57e3e21ca609a6fe1ab020a085094be503",
+      "artifact": "native-web-player",
+      "state": "FAIL",
+      "exit": 1,
+      "start_seconds": 1497.16,
+      "elapsed_seconds": 233.78,
+      "copied_files": 6,
+      "pty": [
+        {
+          "relative_path": "native-web-player/mfp-web-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "binary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "binary_matches_timeline": true,
+          "frames": 0,
+          "commands": 0,
+          "axis_minimum_maximum": null,
+          "l0_fixture_value_counts": {},
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": null,
+          "interval_ms_maximum": null,
+          "largest_recorded_frame_gap_seconds": null,
+          "capture_span_seconds": null
+        }
+      ],
+      "screenshots": {
+        "native-web-player/mfp-web-smoke/last.png": {
+          "size": [
+            600,
+            480
+          ],
+          "sha256": "3ffbcce6d9cde67238d4bab203a87d2a5f33c0876cd1b9cb63ebb9a24540f8b7"
+        }
+      },
+      "end_seconds": 1730.95,
+      "guest_test_user": "uid=1000",
+      "failure_signals": [
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # dbus-daemon[1999]: [session uid=1000 pid=1999 pidfd=5] Cannot set up inotify for '/root/.nix-profile/share/dbus-1/services': Permission denied",
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # Traceback (most recent call last):",
+        "vm-test-run-multifunplayer-native-sources-credentials> machine #     raise AssertionError(f\"Timed out waiting for {description}\")",
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # AssertionError: Timed out waiting for real browser reached its own paused start position",
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # Traceback (most recent call last):",
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # OSError: [Errno 39] Directory not empty: '/tmp/mfp-web-test-w76bdb3b/config/multifunplayer/Web'"
+      ],
+      "browser_observations_count": 0,
+      "browser_observations_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "case": "Native GPUI Plex account and Companion through serial TCode",
+      "fixture_sha256": "22c0726be02e7e8292513c17bf2cb339a5c3c936d375d23e443cd5b8cd7a865d",
+      "artifact": "native-plex",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 1730.95,
+      "elapsed_seconds": 242.98,
+      "copied_files": 16,
+      "pty": [
+        {
+          "relative_path": "native-plex/mfp-plex-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "e8076854c09a0547b8e5bc5c7771905e5b73828e1e1b452cc71470a8ca49f94d",
+          "binary_sha256": "6bc9fb4b6a290a3ab6e3b458623830864a48e9e7bde272d5922c3ebce25a373f",
+          "binary_matches_timeline": true,
+          "frames": 12495,
+          "commands": 74970,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4489,
+              5311
+            ],
+            "R1": [
+              4412,
+              5712
+            ],
+            "R2": [
+              4699,
+              5756
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 3599,
+            "5000": 2548,
+            "6799": 5995
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 21,
+          "largest_recorded_frame_gap_seconds": 30.39248675099998,
+          "capture_span_seconds": 164.25979808400007
+        }
+      ],
+      "screenshots": {
+        "native-plex/mfp-plex-smoke/accounts.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "b175f221555f44915e5fb1a711991b825797e0e31579d89bef2f9fc7fd072213"
+        },
+        "native-plex/mfp-plex-smoke/after-seek.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "1ec50b2e558de571f1ba6ef17c7e0aff4d562093a29bcf5b91b26bf23fa5b2ed"
+        },
+        "native-plex/mfp-plex-smoke/read-only.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "ad41f6a7d1f972be26f3b3911152a4a44ec2d1fd788630c90d7fbb81429d7913"
+        },
+        "native-plex/mfp-plex-smoke/remote-play.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "74c70ac769d6492a2edb131661e9613ec5eb1d653b6baa9c5b2609ebf422b892"
+        },
+        "native-plex/mfp-plex-smoke/reopened.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "74ef69c5c278d8eb4875365ed300448145e5680e08743888a462974812f88def"
+        },
+        "native-plex/mfp-plex-smoke/restored-token.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "6950ab64e214c6c30d98c6453f3bfb5c6c19f4f95a079c6e262737d740e8606d"
+        },
+        "native-plex/mfp-plex-smoke/revoked-control.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "60d447a0abb4ec428c6142e52740f5044d019c87061c638fa6980a4ae58ec7ff"
+        },
+        "native-plex/mfp-plex-smoke/selected.png": {
+          "size": [
+            600,
+            573
+          ],
+          "sha256": "9845da56674dcd9aca4659f2761401e6b9640b6c3ccbf1117e847db4f0dea559"
+        }
+      },
+      "end_seconds": 1973.92,
+      "guest_test_user": "uid=1000",
+      "failure_signals": [
+        "vm-test-run-multifunplayer-native-sources-credentials> machine # dbus-daemon[2614]: [session uid=1000 pid=2614 pidfd=5] Cannot set up inotify for '/root/.nix-profile/share/dbus-1/services': Permission denied"
+      ],
+      "plex_controls": {
+        "commands": [
+          "play",
+          "seekTo",
+          "pause"
+        ],
+        "seek_ms": 19982,
+        "poll_ids": [
+          1,
+          3,
+          5
+        ],
+        "saved_key": true,
+        "saved_auto_connect": true,
+        "saved_settings_keys": [
+          "auto_connect",
+          "controller_id",
+          "device_id",
+          "endpoint",
+          "saved_key",
+          "visible"
+        ]
+      }
+    },
+    {
+      "case": "Native GPUI Zoom Player TCP fixture through serial TCode",
+      "fixture_sha256": "b8de8a04d54275dd83fe675286ff7a44b969af10f574ea1147611aa02c7e36c2",
+      "artifact": "native-zoom",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 1973.92,
+      "elapsed_seconds": 112.71,
+      "copied_files": 8,
+      "pty": [
+        {
+          "relative_path": "native-zoom/mfp-zoom-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "3761e88b1285dd5ff6c2928dc89c2ede6b0893e2e22c47a6ee0a4f244043db9a",
+          "binary_sha256": "8d39563c2101cd88c2b1baf3c82096bbb638d3a470fe154629502779bf380ae7",
+          "binary_matches_timeline": true,
+          "frames": 2921,
+          "commands": 17526,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4466,
+              6306
+            ],
+            "R1": [
+              4400,
+              6191
+            ],
+            "R2": [
+              4333,
+              6063
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 284,
+            "5000": 982,
+            "6799": 994
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 16,
+          "largest_recorded_frame_gap_seconds": 0.07213989399997445,
+          "capture_span_seconds": 30.90897390200007
+        }
+      ],
+      "screenshots": {
+        "native-zoom/mfp-zoom-smoke/zoom-playing-serial.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "027ac928ca2f3b1e34a67c2b0704011915ac62c1182054829094288e20611104"
+        },
+        "native-zoom/mfp-zoom-smoke/zoom-restored.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "5fef51b367aabf840cb423aa409907971d04b2dda31e7660704d1885d07a3d96"
+        }
+      },
+      "end_seconds": 2086.63,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI MPC HTTP peer fixture through serial TCode",
+      "fixture_sha256": "8e517d8779aa8aedbfe1d1484b80cc093e0911a76f337b08106758f15a9ad3df",
+      "artifact": "native-mpc",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 2086.63,
+      "elapsed_seconds": 137.24,
+      "copied_files": 11,
+      "pty": [
+        {
+          "relative_path": "native-mpc/mfp-mpc-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "8fa7d9cf8cd0aef2c9373e26ffa69d7c3e6f95058e9247dfb4e0457142bde5b9",
+          "binary_sha256": "55e47145b8d22c5cd2ba7578ba5c4d51de0c3146cd79810a5c5aecc5527de921",
+          "binary_matches_timeline": true,
+          "frames": 6280,
+          "commands": 37680,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4150,
+              5550
+            ],
+            "R1": [
+              3900,
+              6038
+            ],
+            "R2": [
+              4620,
+              6112
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 1178,
+            "4100": 964,
+            "6499": 1,
+            "6799": 3575
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 16,
+          "largest_recorded_frame_gap_seconds": 0.06776000899981227,
+          "capture_span_seconds": 66.99122736899972
+        }
+      ],
+      "screenshots": {
+        "native-mpc/mfp-mpc-smoke/mpc-closed.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "7fdcb4229bd3175440aa8e3525278999ecf93c8542434c3e7e92ee6e852c5d2d"
+        },
+        "native-mpc/mfp-mpc-smoke/mpc-connected.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "f19e3ccb18a976c6dc388159b5deb12edd1184eb15eb92dc078e17afb1130331"
+        },
+        "native-mpc/mfp-mpc-smoke/mpc-reopened.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "c200bdc5e8a9423f5113cde9a3d2bbda0bba442e81e97f893abcb9011de94ec5"
+        },
+        "native-mpc/mfp-mpc-smoke/mpc-restored.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "dca0013667fd93205226ad1b37ea7e856bd76d8c25cbe46414d08aba023a99ee"
+        },
+        "native-mpc/mfp-mpc-smoke/mpc-seek.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "76551a0b2a2c616b4de1205a93f18fc0fcf5535555552a8e312cb1134b11d1df"
+        }
+      },
+      "end_seconds": 2223.87,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI Whirligig TimeCodeServer through serial TCode",
+      "fixture_sha256": "d3776e39d3c15349fd2a407b2fe3200f5c8d9f470c7a51f1f158473b1010cc78",
+      "artifact": "native-whirligig",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 2223.87,
+      "elapsed_seconds": 136.2,
+      "copied_files": 9,
+      "pty": [
+        {
+          "relative_path": "native-whirligig/mfp-whirligig-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "69f8f9fdb198bfb4e3736cd7524fecd4f4dae6a2a65620554f8d60be8ab50e1e",
+          "binary_sha256": "19e4af6e7e7682e17fe0f2ad6034052f56f6ddb20f907dba2f564bb87ac008d6",
+          "binary_matches_timeline": true,
+          "frames": 6340,
+          "commands": 38040,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              4991,
+              5016
+            ],
+            "R1": [
+              4980,
+              5013
+            ],
+            "R2": [
+              4987,
+              5005
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 1528,
+            "3800": 1,
+            "4100": 1,
+            "5000": 2480,
+            "6199": 1,
+            "6799": 504
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 16,
+          "largest_recorded_frame_gap_seconds": 0.03755812600002173,
+          "capture_span_seconds": 67.64545660700014
+        }
+      ],
+      "screenshots": {
+        "native-whirligig/mfp-whirligig-smoke/connected-endpoint.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "0bd58fe0205868bc5d5b253607d76deeedb8e45f031d9c1705bd9290d4cd8097"
+        },
+        "native-whirligig/mfp-whirligig-smoke/playing-serial.png": {
+          "size": [
+            600,
+            700
+          ],
+          "sha256": "155e627439d28c9e2449f7e7bbcfc66304c8169421cd803e315dcb5a28884e82"
+        },
+        "native-whirligig/mfp-whirligig-smoke/restored.png": {
+          "size": [
+            600,
+            546
+          ],
+          "sha256": "82c95a2cc1f57b585521d2d1fdcba516e3ff6f2b2aa0a96d1179f71ecebc996c"
+        }
+      },
+      "end_seconds": 2360.08,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    },
+    {
+      "case": "Native GPUI media path rules and URL-to-file mapping",
+      "fixture_sha256": "7d825f9a6ca11bc60f379ecba61fe18687fc7fb4806d779c8ed16e9867925e97",
+      "artifact": "native-media-path",
+      "state": "PASS",
+      "exit": 0,
+      "start_seconds": 2360.08,
+      "elapsed_seconds": 340.58,
+      "copied_files": 11,
+      "pty": [
+        {
+          "relative_path": "native-media-path/mfp-media-path-smoke/serial-wire.jsonl",
+          "jsonl_sha256": "34462fb46c52c0396a60c2b0a9b0aff7d8bb32465790ec2ff97321231a6af56f",
+          "binary_sha256": "b7a0bda9a4a6d43d913e632fa7459b252c5d2282e03af9389637abf45192ab2c",
+          "binary_matches_timeline": true,
+          "frames": 26277,
+          "commands": 157662,
+          "axis_minimum_maximum": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              5000,
+              5000
+            ],
+            "L2": [
+              5000,
+              5000
+            ],
+            "R0": [
+              5000,
+              5000
+            ],
+            "R1": [
+              5000,
+              5000
+            ],
+            "R2": [
+              5000,
+              5000
+            ]
+          },
+          "l0_fixture_value_counts": {
+            "3200": 14074,
+            "4400": 1,
+            "5000": 3483,
+            "6199": 2,
+            "6499": 1,
+            "6799": 6937
+          },
+          "l0_l1_fixture_pair_counts": {},
+          "untimed_frames": 0,
+          "interval_ms_minimum": 0,
+          "interval_ms_maximum": 20,
+          "largest_recorded_frame_gap_seconds": 21.98144484600016,
+          "capture_span_seconds": 303.9159982269998
+        }
+      ],
+      "screenshots": {
+        "native-media-path/mfp-media-path-smoke/map-file.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "f854c64d8a00ad08ddb8665b3bb7411251779b7508844b46b3d4380ca83f180c"
+        },
+        "native-media-path/mfp-media-path-smoke/mapped.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "3163a19c33a6cb0c9e65b898d3c47c2700e5be4c08848fb5e8e9cff4673328aa"
+        },
+        "native-media-path/mfp-media-path-smoke/modifiers-first-rule.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "fcc6dde9b7130606c5e0a1886ac808e37ed7742f7dab5d7073f9e5c4fd75ad81"
+        },
+        "native-media-path/mfp-media-path-smoke/modifiers-ordered.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "c28ecf5ca61471305efedc2d05c033cfd1d83dfa29db8da1a9e43b89669e2ee3"
+        },
+        "native-media-path/mfp-media-path-smoke/restored.png": {
+          "size": [
+            600,
+            760
+          ],
+          "sha256": "195cf7c4076e2b0ea6da443bfcddd8f5f1d24dd53cd6313e7f6e301ed036f398"
+        }
+      },
+      "end_seconds": 2700.65,
+      "guest_test_user": "uid=1000",
+      "failure_signals": []
+    }
+  ]
+}

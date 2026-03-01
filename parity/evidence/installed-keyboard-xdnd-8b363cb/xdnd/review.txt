@@ -1,0 +1,10 @@
+ordered observed target {'L0': 5000, 'L1': 5000, 'L2': 5000, 'R0': 5000} frames 1169 span 0 1168
+ordered observed target {'L0': 5000, 'L1': 3200, 'L2': 6799, 'R0': 4100} frames 788 span 1362 2149
+ordered observed target {'L0': 5899, 'L1': 3200, 'L2': 6799, 'R0': 4100} frames 368 span 2330 2697
+Complete raw/monotonic capture 2698 frames 16188 commands 30.25471700700001 seconds
+raw and JSONL digest 75791266986879be8d2f5365826b381b64b92fab3cc4e07066e622dffca1e84e f0639bc6c229960e2cd47838b25cbe6d977080cec801d27b6d76a37fffdbba31
+CRC valid multiple-script-drop.png (600, 760) cfb1f3ca26202c816f28733497c92cfa2b034efcd56b16c50a407ed9765071d2
+CRC valid single-script-drop.png (600, 760) 69b8fb54a04ea34f90700377d86aaf648adb5c5937a1ce68acc1e019991bb1d5
+mpv log SHA256 673cc01e7e96460f98f62fa44d2d50f3f5ebdd42b37195637c652ed9a83f7893
+actual mpv paused at eight seconds (Paused) A: 00:00:08 / 00:00:30 (27%)
+last Serial frame L05899I11 L13200I11 L26799I11 R04100I11 R15000I11 R25000I11

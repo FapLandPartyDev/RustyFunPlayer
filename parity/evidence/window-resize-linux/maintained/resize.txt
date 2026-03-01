@@ -1,0 +1,1 @@
+PASS native X11 placement, stacking and manual resizing across normal restarts

@@ -1,0 +1,9 @@
+# Unchanged author plugin through a native serial shortcut
+
+The native GPUI Shortcut tab captured a `RESET` button from an actual kernel PTY and bound Button Press to `HelloWorld::ResetAfter::Set`. The unchanged author sample compiled with the native .NET 10.0.15 helper. The action declared a double field called Value with default 10, minimum 1, step 1 and one visible decimal place. [Pinned author sample](https://gist.github.com/Yoooi0/a5976f75574e09cc683aec01a1df804c#file-simpleplugin-cs)
+
+The test entered `5.25`, reopened the numeric editor, applied one increment and verified that the saved argument was exactly `6.25`. The visible field and bound-action summary use one decimal place. A button press while the Settings window was open did not invoke the action.
+
+Each of two fresh application sessions produced one exact mpv `time-pos` command of `0.0000` followed by exact `L0=3200` on the PTY. The second session first held mpv at 6.5 seconds to check that restoring the saved binding did not apply the threshold prematurely. After the real button press, the unchanged plugin reset the player. Both serial sessions closed cleanly. The independent SR6 emulator accepted all 8,520 recorded commands and reached exact targets on all six axes. The trace SHA-256 is `68335e7dc05111b2bf818f3bb50626783081a410ff4c2f535b21bfe4a41744a9`.
+
+The independent review compared the native idle window with the original 96-DPI 1.32.1 capture and found close geometry in the Shortcut tab. The reviewed implementation scopes registration to actions declared during source startup and currently renders zero-argument and numeric actions. A dedicated native modal window hosts this tab. The other root Settings tabs, other gesture types, the broader built-in action catalog, cross-plugin registration and invocation, and interactive plugin views require completion. Hosted CI and installed NixOS checks have been configured for the workflow and require their own run evidence.

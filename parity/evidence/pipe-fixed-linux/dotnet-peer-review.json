@@ -1,0 +1,1 @@
+{"runtime": ".NET 10.0.15", "server_direction": "In", "pipe_name": "mfp-review-dotnet-in", "frames_received": 376, "exact_low": "L03200", "exact_high": "L06799", "fresh_reconnect_frame": "L06799\n", "quiet_peer_close_detected": true, "live_removal_delivered_eof": true, "removed_target_did_not_reconnect": true, "other_transport_settings_preserved": true}

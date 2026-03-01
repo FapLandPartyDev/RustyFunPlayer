@@ -1,0 +1,683 @@
+{
+  "sourceAudit": {
+    "sourceCommit": "d5dd19fed4098876c27d28ad679ebef8a01c9caf",
+    "exportTree": "665720c03657453023117b2a5ad2b46bf6586445",
+    "auditedExportFiles": 4668,
+    "exportDifferences": [
+      "nix/integration-test.nix"
+    ],
+    "packageInputs": 1039,
+    "exactCommitPackageInputs": 1039,
+    "guestFixtureInputs": 57,
+    "nixPackageDeriver": "/nix/store/193wps7rlkapygrh0cq1m3ssqmisxxsz-multifunplayer-0.1.0.drv",
+    "emulatorPinnedFiles": 41
+  },
+  "packageTestSuites": [
+    [
+      31,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      78,
+      0,
+      0
+    ],
+    [
+      22,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "packageTestsPassed": 195,
+  "package": {
+    "path": "/nix/store/kilpjgy1r9w62f8s59ybp67bmq6dx9kv-multifunplayer-0.1.0",
+    "bytes": 82576720,
+    "sha256": "16175a9ec60359c5e79589d8cfc07e1da9043eb685154588d8b37dd9c12c8b2e",
+    "deriver": "/nix/store/193wps7rlkapygrh0cq1m3ssqmisxxsz-multifunplayer-0.1.0.drv"
+  },
+  "elfSha256": "08a4b8f81061290a1a5237438067f53fbf903a50fb6fce58782c10ca95c31184",
+  "wrapperSha256": "4cae664945bc4fe15c9fbed60f157b707685dc6b698edf32c5de6a62180a03a4",
+  "guestSystem": "/nix/store/xli8qp1dyjpkj5mck813qalxgnfvpfcz-nixos-system-machine-test",
+  "guestUid": 1000,
+  "qemuCleanupPid": 448986,
+  "reapedObservedPids": {
+    "virtiofs_nix-store": 449003,
+    "virtiofs_shared": 449004,
+    "virtiofs_xchg": 449005,
+    "qemu": 449012
+  },
+  "result": {
+    "path": "/nix/store/g2rg80jp0xw4mfp4s4a1bibd213fwi6m-vm-test-run-multifunplayer-native",
+    "bytes": 2168320,
+    "sha256": "c5ad2518ce604952f348c8ffc28b5902656a3e0680d5a70788a3c8806467e5be",
+    "deriver": "/nix/store/8il6c0h2wqzdi35jz4q0p3ifvxwicxk1-vm-test-run-multifunplayer-native.drv"
+  },
+  "cases": {
+    "indexed": {
+      "passed": true,
+      "files": {
+        "mfp-indexed-serial/fresh-zero-settings.png": "1f5f4e8b7c8a531f00939711d827932095d95676c8173ce233fea4a781e67594",
+        "mfp-indexed-serial/mpv.log": "418894186d03d21551287f05fdd0e92bc7e3a285e8f09ae660fd45ab5a956a81",
+        "mfp-indexed-serial/initial-two-serial.png": "c9ad2cd996173e9f98b4250931e3290d64683ea1d6a80fff3046c1f02a45da67",
+        "mfp-indexed-serial/fresh-zero-with-running-one.png": "e070fab37644dc50abf092ebb6006be1cdb1aad8080c9c9267c79fca0b7a15e8",
+        "mfp-indexed-serial/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-indexed-serial/initial.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-indexed-serial/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-indexed-serial/reused-zero-both-connected.png": "6cc6c5d3c412673941db0b28c8d9a609ac1f8f8743385ce3bab0e57ebf4ee9d4",
+        "mfp-indexed-serial/initial-settings.json": "8498aebc6550b114568e5ff8461306fe50fa702a0cf83ff33c8162988dc01fcd",
+        "mfp-indexed-serial/restart-settings.json": "9f55cb3e3f799b4612b191c1629a4e96a923444b578eeaa4d1f0300bd9812806",
+        "mfp-indexed-serial/restart-two-serial.png": "8f8dedd60d2dc6fb33d5c20e85df8d95903e45093c66ef822f7689eab298fd95",
+        "mfp-indexed-serial/primary/serial-wire.jsonl": "7e56b2231d7b3c765c92ae93c9d0248123204d981267d299dea413b13f588e6d",
+        "mfp-indexed-serial/primary/serial-wire.bin": "4cca75df92c0285a2ffe573dea03196be37bf161196e076c8ece547184f3557c",
+        "mfp-indexed-serial/secondary/serial-wire.jsonl": "8cfb5df7ff192b72098862fcbebf0decdc955ccff7659e4d3195adc32f6f0248",
+        "mfp-indexed-serial/secondary/serial-wire.bin": "5c768f2e582f8a8244730b0ce9a70840bf18f0e1b97ee1879fd4664edb13a381"
+      },
+      "workflow": {
+        "primaryTargetFrames": [
+          407,
+          4523,
+          5606,
+          9855,
+          11384,
+          11385
+        ],
+        "secondaryPolledEvents": [
+          {
+            "frames": [
+              0,
+              5
+            ],
+            "values": {
+              "L0": 3500,
+              "L1": 3500,
+              "L2": 3500,
+              "R0": 3500,
+              "R1": 3500,
+              "R2": 3500
+            },
+            "interval": 10025,
+            "start": 165.377037998,
+            "end": 165.392498063
+          },
+          {
+            "frames": [
+              6,
+              11
+            ],
+            "values": {
+              "L0": 6499,
+              "L1": 6499,
+              "L2": 6499,
+              "R0": 6499,
+              "R1": 6499,
+              "R2": 6499
+            },
+            "interval": 15025,
+            "start": 182.511602305,
+            "end": 182.52991385
+          },
+          {
+            "frames": [
+              12,
+              17
+            ],
+            "values": {
+              "L0": 3500,
+              "L1": 3500,
+              "L2": 3500,
+              "R0": 3500,
+              "R1": 3500,
+              "R2": 3500
+            },
+            "interval": 10025,
+            "start": 277.079754113,
+            "end": 277.081129986
+          },
+          {
+            "frames": [
+              18,
+              23
+            ],
+            "values": {
+              "L0": 6499,
+              "L1": 6499,
+              "L2": 6499,
+              "R0": 6499,
+              "R1": 6499,
+              "R2": 6499
+            },
+            "interval": 15025,
+            "start": 282.439421612,
+            "end": 282.439812164
+          },
+          {
+            "frames": [
+              24,
+              29
+            ],
+            "values": {
+              "L0": 3500,
+              "L1": 3500,
+              "L2": 3500,
+              "R0": 3500,
+              "R1": 3500,
+              "R2": 3500
+            },
+            "interval": 10025,
+            "start": 303.86994141,
+            "end": 303.870768331
+          },
+          {
+            "frames": [
+              30,
+              35
+            ],
+            "values": {
+              "L0": 6499,
+              "L1": 6499,
+              "L2": 6499,
+              "R0": 6499,
+              "R1": 6499,
+              "R2": 6499
+            },
+            "interval": 15025,
+            "start": 435.608044422,
+            "end": 435.609472257
+          }
+        ],
+        "secondaryExpectedEventIndices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "primarySilenceDuringRemovalSeconds": 126.24942582,
+        "survivingProfileUnchanged": true,
+        "selectedIndexInitially": 1,
+        "selectedIndexAfterReuse": 0
+      },
+      "streams": {
+        "primary": {
+          "frames": 11386,
+          "commands": 68316,
+          "bytes": 683346,
+          "frameWidths": {
+            "6": 11386
+          },
+          "rawSha256": "4cca75df92c0285a2ffe573dea03196be37bf161196e076c8ece547184f3557c",
+          "jsonlSha256": "7e56b2231d7b3c765c92ae93c9d0248123204d981267d299dea413b13f588e6d",
+          "spanSeconds": 313.22956266,
+          "bounds": {
+            "L0": [
+              3200,
+              6799
+            ],
+            "L1": [
+              2000,
+              7999
+            ],
+            "L2": [
+              2000,
+              7999
+            ],
+            "R0": [
+              2000,
+              7999
+            ],
+            "R1": [
+              2000,
+              7999
+            ],
+            "R2": [
+              2000,
+              7999
+            ]
+          },
+          "intervalMillis": {
+            "0": 18,
+            "10": 1530,
+            "11": 56670,
+            "12": 4740,
+            "13": 2082,
+            "14": 864,
+            "15": 366,
+            "16": 276,
+            "17": 186,
+            "18": 108,
+            "19": 144,
+            "20": 78,
+            "21": 54,
+            "22": 60,
+            "23": 72,
+            "24": 42,
+            "25": 42,
+            "26": 18,
+            "27": 48,
+            "28": 36,
+            "29": 30,
+            "30": 12,
+            "31": 12,
+            "32": 36,
+            "34": 24,
+            "35": 42,
+            "36": 6,
+            "37": 6,
+            "38": 12,
+            "39": 12,
+            "40": 6,
+            "42": 18,
+            "43": 18,
+            "45": 18,
+            "46": 6,
+            "47": 12,
+            "48": 30,
+            "49": 18,
+            "51": 18,
+            "52": 12,
+            "54": 12,
+            "56": 6,
+            "57": 24,
+            "60": 12,
+            "61": 6,
+            "63": 12,
+            "64": 6,
+            "66": 18,
+            "67": 6,
+            "68": 18,
+            "69": 12,
+            "70": 12,
+            "71": 6,
+            "72": 18,
+            "73": 12,
+            "74": 24,
+            "76": 18,
+            "77": 24,
+            "78": 12,
+            "79": 6,
+            "81": 6,
+            "82": 6,
+            "84": 6,
+            "88": 6,
+            "90": 6,
+            "91": 6,
+            "93": 6,
+            "94": 6,
+            "97": 12,
+            "98": 6,
+            "100": 6,
+            "102": 6,
+            "104": 18,
+            "105": 6,
+            "106": 6,
+            "112": 12,
+            "113": 6,
+            "116": 6,
+            "121": 12,
+            "124": 12,
+            "126": 6,
+            "128": 6,
+            "129": 6,
+            "130": 12,
+            "134": 6,
+            "135": 6,
+            "137": 12,
+            "141": 6,
+            "148": 6,
+            "154": 6,
+            "161": 6,
+            "165": 6,
+            "185": 6,
+            "210": 6,
+            "213": 6,
+            "229": 6,
+            "281": 6
+          },
+          "final": {
+            "L0": 6199,
+            "L1": 7999,
+            "L2": 7999,
+            "R0": 7999,
+            "R1": 7999,
+            "R2": 7999
+          },
+          "timedEmulatorReplayExit": 0
+        },
+        "secondary": {
+          "frames": 36,
+          "commands": 36,
+          "bytes": 468,
+          "frameWidths": {
+            "1": 36
+          },
+          "rawSha256": "5c768f2e582f8a8244730b0ce9a70840bf18f0e1b97ee1879fd4664edb13a381",
+          "jsonlSha256": "8cfb5df7ff192b72098862fcbebf0decdc955ccff7659e4d3195adc32f6f0248",
+          "spanSeconds": 270.232434259,
+          "bounds": {
+            "L0": [
+              3500,
+              6499
+            ],
+            "L1": [
+              3500,
+              6499
+            ],
+            "L2": [
+              3500,
+              6499
+            ],
+            "R0": [
+              3500,
+              6499
+            ],
+            "R1": [
+              3500,
+              6499
+            ],
+            "R2": [
+              3500,
+              6499
+            ]
+          },
+          "intervalMillis": {
+            "10025": 18,
+            "15025": 18
+          },
+          "final": {
+            "L0": 6499,
+            "L1": 6499,
+            "L2": 6499,
+            "R0": 6499,
+            "R1": 6499,
+            "R2": 6499
+          },
+          "timedEmulatorReplayExit": 0
+        }
+      }
+    },
+    "legacy": {
+      "passed": true,
+      "files": {
+        "mfp-serial-polled-smoke/update-type.png": "c71280fff589446ad2295a4c5a542b23ed19bd605225ff56eef12d87f8f89af1",
+        "mfp-serial-polled-smoke/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-serial-polled-smoke/mpv.log": "b515f93b59c028f7dba58ba08f6de904a274eb36f9eeb2659fad69fd480e4c69",
+        "mfp-serial-polled-smoke/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-serial-polled-smoke/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-serial-polled-smoke/update-type-restored.png": "d568c59b271087ddcadbbc836df4231de30a490a8519749347910084183ed9ba",
+        "mfp-serial-polled-smoke/restarted.png": "d568c59b271087ddcadbbc836df4231de30a490a8519749347910084183ed9ba",
+        "mfp-serial-polled-smoke/serial-wire.jsonl": "4a95d6fe50d5671a7b1668eedc30241a32f0dc0bae2eaaf6ecf7bd9af63d1368",
+        "mfp-serial-polled-smoke/connected.png": "c71280fff589446ad2295a4c5a542b23ed19bd605225ff56eef12d87f8f89af1",
+        "mfp-serial-polled-smoke/serial-wire.bin": "ecbb6bdca47b3a2f22c97a943014955555dc7ba34a24b77555f61e6466705297"
+      },
+      "workflow": {
+        "groups": [
+          {
+            "frames": [
+              0,
+              5
+            ],
+            "values": {
+              "L0": 4100,
+              "L1": 6799,
+              "L2": 6799,
+              "R0": 6799,
+              "R1": 6799,
+              "R2": 6799
+            },
+            "interval": 5025,
+            "start": 510.911574611,
+            "end": 510.912795157
+          },
+          {
+            "frames": [
+              6,
+              11
+            ],
+            "values": {
+              "L0": 5599,
+              "L1": 3800,
+              "L2": 3800,
+              "R0": 3800,
+              "R1": 3800,
+              "R2": 3800
+            },
+            "interval": 5025,
+            "start": 511.190783002,
+            "end": 511.193003954
+          },
+          {
+            "frames": [
+              12,
+              17
+            ],
+            "values": {
+              "L0": 4400,
+              "L1": 6199,
+              "L2": 6199,
+              "R0": 6199,
+              "R1": 6199,
+              "R2": 6199
+            },
+            "interval": 5025,
+            "start": 511.226774727,
+            "end": 511.228871641
+          },
+          {
+            "frames": [
+              18,
+              23
+            ],
+            "values": {
+              "L0": 5599,
+              "L1": 3800,
+              "L2": 3800,
+              "R0": 3800,
+              "R1": 3800,
+              "R2": 3800
+            },
+            "interval": 5025,
+            "start": 548.124920716,
+            "end": 548.125898214
+          },
+          {
+            "frames": [
+              24,
+              29
+            ],
+            "values": {
+              "L0": 4400,
+              "L1": 6199,
+              "L2": 6199,
+              "R0": 6199,
+              "R1": 6199,
+              "R2": 6199
+            },
+            "interval": 5025,
+            "start": 548.155506167,
+            "end": 548.15704966
+          }
+        ],
+        "quietBeforeFirstSeekSeconds": 0.2779878449999842,
+        "initialReconnectPolledGroupPresent": false
+      },
+      "streams": {
+        "legacy": {
+          "frames": 30,
+          "commands": 30,
+          "bytes": 360,
+          "frameWidths": {
+            "1": 30
+          },
+          "rawSha256": "ecbb6bdca47b3a2f22c97a943014955555dc7ba34a24b77555f61e6466705297",
+          "jsonlSha256": "4a95d6fe50d5671a7b1668eedc30241a32f0dc0bae2eaaf6ecf7bd9af63d1368",
+          "spanSeconds": 37.24547504899999,
+          "bounds": {
+            "L0": [
+              4100,
+              5599
+            ],
+            "L1": [
+              3800,
+              6799
+            ],
+            "L2": [
+              3800,
+              6799
+            ],
+            "R0": [
+              3800,
+              6799
+            ],
+            "R1": [
+              3800,
+              6799
+            ],
+            "R2": [
+              3800,
+              6799
+            ]
+          },
+          "intervalMillis": {
+            "5025": 30
+          },
+          "final": {
+            "L0": 4400,
+            "L1": 6199,
+            "L2": 6199,
+            "R0": 6199,
+            "R1": 6199,
+            "R2": 6199
+          },
+          "timedEmulatorReplayExit": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "environment": {
+    "date": "2026-12-03",
+    "power_profile": "balanced",
+    "gpu_render_node": true,
+    "compositor_renderer": "gles2",
+    "wine": "wine-11.0",
+    "multifunplayer": "1.32.1 self-contained",
+    "rustyfunplayer": "0.1.0",
+    "settle_seconds": 30,
+    "sample_seconds": 60,
+    "fps_seconds": 30
+  },
+  "wine": {
+    "startup_ms": {
+      "runs": [
+        5701,
+        5409,
+        5606,
+        6759,
+        5381
+      ],
+      "median": 5606
+    },
+    "idle": {
+      "seconds": 60,
+      "cpu_percent": 31.7,
+      "rss_mib": 727.4,
+      "pss_mib": 472.2,
+      "threads": 128.2,
+      "processes": 11
+    },
+    "play": {
+      "seconds": 60,
+      "cpu_percent": 112.9,
+      "rss_mib": 749.3,
+      "pss_mib": 494,
+      "threads": 129,
+      "processes": 11
+    },
+    "vals": {
+      "seconds": 60,
+      "cpu_percent": 123.1,
+      "rss_mib": 760.6,
+      "pss_mib": 504.9,
+      "threads": 128,
+      "processes": 11
+    },
+    "vals_fps": {
+      "median": 55,
+      "min": 52,
+      "max": 57
+    }
+  },
+  "rfp": {
+    "startup_ms": {
+      "runs": [
+        405,
+        420,
+        538,
+        360,
+        355
+      ],
+      "median": 405
+    },
+    "idle": {
+      "seconds": 60,
+      "cpu_percent": 0,
+      "rss_mib": 104.9,
+      "pss_mib": 84.4,
+      "threads": 36,
+      "processes": 1
+    },
+    "play": {
+      "seconds": 60,
+      "cpu_percent": 3.7,
+      "rss_mib": 114.3,
+      "pss_mib": 93.9,
+      "threads": 36,
+      "processes": 1
+    },
+    "vals": {
+      "seconds": 60,
+      "cpu_percent": 26.5,
+      "rss_mib": 114.9,
+      "pss_mib": 94.4,
+      "threads": 36,
+      "processes": 1
+    },
+    "vals_fps": {
+      "median": 61,
+      "min": 59,
+      "max": 62
+    }
+  }
+}

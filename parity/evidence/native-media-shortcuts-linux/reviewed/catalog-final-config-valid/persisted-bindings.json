@@ -1,0 +1,50 @@
+[
+  {
+    "button": "TIME",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "Media::Position::Time::Set",
+        "value": 6.25,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "PERCENT",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "Media::Position::Percent::Set",
+        "value": 0.75,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "TOGGLE",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "Media::PlayPause::Toggle",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "ref": "760104c29efda82f216a23793826b74891a20c41",
+  "Git_entries": 2490,
+  "differences": [
+    "nix/integration-test.nix"
+  ],
+  "mode_differences": [],
+  "manifest_entries_verified": 2490
+}

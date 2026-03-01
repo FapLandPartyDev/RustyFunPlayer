@@ -1,0 +1,68 @@
+{
+  "commit": "c3019675ab67828b4e28ae8d283dd049f24eccc7",
+  "system": "x86_64-linux",
+  "user": "mfp-test",
+  "uid": 1000,
+  "package": "/nix/store/ryldc8k86yxkb50ialkh642anjdajls5-multifunplayer-0.1.0",
+  "packageSource": "/nix/store/hv6i9zjd1v7s6z87qx87f6aj5ddq1b4m-source",
+  "driverSource": "/nix/store/im9ir9c1l4v6k2ki7vfa53gapk7dd770-source",
+  "testResult": "/nix/store/c9g729bpqdjxka3sg6bji9z4mn0vpgv1-vm-test-run-multifunplayer-native",
+  "packageFileCount": 877,
+  "driverFileCount": 3,
+  "packageFilesSha256": "5c2a354e80ace398b2ecadcfe35fe04b011794c68d336c490be1204ab5bb3b4c",
+  "driverFilesSha256": "e6834ad29cb6cd15625a3cbb5e9c6dc36eafb4824366af0d9454f3979fcffe1a",
+  "fileRecordFormat": "<GitMode> <file SHA256> <repo path>\\n",
+  "appSha256": "19076155cfaed8169fd89b0eb06d7b122864f5a0565433ca79701b026494a9c3",
+  "frames": 55527,
+  "commands": 333162,
+  "spanSeconds": 634.70940657,
+  "serialSha256": "565c2749830667f297f018407fd2aafac414d66c8b5ea74f958671d3798e4ce2",
+  "binaryMatchesOrderedFrames": true,
+  "observations": {
+    "conventional": {
+      "frameNumber": 37923,
+      "time": 735.528847505,
+      "data": "L03400I11 L12840I11 L23200I11 R04196I11 R14357I11 R25434I11\n"
+    },
+    "withinGroup": {
+      "frameNumber": 39847,
+      "time": 755.845837232,
+      "data": "L04200I10 L12840I10 L23200I10 R05005I10 R14996I10 R24997I10\n"
+    },
+    "reload": {
+      "frameNumber": 41143,
+      "time": 769.580617209,
+      "data": "L04600I11 L12840I11 L23200I11 R05002I11 R14999I11 R24998I11\n"
+    },
+    "switch": {
+      "frameNumber": 43084,
+      "time": 790.48509976,
+      "data": "L06199I11 L15000I11 L26499I11 R04990I11 R15003I11 R24990I11\n"
+    },
+    "return": {
+      "frameNumber": 45350,
+      "time": 814.4070999,
+      "data": "L03400I11 L12840I11 L23200I11 R04995I11 R14979I11 R25021I11\n"
+    },
+    "clearBeforeKeyboard": {
+      "frameNumber": 46661,
+      "time": 828.382583374,
+      "data": "L05000I11 L12840I11 L23200I11 R05000I11 R15000I11 R25000I11\n"
+    },
+    "restoreByKeyboard": {
+      "frameNumber": 48205,
+      "time": 844.80402241,
+      "data": "L03400I11 L12840I11 L23200I11 R04992I11 R14991I11 R25007I11\n"
+    },
+    "clearBeforeMouse": {
+      "frameNumber": 48800,
+      "time": 851.136863315,
+      "data": "L05000I10 L12840I10 L23200I10 R04994I10 R14994I10 R25004I10\n"
+    },
+    "restoreByMouse": {
+      "frameNumber": 50306,
+      "time": 867.121782346,
+      "data": "L03400I11 L12840I11 L23200I11 R05001I11 R15000I11 R25000I11\n"
+    }
+  }
+}

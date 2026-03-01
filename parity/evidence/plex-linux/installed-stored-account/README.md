@@ -1,0 +1,9 @@
+# Installed NixOS Plex and saved account
+
+The booted x86-64 NixOS guest used the installed MultiFunPlayer from `630355f` as UID 1000. The fixture preselected account ID `1` and typed its API token in the desktop. The installed application played, sought to exactly 19,982 ms, and paused. Its Companion polls had IDs 1, 3 and 5. The two read-only windows produced no remote command. [Guest log](nixos.log) · [Companion commands](capture/commands.json) · [Polls](capture/polls.json)
+
+A fresh app process restored the masked token through Secret Service and resumed exact Serial output. The settings saved the endpoint, account and controller ID with a vault indicator. Both app exits closed their Serial descriptors. [Restored token](capture/restored-token.png) · [Reopened app](capture/reopened.png) · [Saved settings](capture/saved-plex.json)
+
+Independent review matched all 975 package inputs to the source commit and all 28 guest-driver files to the validation snapshot. The 13,459 raw and JSONL serial frames match byte for byte. The unchanged pinned SR6 emulator accepted 80,754 commands at the captured reception intervals and reached all six exact final targets. The captures are gzip-compressed and their uncompressed hashes are recorded. [Hashes](inputs.sha256) · [Wire report](wire-audit.json) · [Raw Serial](capture/serial-wire.bin.gz) · [Timed Serial](capture/serial-wire.jsonl.gz)
+
+Earlier tests changed the peer's capability while test gestures were still queued. The retained traces show an extra seek before Play in one run and an extra seek after Pause in another. The passing driver waits for a painted layout change after each read-only input sequence before re-enabling the peer. This installed checkpoint covers a stored account and an owned Companion fixture. Manual account selection in the installed UI and an installed run against a real Plex server remain open. [Exact guest driver](guest-driver.py) · [Earlier command traces](historical-failures)

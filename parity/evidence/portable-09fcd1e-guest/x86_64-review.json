@@ -1,0 +1,45 @@
+{
+  "candidate": "09fcd1efa2125a25b7064088e55c9f0d8f02e08d",
+  "candidate_archive_sha256": "0147d90357240d5b88a04e0eecb859585824587ce838fef94fd351adaeb92968",
+  "candidate_elf_sha256": "8d5f825964bb551c36699240c06a0ca038c72df64b897a503ef3d154703fc92a",
+  "guest_archive_sha256": "633748284c5e870ccd177e7e77d2b8f86042b2ef1efee3e645736ae5d2041944",
+  "source_and_packaged_files_verified_in_guest": true,
+  "ubuntu_noble": true,
+  "guest_glibc_2_39": true,
+  "ordinary_uid_1000": true,
+  "standalone_runtime_10_0_15": true,
+  "loader_resolved_all_listed_dependencies": true,
+  "exact_elf_hash_observations": 2,
+  "checked_external_media_fixture": true,
+  "plugin_protocol_pass_banners": 5,
+  "case_status": {
+    "x11-information": 0,
+    "x11-settings_migration": 0,
+    "x11-source_tabs": 0,
+    "x11-source_scan_order": 1,
+    "x11-media-shortcuts-tcg": 0,
+    "plugin-protocol-tcg": 0
+  },
+  "scan_timings": {
+    "firstFallbackSeconds": 3.3537380065588422,
+    "rescanAfterDisconnectSeconds": 12.499357425457106,
+    "violations": [
+      "rescan began 12.499s after Internal disconnected"
+    ]
+  },
+  "wire_captures": {
+    "source_scan_order": {
+      "frames": 3747,
+      "lowSamples": 0,
+      "highSamples": 3409
+    },
+    "media_shortcuts": {
+      "frames": 33745,
+      "lowSamples": 12580,
+      "highSamples": 13726
+    }
+  },
+  "orderly_poweroff": true,
+  "runtime_aggregate_pass": false,
+  "distribution_approval": false
+}

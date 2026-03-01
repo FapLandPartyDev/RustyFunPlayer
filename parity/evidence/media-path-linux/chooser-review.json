@@ -1,0 +1,13 @@
+{
+  "same-resource-query": [
+    {
+      "kind": "find_replace",
+      "find": "https://example.invalid/media/original.mp4?ticket=b",
+      "replace": "/tmp/mfp-path-cases-5xwhijk8/same-resource-query/mapped-local.wav",
+      "match_case": true,
+      "use_regular_expressions": false
+    }
+  ],
+  "stale-a-b-a": [],
+  "stale-after-file-check-launch": []
+}

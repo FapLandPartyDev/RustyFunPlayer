@@ -1,0 +1,1 @@
+PASS native pipe PolledUpdate with exact mpv segments, reconnect and persistence

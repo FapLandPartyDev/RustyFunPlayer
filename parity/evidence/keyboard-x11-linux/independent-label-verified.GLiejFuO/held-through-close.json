@@ -1,0 +1,11 @@
+{
+  "ctrl_is_down_in_x_query": true,
+  "expected": [
+    "left",
+    "left"
+  ],
+  "actually": [
+    "left",
+    "left"
+  ]
+}

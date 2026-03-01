@@ -1,0 +1,19 @@
+{
+  "registered": true,
+  "registry": [
+    "sha256:fca33a9bfb94ce49a03b33f4843318127d356eac84ffda4ceba1478c4823484b",
+    6840328,
+    "/nix/store/lnvljcbrx02jv6fx7djigkflv1jbpjlz-vm-test-run-multifunplayer-native.drv"
+  ],
+  "driverFailure": false,
+  "captured": {
+    "native-mpv-auto": "/home/node/.nix-portable/nix/var/nix/builds/nix-108756-2801319761/shared-xchg/native-mpv-auto",
+    "native-mpv-settings": "/home/node/.nix-portable/nix/var/nix/builds/nix-108756-2801319761/shared-xchg/native-mpv-settings",
+    "native-internal": "/home/node/.nix-portable/nix/var/nix/builds/nix-108756-2801319761/shared-xchg/native-internal",
+    "native-plugin-checkbox": "/home/node/.nix-portable/nix/var/nix/builds/nix-108756-2801319761/shared-xchg/native-plugin-checkbox"
+  },
+  "sr6Exit": {
+    "native-mpv-auto": 0,
+    "native-internal": 0
+  }
+}

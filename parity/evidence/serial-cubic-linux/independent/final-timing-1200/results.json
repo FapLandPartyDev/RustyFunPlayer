@@ -1,0 +1,9 @@
+{
+  "baud_rate": 1200,
+  "inter_command_elapsed_ms": 133.95626295823604,
+  "wire": [
+    "D1\n",
+    "L06879I25\n",
+    "L06879I2000\n"
+  ]
+}

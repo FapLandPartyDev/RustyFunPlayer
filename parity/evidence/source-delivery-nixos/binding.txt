@@ -1,0 +1,17 @@
+{
+  "frozen_full_manifest_files": 2720,
+  "frozen_full_manifest_mismatches": [],
+  "package_input_files": 950,
+  "package_input_mismatches": [],
+  "fixture_files": 23,
+  "fixture_mismatches": [],
+  "fixture_patch_exact": true,
+  "installed_elf": "/home/node/.nix-portable/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0/bin/.multifunplayer-wrapped",
+  "installed_elf_sha256": "fe030f4c5e94558fe748182a8e8c3edd1320f922d49097a6ae0f05d4b7277111",
+  "wrapper_sha256": "2ba22e4d9b0afd8ecf6095c6e649c603ab414fadf9e2b44638b14fe2af71ffa7",
+  "system_path_symlink": "/nix/store/x66hiph3iv8lj9nbk724bqml1y9dd5dz-multifunplayer-0.1.0/bin/multifunplayer",
+  "system_sw_symlink": "/nix/store/401jz1j5whbl3q9hkmzvn94j6q7mjdwf-system-path",
+  "source_files_changed_between_installed_and_7765737": [
+    "crates/mfp-adapters/src/serial/blocking.rs"
+  ]
+}

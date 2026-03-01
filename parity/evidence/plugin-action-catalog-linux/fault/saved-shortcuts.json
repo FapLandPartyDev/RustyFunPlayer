@@ -1,0 +1,34 @@
+[
+  {
+    "button": "LATE",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "LiveCatalog::Late",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KEEP",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "LiveCatalog::Keep",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

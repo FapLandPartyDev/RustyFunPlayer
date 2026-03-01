@@ -1,0 +1,10 @@
+d71b49601ac8d0f0a72dcacae1a1c82c64767580f2482216cb17db7e0751fc63  ./README.md
+65cf0222418bb01dfe73ecfdaf42801f957545e3dca709b618595e43766253c2  ./initial/independent-review.json
+856f167a405465e70673bd410d3de2f3bdee599955a91e6ceaffbe32eb830ebb  ./initial/zoom-sr6.txt
+bb49176c12b4292d8cfa34810da3df5d5ef2d995a80f36148e8bc10a66262ed0  ./retest/independent-review.json
+76dd8677eeb0be8341eee39b6ad32e783ef166f1cf2916bdc298942a12243f4e  ./retest/restored-peer.json
+f45d0721d13cb0b9ee49add87a0ee98900b1252c9cf71eb4ff5fb4713711cbbc  ./retest/restored.png
+fb79925105fc4d0580c370e75352dc9488880ef7a1de6f9e644fea963d374217  ./retest/vlc-auto-connect-disabled.png
+6b5111fca5c07f6cda9c6a89683d7b8b581117260cbb781d1cd690cca5e56bb1  ./retest/vlc-endpoint-round-trip.png
+7de8794845671f8f7ba361534c51ed54d650c93d852bf82a84c4e46e8b540fcf  ./retest/vlc-sr6.txt
+f435b1e540b30844c9985656fe957e9bec9e7eba495a31118b1d269429b9db40  ./retest/whirligig-sr6.txt

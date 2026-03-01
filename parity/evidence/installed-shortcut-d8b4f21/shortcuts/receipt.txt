@@ -1,0 +1,14 @@
+Intentional driver difference mpv.py 6cf16bcc047205c6c005899c5553059456a768b663b3c5ceac9c5ed26339cbc0
+Intentional driver difference smoke_shortcut_x11.py 32420a80f9921e91919dd560af8e4b375e850acc0bd03f3bdc57deafce1c334a
+Intentional driver difference smoke_tcode_gestures_x11.py 4f7375ca6ec53b59300a51712524174b942a052e432d9ce89ec0b8946b601a5a
+GUI inputs 31 committed unchanged: 28
+Exact pinned author C#: 4n9dy2jdfv5b3r9z2jib5539li34fv96-SimplePlugin.cs 7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45
+Provenance C# driver allows only timing/retry adaptations for verification and keeps the assertions.
+CRC-valid PNGs 29
+Persisted REBOUND exact disabled value 6.25 bits 4019000000000000
+real mpv zero seek commands gui-wire.jsonl 3 eeb7a7bfcc6087dd2aeddc0a9e39a76e3c13ea739cbf127fb21d441e2bbcbf46
+real mpv zero seek commands gui-restarted-wire.jsonl 1 d6009e2c10d27ed619d974bf91aaecce9714a8f1cf165bcd36de9c5b00dc6c3e
+guest Serial raw/JSONL complete matching frames with monotonic timestamps 43927 elapsed 502.10399360699995
+raw SHA256 7fdd92c11551f3d1896ab349fe5d082657a19fc5f97770dc959449cc176fb733
+JSONL SHA256 75f855ce96525a013bbe87d8985f8de9a6e69138e1b44cc0276fa1d2195076ea
+Last frame L03200I12 L15000I12 L25000I12 R04987I12 R15002I12 R24987I12

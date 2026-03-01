@@ -1,0 +1,6 @@
+291618e66c5f59469bd4510c1ce7a2789519d014eb3b70e1337637385182171d  crates/mfp-ui/src/app/internal.rs
+f9dfe546b2b7ed96d6cdbaa319a4b741f0acf4cb7216752951dd4ff590bde14a  crates/mfp-ui/src/app/media_server.rs
+9b41e952b16ac30fb0ecc96e7b8a39e9cf4878ec8d6832147180337da6ab3e1b  crates/mfp-ui/src/app/tcp_source.rs
+db2c70f44f23309a17640aa552d1d8c7b76c165a3548c9c44f5857b59fac9231  crates/mfp-ui/src/app/vlc.rs
+bdd13425ff0937a70bab8d13dea005530b501c731a18ab1bc6958b8ed4003880  crates/mfp-ui/src/app/web_source.rs
+f47c5aef26895be103e9a983506f42b96879659a808cf44b9c148f2013d48d62  tools/gui/smoke_mpc_owned_window_x11.py

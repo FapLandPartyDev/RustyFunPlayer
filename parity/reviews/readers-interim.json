@@ -1,0 +1,32 @@
+{
+  "batches": [
+    {
+      "batch": "broad",
+      "cases": 13993,
+      "differences": 0
+    },
+    {
+      "batch": "broad2",
+      "cases": 79269,
+      "differences": 0
+    },
+    {
+      "batch": "broad3",
+      "cases": 741,
+      "differences": 0
+    },
+    {
+      "batch": "broad4",
+      "cases": 60606,
+      "differences": 0
+    }
+  ],
+  "source": {
+    "crates/rfp-core/src/script/json.rs": "f0b3b8a906b3e11139db3ae09df198aab41867d3e3ac722319c2131290899152",
+    "crates/rfp-core/src/script/mod.rs": "8e5a7fb8f96ac06b61733f53022381e5005a81d201a1189e8b4616337e4539ab",
+    "crates/rfp-core/src/script/number.rs": "360a25002d5f30dd7a1a46ef73a2d3cb759207eaa3a25f40d89a3686ab252321",
+    "crates/rfp-core/src/script/raw.rs": "79b828b15876ca38ea821bf685d576a046bd229e17614b590d90fa81266d4082",
+    "crates/rfp-core/src/script/reader.rs": "41b8956c58bf14d717b01baa0324d681fe2f8e762994830a355d8e219319a891",
+    "crates/rfp-core/src/script/timespan.rs": "a27d10a5f81ae618582d88009c4c397632f445eccb421b2abdb231dd4f6ae7a4"
+  }
+}

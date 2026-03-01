@@ -1,0 +1,13 @@
+# Exact x86-64 desktop AT-SPI check
+
+**Scoped PASS for discovery, named roles, focus, and one complete accessible dialog workflow. Full accessibility review remains open.**
+
+The exact sealed 09fcd1e release ELF `8d5f825964bb551c36699240c06a0ca038c72df64b897a503ef3d154703fc92a` ran on native x86-64 with Noble PRoot userspace, the default system ELF interpreter and an isolated host Xvfb/Openbox display at X629. The live executable path was `/review/multifunplayer`. The test used an isolated D-Bus session as ordinary UID 1000 and a separate real AT-SPI 2.62.0 registry bus. It reused the already available runtime and Python D-Bus client. It sent no browser handoffs or physical output.
+
+The registry initially had no application. The opened desktop registered `multifunplayer` with role 75 (application) and exposed `MultiFunPlayer` with role 23 (frame). The `Information`, `Plugins` and `Settings` controls had names and role 43 (push button). `MPV`, `Internal` and all six visible axis tabs had names and role 37 (page tab). Clicking Internal with the X11 pointer set its Focused state, and the session received seven focused-state signals.
+
+The test invoked the `click` action on the named Information button via AT-SPI. The window painted the actual dialog and the tree gained a role-16 dialog with named Patreon, Documentation, GitHub and Close child buttons. A second AT-SPI click on Close dismissed the dialog and retired its nodes. The Internal tab appeared in the real cache. Normal window close returned 0, the application unregistered, and all owned X629 and D-Bus processes exited. [Live result](direct-work/result-identity/result.json) · [Independent assertions](independent-observations.json) · [Actual dialog](direct-work/result-identity/information.png)
+
+The dialog's own accessible Name is empty. Eighteen of the 28 idle push-button nodes have an empty Name. The raw `Accessible.GetRoleName` method returned UnknownMethod. Numeric `GetRole` and the pinned enum supplied the classifications above. The evidence covers one X11 screen and does not establish complete keyboard traversal, complete name coverage, AT-SPI actions on other controls, Wayland, or screen-reader usability.
+
+Earlier setup attempts preserved missing D-Bus configuration/PATH and a missing UID entry in the private Noble base. The loader-wrapper probe registered as `ld-linux-x86-64.so.2`. The direct executable registered correctly. Its tree refresh tolerates UnknownObject during node retirement and requires a subsequent complete tree that has removed the modal. The configuration, authorization and production sources stayed read-only.

@@ -1,0 +1,464 @@
+{
+  "Review": "RoundtripDates default DateTime/RoundtripKind/no custom format with explicitly selected UTC local timezone",
+  "DateUTC": "2026-11-18T02:33:27.106693+00:00",
+  "Verdict": "SCOPED PASS for UTC-only evaluated-date boundary",
+  "ProductReaderRuntimeVerdict": "FAIL; host timezone discovery/DST/default reader/application/plugin/UI acceptance remains unapproved; no first-commit approval",
+  "ProductionEdits": false,
+  "RootOrOtherReviewerOraclesBuilt": false,
+  "ExpectedOutputsReusedFromOtherReviewer": false,
+  "SourceHashesInitial": {
+    "crates/rfp-core/src/script/json_reader/dates.rs": "7da9bed34a5083a0d37d01f4901270088fd72244f09b302cffac53db9aa651cf",
+    "crates/rfp-core/src/script/json_reader/values.rs": "141ed3458f65766618a4596b0ab513c8bfee021d75efa99b9ee075510bedce1d",
+    "crates/rfp-core/src/script/json_reader.rs": "28ecb9395cd16747cd49b196cc24182c8f46d8a74b289977aaf7a3769714ebeb",
+    "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "CurrentSourceHashesAtFinalization": {
+    "crates/rfp-core/src/script/json_reader/dates.rs": "7da9bed34a5083a0d37d01f4901270088fd72244f09b302cffac53db9aa651cf",
+    "crates/rfp-core/src/script/json_reader/values.rs": "8932bee09c8a99e5d9136adba66aab81cafd06ef993dfde234e257d2ef8a23f8",
+    "crates/rfp-core/src/script/json_reader.rs": "4ff3c3496412637e290b75ad8727a5e8263c8f9550f7d1f6d17cd147f9ac4fab",
+    "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "ExactDependencyBoundaries": [
+    {
+      "File": "crates/rfp-core/src/script/json_reader/values.rs",
+      "Boundary": "pub(super) fn small_integer",
+      "CopiedSHA256": "9d08b19e68f23e472d4e18cde2855dc077a8b4c10a81b8313c6a1ecb36bf36d8",
+      "CurrentSHA256": "9d08b19e68f23e472d4e18cde2855dc077a8b4c10a81b8313c6a1ecb36bf36d8",
+      "ByteEqual": true
+    },
+    {
+      "File": "crates/rfp-core/src/script/json_reader.rs",
+      "Boundary": "pub trait DateParser",
+      "CopiedSHA256": "60d43449f4eeba6f67b95faf96c624fcdad16bacc3541ac53d186cf3e83e6fc0",
+      "CurrentSHA256": "60d43449f4eeba6f67b95faf96c624fcdad16bacc3541ac53d186cf3e83e6fc0",
+      "ByteEqual": true
+    }
+  ],
+  "SurroundingReaderDrift": "values.rs and json_reader.rs changed during review outside this date-helper scope. The exact small_integer function and DateParser trait used by the frozen copied build remain byte-identical to current production. ClrString and dates.rs are unchanged. No acceptance is given to other changed reader code; no authorship of those changes is inferred here.",
+  "Reference": {
+    "ActualAssembly": "Pinned actual Newtonsoft.Json Nuget13.0.3 net6.0 DLL, executed on pinned .NET9.0.0",
+    "AssemblySHA256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "NugetRepositoryCommit": "0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "DirectMethod": "Internal DateTimeUtils.TryParseDateTime(StringReference, DateTimeZoneHandling.RoundtripKind, null dateFormatString, InvariantCulture, out DateTime)",
+    "OverloadWarning": "StringReference overload is intentional. DateTimeUtils string overload uses a different stricter DateTime.TryParseExact ISO path and is not the expected function.",
+    "SourceProvenance": [
+      {
+        "Name": "DateTimeUtils.cs",
+        "URL": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/DateTimeUtils.cs",
+        "SHA256": "50ac164a240b692bbea1eec080fe08aba3a7bf1e89734feae6dfeb60a5eac3b6",
+        "CopiedSourceByteEqual": true
+      },
+      {
+        "Name": "DateTimeParser.cs",
+        "URL": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/DateTimeParser.cs",
+        "SHA256": "86af1cf8a1fe84c6c0b4001d074db60cd948bd69a087012acd2f4a11c6a51fd0",
+        "CopiedSourceByteEqual": true
+      },
+      {
+        "Name": "ConvertUtils.cs",
+        "URL": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/ConvertUtils.cs",
+        "SHA256": "c218a880f8450becccf0d0a9a6ac72d61e62896821ac0758d55f5355757a9645",
+        "CopiedSourceByteEqual": true
+      }
+    ],
+    "MIT": true
+  },
+  "Environment": {
+    "NativeMetadata": {
+      "Runtime": "9.0.0",
+      "Zone": "UTC",
+      "OffsetTicks": 0,
+      "SupportsDST": false,
+      "JsonAssembly": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed"
+    },
+    "TimezoneSelection": "TZ=UTC passed explicitly to fresh native process; TimeZoneInfo.ClearCachedData; startup asserts Local.Id==UTC and zero offsets at DateTime.MinValue/MaxValue.",
+    "NegativeControl": "Running the oracle with TZ=America/New_York refuses before processing input; retained nonzero-exit evidence prevents silently treating a nonUTC local zone as UTC.",
+    "Dotnet": "--fx-version9.0.0 --roll-forward Disable; private SDK9.0.100 global.json",
+    "Rust": "1.100.0; copied production workspace built privately in debug and Release with workspace lto=thin",
+    "OS": "Linux x86_64, native .NET runtime and unchanged original Json.NET assembly"
+  },
+  "Method": [
+    "Independently authored native reflection harness constructs actual internal StringReference with raw char[] prefix/text/tail and real StartIndex/Length. Prefix poisoned with unpaired high surrogates; suffix poisoned with explicit UTF16 units. No original parser code was rewritten.",
+    "All input text crosses JSON as numeric ushort arrays, preserving NUL and unpaired surrogates. Rust uses actual copied ClrString and production RoundtripDates<Utc>.",
+    "Compare parse-success/None, exact i64 ticks, Utc/Unspecified/Local kind strings, ambiguous-DST bit and exception category/parameter. No normalization or tolerated value variants.",
+    "Native ambiguous bit read from actual DateTime._dateData; Rust ambiguous_dst must match. In selected UTC every accepted Local value has false ambiguity.",
+    "Rust DateError::TicksRange maps to native ArgumentOutOfRangeException param ticks; AddDaysRange maps to param value. Complete exception messages/HResult/stack and CLR exception interop are outside this helper result boundary.",
+    "Input, native harness and executables, Rust executables and reference DLL hashes are checked before/after the final differential run. Corpus/output traces and copied build-input hashes retained.",
+    "Other reviewer directory was read only for pristine source; no probe code/expectations reused. Those sources were independently downloaded at the Nuget commit and byte-equal."
+  ],
+  "Results": {
+    "debug": {
+      "Cases": 658310,
+      "Differences": 0
+    },
+    "release": {
+      "Cases": 658310,
+      "Differences": 0
+    }
+  },
+  "InputSHA256": "0bc2e5cb886a5417e485b815b71b1669eaa2e0118616d29b3f1da8831edc1e5b",
+  "Corpus": {
+    "Cases": 658310,
+    "Groups": {
+      "all-u16-iso": 262144,
+      "all-u16-ms-offset": 262144,
+      "zone-grammar": 66430,
+      "calendar": 7392,
+      "time-fraction-boundaries": 26880,
+      "wrapped-millis": 260,
+      "random-millis": 10000,
+      "microsoft-grammar-reference": 3060,
+      "raw-random-mutations": 20000
+    }
+  },
+  "Observed": {
+    "Results": {
+      "NotDate": 569373,
+      "Local": 70294,
+      "Unspecified": 1696,
+      "Utc": 8401,
+      "Error:ArgumentOutOfRangeException:value": 160,
+      "Error:ArgumentOutOfRangeException:ticks": 8386
+    },
+    "Starts": {
+      "0": 437139,
+      "3": 139985,
+      "1": 15037,
+      "2": 59470,
+      "4": 340,
+      "7": 340,
+      "15": 340,
+      "31": 340,
+      "1024": 340,
+      "17": 4979
+    },
+    "Examples": {
+      "NotDate": {
+        "Input": {
+          "Text": [
+            0,
+            48,
+            48,
+            48,
+            45,
+            48,
+            50,
+            45,
+            50,
+            57,
+            84,
+            49,
+            50,
+            58,
+            51,
+            52,
+            58,
+            53,
+            54,
+            43,
+            48,
+            48,
+            58,
+            48,
+            48
+          ],
+          "Start": 0,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": false,
+          "Ticks": null,
+          "Kind": null,
+          "Ambiguous": null,
+          "Error": null,
+          "Param": null
+        }
+      },
+      "Local": {
+        "Input": {
+          "Text": [
+            50,
+            48,
+            48,
+            48,
+            45,
+            48,
+            50,
+            45,
+            50,
+            57,
+            84,
+            49,
+            50,
+            58,
+            51,
+            52,
+            58,
+            53,
+            54,
+            43,
+            48,
+            48,
+            58,
+            48,
+            48
+          ],
+          "Start": 0,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": true,
+          "Ticks": 630874244960000000,
+          "Kind": "Local",
+          "Ambiguous": false,
+          "Error": null,
+          "Param": null
+        }
+      },
+      "Unspecified": {
+        "Input": {
+          "Text": [
+            50,
+            48,
+            48,
+            48,
+            45,
+            48,
+            50,
+            45,
+            50,
+            57,
+            84,
+            49,
+            50,
+            58,
+            51,
+            52,
+            58,
+            53,
+            54,
+            46,
+            48,
+            48,
+            58,
+            48,
+            48
+          ],
+          "Start": 0,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": true,
+          "Ticks": 630874244960000000,
+          "Kind": "Unspecified",
+          "Ambiguous": false,
+          "Error": null,
+          "Param": null
+        }
+      },
+      "Utc": {
+        "Input": {
+          "Text": [
+            50,
+            48,
+            50,
+            48,
+            45,
+            48,
+            49,
+            45,
+            48,
+            50,
+            84,
+            48,
+            51,
+            58,
+            48,
+            52,
+            58,
+            48,
+            53,
+            90
+          ],
+          "Start": 1,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": true,
+          "Ticks": 637135310450000000,
+          "Kind": "Utc",
+          "Ambiguous": false,
+          "Error": null,
+          "Param": null
+        }
+      },
+      "Error:ArgumentOutOfRangeException:value": {
+        "Input": {
+          "Text": [
+            57,
+            57,
+            57,
+            57,
+            45,
+            49,
+            50,
+            45,
+            51,
+            49,
+            84,
+            50,
+            52,
+            58,
+            48,
+            48,
+            58,
+            48,
+            48
+          ],
+          "Start": 0,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": null,
+          "Ticks": null,
+          "Kind": null,
+          "Ambiguous": null,
+          "Error": "ArgumentOutOfRangeException",
+          "Param": "value"
+        }
+      },
+      "Error:ArgumentOutOfRangeException:ticks": {
+        "Input": {
+          "Text": [
+            47,
+            68,
+            97,
+            116,
+            101,
+            40,
+            45,
+            56,
+            48,
+            55,
+            48,
+            53,
+            49,
+            50,
+            54,
+            54,
+            55,
+            56,
+            52,
+            52,
+            55,
+            50,
+            56,
+            56,
+            51,
+            51,
+            41,
+            47
+          ],
+          "Start": 0,
+          "Tail": [
+            4660,
+            55296,
+            65534
+          ]
+        },
+        "Output": {
+          "Parsed": null,
+          "Ticks": null,
+          "Kind": null,
+          "Ambiguous": null,
+          "Error": "ArgumentOutOfRangeException",
+          "Param": "ticks"
+        }
+      }
+    }
+  },
+  "Findings": [],
+  "VerifiedQuirks": [
+    "ISO19..40-unit eligibility, Gregorian leap/calendar validation and hour24 behavior including fractional-zero restriction and terminal AddDays overflow.",
+    "ISO suffix grammar retains unusual accepted forms such as trailing colon/minute-only fields; signed zone hours/minutes through99 are interpreted as original rather than standards-normalized.",
+    "Microsoft dates use unchecked wrapping millisecond multiplication/addition. Some extreme i64 values therefore yield valid ticks; out-of-range wrapped results throw ticks-range errors.",
+    "Microsoft offset presence changes result kind to Local; its numeric offset is not applied to millis for DateTime acquisition. Plus search precedes minus search.",
+    "Microsoft offset-minute validation depends on absolute StringReference StartIndex. Invalid minutes can be accepted at later starts; raw16 corpus preserves this original behavior.",
+    "East/west overflow clamp and Kind.Local behavior match actual UTC runtime at date boundaries. Utc versus Unspecified remains distinct without extra conversions."
+  ],
+  "Limits": [
+    "Only an explicitly selected UTC LocalTimeZone backend is approved. No host timezone discovery, nonzero offsets, daylight-saving transitions, ambiguous local folds, historical zone rules, provider exceptions or global default-reader timezone policy is accepted.",
+    "No DateTimeOffset, custom format, other DateTimeZoneHandling mode or public string-overload parsing approval.",
+    "Private helper results only: no complete JsonTextReader.Read/typed coercion, buffering/reference dispatch, token/value identity, public error wrapping/display, recovery, settings or application integration approval.",
+    "Start is an actual nonnegative valid backing-buffer prefix position. Impossible allocations/usize-overflow starts/reflection-corrupted StringReference ranges are excluded.",
+    "Parser output value semantics checked; native allocation counts, StringReference/string object identity and caller resource ownership are not claimed.",
+    "Execution is native .NET9 on Linux. No native Windows/macOS execution; wider platform acceptance remains open.",
+    "Corpus is finite despite exhaustive individual UTF16 positions. Direct source mapping and exact comparisons provide evidence, not a claim to enumerate every possible arbitrary-length date spelling."
+  ],
+  "WriterProvenance": "All writes/builds/probes under unique /tmp/mfp-json-dates-review-tz0o31z7. No production or other reviewer files modified. Initial native harness compile naming error was fixed privately before data execution; final sources/build logs and exact hashes retained.",
+  "EvidenceSHA256": {
+    "source-hashes.json": "60801714bb6c4885ec6d837bb76433acdd942694c89efaddf07c2a95ab405b34",
+    "source-hashes-final.json": "6c93fb64abb48ec71460d383e86af1ee25d5675f2dd08dc6f7a077074fa77d41",
+    "dependency-boundaries.json": "864e7c5dd878197b8344e55ea963091f32f1451f24ed33896a980fc189b48e1e",
+    "private-build-input-hashes.json": "cc4f78dfde2a8f5fa647d97a564fe070c1676245d5c28dbc6a344b7ba2c512fc",
+    "results.json": "3e9bcac977b05de8782ba68d4d6fca9761ba4c607b2b47e93424055ac72294d3",
+    "cases.jsonl": "0bc2e5cb886a5417e485b815b71b1669eaa2e0118616d29b3f1da8831edc1e5b",
+    "corpus-summary.json": "899a5dfb035b6ba0e37d68ce5baece42597ea4de88834c6584cdc27b2bfe175e",
+    "observed-coverage.json": "225ddc92dcea401e9e7fda9a8ce753431924293a432c7473164fdbf61618444c",
+    "generate.py": "221758b49e8c92a6ace70c876395cfa2ccc1a6e4570bd74c1f6df4244b6bade1",
+    "run.py": "44e89045b1873846c294cdb3a481e73e5bdbe16528dca189e2a32fe0c97e9f7e",
+    "coverage.py": "24abe0f5b51202fb9117951f7ed70539bfd4c338bba19a394eaf52dcb98ca11d",
+    "coverage.log": "e88a777e4acd798058c5b9ed72e14fb86614b052dcfe5496252d559fe05c2391",
+    "run.log": "c106fb3d3c1dfbd778e3def0362d3e83559d7848f117f5da839cb84ca5030023",
+    "native.jsonl": "c1789f662a383cdbfac04836b1db02b48200b904b55e6ca60859a0bc53126365",
+    "debug.jsonl": "03ac3ad3a7b654f49f5dc3b9c2e2bf9254fef35ce4170c8f24fdbe079b07fe03",
+    "release.jsonl": "03ac3ad3a7b654f49f5dc3b9c2e2bf9254fef35ce4170c8f24fdbe079b07fe03",
+    "debug-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "release-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "native/Program.cs": "2dce86a2cb5b65b0b1a8bf087d2a521f7d069ce76930bb9c674009f8c60a5081",
+    "native/Probe.csproj": "2834028df667537b752d7174f855cdaeccbaf50cd9ce409bb1a95e266b0bbaaa",
+    "native/global.json": "d88a714876930294931b64b5bd089cd8707664e8eaca4bff34eb15513617f148",
+    "native-build-final.log": "5e13948510830572f0e3a99c0192ae534c53dc5b71847b1fbfa3f6b16544d83e",
+    "native-runtime.log": "083a56befa75f96d9a4553a70163d637d7d8f01c0344eef47b2ba6bcf6593166",
+    "timezone-negative-control.json": "1ff0168a2b0554ce58258e484faa8e56a7e2e1227345be9562d6446dcd4c0a55",
+    "reference-provenance.json": "6905b03aeacaec9fbf87932b7053f5983d8c74556251c317bcdb518c65b00102",
+    "rust-debug.log": "f3d713adf1a0c7fbde5f6fba51f013a49c512927ac4e3411e3d3eb9187a910bf",
+    "rust-release.log": "a5187f90241e7041a182295486d2121f946cb4eadffdc10d94fb31adf35151fb",
+    "rust/crates/rfp-core/examples/review_dates.rs": "c35d6f7f8084841258819b799d925c481c03615982017f10dd87ff3978cf01a0",
+    "pre-input-attestation/results.json": "cb193de3711b61f6a174cc193da8aef5d20b055651dd2d94f26c7826c100ed27",
+    "pre-input-attestation/run.py": "92089741058c3d3fbcfe9c4a0da372bf79eb01a4d8883f572350ce7d2dea5c91",
+    "reference/DateTimeUtils.cs": "50ac164a240b692bbea1eec080fe08aba3a7bf1e89734feae6dfeb60a5eac3b6",
+    "reference/DateTimeParser.cs": "86af1cf8a1fe84c6c0b4001d074db60cd948bd69a087012acd2f4a11c6a51fd0",
+    "reference/ConvertUtils.cs": "c218a880f8450becccf0d0a9a6ac72d61e62896821ac0758d55f5355757a9645",
+    "reference/authoritative-DateTimeUtils.cs": "50ac164a240b692bbea1eec080fe08aba3a7bf1e89734feae6dfeb60a5eac3b6",
+    "reference/authoritative-DateTimeParser.cs": "86af1cf8a1fe84c6c0b4001d074db60cd948bd69a087012acd2f4a11c6a51fd0",
+    "reference/authoritative-ConvertUtils.cs": "c218a880f8450becccf0d0a9a6ac72d61e62896821ac0758d55f5355757a9645"
+  },
+  "ExternalSHA256": {
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/lib/net6.0/Newtonsoft.Json.dll": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+    "/home/node/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.nuspec": "64aeffca22289eeb3bd32cbe72722ac878d2eadcee9f8885f17daa2e8357c518",
+    "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.Private.CoreLib.dll": "79115b3571c44da6f5f99b1ee491e49894a761810887b25d74b6580414c9e9fa",
+    "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/libcoreclr.so": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9"
+  }
+}

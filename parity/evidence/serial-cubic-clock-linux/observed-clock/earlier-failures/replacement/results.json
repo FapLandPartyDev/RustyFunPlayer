@@ -1,0 +1,13 @@
+{
+  "pass": false,
+  "wrong_frames_before_successor_position": [
+    "L06599I1000\n"
+  ],
+  "all_frames": [
+    "D1\n",
+    "L05399I250\n",
+    "L03800I1000\n",
+    "L06599I1000\n",
+    "L05000I250G0\n"
+  ]
+}

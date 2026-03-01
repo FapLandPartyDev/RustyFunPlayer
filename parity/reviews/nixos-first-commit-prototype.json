@@ -1,0 +1,97 @@
+{
+  "scope": "Read-only NixOS platform-evidence supplement for first-commit native fixed serial playback prototype. No repeat GUI execution and no approval of later application changes or complete strict workflow.",
+  "commit": "6b03410374479ab71a28307b32dc5a952578ddff",
+  "verdict": {
+    "nativeNixosPrototypePlatformReceipt": "PASS",
+    "sourceBinaryDriverProvenance": "PASS within inspected immutable build source, binary/wrapper, realized VM output and captured driver bindings",
+    "completeMpvSerialMilestone": "FAIL / INCOMPLETE: prior strict checks still missing; this closes only nativeNixOS platform-evidence gap for the committed tested prototype",
+    "fullRelease": "FAIL / INCOMPLETE; unfinished features/platforms/plugins and7dependency advisories unchanged"
+  },
+  "binding": {
+    "package": "/nix/store/hv52z7qbm72qw9hy5jpgr1203avxdkqv-multifunplayer-0.1.0",
+    "physicalStore": "/home/node/.nix-portable/nix/store",
+    "unwrappedBinary": "bin/.multifunplayer-wrapped",
+    "unwrappedBytes": 61125280,
+    "unwrappedSHA256": "f52d372411c5f466ce81c91ca5e7abe95070ad7ffc70032addbfc2c4ab18f46b",
+    "wrapperSHA256": "7809c6c6542bd3c6ec38d548681cc36d61a7fe2e805e2068dd8202a3333e6a06",
+    "actualBuildSource": "/nix/store/fcyzlll9bjznrvbr718nl6ka84lmfcg8-source",
+    "frozenApplicationSource": "/tmp/mfp-nix-serial-workflow-final-kiw7jno5",
+    "frozenTestChild": "/tmp/mfp-nix-serial-workflow-hover-7ps0jo4q",
+    "actualGuiDriverSource": "/nix/store/w2nada5dgfw1mx38s8kqxsymanwgg3zd-source",
+    "immutableRuntimeOutput": "/nix/store/1fwvrhh51pp47fhywcvzj2diji1dwgqf-vm-test-run-multifunplayer-native",
+    "sourceComparison": "independent-source-comparison.json",
+    "crateVendorFiles": 790,
+    "crateVendorDifferences": 0,
+    "allIncludedCommittedPackageFiles": 832,
+    "allIncludedCommittedPackageDifferences": 0,
+    "actualDriverFilesMatchFrozenChild": true,
+    "emulatorSource": "emulator-source-binding.json; verify.ts/package/package-lock independently checked byte-equal to6b03410",
+    "authorReceipt": "mfp-nix-first-commit-runtime-proof.json; independently challenged using gitarchive, actualNixsource and actualinstalledbinary, not merely trusted receipt fields"
+  },
+  "runtime": {
+    "completionSeconds": 1195.02,
+    "nativeGuest": "Booted NixOS VM under QEMU softwareCPU fallback; genuine nativeLinuxELF and Mesa26.3 softwareVulkan, Xvfb/Openbox, nativeMPV0.42.0; noWine.",
+    "command": "xvfb-run -a -s -screen0,1280x1024x24 <NixPython> <immutableGuiDriver>/smoke_x11.py --binary /run/current-system/sw/bin/multifunplayer --timeout120 --serial --output/tmp/mfp-gui-smoke",
+    "result": "Testscript run and cleanup completed successfully; realized immutableoutput contains native screenshots/app+mpv logs, complete IPC andserialwire, savedsettings and restart evidence.",
+    "wire": {
+      "frames": 1443,
+      "commands": 3208,
+      "axes": [
+        "L0",
+        "L1",
+        "L2",
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "rawBytes": 32062,
+      "recordedSpanSeconds": 308.4335559059999,
+      "minIntegerValue": 2224,
+      "maxIntegerValue": 7512,
+      "configuredAxisRange": [
+        0.2,
+        0.8
+      ],
+      "rawEqualsConcatenationOfAllJsonlFrames": true,
+      "allTimestampsMonotonicAndFinite": true,
+      "allCommandsCompleteFourDigitNewlineTerminatedTCode": true,
+      "firstFrameAllSixAxes": true
+    },
+    "independentEmulator": "PASS actual completeNixwire3208commands with pinned EroScriptsSR6 implementation. Real-time recorded308s gaps preserved; logsuccess required before finalization.",
+    "testedInteractions": [
+      "Sourceconnect, play/pause/seek and scriptdrop with actual kernelPTY output",
+      "Inversion and restoration observed onserialwire",
+      "Preconfigured20%-80% ranges enforced onobservedwire",
+      "Disconnect/join/no-output-afterDisconnected and reconnect with fresh six-axis dirtyframe",
+      "Normalapplicationclose, completepeerEOF, persisted settings",
+      "Restart actualapp and reconnect using savedpath/pins/ranges, exactL05000 engine-default frame"
+    ],
+    "module": "Testasserts dialout membership only for configuredmfp-test and excludesunrelateduser; workflowdriver itself runs asroot."
+  },
+  "limitations": [
+    "NixOSplatform supplement does not close missing UIrange-edit, speed/smart/offset controls, pause/auto-home timing, scriptreload/clear/staleasync/media-change checks from prior strictworkflowreport.",
+    "NixOSrun did not perform private unplugextension from earlier Linuxreview; no new physical UART/electrical/hardwareflow or unprivilegeddevicepermission runtime claim.",
+    "Root VMdriver with ownedPTY verifies installedpackage execution; selectivegroup policy assertions are not a complete end-userudev/portal/desktopsecurity audit.",
+    "Source snapshot matches firstcommit only. Later Barrier/drainedsettings/shutdown, Reload/pendingmedia cancellation and motioncontrols are explicitly unreviewed here.",
+    "Nativeotherplatforms, ARMfullGUI, pluginexecution/views, complete generateddistributionnotices and advisorymaintenance remain separate.",
+    "No fullvisualparity verdict; inspected restarted screenshot confirms native renderedcontrols rather thanblack/stalesurface, not referencepixel comparison."
+  ],
+  "earlierFailure": {
+    "log": "mfp-nix-serial-workflow-final-runtime.log",
+    "classification": "Applicationhv52package built successfully. Rootlesshost nextderivation was blocked by existing owned/homeless-shelter puritydirectory. Retainedoriginalfailure; parent movedonlyownedbuildhome, no applicationNixOSworkaround. Newhoverdriver adds paintedpopuphoverobservation only; applicationpackage unchanged."
+  },
+  "evidenceContinuity": {
+    "previousWorkflowReport": "/tmp/mfp-desktop-serial-workflow-review-wxrz6can/report.json",
+    "previousWorkflowSHA256": "0e7c289b465dd5a000f55c80ca45973849d23bbec24f5a8a4b60352287936d37",
+    "previousPendingNixos": "Resolved only for firstcommit prototype by this completednativeVM receipt",
+    "oldReports": "Preserved unchanged; supplement doesnotretag oldsubjects or verdicts."
+  },
+  "provenance": {
+    "productionEdits": false,
+    "rootOracleBuilds": false,
+    "broadTestRepeat": false,
+    "subagents": false,
+    "privateReceiptDirectory": "/tmp/mfp-nixos-first-commit-review-bwrveyus",
+    "commands": "gitarchive6b03410 and content comparisons; hash actualimmutableinstalledELF/wrapper; inspect realizedruntime/logs/driver; scan rawwire; inspect screenshot; observe actualcompleted independentemulator log. No physicalports or messages toexternalservices."
+  }
+}

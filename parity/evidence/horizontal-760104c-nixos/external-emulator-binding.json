@@ -1,0 +1,43 @@
+{
+  "package_json_sha256": "bcaf913ad25d8941474037651ed28e02b7a3eb0c904f50addcaf3f8dc157ac0e",
+  "entry_sha256": "9330dc14dbf7c81cd088fc8c7e2b7ea2afbc50db0caa4b0f1f9fa6590fc3965b",
+  "package_metadata": {
+    "name": "@eroscripts/osr-emu",
+    "version": "1.0.0",
+    "packageManager": "bun@1.2.15",
+    "description": "A web-based graphical emulator for open source strokers.",
+    "author": "soritesparadox",
+    "maintainers": [
+      "dimava"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/Eroscripts/osr-emu#readme",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/Eroscripts/osr-emu.git"
+    },
+    "bugs": {
+      "url": "https://github.com/Eroscripts/osr-emu/issues"
+    },
+    "keywords": [
+      "osr",
+      "osr2",
+      "sr6",
+      "stroker",
+      "multi-axis",
+      "robot"
+    ],
+    "main": "osr-emu.ts",
+    "scripts": {
+      "lint": "eslint --fix --cache"
+    },
+    "dependencies": {
+      "three": "^0.176.0"
+    },
+    "devDependencies": {
+      "@antfu/eslint-config": "^4.13.2",
+      "eslint": "^9.27.0"
+    }
+  },
+  "pinned_revision": "15a0c58793ebecba599a2c2cd9e2a12166ce6353"
+}

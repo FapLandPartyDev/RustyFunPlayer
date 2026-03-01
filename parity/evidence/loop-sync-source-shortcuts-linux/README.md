@@ -1,0 +1,10 @@
+# Native loop, Sync, named shortcut and source connection actions
+
+Independent review used exact ELF SHA-256 `6e7c65502de26ffb839a03e0ee6560fb04cd381105ea0aa38ad118cfaeaabc72`. The workspace passed strict Clippy and 304 tests, with 16 opt-in cases ignored. [Editor, loop and Sync review](editor-review.tar.gz) · [Source connection review](source-review.tar.gz) · [Maintained real-peer runs](maintained.tar.gz)
+
+- Paired absolute and signed relative loop actions used the motion owner's position. Real mpv received exact start seeks and repeated the loop when it crossed the end. The test separates the forced media jump from a later decoded audio timestamp.
+- Sync duration and all five original switches updated the current reason filter and persisted exact values. Unrelated custom reasons remained present. Recorded TCode showed an immediate transition when seek Sync was disabled and a timed blend after it was re-enabled. The named shortcuts changed only the first ordinal match among two identically named bindings.
+- All 15 independent editor cases passed. The short Play checkbox retained its compact layout and the longest Sync descriptions grew enough to keep the checkbox visible and clickable. Clearing the native Media Path caused no load or disconnect on mpv. The preceding build separately verified that a cleared path still stops real VLC and keeps its control connection open.
+- A Serial-triggered group switched from mpv to a hidden Internal source and back. Commands ran after the new ownership transition. The independent run held a real MPC-HC status request, saw the next group stay queued, and then verified live Internal motion and fresh mpv ownership after release. Removing a source connection left its GUI tab selection unchanged.
+
+The archives preserve the hidden checkbox and cleared-path failures, the retained runtime witnesses, and the fixture corrections for asynchronous paint and decoded media position. The pinned emulator reached exact final targets on every axis in the accepted traces. Paired Windows views, physical devices and an installed NixOS run of this revision remain open. [Checksums](SHA256SUMS)

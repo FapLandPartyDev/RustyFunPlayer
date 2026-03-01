@@ -1,0 +1,43 @@
+{
+  "app_elf_sha256": "213baf35b64de147c5a5c48258b368a558d3bcf3e6b724853bd14d8ea99ea9df",
+  "application_and_runtime_before_after_match": true,
+  "archive_sha256": "ad1a4543aec4618b62371348c9d6caa08e43e86b1847e02882eff2f0835e2bb1",
+  "desktop_start_values": [
+    12,
+    13,
+    0
+  ],
+  "dotnet_elf_sha256": "3e0024310c5c159060c3822cc3e7363823a0a5157b35a3cc82e21b461310eb8f",
+  "driver_ended": "2026-11-21T07:25:54Z",
+  "driver_exit": 0,
+  "driver_started": "2026-11-21T07:15:40Z",
+  "final_persisted_values_asserted_by_fixture": {
+    "lifecycle": 14,
+    "recovery": 1,
+    "transient": 2
+  },
+  "fixture_exit": 0,
+  "fixture_sha256": "ea1ccd340894f4896005e624c2efcce772210eb8d4b9e3adb040d8acf80b9a9d",
+  "guest_architecture": "aarch64",
+  "guest_glibc": "2.39",
+  "guest_os": "Ubuntu 24.04.5 LTS",
+  "guest_result_archive_sha256": "c51724f23a5b9d3042ba48d00081b876faa2de6a77525e71f0cca12d1d236776",
+  "guest_uid": 1000,
+  "helper_sha256": "e03dc7ef24dda6301aca1e2b7393f98d0d2439b3223958fd3c698693c58fea1e",
+  "injected_broken_recovery_compile_failure_observed": true,
+  "managed_runtime": "Microsoft.NETCore.App 10.0.15 linux-arm64",
+  "natural_guest_shutdown": true,
+  "original_evidence_unchanged": true,
+  "scope": "quiet QEMU TCG aarch64 Noble desktop plugin lifecycle",
+  "source_commit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "source_subject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "timeout_lines": [],
+  "transient_close_events": 2,
+  "transient_start_values": [
+    0,
+    1
+  ],
+  "verdict": "PASS",
+  "verified_bundle_files": 1264,
+  "verified_source_entries": 4128
+}

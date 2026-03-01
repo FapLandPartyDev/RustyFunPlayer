@@ -1,0 +1,91 @@
+{
+  "scope": "Re-review of observed original Release-engine NaN allowance only",
+  "verdict": "SCOPED PASS: prior provenance blocker closed; no broader parity acceptance",
+  "production_implementation_edits": false,
+  "source_sha256": {
+    "tools/parity/nan.py": "6ab5fc4e1b95136819d6391e9087aa6025f0f9bee8601496b337eb5503ecc249",
+    "tools/parity/test_nan.py": "cc70c80b7f4fa1ea0b34fdda92b73a0dea56457f02787fe63c777ab8b25ec1d4",
+    "tools/parity/check.py": "11e08c29de7baa41107911ea1b8596457638441ec8b1edd841e85cd4e0377b27",
+    "tools/oracle/NanObservations.cs": "26503013a811af43dc3656810d4c369ccd1bdbc8a09a2be465ae56d9c7d6e31b",
+    "tools/oracle/regenerate.py": "df337d1f3518f97722b87cfc450a1c3e5e1270fc64aacdde7fc1d86c13d64ba2",
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "tools/oracle/UpstreamOracle.csproj": "818024914849f3ddf925b28da96b756f42566f055a482d9b868677fbea037371",
+    "tools/oracle/global.json": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+    "crates/rfp-core/tests/upstream_engine.rs": "d747ede6b0e9106569b0e0fc432b65f24139716810df088dbbd629f9b14f241b",
+    "crates/rfp-core/tests/common/mod.rs": "5c6285792721bf287b844137da7363e265313e509617dc50f549ac1cd9f447c2",
+    "parity/nan-oracle.json": "7d410082b2dcf5a219b5c6de7be11f730a088bc77b2f5e38000b47d91b53d9cb",
+    "parity/fixtures/upstream-nan-variants.json": "c1eda8505797e946604a07bf08c3e148af7d478b5679756945c58cae17d92afc",
+    "parity/evidence/original-nan/review.json": "525a13b8d75595692bce3f4ab6de45d32a6a51ec984575b98e7ca73de3b2d81b",
+    "parity/evidence/original-nan/minimal-cases.jsonl": "42b0fb5272e3e711d4d22fd0d11e563beae9ee8f431b61b72cc8b84b72548ea6",
+    "parity/evidence/original-nan/warmup-differences.json": "9e1eba683e319546631cc169a09235a5226057884d86517a6d46f9de9f608ea1"
+  },
+  "checks": {
+    "gate_regressions": "31 unittest cases pass",
+    "integrity": "check.py passes:344upstream files,77views,2289UIentries",
+    "extraction": "extract_engine.py --check passes; EngineSource SHA256 unchanged cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "attestation_attack": "PASS: original NaN review attests different evidence",
+    "release_verifier_mutations": [
+      {
+        "case": "control",
+        "exit": 0,
+        "unobserved_trace_error": false
+      },
+      {
+        "case": "unobserved_nan",
+        "exit": -6,
+        "unobserved_trace_error": true
+      },
+      {
+        "case": "signed_zero",
+        "exit": -6,
+        "unobserved_trace_error": true
+      },
+      {
+        "case": "finite_one_ulp",
+        "exit": -6,
+        "unobserved_trace_error": true
+      }
+    ]
+  },
+  "provenance": {
+    "closed": "Archived observation/input/source/historical assembly metadata now crosschecked with frozen original review attestation; required roles,hashes,exact inputs/traces,4unique cases,orderedL0/R0/V0,tick count and onlyL0.ScriptValue twoNaN patterns enforced.",
+    "historical_limits": "No historical executable archived and SDK not captured; descriptive assembly hash does not establish rebuild reproducibility. Current exact-source verification is separate."
+  },
+  "warmup_analysis": {
+    "algorithm": "No arithmetic rewrite or output normalization.12000warmups instantiate same EngineOracle and call same extracted Tick; finite flag only supplies scale1 and framevalue.25.Original NaN sentinels remain in initial unused fields, which does not alter arithmetic code.",
+    "inputs": "Input JsonNode is only read, not modified; cold/hot checks always use original recorded inputs with finite=false.",
+    "comparison": "Whole JsonNode trace must equal before OR after, with IEEE754 numbers represented as bitstrings. Any unobserved payload,changed finite result,zero sign,error,flag,event or provider call fails. No automatic learning or fixture expansion.",
+    "both_variants": "Not required per run because JIT scheduling is nondeterministic. Parent reproduction log reports both for all4cases; independent control run observed only one per case and all outputs matched approved whole traces."
+  },
+  "execution_environment": {
+    "command": [
+      "/tmp/mfp-dotnet/dotnet",
+      "--fx-version",
+      "9.0.0",
+      "--roll-forward",
+      "Disable",
+      "tools/oracle/bin/Release/net9.0/UpstreamOracle.dll",
+      "--nan-observations",
+      "temporary fixture path"
+    ],
+    "assembly_sha256": "ae90355f0fa4741311b5c30a8ef779035795e17cf87a88696aa0235d7d4b3e70",
+    "tiering_overrides": "DOTNET/COMPlus TieredCompilation,TieredPGO,ReadyToRun,JitMinOpts unset in inspected environment",
+    "globalization": "Initial launch failed missing ICU; rerun set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1. Program already uses invariant culture. No JIT/tiering override used.",
+    "build_limit": "Ran current existing Release oracle assembly; independently verified source extraction and source/compiled files, but did not independently rebuild historical assembly."
+  },
+  "nonblocking_limits": [
+    {
+      "topic": "Standalone invocation",
+      "note": "NanObservations accepts its supplied fixture as expected values; integrity/provenance validation is separate. quality.yml executes check.py before regenerate.py, so combined acceptance enforces archival provenance. Do not treat standalone execution on an arbitrary edited fixture as approval."
+    },
+    {
+      "topic": "Default-tiering assertion",
+      "note": "regenerate.py inherits runtime environment and does not reject all JIT/tiering overrides. Current reviewed run had these unset. Future evidence should capture/reject overrides before claiming runtime defaults."
+    },
+    {
+      "topic": "Schema scope",
+      "note": "New Nan* wrappers reject unknown fields; shared State/Event/Frame/ProviderCall nested types retain their original permissive serde definitions. Current archived inputs/traces are exact and enforced by the integrity checker; no current broader NaN relaxation follows."
+    }
+  ],
+  "broader_status": "FAIL: this grants no feature/UI/plugin/NixOS/hardware/packaging waiver and does not authorize first commit before overall baseline review passes."
+}

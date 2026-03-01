@@ -1,0 +1,84 @@
+{
+  "scope": "Source membership and new common-settings popup: frozen5313e825app/004a694fsource; existing visual and feature failures preserved",
+  "verdict": "Scoped reviewed lifecycle/retention/routing checks PASS; no new concrete production finding",
+  "product_verdict": "FAIL",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "subject_sha256": {
+    "Cargo.lock": "387b34cee6551eb2a54e3f4e40073129704fa1ad0c92abe60899052504fbf0e5",
+    "crates/rfp-ui/src/app.rs": "5313e8250cf86c482bda80bb4cf252f698106e255a70f2f0f0f816f3f368ccec",
+    "crates/rfp-ui/src/assets.rs": "f7ebaf9590cca17425d6a77401eada8ed50f8fc70419852ae9b5bf4f3bf451ab",
+    "crates/rfp-ui/src/app/source.rs": "004a694fae05d7946f23bcc1a8dcb0021db7521ba91ccb5b9239992bcc96f951",
+    "crates/rfp-ui/src/app/playback.rs": "92569aa8811fee5405d8486c3b5906f5218419b11938c29da7477e4c19b8e385",
+    "tools/gui/smoke_x11.py": "d01b72c7b2b14f65266421719e9fc6213c759563468d47a223449bb45ed7f9ac",
+    "tools/gui/mpv.py": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622",
+    "multifunplayer": "b7f72f8d3119ea3f2c8c7266d276d5e667a6ba29ef1acda706484c261110c23d"
+  },
+  "production_hashes_at_end": {
+    "Cargo.lock": "387b34cee6551eb2a54e3f4e40073129704fa1ad0c92abe60899052504fbf0e5",
+    "crates/rfp-ui/src/app.rs": "cd04890eba5da069c87b932e46372bd4398d00a9f63d7edb8ffcd8b45511f26d",
+    "crates/rfp-ui/src/assets.rs": "f7ebaf9590cca17425d6a77401eada8ed50f8fc70419852ae9b5bf4f3bf451ab",
+    "crates/rfp-ui/src/app/source.rs": "004a694fae05d7946f23bcc1a8dcb0021db7521ba91ccb5b9239992bcc96f951",
+    "crates/rfp-ui/src/app/playback.rs": "92569aa8811fee5405d8486c3b5906f5218419b11938c29da7477e4c19b8e385",
+    "tools/gui/smoke_x11.py": "d01b72c7b2b14f65266421719e9fc6213c759563468d47a223449bb45ed7f9ac",
+    "tools/gui/mpv.py": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622"
+  },
+  "new_app_versions": "Any rootAxisValues edits after5313 excluded; tests use private copied frozenbinary only",
+  "source_module_unchanged_at_end": true,
+  "binary_provenance": {
+    "sha256": "b7f72f8d3119ea3f2c8c7266d276d5e667a6ba29ef1acda706484c261110c23d",
+    "source_binding": "Parent explicitly identified b7f72\u2026 as build used by source-removal native smoke, then held builds until reviewer copied/hashed it. Reviewer did not rebuild this1GB GPUI executable. Frozen source snapshots and parent attestation retained; no independent reproducible-build attestation."
+  },
+  "static_findings": {
+    "defaults": "source_visiblefalse; selectedMPVonly after plusmenu; toolbar retained with no selectedsource. Expansionfalse matches originalContentVisibledefault.",
+    "retention": "MpvSource/InputState/expansion fields owned byPlayer survive visibility changes. AutoStart sharedAtomicremainslive; executable nativePath authoritative; argumentInputState remains source of truth at reconnect.",
+    "active_removal": "Marks removal intent, immediately suppresses sourcegeneration, increments generation; await session.shutdown THENownerReset completion. Both awaited even if shutdownErr; final callback validates generation, hides source and applies owner snapshot. Oldsourcecallbacks failgeneration check beforeadmission.",
+    "inactive_removal": "Visibility flips without replacing settings/source objects. Tested after ordinarydisconnect completion.",
+    "popup": "Gear is independentPopover, content rebuilt from current state; endpointdisabledunlessDisconnected. Native test exercised popupfocus/edit/dismissal, plusmenu and bothconnect sessions.",
+    "original_contract": "OriginalAvailableSources retains sourceinstances; ToggleItem adds/activates or awaits semaphore/current-source disconnect thenCloseItem. ContentVisible is shared expansion. Original removesettings do not reset retainedsource config.",
+    "windows_default": "Windows nativepipe namespace with pipename multifunplayer-mpv agrees with original PipeName. No Windows runtime execution accepted."
+  },
+  "independent_native_replay": {
+    "environment": "Isolated Xvfb+Openbox, nativeLinuxGPUI binary, actualmpv, Mesa25lavapipe; noWine. Parent artifacts not overwritten.",
+    "first_session": {
+      "bytes": 593,
+      "frames": 11,
+      "sha256": "6c4fc01820e870391c4ee347ed7e938385302da6498b2610867fa1a059122fdb",
+      "checks": "Exact5observers+play/pause+four seek controls; rawfullstream/genuineGUIEOF verified beforefirstcaptureclose. Active sourcehide leaves app/player processesalive and externalmpvpaused."
+    },
+    "retention": "Readd source: expandedbody retained; exact --keep-open --pause --title=retained-review recovered via realX11Clipboard read from argumentInputState; AutoStart remainsunchecked aftercompletedpaint.",
+    "second_session": {
+      "bytes": 375,
+      "frames": 7,
+      "sha256": "d1f2be5bcbebe794fc7ff039b062d56cbe3536aad341e86f05091d037c632e4d",
+      "checks": "Recreated proxy at same customendpoint; reconnect reaches thatproxy, receives5observers; GUIplay/pause changes independently queried backend; ordinarydisconnect yields genuineGUIEOF and exactentire7frames."
+    },
+    "final": "Inactivehide succeeds afterordinarydisconnect; normalWM_DELETE_WINDOW exits0; app/mpv remainalive acrosssource removal and reconnect until intendedclose.",
+    "owner_reset": "Snapshot cleared script/resource presentation observed in source-removed/readded images; code awaits reset completion and applies authoritativeowner snapshot. No separate private introspection of owner memory duringGPUI run."
+  },
+  "harness_failures_preserved": [
+    {
+      "directory": "harness-stale-before",
+      "reason": "Reviewer captured pre-edit/pre-toggle pixels before queued UI events painted; laterreadd correctly showed editedsettings, so snapshotcomparison failed. Not a production finding."
+    },
+    {
+      "directory": "harness-checkbox-transition",
+      "reason": "Reviewer captured checkbox during fadingcheckmark animation and compared laterstableuncheckedpixelstate. Replaced with completeduncheckedinterior check; exactargumentretention checked via clipboard."
+    }
+  ],
+  "known_failures_not_waived": [
+    "OnlyMPVchoice; other original sources, OneActive membership graph and cross-source switching missing.",
+    "Membership menu disabled whilebusy ratherthan original asynchronoussemaphore waiting.",
+    "No scan/auto-connect scheduling, ScanDelay2500/ScanInterval5000 fields, common settings dialog, persisted membership/activeitem/settings.",
+    "Gear uses temporary nativeIPCendpointPopover instead of originalmodalcommonsettings UI; layout/controls not accepted as visualparity.",
+    "No downloader/clear affordance and fulloriginalsource toolbar/options; existing visual/font/layout parity failures remain.",
+    "No registered plugin observers/native plugin UI parity; no full application/firstcommit acceptance."
+  ],
+  "limitations": [
+    "No standalone native naturalEOF/removal race or fault-injected shutdown/ownerfailure replay in this slice; previous owner/MPV reviews remain separate.",
+    "Arguments retained and copiedexactly, but secondconnection attaches to existingmpv; spawning mpv with retainedarguments not newly reverified.",
+    "OnlyLinux/X11 runtime exercised, notWindows/macOS/Wayland nativepopup/picker.",
+    "Parent binarybuild attestation/sourcehashes plus frozenbinary identity; rootoracles/production were not built or modified by reviewer."
+  ],
+  "evidence_manifest_sha256": "7cd30e52e4ccaade039eb02702a74a33c16a691f1093d7c261a2b8477ae8d40d"
+}

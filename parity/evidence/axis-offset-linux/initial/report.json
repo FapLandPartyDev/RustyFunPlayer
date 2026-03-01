@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "verdict": "HOLD_INITIAL_LAYOUT; PASS_SCOPED_SERIAL_FUNCTIONAL_WORKFLOW",
+  "scope": "Independent real Serial PTY capture/Axis Offset/C# typed action/percentage edit/repeat stop/editor suppression/normal restart. Exact initial frozen candidate only.",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/axis-offset.uVXMfNUn/axis-offset-app",
+    "sha256": "23a51b4e45c80281b084beafb04e70b09a66392b6ae5a236582408fb33f67f3e",
+    "size": 114083968,
+    "mtime_ns": 1795132699461682290,
+    "launcher_sha256": "efc7d6c3f14f5b8754b13d7241834601667586dcdec66a7b1baca2f011be68b9",
+    "helper_sha256": "c7b1811f41ef02bd0bbeeeb40f7d45a27561f6b9d1aa14571d634e1082751d72"
+  },
+  "source_sha256": {
+    "crates/mfp-ui/src/app/shortcuts.rs": "eead73e9de80b55f452c9afdfb444a99a15571749162d6030551ee06a1eadeb5",
+    "crates/mfp-ui/src/app/shortcuts/axis_offset.rs": "94698c3e94dfa18c7767dde8b66bd70c336b0406bff9dc8f2012d8f17b454c77",
+    "crates/mfp-ui/src/app/shortcuts/editor.rs": "f7b4693dd64cf1d421833dfdd0a0e3072233bfb50fcbfe82ec5d8596e61c18a7",
+    "crates/mfp-ui/src/app.rs": "b1e58277e28dd5811f8c5cd5d1ce788970c667f828b3690287ce46b287d8c95f",
+    "crates/mfp-ui/src/app/plugins.rs": "d2a30f783be9a1ad4c18cf68d6d89f3636d28826b8f58fc037a3a3d31798286d"
+  },
+  "runtime": {
+    "display": ":172",
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "dotnet": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+    "app_sessions": 2,
+    "normal_exit_codes": [
+      0,
+      0
+    ],
+    "x172_cleaned_up": true
+  },
+  "finding": {
+    "id": "AXOFF-UI-001",
+    "severity": "BLOCKS scoped compact layout acceptance",
+    "details": "At590x496 default Settings client, Axis Offset options push details card bottom beyond the lower client edge. Invert remains visible near y475 but card lower border/rounded corners and normal outer bottom margin disappear. Vertical border atx20 continues throughy495.",
+    "evidence": [
+      "out/offset-default-settings.png",
+      "out/offset-absolute-speed12_5-invert.png",
+      "out/restored-offset-options.png"
+    ],
+    "source": "entries minimum73px and extra35px third trigger row leave insufficient vertical room; details content has no local scrolling.",
+    "successor": "Parent preparing layout-only compact rows; no successor acceptance in this report."
+  },
+  "independent_checks": [
+    {
+      "result": "PASS",
+      "check": "Real owned PTY Serial axis captured and selected as Axis Offset; Any and Axis actions assigned through actual GUI; untyped/Empty/Toggle negative controls excluded.",
+      "evidence": [
+        "out/axis-type-menu.png",
+        "out/offset-action-list.png",
+        "DriveReview.cs"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Default AbsoluteJoystick, Speed10%, Invert=false; Mode menu offers Absolute then AbsoluteJoystick; selected Absolute, entered12.5% with painted focus, enabled Invert.",
+      "evidence": [
+        "out/offset-default-settings.png",
+        "out/offset-mode-menu.png",
+        "out/speed-focused.png",
+        "out/offset-absolute-speed12_5-invert.png"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Fresh49152 unsigned axis sample starts three real C# typed/Any callbacks with exact amountBFB8001800180018 and elapsed0.1bits3FB999999999999A, IsAbsolute=false/IsRelative=true, numeric action argument0.25bits3FD0000000000000. Three callbacks need>0.2s. Zero sample stops repeat: after0.25s settle, no callback for another0.4s.",
+      "evidence": [
+        "expected.json",
+        "events.jsonl",
+        "out/app-0.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Normal close/restart persists exact speed0.125, Absolute, Invert and both actions; fresh repeat again matches exact payload and zero stop.",
+      "evidence": [
+        "out/settings-7.json",
+        "out/settings-8.json",
+        "out/restored-offset-options.png",
+        "out/app-8.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Opening actual Settings during another active repeat leaves no callbacks after0.25s settle over0.4s quiet; sending zero while editor open and closing does not revive repeat.",
+      "evidence": [
+        "events.jsonl",
+        "out/editor-open-under-repeat.png",
+        "out/app-8.log"
+      ]
+    },
+    {
+      "result": "PASS",
+      "check": "Raw serial bytes exactly reconstruct from complete JSONL frames with nondecreasing timestamps and constant expected5000 targets; this is only an output regression/framing guard, no new emulator/timing-semantic claim.",
+      "evidence": [
+        "validate.py",
+        "validation.log",
+        "out/serial-wire.bin",
+        "out/serial-wire.jsonl"
+      ]
+    }
+  ],
+  "source_assessment": [
+    "Original AxisOffsetShortcut defaults and original option order agree. Formula source inspected: Absolute value*Speed*sign; joystick piecewise map around0.5; zero cancels, nonzero starts only absent repeat;100ms typed relative payload. No ordinary math defect found; exhaustive numerical vectors intentionally not repeated.",
+    "Native timer yields every100ms and schedules one callback group per binding at most through scheduled AtomicBool. Group Drop clears flag. A slow callback therefore cannot accumulate unbounded repeats for the same binding. Action groups use one FIFO and await callbacks, matching the original single runner and per-shortcut isScheduled mechanism. This does not guarantee bounded latency for arbitrary blocking plugin actions.",
+    "Main Play submits through playback owner/source controls, not the plugin repeat worker; no synchronous plugin wait or tight timer loop runs on GPUI. UI successfully opens Settings during repeat. This is source-backed fairness reasoning, not a separate live mpv Play test.",
+    "Repeat map stores owning transport kind+generation; disconnect removes matching repeat, editor changes clear map/drop timer and advance editor generation. Already admitted action groups are not claimed atomically canceled. Private stop/editor tests explicitly allow0.25s settle before0.4s silence.",
+    "Original XAML uses Mode130px and Speed100px, preserved natively. Original12px natural-label margins differ from shared native13px/fixed label column. Original P0 percentage display specifies zero decimals; native retains edited12.5%. These remain documented formatting/style differences, no matched-runtime visual acceptance."
+  ],
+  "validation": {
+    "PASS": true,
+    "frames": 12338,
+    "commands": 74028,
+    "raw_bytes": 740268,
+    "span_seconds": 135.91903294203803,
+    "actual_repeats": [
+      {
+        "repeat": "PASS",
+        "baseline": 0,
+        "new_callbacks": 3,
+        "first_three_elapsed": 0.358249600045383,
+        "stop_quiet_seconds": 0.4,
+        "payload": "BFB8001800180018:3FB999999999999A:False:True:3FD0000000000000"
+      },
+      {
+        "repeat": "PASS",
+        "baseline": 0,
+        "new_callbacks": 3,
+        "first_three_elapsed": 0.35469729104079306,
+        "stop_quiet_seconds": 0.4,
+        "payload": "BFB8001800180018:3FB999999999999A:False:True:3FD0000000000000"
+      },
+      {
+        "quiet": "PASS",
+        "callbacks": 6,
+        "seconds": 0.4
+      }
+    ],
+    "x172_cleaned_up": true
+  },
+  "limits": [
+    "No independent UDP GUI run: producer Serial/UDP combined fixtures are separate evidence.",
+    "Default joystick mode inspected in GUI/source, not independently exhaustively tested against native original.",
+    "No physical device, installed NixOS, other-platform, arbitrary custom plugin/setting type, nonterminating callback, exact timer load/coalescing or full application acceptance.",
+    "No new SR6 replay for unchanged default output encoder in this input/action scope.",
+    "Full visual/release/plugin acceptance remains open."
+  ],
+  "commands": [
+    ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /bin/bash /tmp/mfp-axis-offset-review-8jm467v_/run.sh",
+    "commands/001.json through008.json",
+    "python3 validate.py"
+  ],
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "vm_runs": false,
+    "subagents": false
+  }
+}

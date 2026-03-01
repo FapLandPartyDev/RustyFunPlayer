@@ -1,0 +1,53 @@
+{
+  "SimplePluginLifecycle.cs": {
+    "source_sha256": "d64fbb73f39e15ccf883cfb9ad4ddda83dbc99d9cd0944fd7a3ee53dec272e3a",
+    "response": {
+      "kind": "result",
+      "id": 42,
+      "value": {
+        "name": "MyPlugin",
+        "version": "1.0.0",
+        "author": "Yoooi",
+        "description": "My plugin description",
+        "url": "https://github.com/Yoooi0/",
+        "references": [
+          "System.Net.WebSockets.Client"
+        ],
+        "viewPath": null
+      }
+    }
+  },
+  "ViewPlugin.cs": {
+    "source_sha256": "fa6b31898e0cea8d7cdd4c61572bdcb0e7930d707c34341d7d8e7ecfc0efdf26",
+    "response": {
+      "kind": "result",
+      "id": 42,
+      "value": {
+        "name": "HelloWorld",
+        "version": null,
+        "author": null,
+        "description": null,
+        "url": null,
+        "references": [],
+        "viewPath": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/recovery-tools/plugin-current-samples/ViewPlugin.xaml"
+      }
+    }
+  },
+  "trim_comments_duplicates_stop": {
+    "kind": "result",
+    "id": 42,
+    "value": {
+      "name": "First",
+      "version": null,
+      "author": "Author Name",
+      "description": null,
+      "url": null,
+      "references": [
+        "Some Assembly",
+        "Some Assembly"
+      ],
+      "viewPath": null
+    }
+  },
+  "fast_failures_and_connection_reuse": true
+}

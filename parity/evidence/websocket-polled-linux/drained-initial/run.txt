@@ -1,0 +1,1 @@
+{"mode": "drained", "first": "L07399I2000\n", "second": "L06200I300\n", "receiver_gap": 2.5245594669831917, "first_read_delay": 7.969001308083534e-05}

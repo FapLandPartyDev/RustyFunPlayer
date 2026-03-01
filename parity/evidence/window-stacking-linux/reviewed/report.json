@@ -1,0 +1,280 @@
+{
+  "scope": "Independent Always on top X11 milestone plus owned Settings and placement regression",
+  "verdict": "SCOPED FUNCTIONAL PASS on Openbox/X11 with actual overlapping peer and forced external focus. No full General visual, Wayland/platform, installed NixOS or release approval.",
+  "binding": {
+    "window-stacking-owned-app": {
+      "sha256": "72e24ea45bd8d4ef8652bf61182835fbc2341547e1858d4062964e770e6a5ee8",
+      "bytes": 112654960
+    },
+    "window-stacking-owned-launcher": {
+      "sha256": "066c901f9a5caa7c8b7f48b2886120bc9da6bc96b67ad9a28423344846f95bf6",
+      "bytes": 4761
+    }
+  },
+  "production_edits_by_reviewer": false,
+  "native_run": "Owned X172/Xvfb/Openbox1280x1024 at96DPI, isolated temporary config and owned Xlib peer. Final strengthened run3normal application exits0; initial order-only run separately retained. No builds/VM/external services/physical devices. Owned server/processes stopped.",
+  "verified_behavior": [
+    "Initial main is below raised normal peer, enabling Always on top sets actual WM state and main stacks above peer.",
+    "Every strengthened stacking check requires actual140x100 client overlap, area14000; EWMH order agrees with preference before/after saved restart and after disabling.",
+    "Independent EWMH activation confirms peer really had external focus, then actual UI opens Settings. WM_TRANSIENT_FOR points to actual main, and stack is peer < main < dialog; General controls remain usable and Settings closes normally.",
+    "Normal close/restart retains Always on top and exact client position121,175.",
+    "Turning both preferences off persists always_on_topfalse (strict driver assertion) and rememberfalse/originnull; next app starts with normal stacking and original centered340,315.",
+    "Narrow General row uses original Always on top label, checkbox first row and10px label gap. Native checkmark is now readable through material checkbox helper."
+  ],
+  "observations": [
+    {
+      "kind": "stacking",
+      "expected_above": false,
+      "main": 6291457,
+      "peer": 2097152,
+      "order": [
+        6291457,
+        2097152
+      ],
+      "main_origin": [
+        340,
+        315
+      ],
+      "rectangles": {
+        "main": [
+          340,
+          315,
+          600,
+          408
+        ],
+        "peer": [
+          355,
+          330,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    },
+    {
+      "kind": "stacking",
+      "expected_above": true,
+      "main": 6291457,
+      "peer": 2097152,
+      "order": [
+        2097152,
+        6291457
+      ],
+      "main_origin": [
+        340,
+        315
+      ],
+      "rectangles": {
+        "main": [
+          340,
+          315,
+          600,
+          408
+        ],
+        "peer": [
+          355,
+          330,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    },
+    {
+      "kind": "owned_after_peer_focus",
+      "main": 6291457,
+      "peer": 2097152,
+      "dialog": 6291467,
+      "transient_parent": 6291457,
+      "order": [
+        2097152,
+        6291457,
+        6291467
+      ],
+      "external_focus_confirmed": true,
+      "rectangles": {
+        "main": [
+          340,
+          315,
+          600,
+          408
+        ],
+        "peer": [
+          355,
+          330,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    },
+    {
+      "kind": "stacking",
+      "expected_above": true,
+      "main": 6291457,
+      "peer": 2097152,
+      "order": [
+        2097152,
+        6291457
+      ],
+      "main_origin": [
+        121,
+        175
+      ],
+      "rectangles": {
+        "main": [
+          121,
+          175,
+          600,
+          408
+        ],
+        "peer": [
+          136,
+          190,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    },
+    {
+      "kind": "stacking",
+      "expected_above": false,
+      "main": 6291457,
+      "peer": 2097152,
+      "order": [
+        6291457,
+        2097152
+      ],
+      "main_origin": [
+        121,
+        175
+      ],
+      "rectangles": {
+        "main": [
+          121,
+          175,
+          600,
+          408
+        ],
+        "peer": [
+          136,
+          190,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    },
+    {
+      "kind": "stacking",
+      "expected_above": false,
+      "main": 6291457,
+      "peer": 2097152,
+      "order": [
+        6291457,
+        2097152
+      ],
+      "main_origin": [
+        340,
+        315
+      ],
+      "rectangles": {
+        "main": [
+          340,
+          315,
+          600,
+          408
+        ],
+        "peer": [
+          355,
+          330,
+          140,
+          100
+        ],
+        "overlap": [
+          140,
+          100
+        ],
+        "area": 14000
+      }
+    }
+  ],
+  "positions": {
+    "initial": [
+      340,
+      315
+    ],
+    "saved": [
+      121,
+      175
+    ],
+    "first_settings": {
+      "remember": true,
+      "origin": [
+        121.0,
+        175.0
+      ]
+    },
+    "disabled_settings": {
+      "remember": false,
+      "origin": null
+    }
+  },
+  "settings_proof_limit": "positions.json retains actual parsed location settings. always_on_toptrue/false are asserted from actual saved settings by the copied native driver and corroborated by subsequent actual stacking; primary whole settings files are temporary and not separately archived.",
+  "source_review": [
+    "keep_above sends EWMH ADD1/REMOVE0 for _NET_WM_STATE_ABOVE with application source1; property only updates app flag after checked request submission. Test observes WM outcome, not just the local flag.",
+    "Main always_on_top is saved and startup schedules request on first frame; location helper retains prior EWMH StaticGravity move behavior.",
+    "Settings opener captures actual X11 main ID before creating dialog, explicitly writes WM_TRANSIENT_FOR=main before rendering editor. It does not infer owner from asynchronously current focus.",
+    "Wayland raw handles and nonLinux stacking are disabled with desktop-controls-stacking reason. Source-inspected only; no unsupported-platform runtime proof."
+  ],
+  "test_strengthening": {
+    "producer_gap": "CreateWindow initial coordinates did not guarantee actual overlap: Openbox placed first peer at98,85 while main340,315. Original fixture and initial independent run established z-order but not overlap.",
+    "private_fix": "After WM adopts peer, send EWMH move and assert actual full client intersection before testing order. Added forced peer activation, actual dialog-parent/order assertions, and full root screenshot. No production change.",
+    "retained": "native-order-only/order-only.log and overlap-probe-note preserve the original weaker pass; producer-old-failure and settled-workflow.log preserve pre-owner Settings obstruction failure."
+  },
+  "original_reference": {
+    "path": "original-general",
+    "comparison": "Authenticated original1.32.1General screenshot/source has Always on top first, then Allow window resize, Remember location and orientation. Native preserves this narrow first-row label/control role.",
+    "limits": "Allow-resize and other original General controls absent; native dialog590x496 vs more compact auto-sized original General, row typography/spacing not pixel-matched. Whole-General visual parity not approved."
+  },
+  "protocol_sources": [
+    "https://specifications.freedesktop.org/wm/latest/ar01s03.html",
+    "https://specifications.freedesktop.org/wm/latest/ar01s05.html"
+  ],
+  "protocol_note": "Official EWMH defines client list stacking bottom-to-top and ABOVE request semantics; honoring placement/stacking remains WM policy.",
+  "limitations": [
+    "Openbox/X11 normal overlapping window only; docks/fullscreen/system surfaces, tiling WMs and other window managers untested.",
+    "Current stacking source disabled on Wayland and nonLinux; no Windows/macOS/Wayland pass.",
+    "No installed NixOS or current HiDPI stacking receipt; earlier placement-only2x test remains separately bound to its own ELF.",
+    "No unrelated motion/plugin/output regression or full app/release acceptance claim."
+  ],
+  "source_hashes": {
+    "crates__mfp-ui__src__app.rs": "407c4dcbf5afeafed58668ccf8b65eae788da3e5ffd63acb403617f46c1684d4",
+    "crates__mfp-ui__src__app__settings.rs": "efc49671782f84c02d306d429bd8f3fd16a7d8535c9de61ae565b6e9b89195fd",
+    "crates__mfp-ui__src__app__shortcuts__editor.rs": "d961e497b32704401e6a91b8c78b76d663762b8dbffb53842327711b1d98a037",
+    "crates__mfp-ui__src__app__window_location.rs": "30b6a16f62588f23844e9f23c7d7cb4e99b71f2c6d8b1ba875e2785c2a88996a",
+    "crates__mfp-ui__src__app__window_stacking.rs": "862cc526675f9d6bb19bfcbedbbdcb11e8bd33067270ae4517a75cdeeb4daaaf",
+    "crates__mfp-ui__src__app__x11.rs": "bfaf5669102689856be6f8ccf08fd87ea1305b2cbd28c2e783abc92ca9bda677"
+  }
+}

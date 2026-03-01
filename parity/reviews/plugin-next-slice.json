@@ -1,0 +1,88 @@
+{
+  "Verdict": "FAIL/open for plugin execution compatibility. Research/next-slice plan only; no implemented plugin feature or first-commit approval.",
+  "RecommendedFirstTarget": "Unchanged pinned ManagerBridge: compile/load/start, owned loopback ping/clear with real synchronous dispatcher/public messages/Rust applied acknowledgement; then load/shared search mutation/stop/unload.",
+  "Plan": "PLAN.md",
+  "ExactAPI": "API.md;assembly-metadata.json",
+  "CriticalDependencyFinding": {
+    "SourceRequirement": "Newtonsoft.Json Version=\"13.*\" in pinned MultiFunPlayer.csproj line45",
+    "SelectedDirectDependency": "13.0.4",
+    "SelectedTransitiveDependency": "13.0.4",
+    "ActualDLL": "Newtonsoft.Json13.0.4+4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a",
+    "ActualSHA256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+    "AssemblyIdentity": "Newtonsoft.Json,Version13.0.0.0,PublicKeyToken30ad4fe6b2a6aeed",
+    "OldOracleRequirement": "Tools/oracle independently pinned13.0.3; old reports remain historical and were not retagged or regenerated.",
+    "OldDLLSHA256": "22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07",
+    "Verification": "Actual extracted DLL/deps plus its hash independently matches the installed verified Windows reference.13.0.4 official notes identify constructor parsing and reflection changes; equivalence must be established, not assumed."
+  },
+  "CurrentBridge": "Native.NET10 runtime-control only. No compiler/API references or plugin dispatch. Both runtime-control loops are sequential and deliberately unsuitable for blocking reentrant plugin callbacks.",
+  "Fixtures": {
+    "ManagerBridge": {
+      "Path": "/tmp/mfp-external-plugins/manager-bridge/ManagerBridge.cs",
+      "SHA256": "c8053b02a2a6ca87e0c5f8f48e871362b3321d51800957e13d79be8da85274e8",
+      "Bytes": 18461,
+      "LicenseBoundary": "Current GitHub repository metadata declaresAGPL-3.0. Pinned commit tree has no root LICENSE; package/README have no declaration. Keep external and do not inferMIT or relax the existing restriction.",
+      "Executed": false
+    },
+    "GGG": {
+      "Path": "/tmp/mfp-external-plugins/ggg-bridge/GggRhythmBridge.cs",
+      "SHA256": "aa4813ec6c540ef155bbbeb1ee86ded6489245fe99cf952d021f8bd71e076996",
+      "Bytes": 42556,
+      "LicenseBoundary": "Unspecified; keep external and do not redistribute asMIT.",
+      "Executed": false
+    }
+  },
+  "ActualRelease": {
+    "LocalArchive": "/tmp/mfp-axis-control-review/original-release.zip",
+    "ArchiveSHA256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "Origin": "Previously verified public1.32.1 framework-dependent archive. This review extracted named DLL/deps/runtimeconfig entries directly from that archive.",
+    "PriorVerifiedLocalSource": "/tmp/mfp-original-font-review/release/MultiFunPlayer.dll",
+    "WindowsEvidence": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/windows-reference/native-v2/idle-default/manifest.json",
+    "BinaryComparison": "windows-release-comparison.json:all6inspected release DLLs match the independently verified Windows installed hashes.",
+    "TargetRuntime": "Actual Windows reference loaded.NETCore.App9.0.0 and WindowsDesktop.App9.0.0; runtimeconfig net9.0,min9.0.0.",
+    "AssemblyMetadata": "assembly-metadata.json includes actual package products,CLR identities,public methods/signatures and assembly references."
+  },
+  "RuntimeDelta": "Current helper targets.NET10.0.15+patch with SDK10.0.404. Existing transport-only comparisons do not establish unmodified plugin/BCL/JSON behavior against.NET9 baseline.",
+  "CompilerPin": "SourceRoslyn4.*selectedactual4.14.0. Capture original loaded-reference cache at first compilation; deps and PE references do not establish the cache contents.",
+  "NixDelivery": "CurrentNixfileset/install does not package native/plugin-host or a.NET runtime; helper delivery and a writablePlugins/config mapping remainopen.",
+  "Blockers": [
+    "Actual13.0.4baseline verification for JSON/settings/plugin paths is missing.",
+    "Canonical native-compatible MFP/Stylet/WPF managed API assemblies and reference identities are missing.",
+    "Reentrant bidirectional call owner,logical UI dispatcher and mixed core/managed subscriber order are missing.",
+    "Canonical mutable dictionaries/resources/collections with retained identities and late mutation propagation are missing.",
+    "Original compiler/reference surface,settings/lifecycle and cooperative unload remainunverified.",
+    "No originalWindows plugin run or native unmodified plugin run exists for either pinned fixture.",
+    "GGG adds real controls/events/layout/dispatcher/timed actions; fullWPF/binary dependencies remainunproven."
+  ],
+  "ConcreteBehaviorTraps": [
+    "Baseline apply callback precedes PostScriptSearch; ManagerBridge dictionary mutation is observable to later subscribers but is not a reason to backport1.33.5ordering.",
+    "/load with null/blank script records a future clear but does not publish immediate clear; /clear does.",
+    "ManagerBridge checks Application.Current.Dispatcher; nullApplication is a bypass, not implementation.",
+    "Host resources assigned by a plugin can outlive its generation; do not discard them on plugin stop.",
+    "ManagerBridge owns its listener through StartTask but starts untracked per-client Task.Run; cancellation/unload needs reference evidence and must not assume all tasks are tracked."
+  ],
+  "ExecutionBoundary": {
+    "ProductionEdits": false,
+    "RootOrArchivedOracleBuilds": false,
+    "PluginCompiledLoadedOrExecuted": false,
+    "PluginNetworkOrDeviceActions": false,
+    "AGPLSourceCopiedIntoProduct": false,
+    "Subagents": false,
+    "ExecutedTool": "Private trusted.NET9PEReader/MetadataReader inspector only; Windows DLLs were never loaded or executed.",
+    "Platform": "Linux-6.18.57-x86_64-with-glibc2.36"
+  },
+  "PrimarySources": [
+    "https://github.com/dotnet/wpf/blob/main/README.md",
+    "https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext",
+    "https://learn.microsoft.com/en-us/dotnet/standard/assembly/unloadability",
+    "https://github.com/JamesNK/Newtonsoft.Json/releases/tag/13.0.4"
+  ],
+  "Evidence": [
+    "reviewed-inputs.json",
+    "assembly-metadata.json",
+    "windows-release-comparison.json",
+    "release-entries.json",
+    "manager-repository-tree.json",
+    "manager-api-repository.json",
+    "manager-api-license.json"
+  ]
+}

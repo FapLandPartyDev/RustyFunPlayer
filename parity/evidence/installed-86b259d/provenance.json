@@ -1,0 +1,73 @@
+{
+  "commit": "86b259dbb464ce805fbd4c3f27b217f20a356398",
+  "trackedExportFiles": 4903,
+  "testOnlyChanges": [
+    "nix/integration-test.nix"
+  ],
+  "package": {
+    "path": "/nix/store/jazx40h9bshqm5w93zif4l1x23cysspa-multifunplayer-0.1.0",
+    "derivation": "/nix/store/n80p96yvi3zq67w0frgrsqzdb9cs7w9w-multifunplayer-0.1.0.drv",
+    "source": "/nix/store/rz7x74j2bff8ihizzkihcdi7v5bnyv49-source",
+    "sourceFiles": 1050,
+    "narSha256": "6ab8d663960cce4f3cb18dc668ce77212ba975acafbf2b3b36eaa375d6e15e63",
+    "narBytes": 84112968,
+    "elfSha256": "f1483530b04426a7894b8cff416bd5c8968be0e447cbb229853ebb78df2d3181"
+  },
+  "AGPLLicenseSha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+  "runtime": {
+    "MFP_DOTNET": {
+      "path": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+      "sha256": "e7a8e4ee7c84eb58ae8166b4024dbadde7138c9ee1e69ea1236883b363051be1"
+    },
+    "MFP_PLUGIN_HOST_DLL": {
+      "path": "/nix/store/dj6xqql15snixafgykcvrif27cp12ljp-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+      "sha256": "e1478b1beeb72fb4fae7138b9f2189ce1c1dfe9d4763de27e60c89dfc86df70e"
+    }
+  },
+  "checkPhase": {
+    "rows": 28,
+    "passed": 200,
+    "failed": 0,
+    "ignored": 0
+  },
+  "pluginHost": {
+    "path": "/nix/store/dj6xqql15snixafgykcvrif27cp12ljp-mfp-plugin-host-0.1.0",
+    "derivation": "/nix/store/ayryiaf0gnkdc99msprl34v3yi865ya5-mfp-plugin-host-0.1.0.drv",
+    "source": "/nix/store/ha1hjw1d2a6gfpb3a4m1d4d1vadxhhja-source",
+    "sourceFiles": 42
+  },
+  "guest": "/nix/store/fczimw12vc0nxxxg5cap2635wlzl7vyq-nixos-system-machine-test",
+  "driver": "/nix/store/j1nih64m8s4q543xh3sflnlgc0b1ic5p-nixos-test-driver-multifunplayer-native",
+  "script": "/nix/store/6bkky7lc0brgq5dnndlgibrvy4lv0ycl-test-script",
+  "fixture": "/nix/store/kssxybll2hkjyl74dazi54g71qnid9jb-source",
+  "fixtureFiles": 68,
+  "selectedExercises": {
+    "native-mpv-auto": {
+      "script": "smoke_mpv_auto_x11.py",
+      "args": "--timeout 180",
+      "output": "/tmp/mfp-mpv-auto"
+    },
+    "native-mpv-settings": {
+      "script": "smoke_mpv_settings_x11.py",
+      "args": "--timeout 180",
+      "output": "/tmp/mfp-mpv-settings"
+    },
+    "native-internal": {
+      "script": "smoke_internal_x11.py",
+      "args": "--timeout 180 --shortcuts",
+      "output": "/tmp/mfp-internal-smoke"
+    },
+    "native-plugin-checkbox": {
+      "script": "smoke_plugin_checkbox_x11.py",
+      "args": "--timeout 180",
+      "output": "/tmp/mfp-plugin-checkbox"
+    }
+  },
+  "expectedResult": "/nix/store/fxmw0xxhagp15pxfbx63w2g58m6im07d-vm-test-run-multifunplayer-native",
+  "registeredResult": {
+    "path": "/nix/store/fxmw0xxhagp15pxfbx63w2g58m6im07d-vm-test-run-multifunplayer-native",
+    "derivation": "/nix/store/lnvljcbrx02jv6fx7djigkflv1jbpjlz-vm-test-run-multifunplayer-native.drv",
+    "narSha256": "fca33a9bfb94ce49a03b33f4843318127d356eac84ffda4ceba1478c4823484b",
+    "narBytes": 6840328
+  }
+}

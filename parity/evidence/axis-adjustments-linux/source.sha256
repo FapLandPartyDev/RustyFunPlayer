@@ -1,0 +1,4 @@
+e3a141b1a06dde132cd5f3d015ce3ac626dd9d0e761250ecffc5293e5b314c67  crates/mfp-ui/src/app/motion.rs
+5a56454f35286ac9d7e1623d2aa38a78d13a61929cf7c07e9d8f08d34b2dfef7  crates/mfp-ui/src/app/settings.rs
+878f64c2bd58820dc4a49603cc2d83a35980c1dcb47d4b6ad15b753cca39a2f4  crates/mfp-ui/src/app.rs
+aff2195487d0e6b2f222febf94fb91eb39a3b9fc7d908039c6441684c9cd6895  tools/gui/smoke_ofs_x11.py

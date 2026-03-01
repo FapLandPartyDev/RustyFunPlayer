@@ -1,0 +1,7 @@
+3b0e304d9eaecaae5b662ced26b7907c3f3b963bf2f546a5a86fe949e1306c2b  crates/mfp-adapters/src/ofs.rs
+27281dc949a23afe86e7818a15b8e379f963bf4f4297150a502402d277aa50c4  crates/mfp-adapters/src/ofs/tests.rs
+a9512aa0b10d591cdbe23818c0b93d90a97819ec9a94a32dcd695fa450f17290  crates/mfp-ui/src/app.rs
+72566d7d3f10b740369830217cb026405f663d4325d82033210b43119526fa3a  crates/mfp-ui/src/app/ofs.rs
+aaea0d22677c7132838897dcc5fa429c9ec805b1f04fb02af70170967bb940d7  crates/mfp-ui/src/app/settings/migration.rs
+d55c2c9c5aea83b2c2c935d89c1b9469975834d73a532330fb35b385ec60219c  crates/mfp-ui/src/app/settings/migration/sources.rs
+138d85a7b1fb72e40bcc51835dac269050c37d9aea0aca3ee947169c7ea79f97  tools/gui/smoke_legacy_ofs_x11.py

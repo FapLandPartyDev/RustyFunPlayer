@@ -1,0 +1,12 @@
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+proot warning: ptrace option PTRACE_O_TRACESECCOMP not supported yet
+PASS unchanged stash → real mpv → matched hosted funscript → native Serial, including app restart

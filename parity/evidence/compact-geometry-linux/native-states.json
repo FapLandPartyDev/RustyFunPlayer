@@ -1,0 +1,47 @@
+[
+  {
+    "state": "idle-natural",
+    "width": 600,
+    "height": 408
+  },
+  {
+    "state": "mpv-collapsed-natural",
+    "width": 600,
+    "height": 444
+  },
+  {
+    "state": "mpv-expanded-natural",
+    "width": 600,
+    "height": 581
+  },
+  {
+    "state": "mpv-recollapsed-natural",
+    "width": 600,
+    "height": 444
+  },
+  {
+    "state": "l0-expanded-natural",
+    "width": 600,
+    "height": 538
+  },
+  {
+    "state": "both-expanded-natural",
+    "width": 600,
+    "height": 675
+  },
+  {
+    "state": "l0-only-recovered-natural",
+    "width": 600,
+    "height": 538
+  },
+  {
+    "state": "both-collapsed-natural",
+    "width": 600,
+    "height": 444
+  },
+  {
+    "state": "source-removed-natural",
+    "width": 600,
+    "height": 408
+  }
+]

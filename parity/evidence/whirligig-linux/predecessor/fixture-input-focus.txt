@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_whirligig_x11.py", line 191, in <module>
+    exercise(arguments)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_whirligig_x11.py", line 156, in exercise
+    drive(controls, peer, serial, args.output)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_whirligig_x11.py", line 92, in drive
+    controls.replace_text(str(peer.server_address[1]), focus_point=(115, 159), focus_color=(113, 135, 146))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 646, in replace_text
+    self.wait(
+    ~~~~~~~~~^
+        lambda: any(
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        "input focus",
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for input focus

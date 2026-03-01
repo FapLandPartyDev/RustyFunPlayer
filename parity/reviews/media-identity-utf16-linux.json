@@ -1,0 +1,125 @@
+{
+  "scope_verdict": "PASS: lossless UTF16 value identity, getters, canonical encoding/hash consistency and tested shared clones/context API",
+  "overall_verdict": "FAIL/pending: no URI-builder, plugin/application lifecycle or whole-product acceptance",
+  "reviewed_at_utc": "2026-11-17T13:48:28.933460+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "source_sha256": {
+    "crates/rfp-core/src/text.rs": "54bd4ae9d57c190610f0e3bd1480ef12a0d597c2f05aa3cc7e98aabbfd8f77c8",
+    "crates/rfp-core/src/media.rs": "547e397f94ec9466bbdfea765e5050915d715a917d33747ee5029ff29518dd3c",
+    "crates/rfp-core/tests/upstream_media_identity.rs": "411fcd273e16d74c37dce7f18975a08a25e7f210dcb836b3fd41009cd852620b",
+    "tools/oracle/MediaIdentityFixtures.cs": "e34140dd96cd70b5017b13c3624bd17c6a5851d89717cc55b55a002de3cffade",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/MediaResourceInfo.cs": "443b2feac2b58e66eaa61dc54c3ef01606711b2348635b58fc82e84eab7c12bd"
+  },
+  "evidence_sha256": {
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "ec12095080590f0159cb330f590723a03f53c429205865e821ebf11af4726a9a",
+    "mixed-units.jsonl": "500d2a7fed5d3a36b7fcf1da596e26649e4f25ece4ef2b9f5c8e6f071d6f4184",
+    "original.bin": "d45b2c7274d57f2e79f2bae4ff11a17158159b97c19f45f2677ab7c2c9148b72",
+    "original-run.log": "085be91e1113e5a68dfd88529940205b44f363086ad6edb47012bcafa8e406c5",
+    "rust-debug-final.bin": "d45b2c7274d57f2e79f2bae4ff11a17158159b97c19f45f2677ab7c2c9148b72",
+    "rust-release-final.bin": "d45b2c7274d57f2e79f2bae4ff11a17158159b97c19f45f2677ab7c2c9148b72",
+    "rust-debug-final-run.log": "085be91e1113e5a68dfd88529940205b44f363086ad6edb47012bcafa8e406c5",
+    "rust-release-final-run.log": "085be91e1113e5a68dfd88529940205b44f363086ad6edb47012bcafa8e406c5",
+    "results.json": "7f6b497c892b6b97f3745e9b77cce6abd46309707a2f02bd01498c07d8f164b4",
+    "extra-results.json": "f37ea990505150cecb4b48a4d2e74c719526a356fd18f42c3eb2e04d742b0a0a",
+    "valid-fields-debug.jsonl": "41b194e7596c72d7d693ff50823e12f2f512824df5c06da0319940014630366f",
+    "valid-fields-release.jsonl": "41b194e7596c72d7d693ff50823e12f2f512824df5c06da0319940014630366f",
+    "context-debug.log": "797262f4015b8f24e39d4dd204c641e95a2b6d82f92f23e0aa8af41d88f4d87c",
+    "context-release.log": "797262f4015b8f24e39d4dd204c641e95a2b6d82f92f23e0aa8af41d88f4d87c",
+    "dotnet/Probe.csproj": "e0279ac5e2feacd8698a3e83aa1b8e247ca1cdf5bb3dd7e4df8c19f79e87f232",
+    "dotnet/Program.cs": "01476e1e3e631aecd4cc091e34595f51a6b8790db0162368ab23a17a43fc1f55",
+    "dotnet/bin/Release/net9.0/Probe.dll": "7659278d240368d3f4eb84f280f43458a9737d21575f2ea6bdbafd618b0db4ed",
+    "dotnet-build.log": "b895b440a8d6b1be83e192bc37d58ef4143641bb99a677dbbaead458c552c68f",
+    "rust/Cargo.toml": "410c8b2f6aaf299816ef69162dff6ac2fc814134729fb088bd381b65954354d1",
+    "rust/Cargo.lock": "c12703c4979c068816b08b84424564c31b4523fde4fe6a3278ddee9694d9b85c",
+    "rust/src/main.rs": "2a4ca200d944e228b175fe13685efe78d7c58747676b0bab2ccd95a24f32c941",
+    "rust/src/bin/valid-fields.rs": "c65b116d02f7b58cb98bf90d6023ba6aa042b7a8c359225127cadcfef43e84f0",
+    "rust/src/bin/context.rs": "c4d5828f87a0eb9cc959be9f506027909308ff014d19ae7b6101983bb95a42fa",
+    "rust/target/debug/media-identity-probe": "080807c0fa0ecebaa0832fb468ba8d8acc89785b15c21f0da0e3669f464d05b5",
+    "rust/target/release/media-identity-probe": "e54deb7c4f9f1349e06342e5af966dafd7c3ebbd357e6a55005c7543db4434b5",
+    "rust/target/debug/valid-fields": "25fc33d25f9128cf2590cf78d27e9eca31690fe43aa562973f58af42f87f745f",
+    "rust/target/release/valid-fields": "693b24b62f709a488e2c60c35d96ae521809776b14e44e52d48bb8aac26537f7",
+    "rust/target/debug/context": "dd1b1889606ee79a4c4dc56927bd25b87391361642184b432547190e5a76c1e5",
+    "rust/target/release/context": "badffa33b72fec1089ec18aa216f29d775502f07595d0c9fdfdd26a7373bd6df",
+    "debug-build.log": "5785a6117abeb29c2700effeb7d17554cc8d31265346cb2f56b32401c2793b47",
+    "release-build.log": "a05c920403cd2d83da24a0974b3f9f6fcc544d51c0580e0a0c5442affb627fbc",
+    "extra-debug-build.log": "cfaf647d5c09c8694bbd5beb7f9c9beab67fb23d0d5478573227b986c0976dcb",
+    "extra-release-build.log": "40cb2ac6eef0c5df4c76abfb55923d64baafa0ed476bf647a3c3ce1d9b3bdcc8",
+    "repo-debug-test.log": "ac336413e7c425294f85877a3a7238dd8f43a8edec564b9fec4263211046e406",
+    "repo-release-test.log": "d3231c21af4f1032c7be54cb58f35ceab7b372bd6360bce5891ed4c9e9473ad0",
+    "source-hashes-initial.json": "3e253664a475d7355743d78ade14771e32cc64ee64dbae89aa72b1007ad04181"
+  },
+  "prior_failure_report": {
+    "path": "/tmp/mfp-media-identity-review/review.json",
+    "sha256": "e3f6a8a3912807c3d066790d77bbbeffa1d903736ee0e738f0caed33d2450596",
+    "unchanged": true
+  },
+  "reference_sha256": {
+    "/tmp/mfp-media-identity-review/cases.jsonl": "3538291f416f7719a0cef59eddadd9a00c04073f7dc3f5ed824eb2d9f922018b",
+    "/tmp/mfp-media-identity-review/original.jsonl": "b87fa1f010c7da47032197562c2d1ba81481fc9afa4074115cdf08458e91aaa5",
+    "/tmp/mfp-media-identity-review/original-utf16.jsonl": "5fe3eceedfaf457daaec8d1d0b6399106ad3a86285f9f2d812a231f75c66d138"
+  },
+  "golden_fixture_sha256": "a731484616771f785b88e76251227a4af6deeae25173a953112cb7b70f314c52",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "architecture": "x86_64",
+    "rust": "rustc1.100.0 / LLVM23.1.5 / x86_64-unknown-linux-gnu",
+    "profiles": "Cargo default debug; release lto=thin debug=1",
+    "dotnet": "SDK9.0.100 external global.json, runtime9.0.0 --fx-version9.0.0 --roll-forward Disable, Release DebugType none/DebugSymbols false, default tiering",
+    "coreclr_sha256": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9",
+    "original_boundary": "Unchanged MediaResourceInfo.cs linked directly. Probe constructs raw char[] strings and captures actual record getter units/equality/clone properties; no lossy JSON string oracle."
+  },
+  "independent_exhaustion": {
+    "cases": 4359853,
+    "all_single_utf16_units": 65536,
+    "all_two_unit_combinations_from_surrogate_range": 4194304,
+    "all_valid_high_low_pairs_included": 1048576,
+    "mixed_cases": 100013,
+    "mixed_generator_seed": 487193,
+    "max_random_mixed_length": 32,
+    "debug_byte_equal": true,
+    "release_byte_equal": true,
+    "binary_output_bytes": 282301436,
+    "binary_output_sha256": "d45b2c7274d57f2e79f2bae4ff11a17158159b97c19f45f2677ab7c2c9148b72",
+    "comparison": "Actual cmp compared every binary snapshot byte; SHA256 records provenance, not a replacement for equality."
+  },
+  "extra_results": {
+    "debug": {
+      "count": 12968,
+      "mismatches": []
+    },
+    "release": {
+      "count": 12968,
+      "mismatches": []
+    }
+  },
+  "repository_tests": {
+    "debug": "1 passed;0 failed",
+    "release": "1 passed;0 failed",
+    "fixture_cases": 4096,
+    "command": "cargo test --locked -p mfp-core [--release] --test upstream_media_identity"
+  },
+  "coverage": [
+    "Raw UTF16 getter snapshots for ModifiedPath, OriginalPath, Source, Name and selected Path; source/name ordinal equality; path/kind independence; null-versus-empty modified path selection.",
+    "Every u16 value, all surrogate-range two-unit sequences (valid high-low pairs and invalid high-high/low-low/low-high pairs), random mixed strings, replacement character distinctness and reversed-name/path sequences.",
+    "Canonical valid-pair construction via UTF16 equals UTF8 construction and hashes identically. All raw input units round-trip unchanged; lossy presentation matches original default UTF8 replacement conversion.",
+    "Shared text clones verified by ptr_eq for both storage variants and by Arc strong-count increments with caller-supplied backing storage. Iterator clones are checked after advancing one unit, including pending low-surrogate state for every valid pair.",
+    "12968 additional nullable-field cases independently match original getters/equality/clone snapshots/context sharing/equal-hash consistency in both profiles.",
+    "MediaContext=dyn Any+Send+Sync supports mutable opaque context identity across clones, observed shared mutations, lifetime retention and manual Debug without imposing C:Debug.",
+    "Hash numerical outputs are not asserted equal across runtimes; equality-consistent field participation, clone hashes and UTF8/UTF16 canonical hashes are tested."
+  ],
+  "source_assessment": [
+    "Previous blocker is resolved: unpaired raw units remain distinct and are not replaced in identity or path values.",
+    "Private Storage plus from_utf16 enforces a canonical variant: every well-formed sequence uses UTF8 and every ill-formed sequence retains raw units. Consequently derived equality/hash cannot distinguish equivalent values by construction route.",
+    "Valid UTF8 equality is equivalent to ordinal equality on its unique UTF16 encoding; ill-formed values compare exact unit arrays. No normalization or case folding is introduced.",
+    "Manual ResourceInfo Clone remains shallow; source/name-only equality/hash and unknown enum values match original source. The new Debug API bound was inspected and exercised.",
+    "No remaining concrete correctness defect or serious maintainability/performance issue identified within this boundary. Cloning is shared and bounded; conversion/presentation allocations remain outside the clone path."
+  ],
+  "limits": [
+    "URI/path parsing, path modifiers and reference-sensitive modification decisions are explicitly not passed by this review. Text clone/backing-pointer tests do not establish .NET interning or arbitrary string-allocation identity semantics.",
+    "The actual unchanged-C# plugin bridge and raw-unit transport, foreign context lifetime management and application lifecycle integration remain unreviewed.",
+    "Only x86_64 Linux execution was performed here; hosted Windows/macOS/ARM boundary tests remain separate.",
+    "No full UI, adapters, Linux/NixOS compatibility completion or first-commit authorization is established.",
+    "No production files were edited. Previous FAIL evidence remains unchanged."
+  ]
+}

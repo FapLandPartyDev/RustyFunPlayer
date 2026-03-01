@@ -1,0 +1,21 @@
+pinned lab input smoke_tcode_gestures_x11.py 3fc46b5d3d07fecf79cfac2adf6bd7c37dfe61cb83d589a75768c48848692912
+pinned lab input integration-test.nix e268f894c0a97ebeb855407dd2efe4259452910c42c5f19cf3fc74c2073f583d
+Application source revision e49e1387f9dbe07de338298bfc9e5f5b0c168e38
+Gesture test revision da66c3fcb37748ff68bd8706b07354f030089f09
+Booted guest 0m30d562sb79yw29ppfsvx44sydh39gv-nixos-system-machine-test system path aziw0nbzy813sbkq5v3nma3abngzqq3i-system-path installed package ri69q32f20yhzki011mydv00688rkm13-multifunplayer-0.1.0 helper package 1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0
+SHA256 wrapper 9c1511e1c318d5037193b4f5af324da6ba5cfe55f0561a976f860539c58802f2
+SHA256 ELF ee7a05030b0eee97ec63cd6badf4ae1fd0077b94e666e96cfb811c5c439676c7
+SHA256 DLL e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716
+immutable Nix script x35rxh48bpl91mb02mayvlc191dscgps-test-script 1752f744d76e0960037c3e90142f3e8a828b21b6e5004ea03ff654a63b61b238 expected result 3k3q5x5i2jsl13znfq52kyw2f8q2r6fx-vm-test-run-multifunplayer-native
+xaphlkqjavr8jyrbdq53rygj906xgza2-source exact snapshot paths 1005 commit differences []
+9pm2wh6hh6qvif62ww6wwasjxp8jsl3w-source exact snapshot paths 37 commit differences []
+dj9l4blr0537q2b5nj37pwhs1f4if4k2-source exact snapshot paths 32 commit differences ['tools/gui/smoke_tcode_gestures_x11.py']
+assert machine.succeed("systemctl show -p Result --value register-nix-paths.service").strip() == "success"
+machine.succeed('nix-store --check-validity "$(dirname "$(dirname "$(readlink -f /run/current-system/sw/bin/multifunplayer)")")"')
+machine.succeed("test -x /run/current-system/sw/bin/multifunplayer")
+"/nix/store/8x4c8zah3fbnyckaic4sskjbw7d2y98n-util-linux-2.42.4-bin/bin/runuser -u mfp-test -- env LP_NUM_THREADS=2 "
+def exercise(name: str, script: str, args: str, output: str, artifact: str, session: str = "") -> None:
+user + session + desktop + f"/nix/store/dj9l4blr0537q2b5nj37pwhs1f4if4k2-source/{script} --binary /run/current-system/sw/bin/multifunplayer "
+exercise(f"Installed {transport} TCode shortcuts", "smoke_tcode_gestures_x11.py",
+f"--timeout 160 --click --hold --drive --offset --transport {transport}", f"/tmp/mfp-tcode-{transport}",
+assert not failures, "\n".join(failures)

@@ -1,0 +1,12 @@
+{
+  "previous": {
+    "managed_target_receives_exact_negative_zero": true,
+    "managed_cancel_receives_exact_half": true,
+    "sequence_finished": true
+  },
+  "current": {
+    "managed_target_receives_exact_negative_zero": true,
+    "managed_cancel_receives_exact_half": false,
+    "sequence_finished": true
+  }
+}

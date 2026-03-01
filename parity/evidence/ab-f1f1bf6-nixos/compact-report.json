@@ -1,0 +1,183 @@
+{
+  "scope": "Independent installed native NixOS compact desktop/natural fit evidence audit only.",
+  "verdict": "PASS natural window dimensions. FAIL/incomplete painted compact-desktop evidence; unqualified installed compact-desktop PASS withheld.",
+  "provenance": {
+    "source": {
+      "ref": "f1f1bf6921dab353089fdcfa704ed15f6140d40a",
+      "git_entries": 2481,
+      "differences": [
+        "nix/integration-test.nix",
+        "tools/gui/smoke_media_navigation_x11.py"
+      ],
+      "production_source_differences": [],
+      "frozen_manifest_entries": 2481
+    },
+    "package": {
+      "package_source": "/home/node/.nix-portable/nix/store/ri1k669s5lrbszb8fk66d0m7n8hzkmsz-source",
+      "package_source_files": 942,
+      "frozen_differences": [],
+      "vm": "/home/node/.nix-portable/nix/store/l0gq7jk7dlx8vb2ym8xy2dbd6psmnz6r-nixos-vm",
+      "system": "/home/node/.nix-portable/nix/store/z91njb93frck4kvqv52j0d74rkk420yg-nixos-system-machine-test",
+      "installed_wrapper": "/home/node/.nix-portable/nix/store/ixvbzj1s07fgqa8n6qjdnm9z9v0kr4r2-multifunplayer-0.1.0/bin/multifunplayer",
+      "wrapper_sha256": "122b438dabc7b316e45bbd4bd47e8e1737ce9b433e1d86568afb41f9158b803b",
+      "ELF_sha256": "a1f060b3ee5808dfefc18ac3cd70ee056928d797ceaedba53a2282982f9694ec",
+      "start_script_sha256": "f436b703d0dae41acf89d1d97a9ac203f1d870cae69f7615bbde8728fce4b14b"
+    },
+    "installed_fixture_count": 21,
+    "installed_fixture_differences": [],
+    "log": "confirmed-build-and-guest.log",
+    "successful_result": "/nix/store/ihimwjl014ydgqkchrz30k13xll8ij97-vm-test-run-multifunplayer-native",
+    "cleanup_driver_seconds": 641.05,
+    "note": "This checkpoint cleaned up; any later parent-owned VM is outside this audit and was not interacted with."
+  },
+  "runtime": {
+    "user": "mfp-test",
+    "UID": 1000,
+    "runuser_pid": 1085,
+    "duration_seconds": 79.12,
+    "profile": "Fixture creates fresh emptyXDGconfig; no input profile and no manual resize.",
+    "app_exit_code": 0
+  },
+  "geometry_and_paint": {
+    "idle": {
+      "size": [
+        600,
+        408
+      ],
+      "full_black_row_runs": [],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        244,
+        244,
+        244
+      ]
+    },
+    "mpv-collapsed": {
+      "size": [
+        600,
+        444
+      ],
+      "full_black_row_runs": [
+        [
+          413,
+          444
+        ]
+      ],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mpv-expanded": {
+      "size": [
+        600,
+        581
+      ],
+      "full_black_row_runs": [
+        [
+          449,
+          581
+        ]
+      ],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mpv-recollapsed": {
+      "size": [
+        600,
+        444
+      ],
+      "full_black_row_runs": [],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        244,
+        244,
+        244
+      ]
+    },
+    "l0-expanded": {
+      "size": [
+        600,
+        538
+      ],
+      "full_black_row_runs": [
+        [
+          449,
+          538
+        ]
+      ],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        0,
+        0,
+        0
+      ]
+    },
+    "l0-recollapsed": {
+      "size": [
+        600,
+        444
+      ],
+      "full_black_row_runs": [],
+      "title_pixel": [
+        69,
+        90,
+        100
+      ],
+      "painted_bottom_sample": [
+        244,
+        244,
+        244
+      ]
+    }
+  },
+  "confirmed_dimensions": "600\u00d7408 idle,444MPVcollapsed,581MPVexpanded,444recollapsed,538L0expanded,444recollapsed. Screenshot helper obtains actual X11client geometry; not image scaling.",
+  "material_failure": {
+    "finding": "All three growth snapshots contain unpainted black bottom rows while still passing snapshot() size/titlepixel checks.",
+    "exact_black_rows": {
+      "mpv-collapsed.png": "[413,444),31fullrows",
+      "mpv-expanded.png": "[449,581),132fullrows",
+      "l0-expanded.png": "[449,538),89fullrows"
+    },
+    "pixel_values": "Fullwidth blackRGB0,0,0; titlepixel remains69,90,100.",
+    "impact": "Cannot independently verify lower expanded card/output geometry or complete rendered desktop from these accepted captures.",
+    "cause_boundary": "Evidence readiness deficiency confirmed; no persistent production rendering defect inferred. Earlier different-build private paint wait cleared similar transients, but that is not substituted as this installed receipt.",
+    "required_next_evidence": "Wait for actual lower output/AxisValues/bottom background paint in addition to geometry and title, then obtain a new parent-owned installed receipt. Do not recolor/crop/normalize black rows or retag these captures."
+  },
+  "captures": "successful-guest/native-compact/mfp-compact-smoke/",
+  "fixture_weakness": "snapshot() checks picture size and title pixel only; it immediately accepts newly enlarged drawable before lower surface paints.",
+  "reference_scope": "Original1.32.1 idle408/sourceexpanded545/L0expanded538 remains authoritative. Native sourceexpanded581 includes disclosed36pxIPC row; no original source-layout visual pass.",
+  "limits": [
+    "Exact installed f1f1bf6 checkpoint only; no later source/build approval.",
+    "No full visual/functionality/release parity approval.",
+    "No VM, application or physical device launched by reviewer; this is retained-evidence audit.",
+    "Recollapsed/idle images paint normally; they do not establish that intervening expanded images were complete.",
+    "No full visual, orientation, loaded-media or output-motion workflow approval."
+  ]
+}

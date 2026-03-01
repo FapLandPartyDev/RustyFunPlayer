@@ -1,0 +1,138 @@
+{
+  "scope": "Actual public1.32.1 dependency baseline audit: Newtonsoft13.0.3 vs13.0.4 and NLog5.4.0 vs5.5.1, plus patched Rust configured/resource/reader checks",
+  "verdict": "Baseline discrepancy CONFIRMED; patched tested Rust boundaries PASS with stated diagnostic limits",
+  "product_verdict": "FAIL",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "historical_reports_modified_or_retagged": false,
+  "source_before_after_equal": true,
+  "subject_sha256": {
+    "crates/rfp-core/src/script/json_reader.rs": "78676dc1732d0e20cae9ebe5586ad0737e4e024cfa620a688f615e226fc2296e",
+    "crates/rfp-core/src/script/json_reader/values.rs": "a695b3abd58e0ba80b86a0cd031fb09484fd28ec49675bac7c97a809bdfdaeb8",
+    "crates/rfp-core/src/script/json.rs": "d45fea1859ba5ca65b8d1bad3ad0c79d8ac04b8d6f05e842cb82f01ffa649705"
+  },
+  "release_provenance": {
+    "archive": "/tmp/MultiFunPlayer-1.32.1-reference.zip",
+    "archive_sha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "member_sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+    "copied_dll_byte_equal": true,
+    "dependency": "13.0.4",
+    "members": {
+      "Newtonsoft.Json.dll": {
+        "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+        "supplied_release_copy_equal": true
+      },
+      "NLog.dll": {
+        "sha256": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+        "supplied_release_copy_equal": true
+      },
+      "MultiFunPlayer.deps.json": {
+        "sha256": "2b257b2b48867809d14ceee8f1cc802cd14c0f41934f584e1b42414c7276bf82",
+        "supplied_release_copy_equal": true
+      },
+      "MultiFunPlayer.runtimeconfig.json": {
+        "sha256": "05917b409d59af31bc8d3021bc06302a0c21c7d05b449603d6cc9f0301a2b66c",
+        "supplied_release_copy_equal": true
+      }
+    },
+    "official_asset_digest": "sha256:96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "official_asset_url": "https://github.com/Yoooi0/MultiFunPlayer/releases/download/1.32.1/MultiFunPlayer-1.32.1.zip",
+    "release_url": "https://github.com/Yoooi0/MultiFunPlayer/releases/tag/1.32.1",
+    "release_tag": "1.32.1",
+    "target_commitish": "master",
+    "release_published_at": "2026-03-19T15:28:24Z",
+    "asset_updated_at": "2026-03-19T15:28:26Z"
+  },
+  "primary_sources": [
+    {
+      "title": "Official releaseAPI (saved response, assetdigest matched)",
+      "url": "https://api.github.com/repos/Yoooi0/MultiFunPlayer/releases/tags/1.32.1"
+    },
+    {
+      "title": "Newtonsoft13.0.4 release notes",
+      "url": "https://github.com/JamesNK/Newtonsoft.Json/releases/tag/13.0.4"
+    },
+    {
+      "title": "13.0.4 JsonTextReader ParseConstructor",
+      "url": "https://github.com/JamesNK/Newtonsoft.Json/blob/4e13299d4b0ec96bd4df9954ef646bd2d1b5bf2a/Src/Newtonsoft.Json/JsonTextReader.cs#L1941"
+    }
+  ],
+  "dependency_matrix": {
+    "old": "Newtonsoft13.0.3 22c649f75fce5be7c7ccda8880473b634ef69ecf33f5d1ab8ad892caf47d5a07 +NLog5.4.0 a3ab311be101f8132df3b333a10328eef0033f2c783e42b39b6986346d0097ac",
+    "json_only": "Newtonsoft13.0.4 actualreleaseDLL +oldNLog, isolatesJSONchange",
+    "nlog_only": "Newtonsoft13.0.3 +actualreleaseNLog5.5.1, isolatesNLogchange",
+    "release": "ActualreleaseNewtonsoft13.0.4 +actualreleaseNLog5.5.1; startuphook records real loaded DLL path/hash/file/productversion perrun",
+    "runtime": "Pinned.NET9.0.0 --roll-forwardDisable, UTC processTZ, ICU72; no change to host timezone",
+    "binding_limit": "Both Newtonsoft versions use assemblyversion13.0.0.0; bothNLog versions5.0.0.0. Assemblyidentity alone cannot establish patchversion. Runtime filehash+productversion required."
+  },
+  "native_json_comparison": {
+    "existing_resource_cases": 1488,
+    "existing_model_cases": 1105,
+    "existing_resource_model_changed_cases": 0,
+    "existing_resource_model_outputs": "Byte-identical whole outputs including bits/UTF16/identity/I/O/diagnostictext/stacks",
+    "existing_generic_cases": 7110,
+    "existing_generic_changed_cases": 12,
+    "generic_changed_input": "new () only, across chunks/multiple/opvariants",
+    "targeted_resource_cases": 2223,
+    "targeted_resource_changed_cases": 1053,
+    "targeted_model_cases": 2052,
+    "targeted_model_changed_cases": 1053,
+    "all_json_pair_cases": 13978,
+    "changed_cases": 2118,
+    "targeted_resource_result_or_model_or_completion_changed_variants": 999,
+    "targeted_direct_resource_result_changed_variants": 297
+  },
+  "changed_contract": {
+    "minimal_reader_input": "new ()",
+    "old": "Read returns true and publishes StartConstructor with emptystring; constructorcontainer/state/depth advance.",
+    "release": "Throws JsonReaderException Empty constructor name. aftername scan, before_stringReference assignment/name construction, secondEatWhitespace/openingparenconsumption and tokenpublication. On chunk1 witness cursor4/used5, stateStart/tokenNone; nextRead sees unconsumed openingparen.",
+    "source_delta": "JsonTextReader.cs only functionaldiff is5-line initialPosition==endPosition guard aftername scan and before_stringReference assignment.",
+    "application_witness": {
+      "input": "{\"actions\":[{}],\"metadata\":{\"title\":new ()}}",
+      "policy": "actual original configured app policy",
+      "old": "FromStream succeeds; resource has frame0.0/0.0",
+      "release": "FromStream returns IsSuccess:false and nullresource",
+      "variants": "direct+wrapped, chunks1/3/full; matching app-trace/bare changedcases saved"
+    },
+    "consequence": "Skipped unknownproperties and recovery/trace paths must honor changed validation, not only parsing rootconstructor. Historical13.0.3 results stay historical; reruns with exact release binaries establish new evidence."
+  },
+  "native_nlog_comparison": {
+    "pair_case_comparisons": 13736,
+    "byte_different_cases": 0,
+    "scope": "Configured resource/model cases incltargeted constructor failures, both JSONversions; does not approve general logging backends/fileformat/layouts."
+  },
+  "rust_checks": {
+    "profiles": [
+      "debug",
+      "thin-LTO Release"
+    ],
+    "per_profile": {
+      "resource": 3711,
+      "model": 3157,
+      "generic": 6862,
+      "legacy_ignored_constructor_success_boundary": 684
+    },
+    "both_profiles_value_state_io_differences": 0,
+    "resource_fields": "Result and exact numericbits/rawUTF16, resource/string/collection aliasgraph, byte/charread publication/order/EOF",
+    "model_fields": "Model+identity,Completed, exceptioncategory, byte/charI/O, finaltoken/state/path/depth/value/cursor/used",
+    "generic_fields": "G/Double/String values+exceptioncategory/path/line/column, postread token/value/container/index/depth/state/cursor/line/buffer/capacity/chars/EOF, followupreads and I/O",
+    "app_and_app_trace_diagnostic_path_handled_differences": 0,
+    "bare_diagnostic_representation_difference": {
+      "existing_cases_per_profile": 160,
+      "targeted_cases_per_profile": 621,
+      "description": "Native noErrorcallback installed underbarepolicy, so capturedRecoveryempty; Rust exposes internal unhandleddiagnostics. Preserved known representation gap, not normalized into an equivalence claim."
+    },
+    "typed_error_dto": "Existing wildcard correctly classifies newReadError::EmptyConstructor as JsonReaderException; no classifier sourcechange needed."
+  },
+  "limitations": [
+    "Source-linked original UpstreamOracle DLL/DTO/private reader loaded by copied historical probes; not actualWPF executable execution onLinux. DLLs/probes pinned and runtime loaded paths verified.",
+    "Old probe binaries compiled against same strongnamedassembly identities and rebound to newer DLLs; sources not reimplemented and probes not rebuilt except private startuphook.",
+    "ExactCLRexceptiondisplay/innerexception/stack/trace text vsRust remainsOPEN; nativeversion-vs-version output comparison was byteexact, but Rust category/state comparison intentionally has narrower fields.",
+    "GenericpreRead allocationstate, raw_StringReference identity and CLRreaderValueidentity not newly accepted; snapshots compare documented postread fields.",
+    "Culture/Date policies remain explicit original observations in configuredRust harness; full productionhosttimezone/formatting not approved.",
+    "TimeOnly/XML/JArrayIndex/AOT and arbitraryplugin DTO/reflection not exercised. .NET6+ reflection implementation change has no observed effect on tested unchanged originalDTO contracts; no universal reflection equivalence claim.",
+    "Native.dllbytes and officialassetdigest bound; additional tagrefAPIrequest hit403rate limit, so no fresh tagobject attestation added here. Sourcebaseline retains prior36c08fb provenance.",
+    "No frontend,plugin,completeLinux/NixOS orWindows/macOS runtime approval; firstcommit remainsprohibited until completebaseline acceptance."
+  ],
+  "evidence_manifest_sha256": "7b795307bd01a367c69e9a8a3ae17bf05c713c06c1869d28e18437abb1fe7128"
+}

@@ -1,0 +1,19 @@
+{
+  "binary_sha256": "09256df55827a21c47c54785acba63db05829edfb77fb81b771f73716c3c5fc7",
+  "results": [
+    {
+      "auto_connect": false,
+      "native_reader_started": true,
+      "loaded": true,
+      "refused_endpoint": 51939,
+      "loaded_filename_ink_pixels": 102
+    },
+    {
+      "auto_connect": true,
+      "native_reader_started": true,
+      "loaded": false,
+      "refused_endpoint": 58999,
+      "loaded_filename_ink_pixels": 0
+    }
+  ]
+}

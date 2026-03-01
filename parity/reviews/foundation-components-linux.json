@@ -1,0 +1,195 @@
+{
+  "policy": {
+    "source": "docs/MILESTONES.md",
+    "sha256": "6ee3583e379fea1b6017a38164c71b00475c31b36341420a2759e91b25690452",
+    "target": "1.34.6 final-version behavior; useful passing baseline tests retained without treating1.32.1 fixtures as proof of all1.34.6 features",
+    "milestoneCommitsAuthorized": true,
+    "functionalUiParity": true,
+    "releaseStillBlocked": true
+  },
+  "scope": "Independent consolidated engine/live-values/limits, MPV transport and native serial/TCode foundation review. Component readiness, not desktop mpv-to-serial workflow or release approval.",
+  "verdict": {
+    "foundationComponents": "PASS within tested Linux and version-bound fixture scope",
+    "currentSnapshotCommitReadiness": "PENDING applicable formatting correction in storage.rs and author completion of current-tree checks. No additional foundation logic blocker identified. Reviewed component changes need no retest for formatting-only edits.",
+    "desktopMpvToSerial": "NOT ACCEPTED: worker/UI/persistence/actions/reconnect/unplug/shutdown/NixOS workflow still need integration tests",
+    "fullRelease": "FAIL: unfinished requirements,7advisories and platform evidence remain"
+  },
+  "findings": [
+    {
+      "id": "FND001",
+      "severity": "commit-quality blocker for current tree",
+      "path": "crates/rfp-adapters/src/storage.rs",
+      "finding": "cargo fmt --all --check fails in new settings module. Correct formatting before committing the entire tree. This does not invalidate passing engine/MPV/serial tests.",
+      "evidence": "fmt.log"
+    },
+    {
+      "id": "FND002",
+      "severity": "known release blocker, not new foundation rejection under revised policy",
+      "finding": "cargo deny confirms7 existing unmaintained advisories; no suppression added. All license,ban,source checks pass.",
+      "ids": [
+        "RUSTSEC-2025-0134",
+        "RUSTSEC-2026-0192",
+        "RUSTSEC-2026-0206",
+        "RUSTSEC-2026-0370",
+        "RUSTSEC-2026-0371",
+        "RUSTSEC-2026-0372",
+        "RUSTSEC-2026-0543"
+      ]
+    },
+    {
+      "id": "FND003",
+      "severity": "workflow scope, not foundation blocker",
+      "finding": "New SerialWorker and settings storage are build-tested but not independently behaviorally accepted here. Default precise=true differs from original baseline false; final-version intent must be explicit. Worker Drop synchronously joins, so desktop must arrange explicit off-UI shutdown. Synchronize/provider callbacks are user-supplied and can block. Actual serial worker UI lifecycle remains to be tested."
+    }
+  ],
+  "checks": [
+    {
+      "command": "cargo fmt --all --check",
+      "log": "fmt.log",
+      "result": "FAIL: new storage.rs formatting",
+      "sha256": "7449ec51955a0a67b7406332c50e02453bf2c3ae0e03bc84673792d10f1c7720"
+    },
+    {
+      "command": "cargo test --locked --offline -p mfp-core -p mfp-adapters",
+      "log": "component-tests.log",
+      "result": "PASS:121 tests;5 native cases ignored in default suite,4MPV cases separately run; nativepluginhost unclaimed",
+      "sha256": "8f349f31213c6ecaf6038d20327f0c32cf4aa3be62a1162e0bab4f8f5f3b7b01"
+    },
+    {
+      "command": "cargo clippy --locked --offline -p mfp-core -p mfp-adapters --all-targets -- -D warnings",
+      "log": "component-clippy.log",
+      "result": "PASS",
+      "sha256": "0cdd3cf3568f7ca2f7fbf02306919e66ac72d4c52f0a6937e798901448e53e0d"
+    },
+    {
+      "command": "MFP_MPV=/tmp/mfp-native/root/usr/bin/mpv cargo test --locked --offline -p mfp-adapters --test native_mpv -- --ignored",
+      "log": "native-mpv.log",
+      "result": "PASS:4 native MPV tests",
+      "sha256": "8efa2339bfed9bccf4ca514710d5497ea6c1590443fc9ac6d3e90935f362a84c"
+    },
+    {
+      "command": "MFP_CAPTURE_DIR=<review>/captures cargo test --locked --offline -p mfp-adapters --test native_serial",
+      "log": "serial-captures.log",
+      "result": "PASS:9 tests;4 actual kernel PTY wire captures",
+      "sha256": "ae3c0786fff5033dd092a478e8b33a7ba3b711bfd1d31d988dae1a42dd5dc188"
+    },
+    {
+      "command": "npm ci --prefix tools/emulator",
+      "log": "emulator-install.log",
+      "result": "PASS;0 npm vulnerabilities reported, no general dependency security approval",
+      "sha256": "ebf180b2bc241b52c7d744f1426f7e74052135d6bb763404509589a3e85bc29e"
+    },
+    {
+      "command": "npm run --prefix tools/emulator check",
+      "log": "emulator-check.log",
+      "result": "PASS",
+      "sha256": "607f30e0aa3f0303df9c85875490fee8a6aa4ea854d5f53e8d691f836e63a4fe"
+    },
+    {
+      "command": "npm run --prefix tools/emulator verify -- <capture> (each of4captures)",
+      "log": "emulator-verify.log",
+      "result": "PASS:4x180=720 commands; exact six-axis final targets",
+      "sha256": "1366972170facf4d79b70a7a145a9b01e78414827d7c6da45338b7539bf629e8"
+    },
+    {
+      "command": "cargo test --release --locked --offline -p mfp-core",
+      "log": "core-release.log",
+      "result": "PASS:69 tests, thinLTO",
+      "sha256": "aa99a03e9bb9849daa6c301b17f7021dc9f7d9409075ba2aa877c9ac789738dc"
+    },
+    {
+      "command": "cargo deny --locked check",
+      "log": "dependency-check.log",
+      "result": "FAIL:7 known unmaintained advisories; licenses/bans/sources PASS",
+      "sha256": "8be3d4e2ea0ab54139627e972197d7bb3767e5ffcb69db945f1f7245c8e97045"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/parity/check.py",
+      "log": "integrity.log",
+      "result": "PASS:344 original files,77 views,2289 UI entries; integrity only",
+      "sha256": "520633f79162d01ef282c3aa915140206d18fe578da92b160a848e3cb87dd7ac"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/parity/check_serial_vendor.py",
+      "log": "serial-vendor.log",
+      "result": "PASS:50 files",
+      "sha256": "af7e840cc36c7e4c53b05a3f13475f21ec9f2304426187744362ea8a8ba71278"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/parity/check_vendor.py",
+      "log": "gpui-vendor.log",
+      "result": "PASS:30files",
+      "sha256": "51ef9a514735a2ec4056b0f099f6357588cff3bb5f19caff779110c94779fd8c"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/parity/check_ui_vendor.py",
+      "log": "ui-vendor.log",
+      "result": "PASS:519files",
+      "sha256": "5e7b1182f74482e056902f9b8220dc6b3033708c10d6cb72156c031ec25647ba"
+    }
+  ],
+  "environment": {
+    "system": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "rustToolchain": "1.100.0",
+    "rustEnv": "/tmp/mfp-rust-env.sh",
+    "nativeEnv": "/tmp/mfp-gpui-env.sh",
+    "mpvExecutable": "/tmp/mfp-native/root/usr/bin/mpv",
+    "mpvSha256": "3c622ebe372995da6bee0c8003c3da27709235c77e36584e6d51a233bcb4f732",
+    "privateSnapshot": "/tmp/mfp-foundation-review-xphtwzcj/workspace",
+    "sourceManifest": "snapshot-sha256.json",
+    "sourceManifestSHA256": "51e4967790c9959591764f06699a7ba3b6e7a6035ac905ab5e2e0204d3e5186a",
+    "selectedTestedHashes": {
+      "Cargo.toml": "6c7aada927678909fe02517307bfab1a7ef68c6a6f238a36dcc25d4d78b3951e",
+      "Cargo.lock": "8060bef8aad357da151b4b2b26b6b0f3f825526fc75c55b257b2a838a6a3e4ac",
+      "crates/rfp-core/src/playback/engine.rs": "36cb93f80e057b2317703a5a892f5a543bb116bb24e8c121f8b77f2132ec9a4e",
+      "crates/rfp-core/src/playback/values.rs": "7a06b9595b710a42e19d6244e0ce354407b248eb37c0c2000dfab5c8337240f4",
+      "crates/rfp-core/src/output.rs": "5a986253e430599a0404f17e2eca188c3d133ee0f95ac2bebfa451c59ae58ffd",
+      "crates/rfp-adapters/src/mpv.rs": "0c978f63d4ecd8dcb783ea7ea822493e37882865893add79ceb9c72b1fb9b05a",
+      "crates/rfp-adapters/src/mpv/source.rs": "dcb8de5c8e077f1be3b32e493595d6e93ae58a50c2324a574ed88c2e991cc652",
+      "crates/rfp-adapters/src/serial.rs": "b0a360fe6bb5e4a326973334771b8af3f8fcc002050f4c58f5537509dc6021a3",
+      "crates/rfp-adapters/src/serial/blocking.rs": "48eab20c377a19c52925c8486ffbf8b12449cf6b1c519e40dc21551bbd836863",
+      "crates/rfp-adapters/src/serial/fixed.rs": "485bf48d3428abfa26982e9ca88d99cfb8e87cfe45940505cb2854a578733a08",
+      "crates/rfp-adapters/src/serial/worker.rs": "f22096664319ca5023f56863e55fd3de8cba21c7cebe9c25000211b0bf403562",
+      "crates/rfp-adapters/src/storage.rs": "847ded03b8c97afeb30ee3953434c088dabf75411b0bacc420598e23dfb0bae4",
+      "vendor/serialport/src/posix/tty.rs": "e9654888265da529d3d3e16e48fc2469c414054673640ba6513855e7bd75770b",
+      "vendor/serialport/src/posix/poll.rs": "f2ccfe0bad76a7fab0af66aac3693c7a224ee137c125b8899228d4622af211de"
+    }
+  },
+  "testBasis": [
+    "Original-engine fixtures compare exact IEEE754 bits including finite values/signed zero and only separately observed input-scoped NaN variants. Retained Release original oracle evidence is historical with original source/runtime pins, not retagged as final1.34.6 coverage.",
+    "Ordered MPV test coverage includes real process media path/load/pause/seek/speed/reset/reconnect, raw UTF16/quoting failures, FIFO/initial/repeated events, backpressure and shutdown/cancellation ownership. Native tests actually executed, not merely ignored cases counted as passes.",
+    "Serial checks use actual owned kernel PTYs, whole-write deadline/poison/requery/ASCII/hangup tests; fixed-body golden frames retain original order/mapping/dirty/ack behavior. Four independent EroScripts MIT SR6 emulator runs verify captures against untouched-source wire fixtures, not captured expected values generated by the implementation.",
+    "The 720 emulator commands prove these six-axis component frames and final target values, not the GPUI source-to-device workflow, arbitrary device firmware, electrical behavior or all settings."
+  ],
+  "licensing": {
+    "application": "MIT; original Yoooi copyright retained, same LICENSE as original reference. .NET/Newtonsoft/Unicode derivation notices retained.",
+    "dependencies": "GPUI/components and artwork/font Apache notices retained. serialport4.10.1 retains MPL file notices, source and explicit patch description. This does not relicense dependencies MIT.",
+    "installedCheckpoint": "Independently compared all50 serial source files and found11checked app/dependency/font notices installed in physical8zlw2l5checkpoint. See installed-notice-review.json.",
+    "limitations": "Complete generated distribution notice bundle and all dependencies/windows-specific delivery obligations still required before release; cargo deny licenses PASS is not a blanket distribution audit."
+  },
+  "nixos": {
+    "historicalCompletedCheckpoint": "/nix/store/6y4jkj0z670g341vnjz79b9bmxmcqdqw-vm-test-run-multifunplayer-native",
+    "physicalRoot": "/home/node/.nix-portable/nix/store",
+    "evidence": "Actual realized immutable output with historical native GPUI screenshots/logs independently located and copied. This review did not rerun that VM and does not turn its historical subject into current-tree NixOS acceptance.",
+    "currentPackage": "/nix/store/8zlw2l5j73qxipwjmc0fz781vv73i48v-multifunplayer-0.1.0",
+    "currentSource": "/tmp/mfp-nix-steady-live-smoke-o1dlwbw3",
+    "currentRun": "Parent current booted VM was still in progress when frozen; no success credited. Incomplete log explicitly marked.",
+    "sourceComparison": "Current review versus checkpoint differs only in input.rs/input tests, serial/lib exports, new worker/storage, fixed serial tests; engine/math/livevalues/output/MPV/serial primitive source unchanged. See nix-checkpoint-source-differences.json.",
+    "acceptanceLimit": "Supports native NixOS foundation checkpoint history; does not prove current whole desktop mpv-to-serial workflow, immutable settings persistence, full ARM GUI or all desktop portals/backends."
+  },
+  "remainingBoundaries": [
+    "No Windows/macOS runtime or physical UART/device acceptance in this review.",
+    "No C# plugin execution/views acceptance; runtime-control helper tests do not imply plugin compatibility.",
+    "No native timezone complete backend, full URI/reader/plugin final integration or all1.34.6 features approval from baseline fixtures.",
+    "No current whole-workspace UI Clippy/build/native smoke repeated here; parent current UI work changed outside this frozen component snapshot.",
+    "Full release gate stays closed; milestone acceptance must list exact source/evidence and cannot clear unrelated requirements."
+  ],
+  "provenance": {
+    "productionEdits": false,
+    "rootOracleBuilds": false,
+    "subagents": false,
+    "privateBuildsOnly": true,
+    "liveReadOnlyCommands": "Integrity/vendor verifiers run against root with PYTHONDONTWRITEBYTECODE=1 and logs/private policy snapshots; no production mutation.",
+    "reviewerCommit": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Pinned MaterialDesignThemes 4.7.0 source geometry and public artwork authors",
+  "sourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "sourceEnumSHA256": "a56a327ec684e09d5fa48bc3e75e601395bf6a868bf884d84f66d5962594b88f",
+  "sourceCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "observed": [
+    {
+      "Group": "static-index",
+      "Requested": "DatabaseOutline",
+      "EnumValue": 2295,
+      "Path": "M12 3C7.58 3 4 4.79 4 7V17C4 19.21 7.59 21 12 21S20 19.21 20 17V7C20 4.79 16.42 3 12 3M18 17C18 17.5 15.87 19 12 19S6 17.5 6 17V14.77C7.61 15.55 9.72 16 12 16S16.39 15.55 18 14.77V17M18 12.45C16.7 13.4 14.42 14 12 14C9.58 14 7.3 13.4 6 12.45V9.64C7.47 10.47 9.61 11 12 11C14.39 11 16.53 10.47 18 9.64V12.45M12 9C8.13 9 6 7.5 6 7S8.13 5 12 5C15.87 5 18 6.5 18 7S15.87 9 12 9Z",
+      "Canonical": "DatabaseOutline",
+      "PathSHA256": "651bbba70d829ae4e6f8cd4457a1c335b4bfa6043bb3d8be6bc1798c343244f3",
+      "Author": "Colton Wiscombe"
+    }
+  ]
+}

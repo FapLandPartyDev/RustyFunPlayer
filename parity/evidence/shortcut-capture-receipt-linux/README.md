@@ -1,0 +1,7 @@
+# Serial gesture capture under a busy desktop
+
+An instrumented x86-64 NixOS guest recorded a complete serial RESET release at monotonic `153.000745982`, before the Settings capture deadline `153.027454405`. GPUI handled the gesture at `160.345521923`. The release belonged to the capture window and the later press arrived after it. This diagnostic run failed as expected on the old implementation. The release check remains independent of the tracing build.
+
+The native output worker now stamps each decoded button before it reaches the desktop queue. A unique gesture extends the five-second window from its worker receipt time. Queued input from another Settings lifetime cannot start a capture or dispatch an action after the editor closes. Unit tests cover advances, duplicates, a timely release, stale settings lifetimes, and unchanged serial/UDP edge rules. The selector appears as soon as the first gesture is captured, matching the original control.
+
+The non-instrumented Linux application captured RESET, invoked the author's unchanged C# action via real mpv and a kernel PTY, and restored the exact `6.25` argument and disabled state after restart. The independent SR6 emulator verified 11,106 commands. Native companion-view regression also passed with 7,578 emulator-verified commands. The shortcut trace SHA-256 is `19d079a898d6f856b87eadd815eceafea9fbdab2455bda098da6e107b5de3d9e`. Independent source and host workflow review passed. Exact-source booted NixOS acceptance remains open.

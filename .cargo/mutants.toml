@@ -1,0 +1,2 @@
+# cargo-mutants settings shared by tools/mutants/changed.sh and CI.
+additional_cargo_args = ["--locked"]

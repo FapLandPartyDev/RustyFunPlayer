@@ -1,0 +1,25 @@
+{
+  "Crate": "gpui-pre-linux",
+  "Version": "0.3.12",
+  "Archive": "reference/vendor/gpui-pre-linux-0.3.12.crate",
+  "Sha256": "54bab418d0b7c027af9495f278619b46887362b3bd6446e246c87c5b0fa167df",
+  "Upstream": "https://github.com/zed-industries/zed",
+  "Revision": "d2a4fb6ded7c470be25d1541281da3882495b65b",
+  "Modification": "Correct XInput 16.16 pointer coordinate divisor in seven event handlers, expose observations of the application's focused Wayland keyboard events, and name the application's icon and desktop entry in system notifications",
+  "WaylandPatch": {
+    "File": "vendor/gpui-wayland-focused-keys.patch",
+    "Sha256": "caca8bd6cd1e3227c388e7b866100f45b59087eeca45080261446a314bbe2145"
+  },
+  "DBusPatch": {
+    "File": "vendor/gpui-pre-linux-dbus.patch",
+    "Sha256": "b96e520a4efd0dbb75d59046de437afddd631cab832e588b6bab898a9b5981ad"
+  },
+  "SnapshotPatch": {
+    "File": "vendor/gpui-pre-linux-snapshot.patch",
+    "Sha256": "f0680fbba85adaf69b417cde3a3a1e1f723b7d3d5f78b9e4824554440bbb384a"
+  },
+  "NotificationPatch": {
+    "File": "vendor/gpui-pre-linux-notifications.patch",
+    "Sha256": "5dd886c72aeeec89cb36809bc9608a908424724517c8cd91d8905dfd45f6b2e6"
+  }
+}

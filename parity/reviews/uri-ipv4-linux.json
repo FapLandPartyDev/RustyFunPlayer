@@ -1,0 +1,135 @@
+{
+  "scope_verdict": "PASS for reviewed raw IPv4 scan helpers against pinned .NET9 runtime on Linux x64",
+  "overall_verdict": "FAIL/pending: full URI host/source/resource mapping, plugins and whole-product acceptance remain open",
+  "reviewed_at_utc": "2026-11-17T15:15:24.529891+00:00",
+  "source_sha256": {
+    "crates/rfp-core/src/media/uri/ipv4.rs": "34beb35e3205c6df7f7f065b018bf713a78a4a3df496f89ffefa1a5fb404be95",
+    "crates/rfp-core/examples/uri_ipv4_probe.rs": "71d64227ba98c72d862f8c28b51d1c85ad9c9cfefffbcdfac22da5f21f806972",
+    "tools/oracle/UriIpv4Probe.cs": "ada6b4a26e5fc9c3c160521260ef04d9d208265f8bddc6449e7905e12429701a",
+    "tools/oracle/differential_uri_ipv4.py": "6a4a520809aecf7450e44ecd70c4fcb73f30fca79d57cf0b6572f93f1f707007",
+    ".github/workflows/quality.yml": "56b3ed89b171b67cb53036a48e27129038512663dad344c46402be22fd05b386"
+  },
+  "evidence_sha256": {
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "85e33e0ad94fd8909fb045323c0a458326523d6bdd4e5f59baa376eed173b6a0",
+    "cases.jsonl": "4b0ce8b877f5d374d5f975cec567a4e0de81f40038c74c31e929d9685023ff88",
+    "original.jsonl": "8a2c64ba944024ec9c126f3ee27254764686c12ff47a3ed7b6f7542503c38e12",
+    "rust-debug.jsonl": "d27f1073096bff29e1461d9c68bff0924fef85e44d175918fa9e39d1931eb09e",
+    "rust-release.jsonl": "d27f1073096bff29e1461d9c68bff0924fef85e44d175918fa9e39d1931eb09e",
+    "results.json": "30e03365f20620c3877fd338737b6ca4f206e50f747a518325e51cbca052b19c",
+    "differences-debug.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "differences-release.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "witnesses.json": "903929d8b43b422fe7ade8c18f11994932a309ea3b7cd510baf215e94fa99ef1",
+    "hosts.txt": "5dbbbe0f807cbfb04d9f95a12da9366b44a150f6bd0f2e99b554ec0f684d59e8",
+    "hosts-original.jsonl": "893738489189a6f00ba46a93319b40a2b95c4c141fe154fa55cea4b2eb593dfc",
+    "dotnet/Probe.csproj": "3b4a033fa2ae6c16e96c5c66770fa90ef0839edf49c12f824a094b77f4b19ae6",
+    "dotnet/Program.cs": "20df5050d8acf35c578bfce20565239a23a451574fd04cb4df384e7e17ca3171",
+    "dotnet/bin/Release/net9.0/Probe.dll": "0467d4d3627819e71e0d1535a7329a26f6bdcd2db37a74ec17a75d04b045e37e",
+    "dotnet-build.log": "10ef465f48cc77309c49a552e01c1d528292c836fe7e34150b16c7eb3de10d46",
+    "probe/Cargo.toml": "29f051d7179559deaac284ba9d2a6c7d12cbe2b85d8208f5c5f547383dd73071",
+    "probe/Cargo.lock": "81c004d7259c1cafc1667141ff78783596d9d3e730823e32a8173e9b75dc2f24",
+    "probe/src/main.rs": "bf294f97e8131f5ef9ad8eb0721be206d0b1bb8ac5ad100ac06c777771626ebe",
+    "probe/target/debug/uri-ipv4-probe": "0aa82f92f2ce810a076ec68d4b5e2c995729044c81bdb2a2834dd18d28bddf1d",
+    "probe/target/release/uri-ipv4-probe": "008f4f7fc340179d1a85104722503e0a97cff0f75b40add8e7e6d242c59ee49f",
+    "debug-build.log": "6050259f8762b1bdf43d32fecaa102c61850280ea91492b009afad4cfe133ea0",
+    "release-build.log": "46442e453ed267f2a04e12629fdbea250de70b2283c0ff894f84529bd249b283",
+    "IPv4AddressHelper.Common-v9.cs": "028d740ef36508c9d4dffbee2a4bff53072a3e9341cbe56377e282670698f42b",
+    "IPv4AddressHelper.Uri-v9.cs": "fb09755f47deb3638b48a378c32131280572a0b70ef311d96a6b09b522c186f7"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "rust": "1.100.0; LLVM23.1.5; x86_64-unknown-linux-gnu",
+    "rust_profiles": "default Cargo dev and release lto=thin debug=1",
+    "original": "SDK9.0.100 root global.json, runtime9.0.0 --fx-version9.0.0 --roll-forward Disable, Release DebugType none/DebugSymbols false, default tiering, invariant culture",
+    "system_private_uri_sha256": "b1691ba2ec3630f6cbee48dd5164ef038854d93e96c7c0c11659cc25da8480cf",
+    "coreclr_sha256": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9",
+    "oracle_boundary": "Pinned unsafe delegates invoke actual runtime ParseNonCanonical and IsValidCanonical. Raw units use GetUInt16; arrays stay fixed through each call; trusted start/end bounds checked explicitly. No copied parse algorithm substitutes for original calls."
+  },
+  "independent_results": {
+    "debug": {
+      "count": 1145072,
+      "mismatches": 0
+    },
+    "release": {
+      "count": 1145072,
+      "mismatches": 0
+    }
+  },
+  "coverage": [
+    "1145072 calls per profile, comparing numeric address or failure, noncanonical end offset, canonical validity and canonical end offset.",
+    "Every rawUTF16 unit placed alone, in last-octet context, hex-prefix context and interior-octal context; all NotImplicit/embeddedIPv6 flag combinations.",
+    "Nonzero starts and bounded ends with hostile raw units before/after the trusted slice; boundary lookahead must not inspect excluded suffix data.",
+    "Historical octal/hex and one/two/three/four-part widths; exact limit/overflow boundaries, empty components, too many dots, all terminators and malformed tails.",
+    "20000 random mixtures plus long zero prefixes up to65536 units; low-level helper acceptance is intentionally separate from complete Uri maximum length.",
+    "Explicit witnesses:1.16777216/ fails after mutating end to the slash;1.1.1.099 is canonical-valid while noncanonical parse fails."
+  ],
+  "safety_quality_assessment": [
+    "Production uses safe slices. Part indexing is bounded by the dot guard; current offsets stay within the supplied slice.",
+    "Before each noncanonical multiply the accumulator is at mostu32::MAX, so the next base16 multiply/add fitsu64 before range rejection. Canonical accumulator is at most255 before the next decimal digit, preventing overflow.",
+    "Canonical false returns do not mutate the modeled original end; noncanonical late-width failure retains any prior terminator offset mutation.",
+    "No concrete production correctness, safety or serious maintainability/performance defect found in the reviewed helper domain.",
+    "CI runs the original helper differential separately. Its comparison rejects truncated/mismatched record counts.",
+    "Parent hardened the test-only raw-unit conversion from unchecked(char)GetInt32 to(char)GetUInt16 after review; all observed fixture values were already validu16, so behavior results are unchanged."
+  ],
+  "full_uri_observation": {
+    "example": {
+      "input": "custom://1.1.1.099/file",
+      "ok": true,
+      "error": null,
+      "host": "255.255.255.255",
+      "idn": "255.255.255.255",
+      "dns": "255.255.255.255",
+      "type": "IPv4",
+      "port": -1,
+      "loopback": false,
+      "absolute": "custom://255.255.255.255/file",
+      "authority": "255.255.255.255",
+      "escaped_host": "255.255.255.255",
+      "unescaped_host": "255.255.255.255"
+    },
+    "http_contrast": {
+      "input": "http://1.1.1.099/file",
+      "ok": true,
+      "error": null,
+      "host": "1.1.1.099",
+      "idn": "1.1.1.099",
+      "dns": "1.1.1.099",
+      "type": "Dns",
+      "port": 80,
+      "loopback": false,
+      "absolute": "http://1.1.1.099/file",
+      "authority": "1.1.1.099",
+      "escaped_host": "1.1.1.099",
+      "unescaped_host": "1.1.1.099"
+    },
+    "octal_contrast": {
+      "input": "custom://1.1.1.010/file",
+      "ok": true,
+      "error": null,
+      "host": "1.1.1.8",
+      "idn": "1.1.1.8",
+      "dns": "1.1.1.8",
+      "type": "IPv4",
+      "port": -1,
+      "loopback": false,
+      "absolute": "custom://1.1.1.8/file",
+      "authority": "1.1.1.8",
+      "escaped_host": "1.1.1.8",
+      "unescaped_host": "1.1.1.8"
+    },
+    "explanation": "Default unknown-scheme validation selects the canonical scan, whose final octet leading-zero quirk admits099. Later IPv4 ParseCanonicalName calls ParseNonCanonical; result-1 is unchecked-cast into four255 bytes in the actual Release runtime. This observed full-host mapping must be preserved only at that later stage; do not change the raw helper failure result.",
+    "host_urls_probed": 36
+  },
+  "primary_sources": [
+    "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/Common/src/System/Net/IPv4AddressHelper.Common.cs",
+    "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.Uri/src/System/IPv4AddressHelper.cs"
+  ],
+  "limits": [
+    "No full host mapping was implemented or approved by this review. Host observation records requirements for the next stage.",
+    "Complete URI parsing, registered user parsers, IRI/IDN settings, ports/authority/UNC/IPv6 dispatch, LocalPath/unescaping and media source construction remain separate.",
+    "Raw helper calls are restricted to trusted bounds within CLR-sized input arrays; unsafe original routines were not called with invalid pointers or out-of-range indexes.",
+    "Rust helper offsets are slice-relative; callers must translate them correctly when integrating a complete original URI state machine. The differential tests explicitly checked this translation.",
+    "Original Windows and other target execution and complete Linux/NixOS UI/plugin/application parity remain unapproved.",
+    "No production edits, allowance expansions or first-commit authorization from this review."
+  ]
+}

@@ -1,0 +1,5 @@
+14a0733499d0e7eccf07b9a773658eede2fa9a85834944162ff0b66a201a6d5c  /home/node/.t3/projects/multifunplayer-linux/.artifacts/native-keyboard.tjHEtHym/integrated-app
+ec801e569d236d904c4947f7e9551f7c57ab13d700ae68be2bad7d5cba5c7c85  /home/node/.t3/projects/multifunplayer-linux/.artifacts/native-keyboard.tjHEtHym/integrated-launcher
+42dd9b8bda4614b4239c4ae0c9bec36f9d631effe60d1d8c2f55e0bac99d12b6  native/plugin-host/bin/Release/net10.0/Mfp.PluginHost.dll
+2e26c92aa8aeea98d8ab9844c71a9172c59959f1a99c660ab9f2d0e5543559dd  crates/mfp-ui/src/app/shortcuts/keyboard.rs
+c23497f97385dca2f3abb1f0d06a7946f1b965953a0bbc557bdaed396eecf748  crates/mfp-ui/src/app/x11/keyboard.rs

@@ -1,0 +1,609 @@
+name: Quality
+
+# Checks run locally (prek hooks and the release script) to save Actions
+# minutes; this workflow only runs when dispatched or called.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-native
+      - name: Install pinned toolchain
+        run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Lint all workspace targets
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Lint differential probes with exported oracle stages
+        run: cargo clippy --locked -p rfp-core --features oracle --all-targets -- -D warnings
+      - name: Run behavior tests
+        run: cargo test --locked --workspace
+        env:
+          RFP_CAPTURE_DIR: ${{ runner.temp }}/rfp-serial-captures
+      - name: Check Web media identity and stalled playback
+        if: runner.os == 'Linux'
+        run: node --test tools/gui/web_player.test.mjs
+      - name: Build and exercise native GPUI controls
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --locked --bin rustyfunplayer
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_mcp.py \
+            --binary target/debug/rustyfunplayer
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_compact_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-compact
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_information_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-information
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_device_settings_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-device-settings --timeout 45
+          xvfb-run -a -s '-screen 0 1280x672x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_device_settings_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-device-settings-short --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_orientation_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-orientation --playback
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_window_location_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-window-preferences
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_error_display_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-error-display
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_settings_migration_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-settings-migration --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_legacy_outputs_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-original-outputs --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_logging_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-logging
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_x11.py --serial
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_mpv_owned_window_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-mpv-owned-window --timeout 45 --visits 8
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_internal_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-internal-shortcuts --timeout 55 --shortcuts
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_source_tabs_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-source-tabs
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_source_scan_order_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-source-scan
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_udp_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-udp
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_udp_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-udp-auto --timeout 45 --auto-connect
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_heatmap_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-heatmap
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_whirligig_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-whirligig --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_script_drop_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-script-drop --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_recording_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-recording --timeout 45 --folder-fallback
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_indexed_file_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-indexed-file --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_tcp_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-tcp --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_indexed_tcp_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-indexed-tcp --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_indexed_tcp_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-indexed-pipe --transport pipe --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_ordered_outputs_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-ordered-outputs --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_pipe_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-pipe --timeout 45
+          for transport in tcp pipe udp websocket; do
+            xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_stream_polled_x11.py \
+              --binary target/debug/rustyfunplayer --output ".artifacts/gui-${transport}-polled" \
+              --transport "$transport" --timeout 45
+          done
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_stream_polled_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-websocket-tls-polled \
+            --transport websocket --tls --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_sync_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-sync --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_sync_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-sync-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_script_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-script-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_bypass_set_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-bypass-set --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_numeric_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-numeric --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_drive_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-drive --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_axis_choices_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-axis-choices --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_smart_limit_shortcut_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-smart-limit-shortcut --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_provider_parameter_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-provider-parameters --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_provider_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-provider-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_curve_points_shortcut_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-curve-points-shortcut --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_random_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-random-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_indexed_serial_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-indexed-serial --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_serial_advanced_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-serial-advanced --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_motion_provider_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-motion-provider --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_media_navigation_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-media-navigation --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_media_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-media-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_mpv_auto_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-mpv-auto --timeout 60 --arguments-shortcut
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_mpv_settings_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-mpv-settings --timeout 60
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_output_connections_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-output-connections --timeout 60
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_output_connections_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-output-connections-auto --timeout 60 --auto-connect
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_output_connections_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-output-axis-range --timeout 60 --axis-range
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_shortcut_clipboard_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-shortcut-clipboard --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_script_shortcut_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-script-shortcut --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_mpc_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-mpc --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_marker_shortcuts_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-marker-shortcuts --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_media_path_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-media-path --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_serial_polled_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-serial-polled --timeout 45
+          for fixture in v04:pchip v04:makima v04:step v03:pchip silent:pchip; do
+            xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_serial_cubic_x11.py \
+              --binary target/debug/rustyfunplayer --output ".artifacts/gui-cubic-${fixture/:/-}" \
+              --firmware "${fixture%:*}" --interpolation "${fixture#*:}" --timeout 45
+          done
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_websocket_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-websocket --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_websocket_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-websocket-tls --timeout 45 --tls
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_websocket_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-websocket-ipv6 --timeout 45 --tls --ipv6
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        if: matrix.os == 'ubuntu-24.04'
+        with:
+          dotnet-version: '10.0.404'
+      - name: Exercise the unchanged C# sample through native shortcuts
+        if: matrix.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          (cd native/plugin-host && dotnet restore --locked-mode && dotnet build --configuration Release --no-restore)
+          fixture="$RUNNER_TEMP/SimplePlugin.cs"
+          curl --fail --silent --show-error --location --retry 3 --output "$fixture" \
+            'https://gist.githubusercontent.com/Yoooi0/a5976f75574e09cc683aec01a1df804c/raw/b84704bd4309d01b4e9cf8e6575a92692b1f80e6/SimplePlugin.cs'
+          export RFP_PLUGIN_HOST_DLL="$GITHUB_WORKSPACE/native/plugin-host/bin/Release/net10.0/Rfp.PluginHost.dll"
+          RFP_SIMPLE_PLUGIN_SAMPLE="$fixture" cargo test --locked -p rfp-adapters --test native_author_plugin -- --ignored
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_shortcut_x11.py \
+            --binary target/debug/rustyfunplayer --fixture "$fixture" --output .artifacts/gui-shortcut --replace --resize-actions
+          bridge="$RUNNER_TEMP/ManagerBridge.cs"
+          curl --fail --silent --show-error --location --retry 3 --output "$bridge" \
+            'https://raw.githubusercontent.com/Enderbeacon/funscript-manager/9051befc52878eb0b02891bc4229ed76c8c8d2b3/resources/mfp-plugin/ManagerBridge.cs'
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_manager_bridge_x11.py \
+            --binary target/debug/rustyfunplayer --plugin "$bridge" --output .artifacts/gui-manager-bridge
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_action_catalog_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-action-catalog
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_keyboard_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-keyboard-x11
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_mouse_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-mouse-x11
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_gamepad_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-gamepad --settings-only
+          for transport in serial udp; do
+            xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_tcode_gestures_x11.py \
+              --binary target/debug/rustyfunplayer --transport "$transport" --click --hold --drive --offset --output ".artifacts/gui-tcode-$transport"
+          done
+      - name: Exercise C# companion views and axis actions in GPUI
+        if: matrix.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          fixture="$RUNNER_TEMP/rfp-author-view"
+          mkdir -p "$fixture"
+          manifest=parity/fixtures/author-plugin-sources.json
+          for name in ViewPlugin.cs ViewPlugin.xaml; do
+            url=$(jq -er --arg name "$name" '.[$name].url' "$manifest")
+            curl --fail --silent --show-error --location --retry 3 --output "$fixture/$name" "$url"
+          done
+          export RFP_PLUGIN_HOST_DLL="$GITHUB_WORKSPACE/native/plugin-host/bin/Release/net10.0/Rfp.PluginHost.dll"
+          xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_view_x11.py \
+            --binary target/debug/rustyfunplayer --fixture "$fixture" --output .artifacts/gui-plugin-view
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_plugin_checkbox_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-plugin-checkbox --timeout 45
+          xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_plugin_axis_async_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-plugin-axis-async --timeout 60
+      - name: Exercise native VLC Lua HTTP and saved desktop credentials
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          sudo apt-get install --no-install-recommends -y vlc-bin vlc-plugin-base gnome-keyring dbus-x11
+          cargo test --locked -p rfp-adapters --test native_vlc -- --ignored
+          bash tools/gui/with_secret_service.sh \
+            xvfb-run -a -s '-screen 0 1280x1024x24' /usr/bin/python3 tools/gui/smoke_vlc_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-vlc --timeout 45
+      - name: Exercise Plex account playback, Companion controls and saved credentials
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          bash tools/gui/with_secret_service.sh \
+            xvfb-run -a -s '-screen 0 1280x1024x24 -dpi 96' /usr/bin/python3 tools/gui/smoke_plex_x11.py \
+            --binary target/debug/rustyfunplayer --output .artifacts/gui-plex --timeout 60 --auto-connect
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always() && runner.os == 'Linux'
+        with:
+          name: native-gui-smoke-${{ matrix.os }}
+          path: |
+            .artifacts/gui-smoke/
+            .artifacts/gui-mpv-owned-window/
+            .artifacts/gui-compact/
+            .artifacts/gui-device-settings*/
+            .artifacts/gui-orientation/
+            .artifacts/gui-window-preferences/
+            .artifacts/gui-error-display/
+            .artifacts/gui-udp/
+            .artifacts/gui-heatmap/
+            .artifacts/gui-shortcut/
+            .artifacts/gui-action-catalog/
+            .artifacts/gui-plugin-view/
+            .artifacts/gui-vlc/
+            .artifacts/gui-plex/
+            .artifacts/gui-whirligig/
+            .artifacts/gui-script-drop/
+            .artifacts/gui-recording/
+            .artifacts/gui-tcp/
+            .artifacts/gui-pipe/
+            .artifacts/gui-sync/
+            .artifacts/gui-media-navigation/
+            .artifacts/gui-media-path/
+            .artifacts/gui-serial-polled/
+            .artifacts/gui-*-polled/
+            .artifacts/gui-cubic-*/
+            .artifacts/gui-websocket/
+            .artifacts/gui-websocket-tls/
+            .artifacts/gui-websocket-ipv6/
+          if-no-files-found: error
+      - name: Verify optimized numerical behavior
+        run: cargo test --release --locked -p rfp-core
+      - name: Exercise native mpv
+        if: runner.os == 'Linux'
+        run: cargo test --locked -p rfp-adapters --test native_mpv -- --ignored --test-threads=1
+      - name: Replay cubic serial captures with upstream firmware
+        if: runner.os == 'Linux'
+        run: |
+          firmware="$RUNNER_TEMP/tempest-tcode"
+          git init "$firmware"
+          git -C "$firmware" fetch --depth=1 https://github.com/multiaxis/TempestTCode.git 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1
+          git -C "$firmware" checkout --detach FETCH_HEAD
+          for mode in pchip makima; do
+            python3 tools/emulator/tempest/verify.py "$firmware" ".artifacts/gui-cubic-v04-$mode/serial-wire.jsonl" \
+              --minimum 2000 --maximum 7999 --require-gradient
+          done
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        if: runner.os == 'Linux'
+        with:
+          node-version: '24'
+      - name: Verify TCode captures with independent EroScripts emulator
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          RFP_CAPTURE_DIR: ${{ runner.temp }}/rfp-serial-captures
+        run: |
+          npm ci --prefix tools/emulator
+          npm run --prefix tools/emulator check
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-smoke/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-mpv-owned-window/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-orientation/playback/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-udp/udp-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-whirligig/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-script-drop/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-recording/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-tcp/tcp-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-pipe/pipe-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-sync/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-media-path/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-serial-polled/serial-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-websocket/websocket-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-websocket-tls/websocket-wire.jsonl --live
+          npm run --prefix tools/emulator verify -- ../../.artifacts/gui-websocket-ipv6/websocket-wire.jsonl --live
+          if [[ -f .artifacts/gui-shortcut/serial-wire.jsonl ]]; then
+            npm run --prefix tools/emulator verify -- ../../.artifacts/gui-shortcut/serial-wire.jsonl --live
+          fi
+          if [[ -f .artifacts/gui-tcode-serial/serial-wire.jsonl ]]; then
+            npm run --prefix tools/emulator verify -- ../../.artifacts/gui-tcode-serial/serial-wire.jsonl --live
+          fi
+          if [[ -f .artifacts/gui-plugin-view/serial-wire.jsonl ]]; then
+            npm run --prefix tools/emulator verify -- ../../.artifacts/gui-plugin-view/serial-wire.jsonl --live
+          fi
+          if [[ -f .artifacts/gui-vlc/serial-wire.jsonl ]]; then
+            npm run --prefix tools/emulator verify -- ../../.artifacts/gui-vlc/serial-wire.jsonl --live
+          fi
+          if [[ -f .artifacts/gui-plex/serial-wire.jsonl ]]; then
+            npm run --prefix tools/emulator verify -- ../../.artifacts/gui-plex/serial-wire.jsonl --live
+          fi
+          for capture in "$RFP_CAPTURE_DIR"/*.jsonl; do
+            npm run --prefix tools/emulator verify -- "$capture"
+          done
+
+  reference:
+    name: Untouched upstream oracle (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: Lint repository tools
+        run: |
+          python -m pip install ruff==0.14.5 -r tools/parity/requirements.txt
+          ruff check tools
+          ruff format --check tools
+      - name: Verify source and fixture integrity
+        run: python tools/parity/check.py
+      - name: Verify embedded font provenance and private family
+        run: python tools/fonts/namespace.py --check
+      - name: Verify original icon geometry and license provenance
+        run: python tools/icons/check.py
+      - name: Verify GPUI XInput correction against the pinned original
+        run: python tools/parity/check_vendor.py
+      - name: Verify GUI maintenance patches against the pinned originals
+        run: python tools/parity/check_ui_vendor.py
+      - name: Verify Linux D-Bus patches against the pinned originals
+        run: python tools/parity/check_dbus_vendor.py
+      - name: Verify native serial patches against the pinned original
+        run: python tools/parity/check_serial_vendor.py
+      - name: Challenge acceptance input integrity
+        if: runner.os == 'Linux'
+        run: python -m unittest discover -s tools/parity -p 'test_*.py' -v
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: '9.0.100'
+      - name: Build and format the Windows reference capture utility
+        if: runner.os == 'Windows'
+        working-directory: tools/windows-reference
+        run: |
+          dotnet build --configuration Release --no-incremental -p:RestoreLockedMode=true
+          dotnet format --no-restore --verify-no-changes
+      - name: Parse native capture watchdog
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/tools/windows-reference/capture.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { $errors | Out-String | Write-Error; exit 1 }
+      - name: Reproduce original behavior fixtures
+        run: python tools/oracle/regenerate.py --check
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.100.0 --profile minimal
+      - name: Compare generated script cases against untouched upstream
+        run: python tools/oracle/differential_readers.py
+      - name: Compare native paths and filesystem lookup against untouched upstream
+        run: python tools/oracle/differential_native_paths.py
+      - name: Compare the System.Uri scheme-recognition stage
+        run: python tools/oracle/differential_uri_scheme.py
+      - name: Compare the System.Uri IPv4 helper
+        run: python tools/oracle/differential_uri_ipv4.py
+      - name: Compare System.Uri IPv6 canonical formatting
+        run: python tools/oracle/differential_uri_ipv6_format.py
+      - name: Compare System.Uri IPv6 validation and scope parsing
+        run: python tools/oracle/differential_uri_ipv6.py
+      - name: Compare System.Uri DNS labels
+        run: python tools/oracle/differential_uri_dns.py
+      - name: Compare System.Uri path compression
+        run: python tools/oracle/differential_uri_compression.py
+      - name: Compare System.Uri host text and CLR string identity
+        run: python tools/oracle/differential_uri_host_text.py
+      - name: Compare System.Uri full percent decoding
+        run: python tools/oracle/differential_uri_unescape.py
+      - name: Compare System.Uri Unicode normalization and bidi removal
+        run: python tools/oracle/differential_uri_normalization.py
+      - name: Compare System.Uri IRI handling
+        run: python tools/oracle/differential_uri_iri.py
+      - name: Compare System.Uri authority parsing
+        run: python tools/oracle/differential_uri_authority.py
+      - name: Compare System.Uri minimal constructor parsing
+        run: python tools/oracle/differential_uri_minimal.py
+      - name: Compare System.Uri remaining component parsing
+        run: python tools/oracle/differential_uri_components.py
+      - name: Compare media URI properties
+        run: python tools/oracle/differential_uri_resource.py
+      - name: Compare complete media resource construction
+        run: python tools/oracle/differential_media_resource.py
+      - name: Compare playback notification and loop cadence
+        run: python tools/oracle/differential_cadence.py
+      - name: Compare media seek, gap and loop controls
+        run: python tools/oracle/differential_media_controls.py
+      - name: Compare ordinal script-name matching
+        run: python tools/oracle/differential_ordinal.py
+      - name: Compare complete script-name queries
+        run: python tools/oracle/differential_name_matching.py
+      - name: Compare local-library file patterns
+        run: python tools/oracle/differential_file_patterns.py
+      - name: Compare native script-directory enumeration
+        run: python tools/oracle/differential_script_directories.py
+      - name: Compare LINQ ordering and nontransitive collation
+        run: python tools/oracle/differential_ordering.py
+      - name: Compare streaming text, CRLF and mixed character reads
+        run: python tools/oracle/differential_read_lines.py
+      - name: Compare CSV stream results and read failures
+        run: python tools/oracle/differential_csv_streams.py
+      - name: Compare incremental JSON character buffering and refill boundaries
+        run: python tools/oracle/differential_json_buffer.py
+      - name: Compare incremental JSON strings and recovery cursor positions
+        run: python tools/oracle/differential_json_strings.py
+      - name: Compare incremental JSON number scanning
+        run: python tools/oracle/differential_json_numbers.py
+      - name: Compare incremental JSON keywords and comments
+        run: python tools/oracle/differential_json_keywords.py
+      - name: Compare JSON token state, depth and lossless paths
+        run: python tools/oracle/differential_json_state.py
+      - name: Compare MPV control bytes and encoding failures
+        run: python tools/oracle/differential_mpv_wire.py
+
+  plugin-host:
+    name: Native .NET boundary (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
+      - name: Build with managed analyzers and check formatting
+        working-directory: native/plugin-host
+        run: |
+          dotnet restore --locked-mode
+          dotnet build --configuration Release --no-restore
+          dotnet format --no-restore --verify-no-changes --severity info
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.100.0 --profile minimal
+      - name: Exercise native process ownership and startup
+        run: cargo test --locked -p rfp-adapters --test native_plugin_host -- --ignored
+      - name: Challenge the packaged helper from an independent peer
+        run: |
+          (cd native/plugin-host && dotnet publish \
+            --configuration Release --no-restore -p:UseAppHost=false --output "$RUNNER_TEMP/rfp-managed")
+          RFP_DOTNET=$(python tools/plugin_host/stage_runtime.py --payload "$RUNNER_TEMP/rfp-managed")
+          export RFP_DOTNET RFP_PLUGIN_HOST_DLL="$RUNNER_TEMP/rfp-managed/Rfp.PluginHost.dll"
+          python tools/plugin_host/check.py
+
+  dependencies:
+    name: Dependencies and licenses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install pinned dependency checkers
+        run: |
+          cargo install cargo-deny --locked --version 0.21.0
+          cargo install cargo-shear --locked --version 1.14.0
+      - name: Check advisories, licenses, versions and sources
+        run: cargo deny --locked check
+      - name: Check for unused dependencies
+        run: cargo shear
+
+  coverage:
+    name: Test coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-native
+      - name: Install pinned toolchain and coverage tools
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy,llvm-tools-preview
+          cargo install cargo-llvm-cov --locked --version 0.9.1
+      - name: Run behavior tests with coverage instrumentation
+        run: cargo llvm-cov --locked --workspace --no-report
+        env:
+          RFP_CAPTURE_DIR: ${{ runner.temp }}/rfp-serial-captures
+      - name: Report line and region coverage
+        run: |
+          cargo llvm-cov report --ignore-filename-regex '(^|/)vendor/' --lcov --output-path target/lcov.info
+          {
+            echo '```'
+            cargo llvm-cov report --ignore-filename-regex '(^|/)vendor/'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: coverage-lcov
+          path: target/lcov.info
+
+  commits:
+    name: Conventional commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned commit message linter
+        run: cargo install committed --locked --version 1.1.11
+      - name: Check every commit in the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: committed "$BASE..$HEAD"
+
+  fuzz:
+    name: Fuzz untrusted-input parsers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+      - name: Check fuzz target formatting and lints
+        run: |
+          nix develop .#fuzz --no-update-lock-file --command cargo fmt --manifest-path fuzz/Cargo.toml --check
+          nix develop .#fuzz --no-update-lock-file --command \
+            cargo clippy --locked --manifest-path fuzz/Cargo.toml -- -D warnings
+      - name: Fuzz each target from the parity fixtures
+        run: nix develop .#fuzz --no-update-lock-file --command bash tools/fuzz/run.sh 120
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: failure()
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts/
+          if-no-files-found: ignore
+
+  nix:
+    name: Nix package and build tooling
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+      - name: Evaluate every Linux target without changing locks
+        run: nix flake check --all-systems --no-build --no-update-lock-file
+      - name: Build the package and run the installed and tooling checks
+        run: nix flake check --no-update-lock-file --print-build-logs --keep-going --max-jobs 2

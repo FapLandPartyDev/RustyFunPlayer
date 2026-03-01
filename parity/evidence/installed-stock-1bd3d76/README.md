@@ -1,0 +1,7 @@
+# Installed NixOS axis and Serial workflows
+
+The x86-64 stock NixOS package for `1bd3d76` passed all 193 package checks. The installed native ELF, package registration, profile symlink and serial group restriction were verified. Numeric shortcuts, transition and Drive actions, axis choices and Polled Serial passed as UID 1000 with real mpv and kernel PTYs. The installed Drive workflow also worked with mpv disconnected. The pinned SR6 emulator replayed 232,776 commands at their captured timing and reached the exact final targets on all six axes. [Verified receipts](verified-results.json) · [Full independent evidence archive](independent.tar.gz)
+
+The production package inputs and 51 runtime fixtures match the recorded commit. The exported workspace had a test-only fixture delta outside the package check phase. The first VM attempt stopped before boot on a 109-byte VirtioFS socket path. A shorter build path ran the same derivation successfully. The archive contains the failure, the retry, the registered result verification and individual exit receipts.
+
+The original Windows comparison and physical serial testing remain open. The guest capture confirms Polled operation and saved settings through wire and restart checks. Its dashboard screenshot was captured before the Polled popup painted. [Numeric editor](number-ready.png) · [Choice editor](choices-entered.png) · [Standalone Serial](restart-serial-only.png)

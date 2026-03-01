@@ -1,0 +1,7 @@
+# Native axis boolean shortcuts
+
+The exact Linux executable `2640d287b4d41b0acee161f6201a90d53c95e820ff102695b25e4c98d8abd072` passed the targeted Set actions for script lock, inversion, link priority, speed-limit enable, auto-home enable and inside-script behavior, provider gap fill and provider updates when paused or scriptless. The same review exercised the provider and link toggles, explicit all-axis lock values and independent inversion of mixed locks.
+
+Real mpv with Serial over a kernel PTY verified independent direct and linked script values, safe missing targets and restart. At a retained media clock, Polled inversion reissued only the changed axis. Redundant settings and lock-only actions left ramps intact. Fifteen same-name C# numeric callbacks received exact original argument bits and ordering. The pinned SR6 emulator accepted 2,094 independent commands and 3,906 from the parent workflow. [Independent review](independent-review.md) · [Checksummed raw evidence and referenced files](independent.tar.gz) · [All-axis checkbox](lock-all-action.png) · [Parent replay](native-sr6.log)
+
+The already shipped Linux link controller preserves a direct script when priority is enabled without a link target. Equivalence in that edge case remains open because the public Windows reload path can clear the direct script. Paired original Windows dialogs and installed NixOS and physical-device verification remain open for the exact reviewed application. The baseline remains incomplete.

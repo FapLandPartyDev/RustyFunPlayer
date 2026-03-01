@@ -1,0 +1,971 @@
+{
+  "scope": "Pinned .NET9 IPv6AddressHelper validation/canonical parse/scope reference/loopback, Rust frozen initial implementation",
+  "verdict": "FAIL (frozen initial implementation); full URI/application acceptance remains OPEN/FAIL",
+  "source_epoch": "Frozen before fixes; production may have changed after snapshot. No production repository writes by reviewer.",
+  "production_ipv6_sha256": "4a0dfb273994b0cd08635258e30f65fe94c648b76163b281816d76dc475f4de1",
+  "reference": {
+    "runtime": "Microsoft.NETCore.App9.0.0 linux-x64, --fx-version9.0.0 --roll-forwardDisable; Environment.Version enforced9.0.0",
+    "sdk": "9.0.100 from probe-root global.json",
+    "configuration": "Release DebugType=None DebugSymbols=false; default runtime tiering; invariant globalization1",
+    "rust": "1.100.0(0ef1bc3862026-11-09), LLVM23.1.5 x86_64-unknown-linux-gnu",
+    "profiles": [
+      "debug",
+      "release opt3 thin-LTO debug1"
+    ]
+  },
+  "findings": [
+    {
+      "id": "IPV6-1",
+      "severity": "correctness",
+      "source": "crates/rfp-core/src/media/uri/ipv6.rs:126",
+      "problem": "Canonical parse is incorrectly bounded by validator end; original parser uses complete input string through actual closing bracket or full string. Last-sequence initializer1 can cause legacy IPv4 validation to jump backwards into an arbitrary caller prefix.",
+      "reproducer": {
+        "Text": "x1.2.3.4][::.1]",
+        "Start": 9,
+        "End": 15
+      },
+      "original": {
+        "Valid": true,
+        "End": 9,
+        "Name": "[::0.1.0.0]"
+      },
+      "rust": {
+        "Valid": true,
+        "End": 9,
+        "Name": "[::]"
+      },
+      "consequence": "Canonical host, scope state and potentially exception behavior diverge. Full Uri reachability not established."
+    },
+    {
+      "id": "IPV6-2",
+      "severity": "correctness/panic",
+      "source": "crates/rfp-core/src/media/uri/ipv6.rs:168",
+      "problem": "Embedded IPv4 conversion scans only digits; original ParseHostNumber uses unchecked i32 decimal accumulation for all raw units until dot/colon, then byte casts.",
+      "reproducer": {
+        "Text": "x1.2.3.4%[::.g]",
+        "Start": 9,
+        "End": 15
+      },
+      "original": "[::0.55.0.0]",
+      "rust": "parse None despite validator accepting",
+      "additional": "x1.2.3.4%[::.4294967296] Start9 End24 panics in debug; original and Rust Release return[::]."
+    },
+    {
+      "id": "IPV6-3",
+      "severity": "error contract",
+      "source": "crates/rfp-core/src/media/uri/ipv6.rs:122",
+      "problem": "Option<ParsedAddress> cannot distinguish validator rejection from original canonical parser exception after validation accepts; malformed trusted offsets can trigger IndexOutOfRangeException.",
+      "reproducer": {
+        "Text": "x1.2.3.4][::./",
+        "Start": 9,
+        "End": 14,
+        "Scope": [
+          55296
+        ],
+        "Loopback": true
+      },
+      "original": {
+        "Valid": true,
+        "End": 9,
+        "Name": null,
+        "Error": "IndexOutOfRangeException",
+        "Scope": [
+          55296
+        ],
+        "ScopeIsInput": true,
+        "Loopback": true
+      },
+      "rust": "returns success[::] in frozen implementation; future API must preserve validation success/end and exception-side state."
+    }
+  ],
+  "results": {
+    "independent_debug": {
+      "Cases": 233672,
+      "Differences": 66819,
+      "DifferentFields": {
+        "Name": 66720,
+        "Error": 65915,
+        "Loopback": 65778,
+        "Scope": 109,
+        "ScopeIsInput": 109
+      },
+      "Examples": [
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              0,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              0
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.208.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              0
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              0
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              1,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              1
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.209.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              1
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              1
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              2,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              2
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.210.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              2
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              2
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              3,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              3
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.211.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              3
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              3
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              4,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              4
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.212.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              4
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              4
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              5,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              5
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.213.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              5
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              5
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              6,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              6
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.214.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              6
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              6
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              7,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              7
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.215.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              7
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              7
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        }
+      ]
+    },
+    "independent_release": {
+      "Cases": 233672,
+      "Differences": 66819,
+      "DifferentFields": {
+        "Name": 66720,
+        "Error": 65915,
+        "Loopback": 65778,
+        "Scope": 109,
+        "ScopeIsInput": 109
+      },
+      "Examples": [
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              0,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              0
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.208.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              0
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              0
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              1,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              1
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.209.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              1
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              1
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              2,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              2
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.210.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              2
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              2
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              3,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              3
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.211.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              3
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              3
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              4,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              4
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.212.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              4
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              4
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              5,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              5
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.213.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              5
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              5
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              6,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              6
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.214.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              6
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              6
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        },
+        {
+          "Input": {
+            "Path": [
+              120,
+              49,
+              46,
+              50,
+              46,
+              51,
+              46,
+              52,
+              37,
+              91,
+              58,
+              58,
+              46,
+              7,
+              93
+            ],
+            "Start": 9,
+            "End": 15,
+            "Scope": [
+              37,
+              7
+            ],
+            "Loopback": true
+          },
+          "Original": {
+            "Valid": true,
+            "End": 15,
+            "Name": "[::0.215.0.0]",
+            "Error": null,
+            "Loopback": false,
+            "Scope": [
+              37,
+              7
+            ],
+            "ScopeIsInput": true
+          },
+          "Rust": {
+            "End": 15,
+            "Error": "RustParseRejected",
+            "Loopback": true,
+            "Name": null,
+            "Scope": [
+              37,
+              7
+            ],
+            "ScopeIsInput": true,
+            "Valid": true
+          }
+        }
+      ]
+    },
+    "format_debug": {
+      "Cases": 197888,
+      "Differences": 0,
+      "DifferentFields": {},
+      "Examples": []
+    },
+    "format_release": {
+      "Cases": 197888,
+      "Differences": 0,
+      "DifferentFields": {},
+      "Examples": []
+    }
+  },
+  "targeted_exceptions": {
+    "Cases": 36,
+    "OriginalExceptions": 6,
+    "FrozenDebugPanics": 2,
+    "ReleasePanics": 0
+  },
+  "limits": [
+    "Independent probes call actual private runtime delegates, not a copied algorithm.",
+    "No full Uri construction reachability claim for pathological offset failures.",
+    "No ARM/Windows execution performed in this review.",
+    "No builder/resource/search/plugin/UI/full application acceptance follows from this scope."
+  ],
+  "quality_notes": [
+    "Validation and end mutation match across all431560 main+format independent cases per profile.",
+    "Canonical formatting/loopback197888 independent word-array cases match exactly in both profiles.",
+    "No additional serious performance/readability defect found in normal bounded scans.",
+    "Provided Common source currently calls Uri.FromHex (invalid char ArgumentException); do not assume HexConverter invalid255 without verifying exact pinned source/IL."
+  ]
+}

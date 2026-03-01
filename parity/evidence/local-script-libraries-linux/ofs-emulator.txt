@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /home/node/.t3/projects/multifunplayer-linux/tools/emulator/../../.artifacts/script-library-ofs-regression/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 3228 serial commands; six axes reached exact targets

@@ -1,0 +1,51 @@
+{
+  "scope": "UpdateCadence virtual-clock state and effect/error/callback ordering only",
+  "verdict": "PASS",
+  "product_verdict": "FAIL",
+  "commit_approved": false,
+  "sequences_per_profile": 27583,
+  "steps_per_profile": 420743,
+  "original_repeat_byte_identical": true,
+  "source_sha256": "e5b3b012cb337b15b92851e1894267da7386fd000792f4a8695b215fec99bea6",
+  "out_of_scope": [
+    "native update thread and clock",
+    "GUI notifications and affinity",
+    "dispatcher integration",
+    "output wiring",
+    "full application and Linux/NixOS acceptance"
+  ],
+  "current_unrelated_source_changes": [
+    "crates/rfp-core/src/media/uri/components.rs",
+    "crates/rfp-core/examples/uri_components_probe.rs"
+  ],
+  "comparison": {
+    "baseline": {
+      "debug": {
+        "cases": 21371,
+        "steps": 344627,
+        "differences": 0,
+        "examples": []
+      },
+      "release": {
+        "cases": 21371,
+        "steps": 344627,
+        "differences": 0,
+        "examples": []
+      }
+    },
+    "reentry-": {
+      "debug": {
+        "cases": 6212,
+        "steps": 76116,
+        "differences": 0,
+        "examples": []
+      },
+      "release": {
+        "cases": 6212,
+        "steps": 76116,
+        "differences": 0,
+        "examples": []
+      }
+    }
+  }
+}

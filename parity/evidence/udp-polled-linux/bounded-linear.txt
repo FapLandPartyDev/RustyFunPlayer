@@ -1,0 +1,1 @@
+PASS native polled serial with exact six-axis targets, scaled timing, and restart

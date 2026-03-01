@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "subject": "ExtensionCache shared-sort refactor regression",
+  "verdict": "PASS_SCOPED_CACHE_REFACTOR",
+  "product_verdict": "FAIL",
+  "first_commit_approved": false,
+  "reviewer_production_edits": false,
+  "source_hashes": {
+    "crates/rfp-core/src/script/extensions.rs": "03799511d73aafcfa5afa1d4019bbe4d84a7e08b7817ccc668378be3349a06b4",
+    "crates/rfp-core/src/script/sort.rs": "b121575899545c533e066594b1a5ce0f7cf6d710b04bfdf461560096715759b0",
+    "crates/rfp-core/src/script/ordering.rs": "736ec64b50cdc703836c5802a2763ad6439a151b605dd99c1afc55c86a42dcc8",
+    "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "historical_report": {
+    "path": "/tmp/mfp-culture-cache-final-4d8w_8g3/report.json",
+    "sha256": "a141e5e55f83ec8c70f1a6c3355e9602a65403f72ca4092b2411eab38ea1fa91",
+    "preserved": true
+  },
+  "evidence_manifest_sha256": "a0cd58cc36a03e7446d884f740545f13292db372deb2f6fd33f3936175691a3d",
+  "results": {
+    "ProductionHashes": {
+      "crates/rfp-core/src/script/extensions.rs": "03799511d73aafcfa5afa1d4019bbe4d84a7e08b7817ccc668378be3349a06b4",
+      "crates/rfp-core/src/script/sort.rs": "b121575899545c533e066594b1a5ce0f7cf6d710b04bfdf461560096715759b0",
+      "crates/rfp-core/src/script/ordering.rs": "736ec64b50cdc703836c5802a2763ad6439a151b605dd99c1afc55c86a42dcc8",
+      "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+    },
+    "OwnedSourceHashes": {
+      "run.py": "82634fd27426c670f87d6b16e5a28580c56bdfdd9bfaba369923bb10763fed96",
+      "rust/Cargo.toml": "91f68fa279d0bb00170ba757b75b252eb04982003311b4b217979e9b8e36612d",
+      "rust/src/main.rs": "b346624634ceeee007bbe226100a6ca7e100ef838f0763b0431c901a8407431a",
+      "rust/src/races.rs": "c639a84f9a585f5830b86df5e1031cddecbce3c24b5d1757868d7b8d6bac31a3",
+      "dotnet/Program.cs": "7ea5e6eaa4c5e81834fa66d6ad7234ed705aa0d4b5d2d1500b1261bc32546f1d",
+      "dotnet/Boundary.cs": "2995024164232d564d54327bc19f4fe340b3d7106015ac5ef76d1f0775241c2b"
+    },
+    "CacheCases": 3480,
+    "NativeSetCases": 795,
+    "Profiles": {
+      "debug": {
+        "CacheDifferences": [],
+        "CacheIdentityFailures": [],
+        "SetSurvivorReferenceDifferences": [],
+        "SortPermutationDifferences": [],
+        "ConcurrencyIdentityControls": {
+          "CachedCallbacksNeverInvoked": true,
+          "FailedInitializationRetries": true,
+          "LastPublisherWins": true,
+          "NonemptySuffixFreshAcrossCaches": true,
+          "OverlappingInitializerTrials": 100,
+          "SharedDotIdentity": true,
+          "SharedEmptySetIdentity": true
+        }
+      },
+      "release": {
+        "CacheDifferences": [],
+        "CacheIdentityFailures": [],
+        "SetSurvivorReferenceDifferences": [],
+        "SortPermutationDifferences": [],
+        "ConcurrencyIdentityControls": {
+          "CachedCallbacksNeverInvoked": true,
+          "FailedInitializationRetries": true,
+          "LastPublisherWins": true,
+          "NonemptySuffixFreshAcrossCaches": true,
+          "OverlappingInitializerTrials": 100,
+          "SharedDotIdentity": true,
+          "SharedEmptySetIdentity": true
+        }
+      }
+    }
+  },
+  "runtime": {
+    "dotnet": "9.0.0",
+    "sdk": "9.0.100",
+    "icu": "72.1",
+    "globalization_invariant": false,
+    "os": "Linux x86_64",
+    "rust": "1.100.0",
+    "profiles": [
+      "debug",
+      "release thin LTO"
+    ]
+  },
+  "checks": [
+    "Confirmed ExtensionCache body is byte-identical to prior9141 implementation after only mod-sort import replacement.",
+    "Rebuilt native original getter and both Rust profiles in a fresh temporary directory. Every expected cache and set result was regenerated from unchanged original source or actual .NET9 ToImmutableSortedSet/List.Sort. No prior expected values were imported.",
+    "3,480 cache cases/profile cover original defaults, active aliases, duplicate/null/empty/wildcard inputs, all65536 UTF16 units under invariant/Turkish/Japanese, random rawUTF16 and nontransitive ICU counterexamples.",
+    "795 generic native sets/profile match complete sort permutations and surviving original string-reference indices.",
+    "100 forced overlapping initializer trials/profile preserve late-publisher overwrite; shared DOT/empty identity, fresh nonempty suffixes, retry after initializer panic and zero callback polling after caching remain correct.",
+    "Production and private harness hashes held before/after all execution."
+  ],
+  "scope_limits": [
+    "Only shared indices/default comparable partition path used by ExtensionCache is accepted. New comparisons/general comparison partition, LINQ ordering and native filesystem orchestration are not reviewed here.",
+    "ordering.rs hash is recorded as a compile dependency for InvalidComparer; its behavior is unapproved by this report.",
+    "All limitations in the prior hash-bound cache/culture report remain: evaluated alias/comparer boundary only, no complete CLR live-graph/memory-race proof, no production ICU/discovery/packaging or other-OS acceptance.",
+    "Overall product/UI/plugin/Linux/NixOS feature and visual parity remain FAIL; no first-commit approval."
+  ],
+  "regressions": []
+}

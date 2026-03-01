@@ -1,0 +1,11 @@
+{
+  "mode": "loss",
+  "bound": 0.016,
+  "discarded": "L06199I38748\n",
+  "delivered": "L03200I42500\n",
+  "required_ms": 42500.0,
+  "compliant": true,
+  "first_socket_port": 53294,
+  "fresh_socket_port": 52632,
+  "post_close_frames": 0
+}

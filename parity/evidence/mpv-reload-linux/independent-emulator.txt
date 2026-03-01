@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /home/node/.t3/projects/multifunplayer-linux/.artifacts/mpv-reload/full-desktop/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 37948 serial commands; six axes reached exact targets

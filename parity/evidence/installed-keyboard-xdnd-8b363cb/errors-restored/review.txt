@@ -1,0 +1,21 @@
+Valid after-restoration.png (600, 408) c98aa1b709badf9f6003e16adfcba1ab394af87ec98deb2bb7411481ac0358b3
+Valid before-minimize.png (600, 408) 86a5c8d326862c4d871cfd0dd31e84b9261471c2d5d476b3f05af39cb9a0d74c
+Valid dialog-menu.png (590, 496) 63a9d789724533889e24585d6ab1b76a770059e26cd5e67d6e565402eaa6722b
+Valid dialog-setting.png (590, 496) b20ad40f46c497def970846e41e46bc2b7a885f4cd38b5e50cf4a4006bc628f3
+Valid dialog.png (600, 408) 94a142612d4df3daf94dbf82522310ae83b9075b341dbd7531bd879e5c5b6778
+Valid none-menu.png (590, 496) 91f183d287a37d4df23305c712af1f0203d144ec432565f1be6504af08ca7186
+Valid none-setting.png (590, 496) 26b68581dd1efd280a509fb9ceb9d45decafa7104697051c1bfcca80db3c4cec
+Valid none.png (600, 408) e86a8a355d60478dabbf50c1dfba537d78feb23d4b4eafbe25393d391a88501a
+Valid overlapping-first.png (600, 408) 99d6069d2a702323089797d7d9e33f7368a8879b9ff0e8d6b61fe980c79ffc59
+Valid overlapping-second.png (600, 408) 7a904e9cf5de63ec0e28decf99db9f382bb84bfd5051816551491017cf2822fe
+Valid queue-first.png (600, 408) a6a145c51b987d31c792416e2dd0095d8b7ae749da5e6f2107a02d0186d30da4
+Valid queue-hovered.png (600, 408) a6a145c51b987d31c792416e2dd0095d8b7ae749da5e6f2107a02d0186d30da4
+Valid queue-next.png (600, 408) 915062eb915fb59caa993fc4bb86d932bfbf0d5de658136bfe5f9aa3165d6cf0
+Valid restored-details.png (600, 408) 1c88d39e60f327d3bd97ab1969f2f9c442e1986a563c3291bbe1688c38f13514
+Valid snackbar-details.png (600, 408) 94a142612d4df3daf94dbf82522310ae83b9075b341dbd7531bd879e5c5b6778
+Valid snackbar.png (600, 408) cddef27ac10e740d613c7a906030770e047e519f1b6ef04d0e28dd2a0ed262dd
+Visually verified first-notification in queue-first/queue-hovered and repeated-notification in queue-next.
+Visible-before-minimize before Iconic; distinct queued-while-minimizing after active restore; same queued path and invalid-funscript offset in restored Show details.
+First-error then second-longer-error displayed in one reused dialog; setting labels Dialog/None and clean restarted None workspace.
+Preserved separate prior HOLD /home/node/.t3/projects/multifunplayer-linux/.artifacts/nixos-keyboard-errors.4oiLqWRC/nixos.log febca7dfbedd6da8816cb5d225b7f6f0ecbf9721414f3f239e9a5be97f5ba7ff queued errors displaced a hovered notification
+Preserved separate prior HOLD /home/node/.t3/projects/multifunplayer-linux/.artifacts/nixos-error-hover-retest.0s9WHZ0K/nixos.log 10f211e571a78dc9354b0cc794456c5ec2534f733aca8b4384d788b5bdcf9294 Timed out waiting for queued error shows after restoration

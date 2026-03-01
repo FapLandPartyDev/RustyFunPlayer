@@ -1,0 +1,82 @@
+{
+  "scoped_verdict": "PASS",
+  "product_verdict": "FAIL",
+  "commit_approved": false,
+  "controls_comparison": {
+    "debug": {
+      "sequences": 23553,
+      "steps": 365560,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 23553,
+      "steps": 365560,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "callback_comparison": {
+    "debug": {
+      "sequences": 8192,
+      "steps": 196608,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 8192,
+      "steps": 196608,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "raw_chapter_controls_comparison": {
+    "debug": {
+      "sequences": 8192,
+      "steps": 131072,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 8192,
+      "steps": 131072,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "direct_chapters_comparison": {
+    "debug": {
+      "sequences": 4292,
+      "steps": 66712,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 4292,
+      "steps": 66712,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "independent_owner_tests": 6,
+  "parent_owner_tests": 7,
+  "profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "owner_final_sha256": "fa3ae8734472a15882ac5ca7b2b28fe8864102bbcb0057331df01fca71dec1fb",
+  "owner_rebind": {
+    "before": "f05164f380fa5acea0c56b3f31f8786dc1c95d220a4097a702cd8d768517e9d5",
+    "after": "fa3ae8734472a15882ac5ca7b2b28fe8864102bbcb0057331df01fca71dec1fb",
+    "change": "catch diagnostic formatting panic; preserve typed result"
+  },
+  "original_replays_byte_identical": true,
+  "known_excluded_integration": [
+    "actual repository dispatch",
+    "native plugin RPC pumping/continuations",
+    "GUI notifications and affinity",
+    "real transport output wiring",
+    "complete wall-clock/hardware-load operation",
+    "complete Linux/NixOS product"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "Schema": 1,
+  "State": "l0-interpolation-top4",
+  "CapturedUtc": "2026-11-18T08:54:52.1690381+00:00",
+  "BaselineCommit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "ProcessId": 5960,
+  "ProcessStartedUtc": "2026-11-18T08:26:46.7338731Z",
+  "Executable": "C:\\MFPReference\\app\\MultiFunPlayer.exe",
+  "ExecutableSha256": "6c1500e3cbe1bdc6f39e2323bbf4a602e049c719eef7aa90ba037014c39efb21",
+  "ProductVersion": "1.32.1.36c08fb",
+  "FileVersion": "1.32.1.0",
+  "CaptureToolRuntime": "9.0.0",
+  "CaptureToolAssemblySha256": "9caa8bab078a91caa74b54b398f4f481f1c9c2d7e4062111db806c179a05a281",
+  "TargetClr": {
+    "PackageVersion": "9.0.0",
+    "NativeModules": [
+      {
+        "Module": "coreclr.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.0\\coreclr.dll",
+        "Sha256": "8324c9324006bd22f33ad109f8d30d677c349942ae322a5612599908d2ed8663",
+        "ProductVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+        "FileVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3"
+      },
+      {
+        "Module": "clrjit.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.0\\clrjit.dll",
+        "Sha256": "fd1a7c2382d7e9184c8eccecd3b40222875303ec23c7555cc4bfba869602862f",
+        "ProductVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+        "FileVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3"
+      },
+      {
+        "Module": "PresentationNative_cor3.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App\\9.0.0\\PresentationNative_cor3.dll",
+        "Sha256": "55795fe646eb3fcd6388ae50fdab844f51ed44df286289d320e1976b3ef70653",
+        "ProductVersion": "9.0.0-rtm.24474.4 @Commit: c7dea8ec4c32ed09d3cedbdd1f967a276b3f75c0",
+        "FileVersion": "9,0,24,47404 @Commit: c7dea8ec4c32ed09d3cedbdd1f967a276b3f75c0"
+      },
+      {
+        "Module": "wpfgfx_cor3.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App\\9.0.0\\wpfgfx_cor3.dll",
+        "Sha256": "8742dabb23d84d79c08013a04a52904e8157278c7257e61ecc5689ff462abe10",
+        "ProductVersion": "9.0.0-rtm.24529.2 @Commit: a04736acb8edb533756131d3d5fc55f15cd03d6a",
+        "FileVersion": "9,0,24,52902 @Commit: a04736acb8edb533756131d3d5fc55f15cd03d6a"
+      }
+    ]
+  },
+  "ReleaseArchiveSha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+  "InstalledReleaseFiles": {
+    "Buttplug.Net.dll": "9076d621c0d0a6b638c4e30a1b7b23917190e66c13810557b3c56d98fe92aff3",
+    "Buttplug.Net.NewtonsoftJson.dll": "d6453de00fcdf0c379cd818682615363730be0ac82c96d603d8c98cd39104ce9",
+    "ControlzEx.dll": "3eceee9042e90da4a433007729778f72516f762599f7920839c751e180a47cb0",
+    "MahApps.Metro.dll": "8287fa1fe7e02d1d6bf38715276a3f5c71f2cd18f2a3ae4c8782ab722e6f90a4",
+    "MaterialDesignColors.dll": "9b57ea4710d170ccb780d97a118b1e735472aaa8ba80dcff0d6c823213697e08",
+    "MaterialDesignThemes.MahApps.dll": "273c9790fb67ed16695aa276ceb94fdbfc504a57735ec79f7d8d12913d94cb41",
+    "MaterialDesignThemes.Wpf.dll": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+    "Microsoft.CodeAnalysis.CSharp.dll": "53302acca07700e9bb10dcf21034435d6e0454c8eebf2481164ec13e520004c9",
+    "Microsoft.CodeAnalysis.dll": "395736b2d0e02be77bedc3847b269da7a93bf8e49cd3431a4a8e68d2c52d5846",
+    "Microsoft.Xaml.Behaviors.dll": "8f782ad7adfdeeaa933183065aa7a0be9387abce6038e912455e78527b04adca",
+    "MultiFunPlayer.deps.json": "2b257b2b48867809d14ceee8f1cc802cd14c0f41934f584e1b42414c7276bf82",
+    "MultiFunPlayer.dll": "17fe2172b49590e67f588f2a3fee7ffd23341bc8faa0866efeb983f6cfea292c",
+    "MultiFunPlayer.exe": "6c1500e3cbe1bdc6f39e2323bbf4a602e049c719eef7aa90ba037014c39efb21",
+    "MultiFunPlayer.runtimeconfig.json": "05917b409d59af31bc8d3021bc06302a0c21c7d05b449603d6cc9f0301a2b66c",
+    "Newtonsoft.Json.dll": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+    "NLog.dll": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+    "RawInput.Sharp.dll": "d38c2ae9fbc0f3c8043dab393d383395a92dbbe2c49813f4bcbd073d8e4f626c",
+    "Stylet.dll": "76420707fb313586644da472457a0ee457a6482d5a5c956e8896b3f5a183a535",
+    "System.CodeDom.dll": "394291fe777f4e8169efb5e9acaec26e847bd228066f099973d291802db39957",
+    "System.IO.Ports.dll": "3c44f1d11ffbba88c3dbcc4d87002a03df52a07b185efc9c289a6c08e19b10a7",
+    "System.Management.dll": "a1b253c9c2191b019177aadb21b8d740a46cd2d88c185971dadc7dfd4d26b5ec",
+    "Vortice.XInput.dll": "2cc9a69c25496f63c8dba3134e7c27983976b4621da2c929595b82dcf58fe7c8"
+  },
+  "SelectedHwnd": "100224",
+  "ProcessTopLevelWindows": [
+    {
+      "Hwnd": "100224",
+      "Visible": true,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "90056",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "2018c",
+      "Visible": true,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "401e6",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "50012",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "201ac",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "201aa",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "201e2",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "40082",
+      "Visible": false,
+      "Minimized": false
+    },
+    {
+      "Hwnd": "300d0",
+      "Visible": false,
+      "Minimized": false
+    }
+  ],
+  "OS": "Microsoft Windows NT 10.0.26100.0",
+  "Dpi": 96,
+  "Window": {
+    "Left": 273,
+    "Top": 351,
+    "Right": 463,
+    "Bottom": 522
+  },
+  "Client": {
+    "X": 0,
+    "Y": 0,
+    "Width": 190,
+    "Height": 171
+  },
+  "CaptureMethod": "PrintWindow(PW_RENDERFULLCONTENT), client cropped from window",
+  "Files": {
+    "window.png": "a2d5a529402201dfa1cf744ac623c7818e8770885cadd7b4baaa664898fd6321",
+    "client.png": "a2d5a529402201dfa1cf744ac623c7818e8770885cadd7b4baaa664898fd6321",
+    "automation.json": "7f1c8a3cd306e8c148e938875e1823cdbb64c4922b41d52cf337ee4efd7226e3",
+    "state.json": "b1452375615a55ab3a923e2865a6dc4e84381f682bc978a2b8119860e4d55813"
+  },
+  "Acceptance": "UNREVIEWED: inspect for blank/stale rendering and match runtime/configuration state"
+}

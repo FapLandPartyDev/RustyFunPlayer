@@ -1,0 +1,10 @@
+{
+  "platform": "native Linux X11 with software Vulkan",
+  "sr6_replay_command_counts": {
+    "plain": 1590,
+    "tls": 1614,
+    "ipv6": 1596
+  },
+  "cargo_workspace_tests_passed": 182,
+  "clippy_workspace_all_targets_deny_warnings": true
+}

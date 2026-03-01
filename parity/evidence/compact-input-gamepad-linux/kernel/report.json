@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_NIXOS_UINPUT_KERNEL_TO_TYPED_ACTION_WITNESS",
+  "overall_gamepad_parity": "HOLD",
+  "result": "/nix/store/w6hc2mjhjd97rjxds4lmcis9g2pk4sbc-vm-test-run-multifunplayer-native",
+  "freeze": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/nixos-hold-long-deadline.Xla5ccdc",
+  "registered_nar_check": {
+    "nar_size": 102792,
+    "nar_sha256": "9acd5c13c972b252e6766d99344fc3164cd8e3669ea05658cd7366a9d5ddfbf9",
+    "matches_registered_size_and_hash": true
+  },
+  "package_binding": {
+    "package": "/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe",
+    "files": {
+      "wrapper": {
+        "path": "/home/node/.nix-portable/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/multifunplayer",
+        "sha256": "b55949af22299978b3651aad7249da03276d6fcba23337812b21c3ea15bf000f",
+        "size": 4914
+      },
+      "installed_elf": {
+        "path": "/home/node/.nix-portable/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/.multifunplayer-wrapped",
+        "sha256": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+        "size": 117006176
+      },
+      "source_elf": {
+        "path": "/home/node/.nix-portable/nix/store/7xnshrx0i69k4k4a15ga0z85x4yqp0dr-gamepad-probe-elf",
+        "sha256": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+        "size": 117006176
+      },
+      "fixture": {
+        "path": "/home/node/.nix-portable/nix/store/rxbv4wq0vd6wyfjdp0541xrxdlgp90rm-source/smoke_gamepad_x11.py",
+        "sha256": "73d47ca9c01e75f401856c958c4b5b1ed921b80fa0c39795b0d5f450cab1854b",
+        "size": 11322
+      },
+      "helper": {
+        "path": "/home/node/.nix-portable/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+        "sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+        "size": 255488
+      }
+    },
+    "system_sw": "/nix/store/lhrz3783llray1nyran9ms3fbcrp65fn-system-path",
+    "system_multifunplayer_link": "/nix/store/nrylk1mqc37ghswhidgynaz1y8n0j4di-multifunplayer-uinput-probe/bin/multifunplayer"
+  },
+  "source_comparison": {
+    "elf_hashes": {
+      "final": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+      "retimed": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+      "first": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af"
+    },
+    "production_comparisons": {
+      "first": {
+        "compared_final_files": 984,
+        "different_files": []
+      },
+      "retimed": {
+        "compared_final_files": 984,
+        "different_files": []
+      }
+    }
+  },
+  "observations": {
+    "first": {
+      "counts": {
+        "ready": 1,
+        "readyInput": 2,
+        "repeat0": 6,
+        "press": 3,
+        "arming": 3,
+        "release": 3,
+        "holdRelease": 3,
+        "repeat1": 5,
+        "retired": 1
+      },
+      "marker_sequence": [
+        "ready",
+        "readyInput",
+        "repeat0",
+        "press",
+        "arming",
+        "release",
+        "holdRelease",
+        "repeat1",
+        "readyInput",
+        "repeat0",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "press",
+        "arming",
+        "retired",
+        "release",
+        "holdRelease",
+        "press",
+        "arming",
+        "release",
+        "holdRelease"
+      ],
+      "axis_sequence": [
+        "3FE5555555555555:True",
+        "3FE0000000000000:True"
+      ],
+      "hold": {
+        "hold_seconds": 8.0,
+        "unplugged_after_seconds": 4.858569734000014
+      },
+      "missing_asset_errors": 101,
+      "both_held_phase_action_markers": {
+        "repeat0": 5,
+        "repeat1": 4
+      },
+      "both_held_phase_includes_initial_down_actions": true
+    },
+    "restart": {
+      "counts": {
+        "ready": 1,
+        "readyInput": 2,
+        "repeat0": 6,
+        "press": 3,
+        "arming": 3,
+        "release": 3,
+        "holdRelease": 3,
+        "repeat1": 6,
+        "retired": 1
+      },
+      "marker_sequence": [
+        "ready",
+        "readyInput",
+        "repeat0",
+        "press",
+        "arming",
+        "release",
+        "holdRelease",
+        "repeat1",
+        "readyInput",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "repeat0",
+        "repeat1",
+        "press",
+        "arming",
+        "retired",
+        "release",
+        "holdRelease",
+        "press",
+        "arming",
+        "release",
+        "holdRelease"
+      ],
+      "axis_sequence": [
+        "3FE5555555555555:True",
+        "3FE0000000000000:True"
+      ],
+      "hold": {
+        "hold_seconds": 8.0,
+        "unplugged_after_seconds": 4.808183162999967
+      },
+      "missing_asset_errors": 54,
+      "both_held_phase_action_markers": {
+        "repeat0": 5,
+        "repeat1": 5
+      },
+      "both_held_phase_includes_initial_down_actions": true
+    }
+  },
+  "historical_failures": {
+    "uinput-nixos-path": {
+      "kept_build_dirs": [
+        "/nix/var/nix/builds/nix-2818418-75798041"
+      ],
+      "copied_guest": true,
+      "failures": [
+        "Timed out waiting for {description}\")",
+        "AssertionError: Timed out waiting for connected controller Hold reaches its deadline",
+        "AssertionError: Native Linux gamepad via uinput and C# shortcuts: exit 1"
+      ]
+    },
+    "uinput-retimed-nixos-path": {
+      "kept_build_dirs": [
+        "/nix/var/nix/builds/nix-2823733-3864645576"
+      ],
+      "copied_guest": true,
+      "failures": [
+        "AssertionError: fixture unplugged the controller too late",
+        "AssertionError: Native Linux gamepad via uinput and C# shortcuts: exit 1"
+      ]
+    }
+  },
+  "cleanup": {
+    "logged_cleanup_complete": true,
+    "logged_driver_pid_2830032_exists": false,
+    "matching_owned_build_qemu": []
+  },
+  "independently_verified": [
+    "Registered output derivation matches driver/test-script/VM start/system closure; recomputed NAR hash and size match registration. All copied artifact content hashes match registered output.",
+    "System sw/bin/multifunplayer points to the uinput-probe wrapper. Wrapped ELF and store source ELF equal frozen efa47360. Store Python fixture matches frozen hash73d47ca9. Helper DLL hash recorded separately.",
+    "Test executes through runuser as mfp-test; kernel PAM records UID1000. uinput creates actual kernel input6..9, two controllers per app session. Test-only group/rules grant access only to uinput and the named virtual controller.",
+    "Both first/restart C# action logs contain exactly absolute-axis3FE5555555555555 then3FE0000000000000. This is2/3 after raw16384 with25%deadzone, then1/2 neutral; IsAbsoluteTrue.",
+    "Both pad slots make action-marker progress in held phase; production source uses independent Pad.repeat state and visits all pads each sample, replacing prior first-due-only scan.",
+    "Each session has one connected Hold completion, then a second actual arming marker before unplug. Unplug4.85857s/4.80818s is before8s threshold; fixture waits8.2s after unplug and observes no additional Hold completion.",
+    "Both app sessions assert normal exit0. Guest script finishes, copies artifacts, returns successful registered result and cleans owned QEMU. Logged PID absent and no matching QEMU working directory remains."
+  ],
+  "scope_details": {
+    "package_kind": "Explicit runCommand ELF-transfer probe with native helper and production.runtimeLibraries. Not a source-built full current production application package.",
+    "exact_elf": "efa47360b478f13f0bc438db54e894f15b76fec7eb28c9ef4d4744634339d6af",
+    "current_ui_not_tested": "Later accepted unified Input ELF477e147 is not this guest executable.",
+    "axis_scope": "One RightThumbX positive half-range and return-to-zero, post-Absolute-AxisDrive C# payload. No delta/elapsed validation.",
+    "repeat_counts": "First action totals repeat0=6,repeat1=5; restart6,6. Held-phase counts5,4 and5,5 include initial button-down actions. These are action delivery counts, not raw repeat flags or frequency measurements.",
+    "hold_scope": "Unplug has no late user action. Release markers are also present after unplug; receipt does not isolate SourceDisconnected cleanup from backend-generated release cleanup.",
+    "plugin_scope": "First-party GamepadProbe.cs compilation/typed actions through native helper, not external EroScripts plugin compatibility.",
+    "output_scope": "No mpv/Serial/TCode actuation or SR6 replay in this kernel-only fixture."
+  },
+  "limits_and_remaining_gaps": [
+    "No physical gamepad, Bluetooth, vendor mapping matrix, initial-held-state, SYN_DROPPED or reconnect slot-identity approval.",
+    "Virtual thumb-direction and diagonal buttons remain absent/unverified; ordinary button/dpad/chord matrix not exercised.",
+    "Advertised symmetric stick range-32768..32768 hides standard-32768..32767 normalization issue. Negative endpoints, Y polarity, other5axes, triggers and0/default/100%deadzone parity remain open; f32 and100%NaN differences not waived.",
+    "Per-pad readiness polling can queue button actions; logs do not label raw repeated events. No exact repeat cadence or all4-pad fairness claim.",
+    "Test-only controller access rules do not prove normal physical-device logind/uaccess policy on arbitrary NixOS installs.",
+    "Guest logs show101/54 missing asset errors respectively; no guest visual approval, no proof this ELF-transfer closure is complete for UI resources.",
+    "No proof Nix compiled this application ELF from the snapshot; supplied ELF is hash-bound, source snapshots retained,984 production files identical across all3attempts.",
+    "No native Windows/macOS/Wayland or full application/release approval."
+  ],
+  "historical_interpretation": [
+    "Earlier BTN_NORTH/Y Hold positive-control expectation never reached deadline; retained failed scope without relabelling as product fix.",
+    "2.5s retest failed its own unplug-before-deadline precondition. Final8s fixture changes only duration and timing print relative to that attempt; same ELF and all984 production files.",
+    "Final PASS does not erase either failed attempt or the previous Input UI HOLD reports on efa47360."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_actions": false,
+    "new_vm": false,
+    "subagents": false
+  }
+}

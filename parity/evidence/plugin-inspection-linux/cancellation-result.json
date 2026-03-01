@@ -1,0 +1,8 @@
+{
+  "cancel_shutdown_seconds": 0.007293415,
+  "cancelled_pending_native_source_closes_connection": true,
+  "cancelled_shutdown_reaps_helper": true,
+  "inspection_deadline_reaps_blocked_helper": true,
+  "inspection_deadline_seconds": 10.013324839,
+  "next_request_fails_immediately": true
+}

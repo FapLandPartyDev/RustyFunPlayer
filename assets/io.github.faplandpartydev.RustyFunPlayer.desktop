@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=RustyFunPlayer
+GenericName=Script Player
+Comment=Native media and multi-axis script synchronization
+Exec=rustyfunplayer
+Icon=io.github.faplandpartydev.RustyFunPlayer
+Terminal=false
+Categories=AudioVideo;Player;
+Keywords=funscript;script;sync;haptics;TCode;Buttplug;Intiface;
+StartupNotify=true
+StartupWMClass=io.github.faplandpartydev.RustyFunPlayer
+SingleMainWindow=true

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_COMPACT_INPUT_UI_AND_UNIFIED_NUMERIC_STEPPING",
+  "binding": {
+    "app": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/app-unified",
+    "sha256": "477e147f6a55e609686c5a679a091081a9ac84460e948e5c9d1da5d1835b7b1e",
+    "launcher_sha256": "3115d02a67dc09916ea28b08d7d3fa70913a3bd4de33af3cf0f6f99dc1dd21ae",
+    "source_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/native-input-integrated.Y2acmt3w/source",
+    "source_sha256": {
+      "crates__mfp-ui__src__app__shortcuts__input_editor.rs": "5e69b16b774d6e6b8aee1fe3774b236f011600b21154b27bba345fdaf4967a2c",
+      "crates__mfp-ui__src__app__shortcuts__gamepad__editor.rs": "5d2f04d7ce6ea8149d20b3a989f83919493759f2df2215bf26994d504e807c21",
+      "crates__mfp-ui__src__app__shortcuts__mouse__editor.rs": "bf473e1a43a845fd2cc49045d34bc990fa80bf74cb90e7c3b95fb3af634fb08a",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "9ae99442d3377cad17218597b056ee8e583758be11ad12670470fddc6d7326c5",
+      "crates__mfp-ui__src__app__shortcuts.rs": "f54f459c5895b459bb65ae1caf793134806c0089a26c8ce334725a21205489f0"
+    }
+  },
+  "resolved": [
+    "INP-001: held repeat and release/leave/close cancellation pass.",
+    "INP-002: Enter/blur range commit and pending-text-before-step clamp pass.",
+    "INP-003: keyboard and pointer now use exact model-based stepping and preserve hidden default precision."
+  ],
+  "runtime": {
+    "controls": {
+      "raw_up_down_click_steps": true,
+      "raw_commit_clamps_minimum": true,
+      "raw_uncommitted_zero_plus": "2",
+      "percent_commit_clamps_maximum": true,
+      "percent_uncommitted150_down": "99.00",
+      "pad_up_down_click_steps": true,
+      "held_repeat": {
+        "hold_seconds": 1.1,
+        "value_after_release": "40.00",
+        "stable_after_release": true
+      },
+      "leave_pauses_and_release_outside_cancels": true,
+      "close_drops_repeat_and_reopens_gamepad": true,
+      "normal_exit_precise_persistence": true
+    },
+    "exact_precision": {
+      "keyboard": {
+        "stored": 0.2751753288369396,
+        "bits": "3fd19c78fb81532c"
+      },
+      "pointer": {
+        "stored": 0.2751753288369396,
+        "bits": "3fd19c78fb81532c"
+      },
+      "original_model_step_expected": {
+        "stored": 0.2751753288369396,
+        "bits": "3fd19c78fb81532c"
+      },
+      "keyboard_preserves_exact_default": true,
+      "pointer_preserves_exact_default": true
+    },
+    "tab_navigation": {
+      "actual_Tab_then_Up_raw_height": 501,
+      "actual_Tab_then_Up_left_dead_zone": 0.24953978087710196,
+      "expected": 0.24953978087710196,
+      "exact_bits": "3fcff0eb66f5863d",
+      "untouched_right_default_exact": true,
+      "normal_exit": 0
+    }
+  },
+  "commands": [
+    {
+      "driver": "verify.py",
+      "log": "runtime.log",
+      "outer_exit": 0
+    },
+    {
+      "driver": "verify_precision.py",
+      "log": "precision-runtime.log",
+      "outer_exit": 0
+    },
+    {
+      "driver": "verify_tab.py",
+      "log": "tab-runtime2.log",
+      "outer_exit": 0
+    }
+  ],
+  "independent_checks": [
+    "RawInput500x280 and XInput500x228 with original grouping and matching underlined controls.",
+    "Raw0\u2192Enter commits1; raw0uncommitted\u2192plus gives2. Percent150\u2192Enter commits100%;150uncommitted\u2192Down gives99%.",
+    "Raw and percent valid single plus/minus and Up/Down steps checked through actual clipboard text after each action.",
+    "Separate default-state sessions: keyboardUp and pointerplus bothsave0.2751753288369396, bits3FD19C78FB81532C, matching8689/32767+.01 despite bothdisplaying27.52.",
+    "ActualTab reaches nextRawfield and nextthumbfield; Up stores501height and exact7849/32767+.01 leftdeadzone. Untouched right default remains exact.",
+    "Heldplus1.1seconds repeats25\u219240; afterrelease stable. Leaving pauses; releaseoutside cancels. WMclose whileheld dropsrepeat and reopens selectedXInput228with26.",
+    "Valid settings persist exactly on normalshutdown; all creditedapp sessions exit0."
+  ],
+  "visual": {
+    "basis_report": "/tmp/mfp-compact-input-review-s0ympixy/report.json",
+    "basis_report_sha256": "4495ab8574c6351ca333baebeab24baa1fcdd3eb5948a964cb2a3fc96dea709a",
+    "evidence": "static-visual-result.json",
+    "confirmation": "All pixels outside explicit changed-number text bands equal the earlier compact Inputcandidate. Underlines,labels,icons,borders/tabs unmasked and equal. Sizesmatch authenticated500x280/500x228.",
+    "accepted_minor_deviations": [
+      "Small plus/minusglyph10pxversus14px original; valuealignment6\u20137pxleft ofreference; minorfont/color/raster differences listedininitialreport.",
+      "These residual differences individually and combined remain minor for scopeddefaultpanels; not pixel-identical originalrendering."
+    ]
+  },
+  "preserved_harness_failure": {
+    "log": "tab-before-stable-capture.log",
+    "driver": "verify-tab-before-stable-capture.py",
+    "finding": "SettingsControls.screenshot queriesgeometry thenGetImage; shrink betweenrequests raisesXlib.BadMatch. RawTabUp already succeeded. Private retry verifiesbefore/aftergeometry and retriesBadMatch, thenbothTabtests pass. No maintainedhelper edit byreviewer."
+  },
+  "historical_holds": [
+    {
+      "path": "/tmp/mfp-compact-input-review-s0ympixy/report.json",
+      "sha256": "4495ab8574c6351ca333baebeab24baa1fcdd3eb5948a964cb2a3fc96dea709a"
+    },
+    {
+      "path": "/tmp/mfp-input-repeat-review-vgsfc826/report.json",
+      "sha256": "e9d92fd23e8c0f71a7f272b01c5c520ed78eeb54391ebc7dd278628a84e79ede"
+    }
+  ],
+  "limits": [
+    "UI-only milestone acceptance. Overall nativegamepad/backend/kernel parity remains separatelyHOLD.",
+    "No gamepad hardware,uinput,Nixguest,Windows/Wayland/macOS run inthisreview.",
+    "Short-heldrepeat/cancellation verified; exactMahApps longhold acceleration/timing, wheelbehavior and exhaustive numeric text/culture grammar notapprovedhere.",
+    "Prior default-focus precision protections checked through tabtest untouchedright state; no wholesale new reader/serializer claim.",
+    "No wholeInputdevice/backend completeness or fullrelease approval."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "tracked_fixture_edits": false,
+    "builds": false,
+    "guest_actions": false,
+    "subagents": false
+  }
+}

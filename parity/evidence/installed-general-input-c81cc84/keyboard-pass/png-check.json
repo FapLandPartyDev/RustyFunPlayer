@@ -1,0 +1,33 @@
+{
+  "all_pngs_decode_and_crc_verify": true,
+  "sizes": {
+    "keyboard-captured-menu.png": [
+      590,
+      496
+    ],
+    "settings-restarted.png": [
+      590,
+      496
+    ],
+    "settings-first.png": [
+      590,
+      496
+    ],
+    "keyboard-captured-gesture.png": [
+      590,
+      496
+    ],
+    "keyboard-chord-selected.png": [
+      590,
+      496
+    ],
+    "keyboard-press-selected.png": [
+      590,
+      496
+    ],
+    "keyboard-types.png": [
+      590,
+      496
+    ]
+  }
+}

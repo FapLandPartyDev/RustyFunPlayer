@@ -1,0 +1,398 @@
+{
+  "scope": "ActualSystem.IO.Ports9.0.14 versus serialport-rs4.10.1 kernelPTY ReadExisting/read/write hangup, readiness and timeout research",
+  "verdict": "Blocking queued-tail bug CONFIRMED; minimalprivate readiness correction PASSES tested tail/ready cases; remainingbinding differences OPEN",
+  "serial_application_verdict": "FAIL / not implemented by this review",
+  "product_verdict": "FAIL",
+  "first_commit_approval": false,
+  "production_edits_by_reviewer": false,
+  "physical_ports_or_host_configuration_touched": false,
+  "provenance": {
+    "serialport_latest": "4.10.1",
+    "serialport_checksum": "6ba5f8f29aa20853c4e3e85a33ec580eb66be1f057142e77a333834a318bacf2",
+    "serialport_source_commit": "41496a9958aa47ff930a0ac5e659110e35d3d752",
+    "main_poll_equals_release": true,
+    "ports_version": "9.0.14",
+    "ports_windows_member_matches_official_archive": true,
+    "ports_windows_sha256": "3c44f1d11ffbba88c3dbcc4d87002a03df52a07b185efc9c289a6c08e19b10a7",
+    "archive_sha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2",
+    "native_meta": {
+      "Ready": true,
+      "Slave": "/dev/pts/0",
+      "Fd": 35,
+      "Assembly": "System.IO.Ports, Version=9.0.0.14, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "AssemblyPath": "/tmp/mfp-serial-hup-review-z0wy2rfv/dotnet/bin/Release/net9.0/linux-x64/System.IO.Ports.dll",
+      "AssemblySHA256": "a463df5aa9466259d7729071aeb17b5c673af699ca8a75b403094ea86efeb588",
+      "Product": "9.0.14+19c07820cb72aafc554c3bc8fe3c54010f5123f0",
+      "NativePath": "/tmp/mfp-serial-hup-review-z0wy2rfv/dotnet/bin/Release/net9.0/linux-x64/libSystem.IO.Ports.Native.so",
+      "NativeSHA256": "21653ec898d1465a1a609a59d3bfb1563b09b85fd71949064552e6de5678127a",
+      "Runtime": "9.0.0"
+    }
+  },
+  "primary_sources": [
+    {
+      "url": "https://crates.io/api/v1/crates/serialport",
+      "saved": "source/serialport-crates-api.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/serialport/serialport-rs/main/src/posix/poll.rs",
+      "saved": "source/serialport-main-poll.rs"
+    },
+    {
+      "url": "https://github.com/serialport/serialport-rs/blob/41496a9958aa47ff930a0ac5e659110e35d3d752/src/posix/poll.rs",
+      "relation": "published4.10.1VCScommit"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.14/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialPort.cs",
+      "saved": "source/v9.0.14/SerialPort.cs"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.14/src/libraries/System.IO.Ports/src/System/IO/Ports/SerialStream.Unix.cs",
+      "saved": "source/v9.0.14/SerialStream.Unix.cs"
+    }
+  ],
+  "binding_limits": [
+    "OfficialMFP release contains Windows9.0.14DLL; Unix9.0.14DLL/native.so were obtained from the same exact officialNuGet packageversion and hashes/loadedpaths recorded, rather than pretending theWindowsDLLruns Unix.",
+    "CoreCLR explicitly9.0.0 --roll-forwardDisable; noPorts10/Avalonia artifacts used.",
+    "ThekernelPTY reference endpoint uses unmodifiedSerialPort.Open(/dev/ptmx), realnativehandle; privateioctl onlyunlocks/identifies itsownedslave. DTR/RTSfalse for unsupportedvirtualmodemlines.",
+    "RustTTYPort::pair usesrealownedmaster/slave; no mockedpoll/read/expecteddata.",
+    "128-rowflagmatrix validatesreadinessdecision only, not fullerrorclass equivalence; actualPTYerrorcontrols included."
+  ],
+  "runtime_source_pin": {
+    "SerialPort.cs": {
+      "sha256": "8b23ff3dd5972ee79ea5cd7b7c0d4d76e73b543307f8afe4fd64f8e56891cc97",
+      "same_as_v9.0.0": true
+    },
+    "SerialStream.Unix.cs": {
+      "sha256": "c1f90276c2dea0849fd0352d1476069443abf46b28d296492524b94912637961",
+      "same_as_v9.0.0": true
+    },
+    "SerialStream.Windows.cs": {
+      "sha256": "384dde9707d7294e48c63f88c5137fac44574c475c49901f0f49e404c3b915e9",
+      "same_as_v9.0.0": "Comparedbyte-equalagainstpreservedpriorruntime9Windowsfile"
+    }
+  },
+  "tail_bug": {
+    "source": "wait_fd accepts onlyrevents==requested; POLLIN|POLLHUP fallsintoBrokenPipebeforeunderlyingread.",
+    "initial_native_trace": "tail-initial.json",
+    "payload": [
+      116,
+      97,
+      105,
+      108,
+      35,
+      111,
+      107,
+      58,
+      49,
+      10,
+      128,
+      255
+    ],
+    "native_read_existing": "All12units delivered, highbytes\u219263; rawRead deliversoriginal12bytes.",
+    "blocking_failure": "BrokenPipe whilebytes_to_readstill12; subsequentnixrawread deliversall12bytes untouched.",
+    "actual_kernel_flags": "kernel-flags.json: masterreadmask17(IN|HUP), writemask20(OUT|HUP), both21; erroredslave25/28/29; closedfd32(NVAL).",
+    "repeated_actual_kernel_trials": {
+      "dotnet": {
+        "cases": 50,
+        "delivered": 50
+      },
+      "rust": {
+        "cases": 50,
+        "delivered": 0
+      },
+      "fixed": {
+        "cases": 50,
+        "delivered": 50
+      },
+      "async": {
+        "cases": 50,
+        "delivered": 50
+      }
+    },
+    "hup_write": "hup-write.json: .NET/fixed/asyncwrite6bytessuccessfully withOUT|HUP; unpatchedblockingreturnsBrokenPipe."
+  },
+  "minimal_fix": {
+    "file": "serialport-fixed/src/posix/poll.rs",
+    "diff": "minimal-fix.diff",
+    "guard": "e.contains(events) && !e.intersects(POLLERR | POLLNVAL)",
+    "rationale": "Honorread/write readiness alongside HUP, but do not read/write through ERR/NVAL. Fallbackerrorbranches otherwiseunchanged.",
+    "private_only": true,
+    "published_upstream_status": "FreshAPI newest_version4.10.1; fetchedmainpoll.rs byte-equal to unmodifiedpublishedfile, so fix notpresent there.",
+    "license_fact": "Upstreamcrate declaresMPL-2.0; privatefork retainsitsLICENSE/Cargo metadata, not relabeledMIT."
+  },
+  "safe_existing_alternative": {
+    "api": "tokio-serial5.4.5 AsyncReadExt/AsyncWriteExt (unmodifiedserialport dependency) on ownedunsplitstream",
+    "proof": "50/50 tailtrials andsuccessfulHUPwrite; mio-serial5.0.7Unixread/write callnonblockingnative I/O directly ratherthanTTYPort.wait_fd.",
+    "limits": "StillneedexplicitReadExistingsnapshot/acquisition andtimeout/lifecyclewrappers; no entireasyncloop/applicationacceptance."
+  },
+  "read_existing_checks": {
+    "empty": "5emptycalls/backend, immediateemptystring withoutconfigured250mswait; closedmaster with0queuedbytes alsoempty.",
+    "ASCII": "All256bytevalues checked throughreal API; high128bytes individuallymapquestionmark.",
+    "resnapshot": "Availabilityguardsees3bytes; append4; ReadExisting seesandreturns7.",
+    "bounded_snapshot": "8192byteswritten; driverreports4095; ReadExistingreturns4095 whileanother4095remainavailable, all4backends. No drain-until-empty.",
+    "internal_prefix": "ActualReadLine consumesline andleaves6cachedbytes; append6driverbytes; actualReadExistingcombines12andclearscache.",
+    "source_acquisition": "DefaultASCII sharedSerialPort.ReadExisting allocatesBytesToRead(driver+cached), copiescachedprefix, readsremainingEXACTLY; not one arbitraryread.",
+    "artifacts": [
+      "matrix.json",
+      "cached-prefix.json",
+      "large-snapshot.json"
+    ]
+  },
+  "unresolved_differences": {
+    "whole_write_deadline": [
+      {
+        "kind": "dotnet",
+        "result": {
+          "Op": "write",
+          "Error": "System.TimeoutException",
+          "Message": "The operation has timed out.",
+          "Ms": 84.9149
+        },
+        "requested": 262144,
+        "drainedBeforeReturn": 8190
+      },
+      {
+        "kind": "rust",
+        "result": {
+          "Ms": 2392.813323,
+          "Op": "write",
+          "Result": {
+            "Length": 262144,
+            "Success": true
+          }
+        },
+        "requested": 262144,
+        "drainedBeforeReturn": 245700
+      },
+      {
+        "kind": "fixed",
+        "result": {
+          "Ms": 2389.984084,
+          "Op": "write",
+          "Result": {
+            "Length": 262144,
+            "Success": true
+          }
+        },
+        "requested": 262144,
+        "drainedBeforeReturn": 245700
+      },
+      {
+        "kind": "async",
+        "result": {
+          "Error": "deadline has elapsed",
+          "Ms": 84.073834,
+          "Op": "write"
+        },
+        "requested": 262144,
+        "drainedBeforeReturn": 8192
+      }
+    ],
+    "deadline_interpretation": "80msdeadline,262144bytes,slave drains4096every40ms: .NET84.9msTimeout; blockingold/fixed~2390msSuccess; asyncabsolute84.1msTimeout. Vendorreadinessfixdoesnotfixdeadline renewal; owner mustimplementonewrite deadline.",
+    "short_read_timeouts": [
+      {
+        "kind": "dotnet",
+        "rows": [
+          {
+            "configured": 0,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 34.4131
+            }
+          },
+          {
+            "configured": 1,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 30.5279
+            }
+          },
+          {
+            "configured": 5,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 30.2609
+            }
+          },
+          {
+            "configured": 29,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 30.2489
+            }
+          },
+          {
+            "configured": 30,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 30.2313
+            }
+          },
+          {
+            "configured": 50,
+            "result": {
+              "Op": "read",
+              "Error": "System.TimeoutException",
+              "Message": "The operation has timed out.",
+              "Ms": 50.2365
+            }
+          }
+        ],
+        "zeroCount": {
+          "Op": "read",
+          "Bytes": [],
+          "Ms": 1.1369
+        }
+      },
+      {
+        "kind": "rust",
+        "rows": [
+          {
+            "configured": 0,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 0.007961999999999999,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 1,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 1.0702610000000001,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 5,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 5.0738199999999996,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 29,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 29.090984,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 30,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 30.052431000000002,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 50,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 50.469373999999995,
+              "Op": "read"
+            }
+          }
+        ],
+        "zeroCount": {
+          "Error": "TimedOut",
+          "Message": "Operation timed out",
+          "Ms": 50.127637,
+          "Op": "read"
+        }
+      },
+      {
+        "kind": "fixed",
+        "rows": [
+          {
+            "configured": 0,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 0.018787,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 1,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 1.089956,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 5,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 5.081780999999999,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 29,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 29.127093,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 30,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 30.114380999999998,
+              "Op": "read"
+            }
+          },
+          {
+            "configured": 50,
+            "result": {
+              "Error": "TimedOut",
+              "Message": "Operation timed out",
+              "Ms": 50.080493,
+              "Op": "read"
+            }
+          }
+        ],
+        "zeroCount": {
+          "Error": "TimedOut",
+          "Message": "Operation timed out",
+          "Ms": 50.098023999999995,
+          "Op": "read"
+        }
+      }
+    ],
+    "read_minimum": "Actual.NET configured0/1/5/29msreads time outnear30ms; blockingusesconfiguredvalue. RuntimeUnixhelperalsoappliesthe30msfloor tofinitewrites bysource;80mswritewitnessdidnotexercisea shortwritefloor. Infinite-1notnewlytested.",
+    "zero_read": "Actual.NET/async count0returns0immediately; blockingrawRead pollsandcanerror/timeout. ReadExistingread_exact(empty)correctlybypassesthatpath.",
+    "closed_slave_errors": "closed-existing.json: .NETBytesToRead=-1/directReadExistingOverflowException; Rustold/fixed/async query/existingIOerror. matrixdirectRead gives.NETObjectDisposedException vsRustBrokenPipe. Not normalized/approvedequivalent. OriginalfixedouterBytesToRead>0guardwouldskipnegativecount; actualapplicationloopneedsseparatereview.",
+    "other_limits": "No physicalUART/USBbufferedhangup,modemcontrol/baud/handshake validation,Windows/macOSnativeexecution orcompleteapplicationloop/input/cancel/ack acceptance."
+  },
+  "evidence_manifest_sha256": "0a1274de935cdc360c9c102c34de5aa8e0f0c4264d906dce242e27f025275225",
+  "raw_trace_validation": {
+    "checkedAssertions": 375,
+    "result": "pass"
+  }
+}

@@ -1,0 +1,1 @@
+{"mode": "relay", "frozen_linux_thread_id": 1660449, "desktop_process_id": 1660449, "frames_while_main_thread_was_held": ["L05000I2000\n", "L05000I2000\n"], "all_frames": ["D1\n", "L06799I2000\n", "L05000I2000\n", "L05000I2000\n"], "first_new_frame_seconds_after_raw_observation_admission": 0.0253543839789927, "expired_held_segment_never_sent": true}

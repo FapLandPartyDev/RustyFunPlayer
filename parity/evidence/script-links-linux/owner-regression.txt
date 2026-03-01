@@ -1,0 +1,13 @@
+running 1 test
+test real_vlc_reports_current_media_and_accepts_ordered_controls ... ignored, requires a native VLC installation with the HTTP Lua interface
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/playback_owner.rs (target/debug/build/mfp-adapters/c1ca45d35bc7c093/out/playback_owner-c1ca45d35bc7c093)
+
+running 11 tests
+test observer_failure_retains_assignment_and_stops_dependent_links_before_the_next_command ... ok
+test selecting_repository_groups_respects_locks_and_refreshes_missing_links ... ok
+test managed_adjustments_apply_only_to_the_current_script_assignment ... ok
+test output_sync_barrier_preserves_scripts_and_media_and_targets_requested_axes ... ok
+test admission_order_survives_dropped_completions_and_shutdown_joins_with_live_clients ... ok

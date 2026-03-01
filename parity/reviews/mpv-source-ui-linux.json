@@ -1,0 +1,172 @@
+{
+  "Review": "MPV source GPUI wiring and launcher functional review",
+  "DateUTC": "2026-11-18T01:56:08.945904+00:00",
+  "Verdict": "SCOPED PASS for rechecked functional fixes; complete source/UI runtime acceptance remains OPEN",
+  "ProductGuiPluginVerdict": "FAIL; full feature/visual/plugin/Linux compatibility not accepted, no first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuilds": false,
+  "RepeatedArgumentParserCorpus": false,
+  "InitialHashes": {
+    "crates/rfp-ui/src/app.rs": "a12f8a218afcc3e53e33419e101d2915f5b14320eec4f14953cd0cf2788cd0df",
+    "crates/rfp-ui/src/main.rs": "04f23cbb32e2c54ce444cae492ae18a15762a5bd2c4a25ace630c1a698717af7",
+    "crates/rfp-adapters/src/mpv.rs": "53832f53e7fbbc580d3d3ce00efd18b9f9f099f828988741ba1b85f1badf265d",
+    "crates/rfp-adapters/src/mpv/source.rs": "bfb6cb5097eb8844b727a11afafed920b79ec4ddb1af312b378a37772d507ac5",
+    "crates/rfp-adapters/src/mpv/source/arguments.rs": "b5f28a6a305724ad0af5feba9f86f05292f91fc7646623c03db739ea9d9161b7",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/Views/MpvMediaSource.xaml": "f4ec68d96500c2745a6f3ba3b27e0186bb6e0fafba05d839e4c3ed61c848d77d",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858"
+  },
+  "FinalHashesBefore": {
+    "crates/rfp-ui/src/app.rs": "ef462842e3a22ae33679c6e71c8a0daadd0234e1790a3bb4132950111f7cd2fc",
+    "crates/rfp-ui/src/main.rs": "04f23cbb32e2c54ce444cae492ae18a15762a5bd2c4a25ace630c1a698717af7",
+    "crates/rfp-adapters/src/mpv.rs": "53832f53e7fbbc580d3d3ce00efd18b9f9f099f828988741ba1b85f1badf265d",
+    "crates/rfp-adapters/src/mpv/source.rs": "dcb8de5c8e077f1be3b32e493595d6e93ae58a50c2324a574ed88c2e991cc652",
+    "crates/rfp-adapters/src/mpv/source/arguments.rs": "7d9ebe5181b7e79a58734f80670914240e81bee492723395d662e76fc7e8fe4a",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/Views/MpvMediaSource.xaml": "f4ec68d96500c2745a6f3ba3b27e0186bb6e0fafba05d839e4c3ed61c848d77d",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858"
+  },
+  "FinalHashesAfter": {
+    "crates/rfp-ui/src/app.rs": "ef462842e3a22ae33679c6e71c8a0daadd0234e1790a3bb4132950111f7cd2fc",
+    "crates/rfp-ui/src/main.rs": "04f23cbb32e2c54ce444cae492ae18a15762a5bd2c4a25ace630c1a698717af7",
+    "crates/rfp-adapters/src/mpv.rs": "53832f53e7fbbc580d3d3ce00efd18b9f9f099f828988741ba1b85f1badf265d",
+    "crates/rfp-adapters/src/mpv/source.rs": "dcb8de5c8e077f1be3b32e493595d6e93ae58a50c2324a574ed88c2e991cc652",
+    "crates/rfp-adapters/src/mpv/source/arguments.rs": "7d9ebe5181b7e79a58734f80670914240e81bee492723395d662e76fc7e8fe4a",
+    "crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/Views/MpvMediaSource.xaml": "f4ec68d96500c2745a6f3ba3b27e0186bb6e0fafba05d839e4c3ed61c848d77d",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858"
+  },
+  "Reference": "Untouched public1.32.1 MpvMediaSource.xaml, MpvMediaSource.cs and AbstractMediaSource.cs in frozen source copies; original executable validation,500/2000ms connect timeouts, live AutoStart property, settings-disabled-while-connected policy and manual-disconnect reset inspected directly.",
+  "Findings": [
+    {
+      "Id": "MPVUI001",
+      "Status": "FIXED; SOURCE RECHECK",
+      "Problem": "Manual disconnect increments generation, so old watcher ignores its terminal Reset. Original callback only changed connection status, leaving old media/cursor.",
+      "Fix": "Active disconnect callback now applies Reset, explicitly sets media.connected=false (Reset intentionally preserves connectivity) and cursorNaN before notifying. Old-generation watcher/commands remain suppressed."
+    },
+    {
+      "Id": "MPVUI002",
+      "Status": "FIXED; SOURCE AND ACTUAL LAUNCH PROBE",
+      "Problem": "Cloned AutoStart value allowed launch despite UI disabling it during pending500ms connection and completion overwrote full UI configuration, reverting user edits.",
+      "Fix": "Clones share live Arc<AtomicBool>; timeout reads current value. Return callback retains only discovered executable and no longer replaces user configuration."
+    },
+    {
+      "Id": "MPVUI003",
+      "Status": "BASENAME VALIDATION FIXED; PICKER NATIVE RUNTIME OPEN",
+      "Problem": "Picker accepted any selected file where original OnLoadExecutable ignores names whose extensionless filename is not ordinal-ignore-case mpv.",
+      "Fix": "Native selected filename stem must be ASCII-case-insensitive mpv; correct for this ASCII literal under ordinal comparison. Native mpv without.exe is accepted. Original extension-filter UI remains absent with current GPUI picker API."
+    },
+    {
+      "Id": "MPVUI004",
+      "Status": "FIXED; SOURCE RECHECK, WINDOWS EXECUTION UNVERIFIED",
+      "Problem": "Picker stored native PathBuf, but connect rebuilt it from lossy readonly display text. This discards raw native path units despite adapter support.",
+      "Fix": "Connect clones authoritative stored native executable; readonly Input is display only. Source-derived Windows surrogate path risk removed without claiming a Windows picker run."
+    }
+  ],
+  "IndependentDynamicProbe": {
+    "Subject": "Exact copied production adapters/core workspace snapshot, source.rs hash equals final current production. Only added example harness and private fake executable; Cargo builds private workspace only.",
+    "Command": "cargo run --offline --locked -p mfp-adapters --example review_source -- /tmp/mfp-source-ui-review-a8v4gx48",
+    "Profile": "debug, actual Linux runtime/process spawn",
+    "Results": [
+      {
+        "Arguments": null,
+        "AttemptAutoStart": false,
+        "Error": "Some(Ipc(Timeout))",
+        "ExpectedLaunch": false,
+        "Label": "disable-pending",
+        "Launched": false,
+        "LiveUIAutoStart": false
+      },
+      {
+        "Arguments": [
+          "--player-operation-mode=pseudo-gui",
+          "--input-ipc-server=/tmp/mfp-source-ui-review-a8v4gx48/enable-pending.sock",
+          "--no-config",
+          "--title",
+          "two words",
+          "''",
+          ""
+        ],
+        "AttemptAutoStart": true,
+        "Error": "Some(Ipc(Timeout))",
+        "ExpectedLaunch": true,
+        "Label": "enable-pending",
+        "Launched": true,
+        "LiveUIAutoStart": true
+      }
+    ],
+    "ExpectedArguments": [
+      "--player-operation-mode=pseudo-gui",
+      "--input-ipc-server=/tmp/mfp-source-ui-review-a8v4gx48/enable-pending.sock",
+      "--no-config",
+      "--title",
+      "two words",
+      "''",
+      ""
+    ],
+    "Witness": "Change shared toggle100ms into initial IPC connection wait. true\u2192false suppresses launch; false\u2192true launches private executable after timeout. Child records exact received argv. It intentionally never opens IPC, so both attempts end with Ipc Timeout after their respective timeout paths.",
+    "Limit": "Fake executable validates actual startup decision/argv only; it is not a real mpv or GUI/picker success proof. Full rawUTF16 parser differential is delegated elsewhere and not claimed here."
+  },
+  "StaticRechecks": [
+    "Connection.busy blocks repeated manual connect/disconnect while connecting/disconnecting; endpoint, picker button and argument editing disabled outside Disconnected.",
+    "Generation guard rejects late command and watcher updates; stale returned session is dropped and therefore cancels its owned IPC worker. Manual reset is now performed by active disconnect callback.",
+    "MpvEvents queues ordered updates and supplies terminal Reset; active watcher applies events sequentially, updates cursor and ends disconnected after None. This presentation path does not approve full engine delivery.",
+    "Picker cancel leaves state alone; portal errors become visible errors. Native portal is modal(true), so no speculative normal-user simultaneous connect/picker race was counted.",
+    "Executable is validated/discovered before attaching, as original does. Defaults remain--keep-open --pause with AutoStart true; first/second connection timeouts500/2000ms. Native pseudo-gui flag is an explicit Unix adaptation.",
+    "Return callback retains discovered executable even on failed connection, without clobbering live AutoStart. Native path remains authoritative across readonly display rendering."
+  ],
+  "ParentNativeEvidence": {
+    "Path": "parent-native.log",
+    "Outcome": "Parent-provided full593-byte GUI smoke PASS after collapsed-layout wait correction",
+    "IndependentlyRepeatedByThisReviewer": false,
+    "Limit": "Not counted as independent executable-picker, failure, live-toggle or manual-disconnect GUI interaction proof."
+  },
+  "OpenAcceptanceRequirements": [
+    "Known endpoint field, AutoStart checkbox, source layout/visual differences remain FAIL; no whole GUI approval.",
+    "AutoConnect, downloader/install workflow, source/settings persistence and complete original UI interactions remain outside this new wiring scope and unapproved.",
+    "NixOS picker runtime is untested. GPUI invokes ashpd FileChooser and requires a working desktop portal/backend. Current NixOS module installs app/dialout groups only; smoke does not open picker. Existing desktops may supply portal, but minimal-module picker completeness is not established.",
+    "Original executable extension-filter UI is missing; only postselection basename validation was added.",
+    "Windows/macOS picker/launch execution and native unusual path cases remain untested here.",
+    "No complete launch ownership/cancellation/error lifecycle or engine/plugin integration acceptance is implied. Dropped player child independence is existing adapter behavior, not independently revalidated by this fake child fixture.",
+    "Inline error display and all original dialog/shortcut/property/settings semantics remain part of broader parity work.",
+    "Whole application, plugins, visual parity and first commit remain unapproved."
+  ],
+  "WriterProvenance": "Reviewer wrote only unique private /tmp directory, copied production sources, and built only that copied adapter/core workspace. Initial failed implementation preserved. Parent explicitly applied all production fixes, including ClrString argument boundary while review proceeded. Final app/source hashes frozen after fixes; no reviewer production writes.",
+  "EvidenceSHA256": {
+    "source-hashes.json": "5acedf4a9b621e3d0259f17f1ea9467a83b0e9ec1f9b4fd68dc7bd6fa299bea4",
+    "final-source-hashes.json": "63130f030ce899c588c54fa9ff7de6d352b57c4f82e399f82eae9576be64f6c4",
+    "private-build-input-hashes.json": "45584cee3070bb8fe588fc44088e74a723a942783c17a83fa687b4e5dcac2a70",
+    "launch-probe.json": "bd02b62ae49cb52c13992c30aa358cf924c94215ada2982b8e58e0ee571d40dd",
+    "launch-build.log": "fa7f5fd030184da657fbb353864a1eb042f624effc50511d400cfb7fe75b7eb6",
+    "launch-argv.json": "d56a1616fbcb4b6f813b2ff321185af0b77d1cf780516d9b79d269bfe5355850",
+    "mpv": "edfaa0415f00797e547ff5173c36cea986ce05b989f834fc0808a3399d8ae3f2",
+    "parent-native.log": "e7e5329bdf303091efc08ba3e3a68815a1cc9068950787ba1919a72a60633985",
+    "private-workspace/crates/rfp-adapters/examples/review_source.rs": "89294d600f3c9851da2270fa877a94a69be6b53fa34df32ddffe60bed1139641",
+    "snapshot/crates/rfp-ui/src/app.rs": "a12f8a218afcc3e53e33419e101d2915f5b14320eec4f14953cd0cf2788cd0df",
+    "snapshot/crates/rfp-ui/src/main.rs": "04f23cbb32e2c54ce444cae492ae18a15762a5bd2c4a25ace630c1a698717af7",
+    "snapshot/crates/rfp-adapters/src/mpv.rs": "53832f53e7fbbc580d3d3ce00efd18b9f9f099f828988741ba1b85f1badf265d",
+    "snapshot/crates/rfp-adapters/src/mpv/source.rs": "bfb6cb5097eb8844b727a11afafed920b79ec4ddb1af312b378a37772d507ac5",
+    "snapshot/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "snapshot/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "snapshot/crates/rfp-adapters/src/mpv/source/arguments.rs": "b5f28a6a305724ad0af5feba9f86f05292f91fc7646623c03db739ea9d9161b7",
+    "snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858",
+    "snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/Views/MpvMediaSource.xaml": "f4ec68d96500c2745a6f3ba3b27e0186bb6e0fafba05d839e4c3ed61c848d77d",
+    "snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258",
+    "final-snapshot/crates/rfp-ui/src/app.rs": "ef462842e3a22ae33679c6e71c8a0daadd0234e1790a3bb4132950111f7cd2fc",
+    "final-snapshot/crates/rfp-ui/src/main.rs": "04f23cbb32e2c54ce444cae492ae18a15762a5bd2c4a25ace630c1a698717af7",
+    "final-snapshot/crates/rfp-adapters/src/mpv.rs": "53832f53e7fbbc580d3d3ce00efd18b9f9f099f828988741ba1b85f1badf265d",
+    "final-snapshot/crates/rfp-adapters/src/mpv/source.rs": "dcb8de5c8e077f1be3b32e493595d6e93ae58a50c2324a574ed88c2e991cc652",
+    "final-snapshot/crates/rfp-adapters/src/mpv/events.rs": "0042d1011a4fd44cfac50e56c6d4ab1d0cc81813635d96941f8161e784424e79",
+    "final-snapshot/crates/rfp-adapters/src/mpv/property.rs": "4b9123c2285a93baa21d0650eecc2e923969a69cb4430326b6dbb697fa3a54b0",
+    "final-snapshot/crates/rfp-adapters/src/mpv/source/arguments.rs": "7d9ebe5181b7e79a58734f80670914240e81bee492723395d662e76fc7e8fe4a",
+    "final-snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/AbstractMediaSource.cs": "8acf0d420cd05e40ab72ea3f9acd23bb174995a5cd95ab7073b26157a5d9e858",
+    "final-snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/Views/MpvMediaSource.xaml": "f4ec68d96500c2745a6f3ba3b27e0186bb6e0fafba05d839e4c3ed61c848d77d",
+    "final-snapshot/reference/upstream/Source/MultiFunPlayer/MediaSource/ViewModels/MpvMediaSource.cs": "58e0446561b280a2d11164ca33bda43dc31f8c84e70487f7561940d26b553258"
+  }
+}

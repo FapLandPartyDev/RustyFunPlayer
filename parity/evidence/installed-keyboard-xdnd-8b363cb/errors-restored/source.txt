@@ -1,0 +1,24 @@
+snapshot test SHA256 760cab60d9958051de2eb55357435789ed3ac26ba486d98d837beddc4295d0bd integration-test.nix
+snapshot test SHA256 1d749fdd093bd0ab3012ccb4af67e1983e2564a258f70842e846d43a8cace426 smoke_error_display_x11.py
+Product source commit 8b363cb29f40f84772c0b5977a54b0c4fe433012 fixture commit e1fe24a7aa2240277f6fa0ebe4e7f7c9c9c8a552
+Booted system n1flrn059nbyirm084gp80c86synkcg0-nixos-system-machine-test system closure zjs1ffyp72cmdcqhacwba0wh2lp5g7yf-system-path package igzj3s2jbr5xg2in7m8qd6kmhppmx1r3-multifunplayer-0.1.0 plugin helper 1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0
+wrapper multifunplayer SHA256 d3545105ea4e8c85e533066bcac1b08dc79d23758b07df9f81fb09dfeda46f16
+ELF .multifunplayer-wrapped SHA256 352f1175ae923914fd25f2cb7798f1e2558d271fcc58f801d4e65f0d5292d662
+DLL Mfp.PluginHost.dll SHA256 e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716
+compiled Nix driver script vxwynd92qffpssnhksrq8w38pfib07fy-test-script SHA256 e3ad2c8307a571609f36ac18fed71686f847263c2c86532738336f5b3dd15658
+GUI probe smoke_error_display_x11.py SHA256 1d749fdd093bd0ab3012ccb4af67e1983e2564a258f70842e846d43a8cace426
+qn5qsgxiykl8ws4s1pwmg56hscm0ap5f-source 1009 byte/mode equal to snapshot, diffs from product git revision []
+9pm2wh6hh6qvif62ww6wwasjxp8jsl3w-source 37 byte/mode equal to snapshot, diffs from product git revision []
+315yslybdy8ypkxsqvp2b6ybjw0q6z5a-source 34 byte/mode equal to snapshot, diffs from product git revision ['tools/gui/smoke_error_display_x11.py']
+registered /nix/store/5hih14vgnvhhb62mbx41z23wp112xsw0-vm-test-run-multifunplayer-native sha256:621a72d3390b60e0e0560e22a2a319b136c00584de6e509b9d9e6948ad970d1b /nix/store/ldw8lkr34fa0zy9idfnmvh8j4zncpdmq-vm-test-run-multifunplayer-native.drv
+registered /nix/store/igzj3s2jbr5xg2in7m8qd6kmhppmx1r3-multifunplayer-0.1.0 sha256:b03ddf5a18c8e58fe982e6763bbe15bdda43fac005048013135d445153674521 /nix/store/h3whvgjpccy9cd0g1x46j3v3x8wfcln0-multifunplayer-0.1.0.drv
+registered /nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0 sha256:780be5da4178326edfc437aeaf0ffcf965cb157bb93a5c148222e8fab7e167f8 /nix/store/s9ah8npi9f4kc1cpvc2444ak0pffzvas-mfp-plugin-host-0.1.0.drv
+assert machine.succeed("systemctl show -p Result --value register-nix-paths.service").strip() == "success"
+machine.succeed('nix-store --check-validity "$(dirname "$(dirname "$(readlink -f /run/current-system/sw/bin/multifunplayer)")")"')
+machine.succeed("test -x /run/current-system/sw/bin/multifunplayer")
+"/nix/store/8x4c8zah3fbnyckaic4sskjbw7d2y98n-util-linux-2.42.4-bin/bin/runuser -u mfp-test -- env LP_NUM_THREADS=2 "
+def exercise(name: str, script: str, args: str, output: str, artifact: str, session: str = "") -> None:
+user + session + desktop + f"/nix/store/315yslybdy8ypkxsqvp2b6ybjw0q6z5a-source/{script} --binary /run/current-system/sw/bin/multifunplayer "
+exercise("Installed native error notifications and details", "smoke_error_display_x11.py",
+"--timeout 180", "/tmp/mfp-error-display", "native-error-display")
+assert not failures, "\n".join(failures)

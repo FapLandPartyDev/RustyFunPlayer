@@ -1,0 +1,5 @@
+# Compact MPV settings on Linux
+
+The expanded MPV card matches the original 600×545 window at 96 DPI. It preserves the two underlined settings rows and the right-hand mini actions. The Linux IPC configuration action occupies the slot used by the Windows downloader. The independent review measured the original action contrast and accepted the minor underline and typographic differences.
+
+The native tests edited a spaced Unix socket path, attached to real mpv and verified the path after restart. Independent testing confirmed that Play and Pause reached the intended peer while another mpv kept listening on the previous socket. The maintained automatic-connection regression replayed 2,628 exact timed Serial commands. All 313 workspace tests and strict Clippy passed. The archives retain the initial dark-on-dark controls and the dialog animation fixture failures. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained fixtures and validation](validation.tar.gz)

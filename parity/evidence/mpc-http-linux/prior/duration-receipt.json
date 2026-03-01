@@ -1,0 +1,6 @@
+{
+  "old_item_duration_milliseconds": 30000,
+  "new_item_duration_milliseconds": -1,
+  "requested_percent": 0.5,
+  "wrong_seek_to_old_midpoint": true
+}

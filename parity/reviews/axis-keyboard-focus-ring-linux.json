@@ -1,0 +1,97 @@
+{
+  "scope": "Recheck axis-tab keyboard selection, focus, underline and semantic declarations after prior failed axis-header review. Not full GUI/application acceptance.",
+  "verdict": "FAIL; enumerated keyboard/border fixes verified, one new native visual mismatch and previous animation/placement gaps remain.",
+  "previous_report": {
+    "path": "/tmp/mfp-axis-tab-review/report.json",
+    "sha256": "677cf720754693af205260731f4cd356c93dfcd5e4691f8382869392ccff3124",
+    "modified": false
+  },
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "environment": {
+    "native": "Owned Xvfb:212 via pinned proot+xkbcomp; Openbox; Mesa25 llvmpipe; native fontconfig config; GPUI debug builds; no system-font assumption.",
+    "reference": "Untouched original NonReloadingTabControl inheritance/XAML + official pinned WPFv9 TabControl/TabItem/KeyboardNavigation sources. No new native Windows keyboard execution.",
+    "rust": "rustc1.100.0/LLVM23.1.5; source logic/color prior debug and thinLTO test evidence retained, no new Release GPUI runtime execution."
+  },
+  "frozen_inputs": {
+    "pre_semantic_fix_binary": "0d0e55502ad95583e6f68a025dbd86afd1eba31bd15cbdeabac0fe1d1bb25887",
+    "pre_semantic_fix_axis": "56ee5d9c86cf29d9fb22d8da000d75ad7f38474338859cc280c827ac631d34e6",
+    "app": "f65ea982913423a3c30d4ef4debd58d91ca8e4978cbb644f366ee76747617269",
+    "semantic_fix_binary": "c770e5c9a9d25c30f688fa837f8ca429484c4ef28e26ad92019d848065733cf4",
+    "semantic_fix_axis": "f934b56f819e860c1ee83be45a5c4db0b313ee304c1b024d0f072c19b65008e4"
+  },
+  "checks": {
+    "pre_semantic_fix": {
+      "cases": 28,
+      "failures": 0
+    },
+    "final_wrapper_keyboard": {
+      "cases": 32,
+      "selection_failures": 0,
+      "underline": "2 primary-color pixels for every selected state at unobscured same-tab coordinate."
+    },
+    "initial_occluded_observation": {
+      "cases": 32,
+      "failed_pixel_observations": 1,
+      "reason": "Tab-into-first-content focuses Script-menu File. Its blue external focus ring overpaints the x14 probe point in L0 underline. Original expected-selected values were unchanged. The retained original observation remains in results.json; independent x52 same-tab check in unoccluded-underline-results.json confirms selectedL0 and2pixel underline. A native visual mismatch is separately reported."
+    },
+    "interactions": [
+      "Home/End",
+      "contained Left/Right edges",
+      "CtrlTab and CtrlShiftTab wrap",
+      "7 successive CtrlTab cycles",
+      "Tab to content preserves selection",
+      "Left inside content leaves tab selection unchanged",
+      "End/Home/CtrlTab/CtrlShiftTab from content",
+      "ShiftTab return followed by Right",
+      "mouse-down selects before release",
+      "release outside tab retains selection",
+      "final-wrapper hover status survives without font panic"
+    ]
+  },
+  "source_review": {
+    "focus": "One persistent FocusHandle per AxisScript; retained on_focus subscriptions select correct captured index; selected-only tab_stop; mouse-down and click route through select_axis; keyboard handler is on whole axis-editor with Left/Right gated to focused header.",
+    "semantics": "Initial RoleTab/RoleTabList fix lacked selected-state metadata. AxisTab wrapper delegates exact Button Interactivity and renders the same Button, avoiding an extra accessible node. Explicit aria_selected(selected) reaches original Div; gpui-component/base Button render applies role/label/disabled/style without overwriting aria.selected, and gpui Div writes this field with accesskit Node.set_selected.",
+    "status_regression": "Status enum/impl/statuses exact text SHA256 d4864f9e11a8ca68eda928de3ae142d830b493c97836d43605eec5ae924e3b1e matches all3snapshots, preserving previously exercised110592states/profile and65536BMP whitespace checks.",
+    "limits": "No attached AT-SPI/UIA peer or native accessibility tree captured. No full selection-item/control-pattern bridge, panel association or screen-reader behavior approval."
+  },
+  "findings_fixed": [
+    "Home/End/CtrlTab and focus-aware arrows missing",
+    "original selected underline clipped to1pixel by parent border",
+    "tab/list role absence",
+    "semantic selected-state omission in first role-only fix"
+  ],
+  "open_findings": [
+    {
+      "id": "script-menu-focus-ring",
+      "severity": "medium",
+      "status": "FAIL",
+      "source": "reference/upstream/Source/MultiFunPlayer/UI/Themes/Menu.xaml:7 MaterialDesignToolBarMenuItem FocusVisualStyle=null; grid template ClipToBounds=true",
+      "production": "crates/rfp-ui/src/app/widgets.rs toolbar_button() does not disable GPUI focus ring; Script menu uses this helper.",
+      "native_witness": "final/captures/Tab-into-first-content.png shows external blue ring crossing selected tab underline, unlike original source contract.",
+      "scope": "Newly exposed through keyboard focus; beyond tab header only, but genuine source-backed current GUI mismatch."
+    },
+    {
+      "id": "selection-animation",
+      "status": "OPEN",
+      "description": "Original.2s ScaleX SineEase transition absent."
+    },
+    {
+      "id": "tooltip-placement",
+      "status": "OPEN",
+      "description": "Original right placement with8/-42 offsets remains replaced by default placement."
+    },
+    {
+      "id": "absolute-layout",
+      "status": "OPEN",
+      "description": "Prior native row x10/y226 vs originalx11/y223 remains outside local keyboard fix."
+    },
+    {
+      "id": "all-config-state-live-controls",
+      "status": "UNPROVEN",
+      "description": "Source matrix is not live control coverage for links/providers/bypass/limits, themes/DPI or full workflow."
+    }
+  ],
+  "full_product": "FAIL; no first-commit approval; current source findings must not be promoted to full UI/plugin/Linux acceptance.",
+  "hash_manifest_sha256": "990dcc58ebeaa8c92d85dc19b23a55803934102600dea0d80aca2e35e7a78189"
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "button": "Right",
+    "input_kind": "mouse",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::press",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "Right",
+    "input_kind": "mouse",
+    "trigger": {
+      "kind": "button_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "Right",
+    "input_kind": "mouse",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 850,
+      "maximum_duration_ms": -1,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::held",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "65478",
+    "input_kind": "keyboard",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "XButton2",
+    "input_kind": "mouse",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::captured",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "MouseWheel",
+    "input_kind": "mouse",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "relative",
+      "invert": false
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "MouseProbe::MouseWheel",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

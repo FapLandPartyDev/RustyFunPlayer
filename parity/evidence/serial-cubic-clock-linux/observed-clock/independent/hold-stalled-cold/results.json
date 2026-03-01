@@ -1,0 +1,17 @@
+{
+  "paused_first_segment_published": true,
+  "future_segments_sent_before_any_source_observation": [],
+  "first_eligible_segment_after_stall": [
+    "L04400I250G0\n"
+  ],
+  "second_eligible_segment_after_stall": [
+    "L05199I250G0\n"
+  ],
+  "first_eligible_segment_published": true,
+  "second_eligible_segment_published": true,
+  "genuine_seek_frames": [
+    "L03800I1000G0\n",
+    "L04400I250G0\n"
+  ],
+  "pass": true
+}

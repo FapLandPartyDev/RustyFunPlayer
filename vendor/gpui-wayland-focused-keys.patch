@@ -1,0 +1,434 @@
+diff --git a/src/gpui_linux.rs b/src/gpui_linux.rs
+index a5390e7..0817122 100644
+--- a/src/gpui_linux.rs
++++ b/src/gpui_linux.rs
+@@ -2,3 +2,6 @@
+ mod linux;
+ 
+ pub use linux::{current_platform, linux_platform};
++
++#[cfg(feature = "wayland")]
++pub use linux::{FocusedKeyboardEvent, FocusedKeyboardObserver, observe_focused_wayland_keyboard};
+diff --git a/src/linux.rs b/src/linux.rs
+index c5afc4a..850a382 100644
+--- a/src/linux.rs
++++ b/src/linux.rs
+@@ -1,5 +1,7 @@
+ mod dispatcher;
+ mod display_connection;
++#[cfg(feature = "wayland")]
++mod focused_keyboard;
+ mod headless;
+ mod keyboard;
+ mod platform;
+@@ -18,6 +20,10 @@ mod xdg_desktop_portal;
+ 
+ pub use dispatcher::*;
+ pub(crate) use display_connection::{Backend, DisplayConnection, select_backend};
++#[cfg(feature = "wayland")]
++pub use focused_keyboard::{
++    FocusedKeyboardEvent, FocusedKeyboardObserver, observe_focused_wayland_keyboard,
++};
+ pub(crate) use headless::*;
+ pub(crate) use keyboard::*;
+ pub(crate) use platform::*;
+diff --git a/src/linux/wayland/client.rs b/src/linux/wayland/client.rs
+index 625b1d5..fe38564 100644
+--- a/src/linux/wayland/client.rs
++++ b/src/linux/wayland/client.rs
+@@ -87,6 +87,7 @@ use super::{
+     window::{ImeInput, WaylandWindowStatePtr},
+ };
+ 
++use crate::linux::focused_keyboard::{FocusedKeyboardEvent, publish as observe_keyboard};
+ use crate::linux::{
+     DOUBLE_CLICK_INTERVAL, LinuxCommon, LinuxKeyboardLayout, PIPE_READ_TIMEOUT, SCROLL_LINES,
+     capslock_from_xkb, cursor_style_to_icon_names, get_xkb_compose_state, is_within_click_distance,
+@@ -363,6 +364,7 @@ pub(crate) struct WaylandClientState {
+     pub gpu_context: GpuContext,
+     pub compositor_gpu: Option<CompositorGpuHint>,
+     wl_seat: wl_seat::WlSeat, // TODO: Multi seat support
++    seat_global: u32,
+     wl_pointer: Option<wl_pointer::WlPointer>,
+     pinch_gesture: Option<zwp_pointer_gesture_pinch_v1::ZwpPointerGesturePinchV1>,
+     pinch_scale: f32,
+@@ -811,10 +813,12 @@ impl WaylandClientStatePtr {
+         {
+             state.mouse_focused_window = Some(window);
+         }
+-        if let Some(window) = state.keyboard_focused_window.take()
+-            && !window.ptr_eq(&closed_window)
++        if state
++            .keyboard_focused_window
++            .as_ref()
++            .is_some_and(|window| window.ptr_eq(&closed_window))
+         {
+-            state.keyboard_focused_window = Some(window);
++            state.clear_keyboard_focus();
+         }
+         if let Some(window) = state.cursor_hidden_window.take()
+             && !window.ptr_eq(&closed_window)
+@@ -825,6 +829,32 @@ impl WaylandClientStatePtr {
+ }
+ 
+ impl WaylandClientState {
++    fn clear_keyboard_focus(&mut self) -> Option<WaylandWindowStatePtr> {
++        let window = self.keyboard_focused_window.take()?;
++        self.enter_token.take();
++        self.repeat.current_keycode = None;
++        self.restore_cursor_after_hide();
++        if let Some(compose) = self.compose_state.as_mut() {
++            compose.reset();
++        }
++        self.pre_edit_text.take();
++        observe_keyboard(|| FocusedKeyboardEvent::Leave);
++        Some(window)
++    }
++
++    fn release_keyboard(&mut self) -> Option<WaylandWindowStatePtr> {
++        if let Some(keyboard) = self.wl_keyboard.take() {
++            keyboard.release();
++        }
++        if let Some(text_input) = self.text_input.take() {
++            text_input.destroy();
++        }
++        self.ime_pre_edit = None;
++        self.composing = false;
++        self.ime_enabled = None;
++        self.clear_keyboard_focus()
++    }
++
+     fn hide_cursor_until_mouse_moves(&mut self) {
+         if self.cursor_hidden_window.is_some() {
+             return;
+@@ -999,7 +1029,7 @@ impl WaylandConnection {
+             .context("failed to initialize Wayland registry")?;
+         let qh = event_queue.handle();
+ 
+-        let mut seat: Option<wl_seat::WlSeat> = None;
++        let mut seat = None;
+         #[allow(clippy::mutable_key_type)]
+         let mut in_progress_outputs = HashMap::default();
+         #[allow(clippy::mutable_key_type)]
+@@ -1010,11 +1040,14 @@ impl WaylandConnection {
+             for global in list {
+                 match &global.interface[..] {
+                     "wl_seat" => {
+-                        seat = Some(globals.registry().bind::<wl_seat::WlSeat, _, _>(
++                        seat = Some((
+                             global.name,
+-                            wl_seat_version(global.version)?,
+-                            &qh,
+-                            (),
++                            globals.registry().bind::<wl_seat::WlSeat, _, _>(
++                                global.name,
++                                wl_seat_version(global.version)?,
++                                &qh,
++                                (),
++                            ),
+                         ));
+                     }
+                     "wl_output" => {
+@@ -1039,7 +1072,7 @@ impl WaylandConnection {
+ 
+         let (frame_ping, frame_ping_source) =
+             calloop::ping::make_ping().context("failed to create Wayland frame ping")?;
+-        let seat = seat.context("Wayland compositor does not provide wl_seat")?;
++        let (seat_global, seat) = seat.context("Wayland compositor does not provide wl_seat")?;
+         let foreground_executor = common.borrow().foreground_executor.clone();
+         let background_executor = common.borrow().background_executor.clone();
+         let globals = Globals::new(
+@@ -1069,6 +1102,7 @@ impl WaylandConnection {
+             gpu_context,
+             compositor_gpu,
+             wl_seat: seat,
++            seat_global,
+             wl_pointer: None,
+             wl_keyboard: None,
+             pinch_gesture: None,
+@@ -1616,11 +1650,12 @@ impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for WaylandClientStat
+                     if let Some(wl_pointer) = state.wl_pointer.take() {
+                         wl_pointer.release();
+                     }
+-                    if let Some(wl_keyboard) = state.wl_keyboard.take() {
+-                        wl_keyboard.release();
+-                    }
++                    let unfocused = state.release_keyboard();
+                     state.wl_seat.release();
+                     state.wl_seat = registry.bind::<wl_seat::WlSeat, _, _>(name, version, qh, ());
++                    state.seat_global = name;
++                    drop(state);
++                    finish_keyboard_leave(unfocused);
+                 }
+                 "wl_output" => {
+                     let Ok(version) = wl_output_version(version) else {
+@@ -1637,6 +1672,11 @@ impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for WaylandClientStat
+                 }
+                 _ => {}
+             },
++            wl_registry::Event::GlobalRemove { name } if name == state.seat_global => {
++                let unfocused = state.release_keyboard();
++                drop(state);
++                finish_keyboard_leave(unfocused);
++            }
+             wl_registry::Event::GlobalRemove { name } => {
+                 let Some(id) = state.output_globals.remove(&name) else {
+                     return;
+@@ -1993,27 +2033,22 @@ impl Dispatch<wl_seat::WlSeat, ()> for WaylandClientStatePtr {
+         {
+             let client = state.get_client();
+             let mut state = client.borrow_mut();
+-            if capabilities.contains(wl_seat::Capability::Keyboard) {
+-                let keyboard = seat.get_keyboard(qh, ());
+-
+-                if let Some(text_input) = state.text_input.take() {
+-                    text_input.destroy();
+-                    state.ime_pre_edit = None;
+-                    state.composing = false;
+-                }
+-
+-                state.text_input = state
+-                    .globals
+-                    .text_input_manager
+-                    .as_ref()
+-                    .map(|text_input_manager| text_input_manager.get_text_input(seat, qh, ()));
+-
+-                if let Some(wl_keyboard) = &state.wl_keyboard {
+-                    wl_keyboard.release();
+-                }
+-
+-                state.wl_keyboard = Some(keyboard);
++            if seat != &state.wl_seat {
++                return;
+             }
++            let unfocused = if capabilities.contains(wl_seat::Capability::Keyboard) {
++                if state.wl_keyboard.is_none() {
++                    state.wl_keyboard = Some(seat.get_keyboard(qh, ()));
++                    state.text_input = state
++                        .globals
++                        .text_input_manager
++                        .as_ref()
++                        .map(|manager| manager.get_text_input(seat, qh, ()));
++                }
++                None
++            } else {
++                state.release_keyboard()
++            };
+             if capabilities.contains(wl_seat::Capability::Pointer) {
+                 let pointer = seat.get_pointer(qh, ());
+ 
+@@ -2039,14 +2074,30 @@ impl Dispatch<wl_seat::WlSeat, ()> for WaylandClientStatePtr {
+ 
+                 state.wl_pointer = Some(pointer);
+             }
++            drop(state);
++            finish_keyboard_leave(unfocused);
+         }
+     }
+ }
+ 
++fn focused_key_symbol(keymap: &xkb::Keymap, code: u32) -> u32 {
++    keymap
++        .key_get_syms_by_level(Keycode::from(code + MIN_KEYCODE), 0, 0)
++        .first()
++        .map_or(0, |symbol| symbol.raw())
++}
++
++fn finish_keyboard_leave(window: Option<WaylandWindowStatePtr>) {
++    if let Some(window) = window {
++        window.handle_ime(ImeInput::DeleteText);
++        window.set_focused(false);
++    }
++}
++
+ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+     fn event(
+         this: &mut Self,
+-        _: &wl_keyboard::WlKeyboard,
++        keyboard: &wl_keyboard::WlKeyboard,
+         event: wl_keyboard::Event,
+         _: &(),
+         _: &Connection,
+@@ -2054,10 +2105,16 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+     ) {
+         let client = this.get_client();
+         let mut state = client.borrow_mut();
++        if state.wl_keyboard.as_ref() != Some(keyboard) {
++            return;
++        }
+         match event {
+             wl_keyboard::Event::RepeatInfo { rate, delay } => {
+-                state.repeat.characters_per_second = rate as u32;
+-                state.repeat.delay = Duration::from_millis(delay as u64);
++                state.repeat.characters_per_second = rate.max(0) as u32;
++                state.repeat.delay = Duration::from_millis(delay.max(0) as u64);
++                if rate <= 0 {
++                    state.repeat.current_keycode = None;
++                }
+             }
+             wl_keyboard::Event::Keymap {
+                 format: WEnum::Value(format),
+@@ -2094,31 +2151,40 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+ 
+                 this.handle_keyboard_layout_change();
+             }
+-            wl_keyboard::Event::Enter { surface, .. } => {
++            wl_keyboard::Event::Enter { surface, keys, .. } => {
+                 state.keyboard_focused_window = get_window(&mut state, &surface.id());
+                 state.enter_token = Some(());
+ 
+                 if let Some(window) = state.keyboard_focused_window.clone() {
++                    observe_keyboard(|| {
++                        let held = state
++                            .keymap_state
++                            .as_ref()
++                            .map(|state| {
++                                let keymap = state.get_keymap();
++                                keys.chunks_exact(4)
++                                    .map(|bytes| {
++                                        u32::from_ne_bytes([bytes[0], bytes[1], bytes[2], bytes[3]])
++                                    })
++                                    .map(|code| (code, focused_key_symbol(&keymap, code)))
++                                    .collect()
++                            })
++                            .unwrap_or_default();
++                        FocusedKeyboardEvent::Enter(held)
++                    });
+                     drop(state);
+                     window.set_focused(true);
+                 }
+             }
+             wl_keyboard::Event::Leave { surface, .. } => {
+-                let keyboard_focused_window = get_window(&mut state, &surface.id());
+-                state.keyboard_focused_window = None;
+-                state.enter_token.take();
+-                // Prevent keyboard events from repeating after opening e.g. a file chooser and closing it quickly
+-                state.repeat.current_id += 1;
+-                state.restore_cursor_after_hide();
+-
+-                if let Some(window) = keyboard_focused_window {
+-                    if let Some(ref mut compose) = state.compose_state {
+-                        compose.reset();
+-                    }
+-                    state.pre_edit_text.take();
++                if state
++                    .keyboard_focused_window
++                    .as_ref()
++                    .is_some_and(|window| window.surface() == surface)
++                {
++                    let unfocused = state.clear_keyboard_focus();
+                     drop(state);
+-                    window.handle_ime(ImeInput::DeleteText);
+-                    window.set_focused(false);
++                    finish_keyboard_leave(unfocused);
+                 }
+             }
+             wl_keyboard::Event::Modifiers {
+@@ -2178,6 +2244,20 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+                 let keymap_state = state.keymap_state.as_ref().unwrap();
+                 let keycode = Keycode::from(key + MIN_KEYCODE);
+                 let keysym = keymap_state.key_get_one_sym(keycode);
++                let keymap = keymap_state.get_keymap();
++                let symbol = focused_key_symbol(&keymap, key);
++                if matches!(
++                    key_state,
++                    wl_keyboard::KeyState::Pressed | wl_keyboard::KeyState::Released
++                ) {
++                    observe_keyboard(|| FocusedKeyboardEvent::Key {
++                        code: key,
++                        symbol,
++                        pressed: key_state == wl_keyboard::KeyState::Pressed,
++                        repeated: false,
++                    });
++                }
++                let repeats = keymap.key_repeats(keycode);
+ 
+                 match key_state {
+                     wl_keyboard::KeyState::Pressed if !keysym.is_modifier_key() => {
+@@ -2232,8 +2312,6 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+                         state.repeat.current_id += 1;
+                         state.repeat.current_keycode = Some(keycode);
+ 
+-                        let rate = state.repeat.characters_per_second;
+-                        let repeat_interval = Duration::from_secs(1) / rate.max(1);
+                         let id = state.repeat.current_id;
+                         state
+                             .loop_handle
+@@ -2253,14 +2331,24 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr {
+                                         && state.repeat.current_keycode.is_some()
+                                         && state.keyboard_focused_window.is_some();
+ 
++                                    let rate = state.repeat.characters_per_second;
+                                     if !is_repeating || rate == 0 {
+                                         return TimeoutAction::Drop;
+                                     }
++                                    let repeat_interval = Duration::from_secs(1) / rate;
+ 
+                                     let focused_window =
+                                         state.keyboard_focused_window.as_ref().unwrap().clone();
+ 
+                                     drop(state);
++                                    if repeats {
++                                        observe_keyboard(|| FocusedKeyboardEvent::Key {
++                                            code: key,
++                                            symbol,
++                                            pressed: true,
++                                            repeated: true,
++                                        });
++                                    }
+                                     focused_window.handle_input(input.clone());
+ 
+                                     // If the new scheduled time is in the past the event will repeat as soon as possible
+diff --git a/src/linux/focused_keyboard.rs b/src/linux/focused_keyboard.rs
+new file mode 100644
+index 0000000..54952e7
+--- /dev/null
++++ b/src/linux/focused_keyboard.rs
+@@ -0,0 +1,47 @@
++//! Observation of the app's focused Wayland keyboard stream.
++
++use std::{
++    cell::RefCell,
++    rc::{Rc, Weak},
++};
++
++/// Focused keyboard observations are separate from text input and composition.
++#[derive(Debug)]
++pub enum FocusedKeyboardEvent {
++    Enter(Vec<(u32, u32)>),
++    Leave,
++    Key {
++        code: u32,
++        symbol: u32,
++        pressed: bool,
++        repeated: bool,
++    },
++}
++
++type Listener = dyn Fn(FocusedKeyboardEvent);
++
++thread_local! {
++    static LISTENER: RefCell<Option<Weak<Listener>>> = const { RefCell::new(None) };
++}
++
++/// Retain this handle on the GPUI event thread while observing focused keys.
++pub struct FocusedKeyboardObserver {
++    _listener: Rc<Listener>,
++}
++
++pub fn observe_focused_wayland_keyboard(
++    listener: impl Fn(FocusedKeyboardEvent) + 'static,
++) -> FocusedKeyboardObserver {
++    let listener: Rc<Listener> = Rc::new(listener);
++    LISTENER.with_borrow_mut(|slot| *slot = Some(Rc::downgrade(&listener)));
++    FocusedKeyboardObserver {
++        _listener: listener,
++    }
++}
++
++pub(super) fn publish(event: impl FnOnce() -> FocusedKeyboardEvent) {
++    let listener = LISTENER.with_borrow(|slot| slot.as_ref().and_then(Weak::upgrade));
++    if let Some(listener) = listener {
++        listener(event());
++    }
++}

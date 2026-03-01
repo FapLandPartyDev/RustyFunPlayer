@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "tsx verify.ts",
+    "check": "biome check verify.ts package.json tsconfig.json && tsc --noEmit"
+  },
+  "dependencies": {
+    "@eroscripts/osr-emu": "https://github.com/Eroscripts/osr-emu/archive/15a0c58793ebecba599a2c2cd9e2a12166ce6353.tar.gz",
+    "tsx": "4.20.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "24.19.2",
+    "@types/three": "0.176.0",
+    "typescript": "7.0.2"
+  }
+}

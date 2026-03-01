@@ -1,0 +1,147 @@
+{
+  "drop": {
+    "frames": 3698,
+    "commands": 22188,
+    "trace_seconds": 39.227216862999995,
+    "plateaus": {
+      "(3750, 4250)": [
+        {
+          "pair": [
+            3750,
+            4250
+          ],
+          "first": 179.243106262,
+          "last": 206.789566214,
+          "frames": 2590,
+          "seconds": 27.546459951999992
+        }
+      ],
+      "(3875, 6499)": [
+        {
+          "pair": [
+            3875,
+            6499
+          ],
+          "first": 211.079471774,
+          "last": 214.743705915,
+          "frames": 357,
+          "seconds": 3.66423414099998
+        }
+      ],
+      "(3750, 6499)": []
+    },
+    "saved_l1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": "L0",
+      "link_axis_has_priority": false,
+      "interpolation": "linear",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": false,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    }
+  },
+  "controls": {
+    "frames": 7105,
+    "commands": 42630,
+    "trace_seconds": 75.75208133199999,
+    "plateaus": {
+      "(3750, 4250)": [
+        {
+          "pair": [
+            3750,
+            4250
+          ],
+          "first": 369.450459409,
+          "last": 369.760566141,
+          "frames": 30,
+          "seconds": 0.3101067320000084
+        }
+      ],
+      "(3875, 6499)": [
+        {
+          "pair": [
+            3875,
+            6499
+          ],
+          "first": 342.480620508,
+          "last": 364.529032245,
+          "frames": 2065,
+          "seconds": 22.04841173699998
+        },
+        {
+          "pair": [
+            3875,
+            6499
+          ],
+          "first": 373.526831685,
+          "last": 377.322453475,
+          "frames": 366,
+          "seconds": 3.7956217899999842
+        }
+      ],
+      "(3750, 6499)": [
+        {
+          "pair": [
+            3750,
+            6499
+          ],
+          "first": 325.484177387,
+          "last": 342.101843876,
+          "frames": 1557,
+          "seconds": 16.617666488999987
+        }
+      ]
+    },
+    "saved_l1": {
+      "offset": 0.0,
+      "scale": 1.0,
+      "lock_script": false,
+      "link_axis": null,
+      "link_axis_has_priority": true,
+      "interpolation": "linear",
+      "speed_limit_enabled": false,
+      "speed_limit": 10.0,
+      "auto_home_enabled": false,
+      "home_delay": 5.0,
+      "home_duration": 3.0,
+      "home_target": 0.5,
+      "home_inside_script": false,
+      "smart_limit": {
+        "input": null,
+        "mode": "value",
+        "points": [
+          {
+            "input": 25.0,
+            "output": 100.0
+          },
+          {
+            "input": 90.0,
+            "output": 0.0
+          }
+        ],
+        "target": 0.5
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "path-first": [
+    6.0
+  ],
+  "duration-first": [
+    6.0
+  ],
+  "replacement-without-duration": [
+    16.0
+  ],
+  "ab_active_after_abrupt_eof": false
+}

@@ -1,0 +1,105 @@
+{
+  "Family": "MFP Roboto",
+  "SourceArchive": {
+    "Path": "reference/fonts/roboto-1.32.1.zip",
+    "Sha256": "2e63204210191eed54f3dd3131150a17c69faf62dd27c6edd35eaaec1277777b"
+  },
+  "OriginalSource": {
+    "Tag": "v4.7.0",
+    "TreeSha": "11b6757ab0d8a385b150544030cccee74a56599d",
+    "ReleaseArchiveSha256": "96018fc98d1c49f9ba6731691c2c05dde789cefe4e2473a5fb77837b4a5e13f2"
+  },
+  "Faces": [
+    {
+      "File": "Roboto-Black.ttf",
+      "SourceSha256": "8ff04c6e5b13ebba574539918813c46d0fec170849a47e68c1d72aae469fa5ff",
+      "Sha256": "f81ba83907e8cf9c9c156c4905875b8b48cb8875603f85dce914d52243a5fa73",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Black.ttf",
+      "GitBlob": "fbde625d403cc1fe3be06e15ae90c448c013eee5"
+    },
+    {
+      "File": "Roboto-BlackItalic.ttf",
+      "SourceSha256": "9be6d400da270f2c104d40539f3f30338e21ee7bcc1012953706551c10415686",
+      "Sha256": "cf46c5961f713aa365922f2809ae1e7a5ef79b29249b908a3bb34cb6566247ae",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-BlackItalic.ttf",
+      "GitBlob": "60f7782a2e4aba9bbc96d7634799eaa05512c927",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-Bold.ttf",
+      "SourceSha256": "ef2ab0e402d5cb9de893e263a2c44e57f57fec3974b0d981bfe84dec3dae83a1",
+      "Sha256": "931adb8fd8aeebc8f3e2487d789ba8c8e53396c6cb15c8f048fc70614789d0cf",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Bold.ttf",
+      "GitBlob": "a355c27cde02b13da43c30ae060c5fb164b36b76"
+    },
+    {
+      "File": "Roboto-BoldItalic.ttf",
+      "SourceSha256": "3157773ff81c4eb0883936e27054c05ed342beeef83a430a1d998213822d3da1",
+      "Sha256": "65bc56725e57f2b9569c60c79e060d14316078ae96bd068e8f94c8992390513e",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-BoldItalic.ttf",
+      "GitBlob": "3c9a7a37361b6ae0571b33f09b6b55367e188cfe",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-Italic.ttf",
+      "SourceSha256": "044d2e3e3a17da487da46fc38cbd0a729deb9af044e563f66f8cdbc57421277e",
+      "Sha256": "747a2c203216d7c565c7d87f26d5aecbde57b8835b7ed73a2e5277536388aadb",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Italic.ttf",
+      "GitBlob": "ff6046d5bfa7cd4498ad4a549d2d9028f6c73372",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-Light.ttf",
+      "SourceSha256": "e7ea653ddec2d2a74d0dcbff099c009cc7469ec323a50c89a2915ce44ca4c0b4",
+      "Sha256": "db123b8db1df8b9458aa078666ec117b1b9cae43ca189c6f827d71af5a213d2d",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Light.ttf",
+      "GitBlob": "94c6bcc67e09602f6d90ac10f449b5c05c2f7021"
+    },
+    {
+      "File": "Roboto-LightItalic.ttf",
+      "SourceSha256": "57577a8ab5086295d1026b1d53972fa0a2f7d1770a286d38be62bad4c7cdfbcd",
+      "Sha256": "16d4df5c9b27ec1901fe335f3e509f07914d254af620b063fa532ae53843ba03",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-LightItalic.ttf",
+      "GitBlob": "04cc002302024c4e032d32319f0d40a32b54aada",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-Medium.ttf",
+      "SourceSha256": "8559132c89ad51d8a2ba5b171887a44a7ba93776e205f553573de228e64b45f8",
+      "Sha256": "ee3e1086d7cb509c3478294f1a270a7368c61ba7e4743c7eb994f694b1dd896d",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Medium.ttf",
+      "GitBlob": "39c63d7461796094c0b8889ee8fe2706d344a99a"
+    },
+    {
+      "File": "Roboto-MediumItalic.ttf",
+      "SourceSha256": "91a1c11660929e8cfb726d7924a51b4042c0e77ec4c5b90b92fe5e45d26de759",
+      "Sha256": "2eb4e84fdb1afdfb68fc9342e429edbe501ce8547383f4e5a80ac9dec0a29a73",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-MediumItalic.ttf",
+      "GitBlob": "dc743f0a66cf3741e90f712aba22a91197b7e59c",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-Regular.ttf",
+      "SourceSha256": "f0e5a21bf5c95e4c1bce2be98a3656ebcc6d42a21f41c4e3ebf69dd815702e54",
+      "Sha256": "296c5d83e47a33e89ded35c16f963f0ad42b8d3e8cff8844e626880c2f2c4cf5",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Regular.ttf",
+      "GitBlob": "8c082c8de090865264d37594e396c4d6c0099fe4"
+    },
+    {
+      "File": "Roboto-Thin.ttf",
+      "SourceSha256": "3b7a6691d978e81adfc92913cdfae58973151985b072df2a1b119ea937ba917e",
+      "Sha256": "8e5e60659111875a87afddcac334b3dc05cc3e98bc8d4bd9912a0ee936814c57",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-Thin.ttf",
+      "GitBlob": "d69555029c3e184189c6cf9961c9cb21205bda96",
+      "Distributed": false
+    },
+    {
+      "File": "Roboto-ThinItalic.ttf",
+      "SourceSha256": "52079e4f67635c5a9bfc65873ceb6d75c773b25ab4ebdcb423f6e70aa036fd99",
+      "Sha256": "8e041d2638a84329ae3066294ead3940ca24fa252a595e1ca52eba91120d34c6",
+      "URL": "https://raw.githubusercontent.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/v4.7.0/MaterialDesignThemes.Wpf/Resources/Roboto/Roboto-ThinItalic.ttf",
+      "GitBlob": "07172ff666ad2d590e29324165b6c7b8e2be72ee",
+      "Distributed": false
+    }
+  ]
+}

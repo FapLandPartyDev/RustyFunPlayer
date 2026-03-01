@@ -1,0 +1,642 @@
+{
+  "sourceAudit": {
+    "sourceCommit": "1bd3d76ee1c2fe75a91660ce44aa69189186029d",
+    "exportTree": "eb44e5e9d95d4ddbebe556830225a88f95c36a5a",
+    "exportDifferences": [
+      "crates/mfp-adapters/tests/playback_owner.rs",
+      "docs/MILESTONES.md",
+      "parity/evidence/axis-choice-shortcuts-linux/README.md",
+      "parity/evidence/axis-choice-shortcuts-linux/SHA256SUMS",
+      "parity/evidence/axis-choice-shortcuts-linux/independent-review.md",
+      "parity/evidence/axis-choice-shortcuts-linux/independent.tar.gz",
+      "parity/evidence/axis-choice-shortcuts-linux/maintained.log",
+      "parity/evidence/axis-choice-shortcuts-linux/native-final-sr6.log",
+      "parity/evidence/axis-choice-shortcuts-linux/native-final.log",
+      "parity/evidence/axis-choice-shortcuts-linux/target-and-interpolation.png"
+    ],
+    "packageInputs": 1037,
+    "exactCommitPackageInputs": 1036,
+    "testOnlyPackageInputDelta": "crates/mfp-adapters/tests/playback_owner.rs",
+    "guestFixtureInputs": 51,
+    "nixPackageDeriver": "/nix/store/s25z7rlyb3hq9ya1kad13cn4ivb4s50j-multifunplayer-0.1.0.drv",
+    "emulatorPinnedFiles": 41
+  },
+  "packageTestSuites": [
+    [
+      30,
+      0,
+      0
+    ],
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      77,
+      0,
+      0
+    ],
+    [
+      22,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "packageTestsPassed": 193,
+  "package": {
+    "path": "/nix/store/1cijp9jcmhywqjx3aijfr2hxhh6154j9-multifunplayer-0.1.0",
+    "bytes": 82379584,
+    "sha256": "b52c487523b220089eedd129b71bc1e8e77ce3188c7b9c223525c20c5adce291",
+    "deriver": "/nix/store/s25z7rlyb3hq9ya1kad13cn4ivb4s50j-multifunplayer-0.1.0.drv"
+  },
+  "elfSha256": "4dac8d896b80deacfe8c9c8fcc285c129fc31c963a7d2f636259f4ddc7ad03e1",
+  "wrapperSha256": "35752e3d53b0c16ee95e7287000da5f8b40c2863d0f3a46e6a77c8fa66ed3460",
+  "guestSystem": "/nix/store/0mc5zaylgivj6zjj6xn9zrqwwhzbpnz7-nixos-system-machine-test",
+  "guestUid": 1000,
+  "qemuCleanupPid": 314397,
+  "reapedObservedPids": {
+    "virtiofs_nix_store": 314438,
+    "virtiofs_shared": 314439,
+    "virtiofs_xchg": 314440,
+    "qemu": 314479
+  },
+  "result": {
+    "path": "/nix/store/f4jdg6xn7fpi0ikhv79v0k92sly9dxf8-vm-test-run-multifunplayer-native",
+    "bytes": 7157912,
+    "sha256": "a81c9f4452cd54863272b9a27834d77187800d853ec583da928c7ea616ad6f3e",
+    "deriver": "/nix/store/p8hhyiiw6zwv1rk9w3r4lgalglbifbrg-vm-test-run-multifunplayer-native.drv"
+  },
+  "cases": {
+    "numeric": {
+      "passed": true,
+      "files": {
+        "mfp-axis-numeric/number-actions.png": "0907d7ae6ea5e24b611524320dd7c0d7dbc892daa12f3aed319f81c7afbcdbc5",
+        "mfp-axis-numeric/number-ready.png": "8a96cfdf13e88aaffc95b78a580dd910aaa3284477dc0d5da3d2f6dd176b4648",
+        "mfp-axis-numeric/restart-motion.json": "7361323c8dd7f6f5f680de93a5d04a29b64efaccf9bc9107d516ea5f889bfccd",
+        "mfp-axis-numeric/number-action-added.png": "c20b796aeb4abbdfcbc6cc0a2a75e0cd22fb055ba275b030342d8087c6402081",
+        "mfp-axis-numeric/number-axis-assigned.png": "8a96cfdf13e88aaffc95b78a580dd910aaa3284477dc0d5da3d2f6dd176b4648",
+        "mfp-axis-numeric/number-action-moved.png": "70cf21ae1dc9b80e1823ffff0f12ec76d2fcf20dcd99a98c1d1cc49ed2e46137",
+        "mfp-axis-numeric/number-binding.png": "3cb4903425c97fcbc03a50fbcf57a692a7407ea1e5da11287b9b777fe2c7538c",
+        "mfp-axis-numeric/mpv.log": "c8c09ee775f0e0ff400992765ce4878ccbea792f0f6d45ce1e484c2c01e2fafa",
+        "mfp-axis-numeric/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-axis-numeric/number-axis-menu.png": "55263140816d010ea8e9674a35b31b46b27a34898bf1c7e6552fd242d65dbe1b",
+        "mfp-axis-numeric/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-numeric/serial-wire.jsonl": "c5f63fa0bca54322702c35c8f1a778398201887e7c2901bd4b5254459ba457de",
+        "mfp-axis-numeric/number-entered.png": "ceae2ed094ed851908cb99fc3be9a4a75fa18af86b08c82e24a3c77517a544ed",
+        "mfp-axis-numeric/configure-motion.json": "7361323c8dd7f6f5f680de93a5d04a29b64efaccf9bc9107d516ea5f889bfccd",
+        "mfp-axis-numeric/configure.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-numeric/number-dialog.png": "5c5972d8259762b51be60a1124d9338ff3baccc3943ab0de9c83d00bb8af3f1c",
+        "mfp-axis-numeric/serial-wire.bin": "5274cd42df3fc031d7d646d6d8c31a383dfbad1a36976fecb7f64935231490f6"
+      },
+      "wire": {
+        "frames": 13249,
+        "commands": 79494,
+        "bytes": 794940,
+        "frameWidths": {
+          "6": 13249
+        },
+        "rawSha256": "5274cd42df3fc031d7d646d6d8c31a383dfbad1a36976fecb7f64935231490f6",
+        "jsonlSha256": "c5f63fa0bca54322702c35c8f1a778398201887e7c2901bd4b5254459ba457de",
+        "spanSeconds": 161.158811507,
+        "bounds": {
+          "L0": [
+            3200,
+            6799
+          ],
+          "L1": [
+            3200,
+            6799
+          ],
+          "L2": [
+            5000,
+            5000
+          ],
+          "R0": [
+            5000,
+            5000
+          ],
+          "R1": [
+            5000,
+            5000
+          ],
+          "R2": [
+            5000,
+            5000
+          ]
+        },
+        "intervalMillis": {
+          "0": 6,
+          "1": 6,
+          "10": 2226,
+          "11": 68970,
+          "12": 5454,
+          "13": 1860,
+          "14": 648,
+          "15": 90,
+          "16": 54,
+          "17": 18,
+          "18": 36,
+          "19": 12,
+          "20": 42,
+          "21": 24,
+          "24": 6,
+          "25": 6,
+          "27": 6,
+          "48": 6,
+          "68": 6,
+          "81": 6,
+          "109": 6,
+          "478": 6
+        },
+        "final": {
+          "L0": 3200,
+          "L1": 3200,
+          "L2": 5000,
+          "R0": 5000,
+          "R1": 5000,
+          "R2": 5000
+        },
+        "orderedPhases": [
+          312,
+          9257,
+          9926,
+          10599,
+          10940,
+          11911
+        ],
+        "capturedSettingsEqual": true,
+        "emulatorReplay": 0
+      }
+    },
+    "drive": {
+      "passed": true,
+      "files": {
+        "mfp-axis-drive/configure-serial-only.png": "8dba896b466be0003e63ee91fdd221d3f33c852d19004ddac8cac39a2b112c92",
+        "mfp-axis-drive/restart-shortcuts.json": "7ef67e780988d641b186777f43f8b2a3efa358ef70a8e0c510d4ca8b188098fb",
+        "mfp-axis-drive/mpv.log": "413c70f651f1d5df50298886690a612ddb86ccb38e5a91cbdcc1d94faf439a0d",
+        "mfp-axis-drive/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-axis-drive/after-gap.png": "d549cd42e97bd5fde39dcabf2d53ffb5950ec871f2ecba50d27add7712d06186",
+        "mfp-axis-drive/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-drive/restart-serial-only.png": "5846773ca957e62f2951cd43bc82c6a12a18acc2a209b56db4fbe31cb1f573ba",
+        "mfp-axis-drive/configure-shortcuts.json": "7ef67e780988d641b186777f43f8b2a3efa358ef70a8e0c510d4ca8b188098fb",
+        "mfp-axis-drive/serial-wire.jsonl": "ca3fe652c8a55365b6584d8434e6b66e7b91d1f639fac8b5bff4d76ee14edf51",
+        "mfp-axis-drive/configure.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-drive/serial-wire.bin": "93d9542fc34ee048384a34a9daf1f43eb2717ae428ffe83a8616c25ccc598ee6"
+      },
+      "wire": {
+        "frames": 10419,
+        "commands": 62514,
+        "bytes": 625128,
+        "frameWidths": {
+          "6": 10419
+        },
+        "rawSha256": "93d9542fc34ee048384a34a9daf1f43eb2717ae428ffe83a8616c25ccc598ee6",
+        "jsonlSha256": "ca3fe652c8a55365b6584d8434e6b66e7b91d1f639fac8b5bff4d76ee14edf51",
+        "spanSeconds": 127.30936332599998,
+        "bounds": {
+          "L0": [
+            3200,
+            6799
+          ],
+          "L1": [
+            3200,
+            3200
+          ],
+          "L2": [
+            5000,
+            5000
+          ],
+          "R0": [
+            4100,
+            7999
+          ],
+          "R1": [
+            5000,
+            5000
+          ],
+          "R2": [
+            5000,
+            5000
+          ]
+        },
+        "intervalMillis": {
+          "0": 12,
+          "10": 2298,
+          "11": 56442,
+          "12": 2838,
+          "13": 690,
+          "14": 198,
+          "15": 30,
+          "16": 6
+        },
+        "final": {
+          "L0": 6799,
+          "L1": 3200,
+          "L2": 5000,
+          "R0": 4100,
+          "R1": 5000,
+          "R2": 5000
+        },
+        "orderedPhases": [
+          [
+            0,
+            898,
+            1230,
+            1678,
+            1806,
+            2099,
+            2693,
+            2985,
+            3276,
+            3857,
+            4151,
+            5257
+          ],
+          [
+            5513,
+            6406,
+            6720,
+            7163,
+            7288,
+            7586,
+            7875,
+            8165,
+            8462,
+            8757,
+            9060,
+            10160
+          ]
+        ],
+        "capturedSettingsEqual": true,
+        "emulatorReplay": 0
+      }
+    },
+    "choices": {
+      "passed": true,
+      "files": {
+        "mfp-axis-choices/restart-motion.json": "0befacbe229e4e273fe7786ead80aeea9f8ce5b0880bdc2aa92fae631c20dfc3",
+        "mfp-axis-choices/choice-actions.png": "cf5e46b67d2073a81d467dc14ce080720d3b400f685c182417cb81fdfaed0154",
+        "mfp-axis-choices/target-selected.png": "09e710be531c49f32e798b8c68d3d723cf49144785647b537397453a3ee8983f",
+        "mfp-axis-choices/mpv.log": "74e14979dcecdfce07a92f72c33a1ed2a8c8e5d17724681b5cd78e6c8eecdc02",
+        "mfp-axis-choices/interpolation-options.png": "8000aa951578ff30ad6bbb9795726af85cc542acb6c38340cfedd127cd42b6af",
+        "mfp-axis-choices/choice-moved.png": "ac52df19765ca8e76861baba90f26cee1912652fb8f3fbba0addf738c96004c3",
+        "mfp-axis-choices/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-axis-choices/step-selected.png": "cd9e70f897aebdec6a6a810dcbb2149be62914887c71ed5ef5a0df7d91fe2770",
+        "mfp-axis-choices/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-choices/choice-dialog.png": "77dbdf5b86594eadc69ebf27b17943853597d56bff5a24d353cd4b27da530183",
+        "mfp-axis-choices/choices-entered.png": "09e710be531c49f32e798b8c68d3d723cf49144785647b537397453a3ee8983f",
+        "mfp-axis-choices/choice-binding.png": "ef5eda076e59fab9db562b4d705503d3a81df511d0928e83636eb52b456e4e3d",
+        "mfp-axis-choices/serial-wire.jsonl": "ce90c44d9f6b73e80d7b518ede31e81f09ee75e122dd19ced169ec75b7e097d2",
+        "mfp-axis-choices/configure-motion.json": "0befacbe229e4e273fe7786ead80aeea9f8ce5b0880bdc2aa92fae631c20dfc3",
+        "mfp-axis-choices/axis-options.png": "47582b90f5fc4056dbe41d57059c964d365cc3722284de421cb4da05b8c9bf75",
+        "mfp-axis-choices/choice-added.png": "5eca29c9cb393581863390a5e2998d74f23b076b0ed23be2822483ac43d8d32f",
+        "mfp-axis-choices/configure.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-axis-choices/serial-wire.bin": "62300aae348f0eac245b4b129ea40b85cbf406b61d6c263713290013540f9d7d"
+      },
+      "wire": {
+        "frames": 15122,
+        "commands": 90732,
+        "bytes": 907362,
+        "frameWidths": {
+          "6": 15122
+        },
+        "rawSha256": "62300aae348f0eac245b4b129ea40b85cbf406b61d6c263713290013540f9d7d",
+        "jsonlSha256": "ce90c44d9f6b73e80d7b518ede31e81f09ee75e122dd19ced169ec75b7e097d2",
+        "spanSeconds": 185.527662572,
+        "bounds": {
+          "L0": [
+            3200,
+            6799
+          ],
+          "L1": [
+            3200,
+            6799
+          ],
+          "L2": [
+            5000,
+            5000
+          ],
+          "R0": [
+            5000,
+            6799
+          ],
+          "R1": [
+            5000,
+            6799
+          ],
+          "R2": [
+            5000,
+            5000
+          ]
+        },
+        "intervalMillis": {
+          "0": 12,
+          "10": 3156,
+          "11": 78420,
+          "12": 5988,
+          "13": 1944,
+          "14": 702,
+          "15": 126,
+          "16": 78,
+          "17": 18,
+          "18": 36,
+          "19": 12,
+          "20": 6,
+          "21": 18,
+          "22": 12,
+          "23": 6,
+          "25": 12,
+          "26": 6,
+          "27": 6,
+          "29": 12,
+          "31": 6,
+          "32": 6,
+          "33": 6,
+          "34": 6,
+          "35": 6,
+          "38": 6,
+          "41": 6,
+          "46": 6,
+          "55": 6,
+          "57": 6,
+          "62": 6,
+          "63": 6,
+          "73": 6,
+          "74": 6,
+          "75": 6,
+          "76": 6,
+          "86": 6,
+          "99": 6,
+          "109": 6,
+          "114": 6,
+          "129": 6,
+          "130": 6,
+          "137": 6,
+          "156": 6,
+          "167": 6,
+          "199": 6,
+          "216": 6
+        },
+        "final": {
+          "L0": 3200,
+          "L1": 5000,
+          "L2": 5000,
+          "R0": 6799,
+          "R1": 5000,
+          "R2": 5000
+        },
+        "orderedPhases": [
+          0,
+          10329,
+          10958,
+          11279,
+          11631,
+          11948,
+          12870,
+          13552,
+          13841,
+          14228,
+          14799
+        ],
+        "capturedSettingsEqual": true,
+        "emulatorReplay": 0
+      }
+    },
+    "polled": {
+      "passed": true,
+      "files": {
+        "mfp-serial-polled-smoke/update-type.png": "c27920b51fcfe7aaed80ddbce0d0e64a8f89a2de28ed220faf80ea583a61fff6",
+        "mfp-serial-polled-smoke/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-serial-polled-smoke/mpv.log": "d938411f91a3b090055566af89a0722341722a6d0c846b42b0307b601c5e1bbc",
+        "mfp-serial-polled-smoke/openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mfp-serial-polled-smoke/restart.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+        "mfp-serial-polled-smoke/update-type-restored.png": "c71280fff589446ad2295a4c5a542b23ed19bd605225ff56eef12d87f8f89af1",
+        "mfp-serial-polled-smoke/restarted.png": "c71280fff589446ad2295a4c5a542b23ed19bd605225ff56eef12d87f8f89af1",
+        "mfp-serial-polled-smoke/serial-wire.jsonl": "15fb2dbee9e37322783a11e328a6ca86a3099fec1cf5210d1a3f1c5438dee983",
+        "mfp-serial-polled-smoke/connected.png": "c27920b51fcfe7aaed80ddbce0d0e64a8f89a2de28ed220faf80ea583a61fff6",
+        "mfp-serial-polled-smoke/serial-wire.bin": "6e3f6e3f85ade91d63b8e5b8220b11d7f1b581e1efc3a35550bc13acc476cedc"
+      },
+      "wire": {
+        "frames": 36,
+        "commands": 36,
+        "bytes": 432,
+        "frameWidths": {
+          "1": 36
+        },
+        "rawSha256": "6e3f6e3f85ade91d63b8e5b8220b11d7f1b581e1efc3a35550bc13acc476cedc",
+        "jsonlSha256": "15fb2dbee9e37322783a11e328a6ca86a3099fec1cf5210d1a3f1c5438dee983",
+        "spanSeconds": 38.37457804899998,
+        "bounds": {
+          "L0": [
+            4100,
+            5599
+          ],
+          "L1": [
+            3800,
+            6799
+          ],
+          "L2": [
+            3800,
+            6799
+          ],
+          "R0": [
+            3800,
+            6799
+          ],
+          "R1": [
+            3800,
+            6799
+          ],
+          "R2": [
+            3800,
+            6799
+          ]
+        },
+        "intervalMillis": {
+          "5025": 36
+        },
+        "final": {
+          "L0": 4400,
+          "L1": 6199,
+          "L2": 6199,
+          "R0": 6199,
+          "R1": 6199,
+          "R2": 6199
+        },
+        "orderedSixAxisEvents": [
+          {
+            "L0": 4100,
+            "L1": 6799,
+            "L2": 6799,
+            "R0": 6799,
+            "R1": 6799,
+            "R2": 6799
+          },
+          {
+            "L0": 5599,
+            "L1": 3800,
+            "L2": 3800,
+            "R0": 3800,
+            "R1": 3800,
+            "R2": 3800
+          },
+          {
+            "L0": 4400,
+            "L1": 6199,
+            "L2": 6199,
+            "R0": 6199,
+            "R1": 6199,
+            "R2": 6199
+          },
+          {
+            "L0": 4100,
+            "L1": 6799,
+            "L2": 6799,
+            "R0": 6799,
+            "R1": 6799,
+            "R2": 6799
+          },
+          {
+            "L0": 5599,
+            "L1": 3800,
+            "L2": 3800,
+            "R0": 3800,
+            "R1": 3800,
+            "R2": 3800
+          },
+          {
+            "L0": 4400,
+            "L1": 6199,
+            "L2": 6199,
+            "R0": 6199,
+            "R1": 6199,
+            "R2": 6199
+          }
+        ],
+        "quietBeforeSeekSeconds": 0.2945251429999871,
+        "emulatorReplay": 0
+      }
+    }
+  }
+}

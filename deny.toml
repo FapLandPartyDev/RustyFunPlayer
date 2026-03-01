@@ -1,0 +1,47 @@
+[graph]
+# Audit all packages reachable from the native delivery and CI targets.
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "aarch64-unknown-linux-gnu",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+]
+all-features = true
+
+[advisories]
+# Treat unsound direct and transitive dependencies as errors.
+unsound = "all"
+ignore = []
+
+[licenses]
+include-dev = true
+confidence-threshold = 0.93
+allow = [
+  "AGPL-3.0-or-later", "MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "ISC", "Unicode-3.0",
+  "0BSD", "BSD-2-Clause", "BSD-3-Clause", "Zlib", "CC0-1.0",
+]
+
+[[licenses.exceptions]]
+crate = "serialport@4.10.1"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+crate = "cbindgen@0.28.0"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+crate = "dwrote@0.11.5"
+allow = ["MPL-2.0"]
+
+[[licenses.exceptions]]
+crate = "option-ext@0.2.0"
+allow = ["MPL-2.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

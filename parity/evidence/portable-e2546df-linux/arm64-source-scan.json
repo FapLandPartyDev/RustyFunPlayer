@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "scope": "Quiet ARM64 Ubuntu Noble exact e2546df portable archive source-scan timing only",
+  "host_start": "2026-11-21T08:02:55Z",
+  "host_end": "2026-11-21T08:07:54Z",
+  "guest_powerdown": true,
+  "driver_exit": 0,
+  "source_scan_exit": 0,
+  "guest_result_archive_sha256": "3549557dd79f234ae8aad4bb82c336b6bdbb95e0353b6c7d231ab78c48a9ef7a",
+  "guest_console_sha256": "872245ae3dd3864fd436393c0b10ebbad785187320d2ea6d4a6ce9ef0a138c76",
+  "static_receipt_sha256": "d8d5444450e8a50caa60b2bc59292690d603c45d05609bb41243f9239d8fe641",
+  "runtime_receipt_sha256": "a72588d72d77c2c43dc6595b865634bee7e1e9bfac36b560eb368f534d5ff75e",
+  "wireReplay": {
+    "frames": 2420,
+    "commands": 14520,
+    "captureSeconds": 26.433954288000024,
+    "jsonlSha256": "16e9bc28017313f10784e229a204acad6ffc917c7bc1f3ae84ac0a8e28c07053",
+    "rawSha256": "0c7839b028eebf79977728b91cec011b163719e5c3b90416ac4fc4dbf551ba21",
+    "rawBytesMatch": true,
+    "scanTimings": {
+      "firstFallbackSeconds": 2.53018872218189,
+      "rescanAfterDisconnectSeconds": 6.174917240096079,
+      "violations": []
+    },
+    "timedReplay": "PASS independent SR6 emulator: 14520 serial commands; six axes reached exact targets"
+  }
+}

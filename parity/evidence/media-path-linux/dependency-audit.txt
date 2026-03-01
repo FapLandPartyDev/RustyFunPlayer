@@ -1,0 +1,15 @@
+error[unmaintained]: rustls-pemfile is unmaintained
+    ├ ID: RUSTSEC-2025-0134
+error[unmaintained]: `ttf-parser` is unmaintained
+    ├ ID: RUSTSEC-2026-0192
+error[unmaintained]: `rustybuzz` is unmaintained
+    ├ ID: RUSTSEC-2026-0206
+error[unmaintained]: `zvariant` is unmaintained
+    ├ ID: RUSTSEC-2026-0370
+error[unmaintained]: `zbus_names` is unmaintained
+    ├ ID: RUSTSEC-2026-0371
+error[unmaintained]: `zvariant_derive` is unmaintained
+    ├ ID: RUSTSEC-2026-0372
+error[unmaintained]: chrono is unmaintained
+   ├ ID: RUSTSEC-2026-0543
+advisories FAILED, bans ok, licenses ok, sources ok

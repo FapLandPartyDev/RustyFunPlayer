@@ -1,0 +1,39 @@
+[
+  {
+    "profile": "debug",
+    "compile_command": [
+      ".artifacts/recovery-tools/proot-current",
+      "-b",
+      "/home/node/.nix-portable/nix:/nix",
+      "/nix/store/8s2pmngdqw0w38ccq6hsxwpazr2nn4v5-rustc-1.100.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--sysroot",
+      "/nix/store/k3ghv5kwsnwnx9f4xkapg4kapr8s6rlr-rust-minimal-1.100.0",
+      "--edition",
+      "2024",
+      "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition_probe.rs",
+      "-o",
+      "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition-debug"
+    ],
+    "exit": 0,
+    "output": "PASS 324 exact-source transition cases plus 18 direction states, strict half-travel boundaries and cross-thumb/physical-button retention\n"
+  },
+  {
+    "profile": "release",
+    "compile_command": [
+      ".artifacts/recovery-tools/proot-current",
+      "-b",
+      "/home/node/.nix-portable/nix:/nix",
+      "/nix/store/8s2pmngdqw0w38ccq6hsxwpazr2nn4v5-rustc-1.100.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--sysroot",
+      "/nix/store/k3ghv5kwsnwnx9f4xkapg4kapr8s6rlr-rust-minimal-1.100.0",
+      "--edition",
+      "2024",
+      "-O",
+      "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition_probe.rs",
+      "-o",
+      "/tmp/mfp-thumb-direction-review-9xwtqxl8/transition-release"
+    ],
+    "exit": 0,
+    "output": "PASS 324 exact-source transition cases plus 18 direction states, strict half-travel boundaries and cross-thumb/physical-button retention\n"
+  }
+]

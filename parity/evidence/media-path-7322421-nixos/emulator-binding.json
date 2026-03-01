@@ -1,0 +1,14 @@
+{
+  "verify.ts": {
+    "sha256": "c32d334ef90a6a3802d20b3aa3735b04b2e68c34447b5fc8fd55adf235fe084f",
+    "matches_workspace": false
+  },
+  "package.json": {
+    "sha256": "d6a115eb31694c6deba64f20c902f0951b8494a91438ad7cbfba4041c91d16b3",
+    "matches_workspace": true
+  },
+  "package-lock.json": {
+    "sha256": "3e51e763f76afb73f4700e75d44bcdb264c836859b4c871768ae2f05460bb419",
+    "matches_workspace": true
+  }
+}

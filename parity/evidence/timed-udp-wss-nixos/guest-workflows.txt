@@ -1,0 +1,39 @@
+vm-test-run-multifunplayer-native> [249.40s] subtest: Native GPUI UDP PolledUpdate and reconnect
+vm-test-run-multifunplayer-native> machine # [   55.659605] runuser[1002]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  168.030561] runuser[1002]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native udp PolledUpdate with exact mpv segments, reconnect and persistence
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [362.06s] machine: must succeed: mkdir -p /tmp/shared/native-udp-polled
+vm-test-run-multifunplayer-native> [362.16s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-udp-polled, in 0.10 seconds)
+vm-test-run-multifunplayer-native> [362.16s] machine: must succeed: cp -r /tmp/mfp-udp-polled /tmp/shared/native-udp-polled/mfp-udp-polled
+vm-test-run-multifunplayer-native> [362.29s] machine: (finished: must succeed: cp -r /tmp/mfp-udp-polled /tmp/shared/native-udp-polled/mfp-udp-polled, in 0.13 seconds)
+vm-test-run-multifunplayer-native> [362.31s] (finished: subtest: Native GPUI UDP PolledUpdate and reconnect, in 112.91 seconds)
+vm-test-run-multifunplayer-native> [362.31s] subtest: Native GPUI WebSocket PolledUpdate over trusted TLS
+vm-test-run-multifunplayer-native> machine # [  168.532094] runuser[1107]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  261.387634] runuser[1107]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native websocket PolledUpdate with exact mpv segments, reconnect and persistence
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [455.40s] machine: must succeed: mkdir -p /tmp/shared/native-websocket-polled
+vm-test-run-multifunplayer-native> [455.49s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-websocket-polled, in 0.10 seconds)
+vm-test-run-multifunplayer-native> [455.50s] machine: must succeed: cp -r /tmp/mfp-websocket-polled /tmp/shared/native-websocket-polled/mfp-websocket-polled
+vm-test-run-multifunplayer-native> [455.62s] machine: (finished: must succeed: cp -r /tmp/mfp-websocket-polled /tmp/shared/native-websocket-polled/mfp-websocket-polled, in 0.12 seconds)
+vm-test-run-multifunplayer-native> [455.62s] (finished: subtest: Native GPUI WebSocket PolledUpdate over trusted TLS, in 93.31 seconds)
+vm-test-run-multifunplayer-native> [455.62s] subtest: Native GPUI WebSocket FixedUpdate over trusted TLS
+vm-test-run-multifunplayer-native> machine # [  261.851537] runuser[1212]: pam_unix(runuser:session): session opened for user mfp-test(uid=1000) by (uid=0)
+vm-test-run-multifunplayer-native> machine # [  350.506068] runuser[1212]: pam_unix(runuser:session): session closed for user mfp-test
+vm-test-run-multifunplayer-native> PASS native wss FixedUpdate, exact real-mpv TCode, Pong, normal close and restored URI
+vm-test-run-multifunplayer-native>
+vm-test-run-multifunplayer-native> [544.50s] machine: must succeed: mkdir -p /tmp/shared/native-websocket
+vm-test-run-multifunplayer-native> [544.57s] machine: (finished: must succeed: mkdir -p /tmp/shared/native-websocket, in 0.08 seconds)
+vm-test-run-multifunplayer-native> [544.57s] machine: must succeed: cp -r /tmp/mfp-websocket-smoke /tmp/shared/native-websocket/mfp-websocket-smoke
+vm-test-run-multifunplayer-native> [544.67s] machine: (finished: must succeed: cp -r /tmp/mfp-websocket-smoke /tmp/shared/native-websocket/mfp-websocket-smoke, in 0.10 seconds)
+vm-test-run-multifunplayer-native> [544.68s] (finished: subtest: Native GPUI WebSocket FixedUpdate over trusted TLS, in 89.06 seconds)
+vm-test-run-multifunplayer-native> [544.68s] (finished: run the VM test script, in 544.65 seconds)
+vm-test-run-multifunplayer-native> [544.85s] test script finished in 544.82s
+vm-test-run-multifunplayer-native> [544.85s] cleanup
+vm-test-run-multifunplayer-native> [544.85s] kill QemuMachine (pid 1755050)
+vm-test-run-multifunplayer-native> machine # qemu-system-x86_64: terminating on signal 15 from pid 1755050 (/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/bin/python3.14)
+vm-test-run-multifunplayer-native> machine # [2026-11-19T12:11:49Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> machine # [2026-11-19T12:11:49Z INFO  virtiofsd] Client disconnected, shutting down
+vm-test-run-multifunplayer-native> [545.20s] (finished: cleanup, in 0.35 seconds)
+/nix/store/b40sgiixy9yry9xhdg154dqdcswym0qy-vm-test-run-multifunplayer-native

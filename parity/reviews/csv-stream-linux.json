@@ -1,0 +1,765 @@
+{
+  "Scope": "CSV stream composition read_csv_stream and factored csv_line/csv_resource used by read_csv; Input io::Error preservation",
+  "Verdict": "SCOPED PASS: no observed resource or byte-read difference against unchanged original CsvReader",
+  "FullProductVerdict": "FAIL / OPEN; no baseline, GUI, plugin or commit acceptance",
+  "ProductionEditedByReviewer": false,
+  "RootOracleBuiltOrEditedByReviewer": false,
+  "SubagentsSpawned": false,
+  "ProductionSources": {
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/reader.rs": "32733f9f7a7c6ecff2a9c43a19173fc3d5d4ed7e4d3b74e4a1588a1b4f2f2ed8",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/text_reader.rs": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/text_reader/decoder.rs": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/number.rs": "0356f089aed9f350b7bc7b9bb1473d477d4b44a6eac34ba917cf17af12d02e18",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/keyframes.rs": "b19512c646bd8898bf3cc3678bbf73e100b105a0a5051f35719f5f17fc63b325",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/search.rs": "8adb9f9f3e082ef3a6caba41926fc7e02b6548ea7084e3f80aabc7de7d73699d",
+    "/home/node/.t3/projects/multifunplayer-linux/crates/rfp-core/src/script/mod.rs": "88f3ea17860394471a31f460a8a7410115b53638153efef30d3191ec8bfbe0d5"
+  },
+  "FrozenProductionMatchesSnapshots": true,
+  "Oracle": {
+    "Implementation": "Own private SDK9 Release project compiles pristine original IScriptReader.cs, IScriptResource.cs, Keyframe.cs, KeyframeCollection.cs, MathUtils.cs, Bookmark/Chapter classes unchanged; directly invokes CsvReader.Default.FromStream(name,source,Stream) or FromText",
+    "RootOracleAssemblyUsed": false,
+    "SourceCopies": "dotnet/pristine; SHA256 verified identical to pinned reference/upstream",
+    "Dependencies": "Newtonsoft.Json13.0.3 and NLog5.4.0 locked in private project",
+    "TestOnlyBoundary": "DeviceAxis.TryParse stub only used by uncalled Funscript code; WPF Point/Rect only unused numeric overload types; ValidateIndex predicate identical to actual Extensions.cs lines199-200",
+    "ExpectedNumbers": "BitConverter.DoubleToUInt64Bits X16, including NaN sign/payload and signed zero; no normalization or allowances"
+  },
+  "Environment": {
+    "Platform": "Linux6.18.57 x86_64; Debian12 userspace",
+    "DotnetSDK": "9.0.100, global.json rollForward disable",
+    "DotnetRuntime": "9.0.0 explicitly --fx-version9.0.0 --roll-forward Disable; normal default tiering",
+    "DotnetBuild": "Release; DebugType none; DebugSymbols false",
+    "Rust": "1.100.0 (0ef1bc386059596dada8fb65b50425aab2ea637a), LLVM23.1.5",
+    "RustProfiles": [
+      "debug unoptimized",
+      "release thin LTO debug=1"
+    ],
+    "LD_LIBRARY_PATH": "/tmp/mfp-native/root/usr/lib/x86_64-linux-gnu",
+    "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "0",
+    "Culture": "InvariantCulture set explicitly; original CSV uses invariant NumberFormatInfo independently"
+  },
+  "Corpora": {
+    "Main": {
+      "Cases": 79193,
+      "Seed": "0xC5F57EA",
+      "Categories": {
+        "bare-regression": 39866,
+        "number-rows": 11616,
+        "ordering": 360,
+        "raw-suffix": 3333,
+        "boundary-error": 2754,
+        "long-valid-row": 12,
+        "persistent-error": 1252,
+        "generated": 20000
+      }
+    },
+    "RawUnitsAndDecimals": {
+      "Cases": 208656,
+      "Seed": "0xC5B17",
+      "Categories": {
+        "all-unit-position-text": 65536,
+        "all-unit-value-text": 65536,
+        "all-unit-stream": 65536,
+        "supplementary-text": 2048,
+        "decimal-stream": 10000
+      }
+    },
+    "Focused": 11
+  },
+  "Results": {
+    "Main": {
+      "debug": {
+        "Cases": 79193,
+        "DifferencesCaptured": 0,
+        "OriginalSuccesses": 22837,
+        "OriginalFailures": 56356,
+        "UnderlyingReadErrors": 6802,
+        "NaNPositionFrames": 3541
+      },
+      "release": {
+        "Cases": 79193,
+        "DifferencesCaptured": 0,
+        "OriginalSuccesses": 22837,
+        "OriginalFailures": 56356,
+        "UnderlyingReadErrors": 6802,
+        "NaNPositionFrames": 3541
+      }
+    },
+    "RawUnitsAndDecimals": {
+      "debug": {
+        "Cases": 208656,
+        "DifferencesCaptured": 0,
+        "OriginalSuccesses": 183475,
+        "OriginalFailures": 25181,
+        "UnderlyingReadErrors": 0,
+        "NaNPositionFrames": 0
+      },
+      "release": {
+        "Cases": 208656,
+        "DifferencesCaptured": 0,
+        "OriginalSuccesses": 183475,
+        "OriginalFailures": 25181,
+        "UnderlyingReadErrors": 0,
+        "NaNPositionFrames": 0
+      }
+    },
+    "FocusedCasesPerProfile": 11,
+    "FocusedDifferences": 0,
+    "TotalCasesPerProfile": 287860,
+    "StreamCasesPerProfile": 114874,
+    "TextCasesPerProfile": 172986,
+    "TotalDifferencesPerProfile": 0,
+    "OriginalSuccessesPerProfile": 206320,
+    "OriginalFailuresPerProfile": 81540,
+    "UnderlyingInjectedReadErrorsPerProfile": 6805
+  },
+  "Compared": [
+    "Success/failure and single-vs-multi classification",
+    "Exact ordered keyframe position/value IEEE754 bits without NaN normalization",
+    "Null chapters/bookmarks and no partial resource on failure",
+    "Every underlying byte-read request size, start/end/returned count, injected error and destructive failed-read mutation",
+    "Final underlying source position"
+  ],
+  "AdditionalRustAssertions": "Every tested injected source error produces ReadError::Input with original io::ErrorKind::Other and message injected preserved; failure without source error produces Empty; unexpected Multi/resource/error or panic fails harness",
+  "Coverage": [
+    "39866 preexisting independent bare CSV inputs regenerated against the new private actual-original source oracle, including previous non-finite edge syntax",
+    "All65536 UTF16 units in two distinct text numeric positions; all65536 in encoded stream rows, plus2048 supplementary text cases",
+    "Six UTF8/UTF8BOM/UTF16LE/UTF16BE/UTF32LE/UTF32BE input modes; source chunks1,2,3,7,127,1024",
+    "CR/LF/CRLF, BOM fragments, malformed UTF8/UTF16/UTF32, embedded NUL and surrogatepass malformed byte inputs",
+    "Commas replaced before invariant NumberStyles.Any; currency,parentheses,trailing signs,whitespace,NUL,nan,infinity,signedzero,over/underflow",
+    "Duplicate and unsorted positions, repeated NaN timestamps and clamped values, empty/extra fields and ignored invalid rows",
+    "Read failures at/after valid prefix, source mutation on failure, persistent errors, short reads and transient zeros",
+    "Long lines through65536 characters and10000 generated decimal exponent streams"
+  ],
+  "FocusedWitnesses": {
+    "LaterFailureDiscardsPrefix": {
+      "Input": "0;0.25\\n1;0.75\\n",
+      "MaxChunk": 7,
+      "ThrowCalls": [
+        1
+      ],
+      "Original": {
+        "Id": 0,
+        "Success": false,
+        "Multi": false,
+        "Frames": null,
+        "Chapters": null,
+        "Bookmarks": null,
+        "Error": null,
+        "Position": 7,
+        "Reads": [
+          {
+            "Call": 0,
+            "Requested": 1024,
+            "Start": 0,
+            "Returned": 7,
+            "End": 7
+          },
+          {
+            "Call": 1,
+            "Requested": 1024,
+            "Start": 7,
+            "Error": "System.IO.IOException",
+            "Mutated": 0,
+            "End": 7
+          }
+        ]
+      }
+    },
+    "TransientZeroAfterLf": {
+      "Input": "0;0.25\\n1;0.75\\n",
+      "MaxChunk": 7,
+      "ZeroCalls": [
+        1
+      ],
+      "Original": {
+        "Id": 1,
+        "Success": true,
+        "Multi": false,
+        "Frames": [
+          [
+            "0000000000000000",
+            "3FD0000000000000"
+          ]
+        ],
+        "Chapters": null,
+        "Bookmarks": null,
+        "Error": null,
+        "Position": 7,
+        "Reads": [
+          {
+            "Call": 0,
+            "Requested": 1024,
+            "Start": 0,
+            "Returned": 7,
+            "End": 7
+          },
+          {
+            "Call": 1,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          }
+        ]
+      }
+    },
+    "TransientZeroAtCrLookahead": {
+      "Input": "0;0.25\\r1;0.75\\r",
+      "MaxChunk": 7,
+      "ZeroCalls": [
+        1
+      ],
+      "Original": {
+        "Id": 4,
+        "Success": true,
+        "Multi": false,
+        "Frames": [
+          [
+            "0000000000000000",
+            "3FD0000000000000"
+          ],
+          [
+            "3FF0000000000000",
+            "3FE8000000000000"
+          ]
+        ],
+        "Chapters": null,
+        "Bookmarks": null,
+        "Error": null,
+        "Position": 14,
+        "Reads": [
+          {
+            "Call": 0,
+            "Requested": 1024,
+            "Start": 0,
+            "Returned": 7,
+            "End": 7
+          },
+          {
+            "Call": 1,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 0,
+            "End": 7
+          },
+          {
+            "Call": 2,
+            "Requested": 1024,
+            "Start": 7,
+            "Returned": 7,
+            "End": 14
+          },
+          {
+            "Call": 3,
+            "Requested": 1024,
+            "Start": 14,
+            "Returned": 0,
+            "End": 14
+          },
+          {
+            "Call": 4,
+            "Requested": 1024,
+            "Start": 14,
+            "Returned": 0,
+            "End": 14
+          }
+        ]
+      },
+      "Meaning": "Unlike LF, zero occurs while probing after CR; a subsequent outer ReadLine can read again and preserve both rows."
+    },
+    "SpecialValues": {
+      "Id": 9,
+      "Success": true,
+      "Multi": false,
+      "Frames": [
+        [
+          "FFF8000000000000",
+          "3FB999999999999A"
+        ],
+        [
+          "FFF8000000000000",
+          "8000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "3FE8000000000000"
+        ],
+        [
+          "7FF0000000000000",
+          "FFF8000000000000"
+        ]
+      ],
+      "Chapters": null,
+      "Bookmarks": null,
+      "Error": null,
+      "Position": 43,
+      "Reads": [
+        {
+          "Call": 0,
+          "Requested": 1024,
+          "Start": 0,
+          "Returned": 1,
+          "End": 1
+        },
+        {
+          "Call": 1,
+          "Requested": 1024,
+          "Start": 1,
+          "Returned": 1,
+          "End": 2
+        },
+        {
+          "Call": 2,
+          "Requested": 1024,
+          "Start": 2,
+          "Returned": 1,
+          "End": 3
+        },
+        {
+          "Call": 3,
+          "Requested": 1024,
+          "Start": 3,
+          "Returned": 1,
+          "End": 4
+        },
+        {
+          "Call": 4,
+          "Requested": 1024,
+          "Start": 4,
+          "Returned": 1,
+          "End": 5
+        },
+        {
+          "Call": 5,
+          "Requested": 1024,
+          "Start": 5,
+          "Returned": 1,
+          "End": 6
+        },
+        {
+          "Call": 6,
+          "Requested": 1024,
+          "Start": 6,
+          "Returned": 1,
+          "End": 7
+        },
+        {
+          "Call": 7,
+          "Requested": 1024,
+          "Start": 7,
+          "Returned": 1,
+          "End": 8
+        },
+        {
+          "Call": 8,
+          "Requested": 1024,
+          "Start": 8,
+          "Returned": 1,
+          "End": 9
+        },
+        {
+          "Call": 9,
+          "Requested": 1024,
+          "Start": 9,
+          "Returned": 1,
+          "End": 10
+        },
+        {
+          "Call": 10,
+          "Requested": 1024,
+          "Start": 10,
+          "Returned": 1,
+          "End": 11
+        },
+        {
+          "Call": 11,
+          "Requested": 1024,
+          "Start": 11,
+          "Returned": 1,
+          "End": 12
+        },
+        {
+          "Call": 12,
+          "Requested": 1024,
+          "Start": 12,
+          "Returned": 1,
+          "End": 13
+        },
+        {
+          "Call": 13,
+          "Requested": 1024,
+          "Start": 13,
+          "Returned": 1,
+          "End": 14
+        },
+        {
+          "Call": 14,
+          "Requested": 1024,
+          "Start": 14,
+          "Returned": 1,
+          "End": 15
+        },
+        {
+          "Call": 15,
+          "Requested": 1024,
+          "Start": 15,
+          "Returned": 1,
+          "End": 16
+        },
+        {
+          "Call": 16,
+          "Requested": 1024,
+          "Start": 16,
+          "Returned": 1,
+          "End": 17
+        },
+        {
+          "Call": 17,
+          "Requested": 1024,
+          "Start": 17,
+          "Returned": 1,
+          "End": 18
+        },
+        {
+          "Call": 18,
+          "Requested": 1024,
+          "Start": 18,
+          "Returned": 1,
+          "End": 19
+        },
+        {
+          "Call": 19,
+          "Requested": 1024,
+          "Start": 19,
+          "Returned": 1,
+          "End": 20
+        },
+        {
+          "Call": 20,
+          "Requested": 1024,
+          "Start": 20,
+          "Returned": 1,
+          "End": 21
+        },
+        {
+          "Call": 21,
+          "Requested": 1024,
+          "Start": 21,
+          "Returned": 1,
+          "End": 22
+        },
+        {
+          "Call": 22,
+          "Requested": 1024,
+          "Start": 22,
+          "Returned": 1,
+          "End": 23
+        },
+        {
+          "Call": 23,
+          "Requested": 1024,
+          "Start": 23,
+          "Returned": 1,
+          "End": 24
+        },
+        {
+          "Call": 24,
+          "Requested": 1024,
+          "Start": 24,
+          "Returned": 1,
+          "End": 25
+        },
+        {
+          "Call": 25,
+          "Requested": 1024,
+          "Start": 25,
+          "Returned": 1,
+          "End": 26
+        },
+        {
+          "Call": 26,
+          "Requested": 1024,
+          "Start": 26,
+          "Returned": 1,
+          "End": 27
+        },
+        {
+          "Call": 27,
+          "Requested": 1024,
+          "Start": 27,
+          "Returned": 1,
+          "End": 28
+        },
+        {
+          "Call": 28,
+          "Requested": 1024,
+          "Start": 28,
+          "Returned": 1,
+          "End": 29
+        },
+        {
+          "Call": 29,
+          "Requested": 1024,
+          "Start": 29,
+          "Returned": 1,
+          "End": 30
+        },
+        {
+          "Call": 30,
+          "Requested": 1024,
+          "Start": 30,
+          "Returned": 1,
+          "End": 31
+        },
+        {
+          "Call": 31,
+          "Requested": 1024,
+          "Start": 31,
+          "Returned": 1,
+          "End": 32
+        },
+        {
+          "Call": 32,
+          "Requested": 1024,
+          "Start": 32,
+          "Returned": 1,
+          "End": 33
+        },
+        {
+          "Call": 33,
+          "Requested": 1024,
+          "Start": 33,
+          "Returned": 1,
+          "End": 34
+        },
+        {
+          "Call": 34,
+          "Requested": 1024,
+          "Start": 34,
+          "Returned": 1,
+          "End": 35
+        },
+        {
+          "Call": 35,
+          "Requested": 1024,
+          "Start": 35,
+          "Returned": 1,
+          "End": 36
+        },
+        {
+          "Call": 36,
+          "Requested": 1024,
+          "Start": 36,
+          "Returned": 1,
+          "End": 37
+        },
+        {
+          "Call": 37,
+          "Requested": 1024,
+          "Start": 37,
+          "Returned": 1,
+          "End": 38
+        },
+        {
+          "Call": 38,
+          "Requested": 1024,
+          "Start": 38,
+          "Returned": 1,
+          "End": 39
+        },
+        {
+          "Call": 39,
+          "Requested": 1024,
+          "Start": 39,
+          "Returned": 1,
+          "End": 40
+        },
+        {
+          "Call": 40,
+          "Requested": 1024,
+          "Start": 40,
+          "Returned": 1,
+          "End": 41
+        },
+        {
+          "Call": 41,
+          "Requested": 1024,
+          "Start": 41,
+          "Returned": 1,
+          "End": 42
+        },
+        {
+          "Call": 42,
+          "Requested": 1024,
+          "Start": 42,
+          "Returned": 1,
+          "End": 43
+        },
+        {
+          "Call": 43,
+          "Requested": 1024,
+          "Start": 43,
+          "Returned": 0,
+          "End": 43
+        }
+      ]
+    },
+    "IgnoredRows": {
+      "Id": 10,
+      "Success": true,
+      "Multi": false,
+      "Frames": [
+        [
+          "0000000000000000",
+          "3FD0000000000000"
+        ],
+        [
+          "4000000000000000",
+          "3FE0000000000000"
+        ]
+      ],
+      "Chapters": null,
+      "Bookmarks": null,
+      "Error": null,
+      "Position": 44,
+      "Reads": [
+        {
+          "Call": 0,
+          "Requested": 1024,
+          "Start": 0,
+          "Returned": 3,
+          "End": 3
+        },
+        {
+          "Call": 1,
+          "Requested": 1024,
+          "Start": 3,
+          "Returned": 3,
+          "End": 6
+        },
+        {
+          "Call": 2,
+          "Requested": 1024,
+          "Start": 6,
+          "Returned": 3,
+          "End": 9
+        },
+        {
+          "Call": 3,
+          "Requested": 1024,
+          "Start": 9,
+          "Returned": 3,
+          "End": 12
+        },
+        {
+          "Call": 4,
+          "Requested": 1024,
+          "Start": 12,
+          "Returned": 3,
+          "End": 15
+        },
+        {
+          "Call": 5,
+          "Requested": 1024,
+          "Start": 15,
+          "Returned": 3,
+          "End": 18
+        },
+        {
+          "Call": 6,
+          "Requested": 1024,
+          "Start": 18,
+          "Returned": 3,
+          "End": 21
+        },
+        {
+          "Call": 7,
+          "Requested": 1024,
+          "Start": 21,
+          "Returned": 3,
+          "End": 24
+        },
+        {
+          "Call": 8,
+          "Requested": 1024,
+          "Start": 24,
+          "Returned": 3,
+          "End": 27
+        },
+        {
+          "Call": 9,
+          "Requested": 1024,
+          "Start": 27,
+          "Returned": 3,
+          "End": 30
+        },
+        {
+          "Call": 10,
+          "Requested": 1024,
+          "Start": 30,
+          "Returned": 3,
+          "End": 33
+        },
+        {
+          "Call": 11,
+          "Requested": 1024,
+          "Start": 33,
+          "Returned": 3,
+          "End": 36
+        },
+        {
+          "Call": 12,
+          "Requested": 1024,
+          "Start": 36,
+          "Returned": 3,
+          "End": 39
+        },
+        {
+          "Call": 13,
+          "Requested": 1024,
+          "Start": 39,
+          "Returned": 3,
+          "End": 42
+        },
+        {
+          "Call": 14,
+          "Requested": 1024,
+          "Start": 42,
+          "Returned": 2,
+          "End": 44
+        },
+        {
+          "Call": 15,
+          "Requested": 1024,
+          "Start": 44,
+          "Returned": 0,
+          "End": 44
+        },
+        {
+          "Call": 16,
+          "Requested": 1024,
+          "Start": 44,
+          "Returned": 0,
+          "End": 44
+        }
+      ]
+    }
+  },
+  "Findings": [],
+  "ReadabilityPerformance": "Factored row grammar is single-sourced; lazy field splitting avoids original Split allocations and ignores row arity before numeric parsing. Stream composition remains linear in decoded input plus inherited original list insertion behavior; it does not read_to_end or return partial frames on read failure. UTF16-to-UTF8 conversion allocates per line, but no quadratic concatenation or other serious inefficiency was found. Metadata Ok annotations change only type inference.",
+  "ReadLineDependency": "Previously reviewed frozen TextReader aa5ba8f7... and decoder375d6c5b... retained;605746-case ReadLine/read-span evidence remains separate, hash-bound in manifest.",
+  "Limits": [
+    "Origin/name/source application deliberately excluded; original probe supplies probe/source while core returns origin-free resource for separate with_origin",
+    "No StreamReader/source Dispose or close-error approval; original owning Stream overload disposes its source, whereas this pure reader boundary does not implement adapter disposal orchestration",
+    "No FromFileInfo/FromPath, FileStream, filesystem, ZIP/inflater or adapter approval",
+    "Arbitrary non-io Rust panics, logger failures, allocation failure, async/concurrency and alternate encodings/constructors excluded",
+    "Raw unpaired UTF16 text is tested for CSV result semantics via lossy UTF8 conversion in the Rust private harness; this is not a claim that the str API losslessly represents arbitrary CLR strings",
+    "Actual native execution is Linux x86_64 .NET9.0.0; no Windows/ARM/NixOS runtime claim",
+    "No re-review of unrelated JSON metadata parser execution; explicit Ok type annotations were inspected as non-behavioral"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-csv-stream-review/hashes.json",
+    "Sha256": "36c39a6dfb85cccf4e0f09687b77250efa275164da4e9b48d98398d8a86084ee"
+  },
+  "PrivateHarnessNote": "A private Rust assertion extension initially used an edition2024-incompatible ref pattern; corrected before final rebuild/replay. Failure log preserved; no production defect or production edit."
+}

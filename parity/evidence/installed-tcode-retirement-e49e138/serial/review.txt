@@ -1,0 +1,19 @@
+serial Hold disconnected in 7.301978882s (margin 0.698021118s), no stale 'retired' marker
+first Drive/Offset log matched exact bits, including signed zero; 3 neutral-window offset ticks
+SHA256 7d88198786c58447f6b7a0e4da3c66012a12ad9612508e93f09c2b02fd083073 retirement-first.json
+SHA256 581616ae1e29382db2c03e9430c113bc38fc3987b5c7a946d6f717f5a4106d2d app-first.log
+SHA256 79544b57d716a89cea78741dda5cfe629b3c64ecf2d1ef7e41dc99e1668b8891 observations-first.json
+SHA256 d8ca46f3568305717d5fea041ce6c9e0db2fa20447267af2498c1eb989b97611 axis-values-first.json
+SHA256 e5cd7fe1ba220bf6518d3bbf059a70917fb4bd7612f5dfc1b68fccc22da608e5 axis-offset-values-first.json
+SHA256 e465e33cc5419cdbfe8a2367cea7d3ad313de2b3b8463959ba9ab99535cd64ec settings-first.png
+serial Offset armed and disconnected in 12.082355437s, no additional markers in the verified 450ms post-paint window
+restarted Drive/Offset log matched exact bits, including signed zero; 3 neutral-window offset ticks
+SHA256 18a3d1d57e8bd2cfbd6752b446a319cda7047ac306d7d5194d87132e4f3d36e9 retirement-restarted.json
+SHA256 d0e1229191d48818db5d32b303c59e5f935bd67e663816b2c393cdf7eab1b3e0 app-restarted.log
+SHA256 1406e95de23f16a2ee250db56aba322949222ab081a493571e1a78bbd14cb5ed observations-restarted.json
+SHA256 d8ca46f3568305717d5fea041ce6c9e0db2fa20447267af2498c1eb989b97611 axis-values-restarted.json
+SHA256 e5cd7fe1ba220bf6518d3bbf059a70917fb4bd7612f5dfc1b68fccc22da608e5 axis-offset-values-restarted.json
+SHA256 e465e33cc5419cdbfe8a2367cea7d3ad313de2b3b8463959ba9ab99535cd64ec settings-restarted.png
+preserved exact committed shortcut settings 80 rows SHA256 cda26811265541abb3dde2e42ffb980a522f2c9d71cdd28d8342ed4e03b7ce61
+exact matching wire capture 36013 frames, 216078 commands, 403.612188934 seconds {'L0': (5000, 5000), 'L1': (5000, 5000), 'L2': (5000, 5000), 'R0': (5000, 5000), 'R1': (5000, 5000), 'R2': (5000, 5000)}
+SHA256 raw fc85d9703d306facf33a16660d2afa205b6333e7a65c2d396d1b0a4b2248d5cc JSONL 22c68ba1cba50ad466cfa3eee706e15b07d564294dff4b39555782be34b9e8b8

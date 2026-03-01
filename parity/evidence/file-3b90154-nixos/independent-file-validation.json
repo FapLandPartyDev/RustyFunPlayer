@@ -1,0 +1,39 @@
+{
+  "low_binary64": "0x1.47ae147ae147cp-2",
+  "high_binary64": "0x1.5c28f5c28f5c4p-1",
+  "funscript": {
+    "rows": 156,
+    "first": {
+      "at": 0,
+      "pos": 32.00000000000001
+    },
+    "last": {
+      "at": 16305,
+      "pos": 67.99999999267214
+    },
+    "first_value_exact": true,
+    "last_deviation_percent": 7.327869866458059e-09,
+    "accepted_last_deviation_percent": 1e-08,
+    "min_adjacent_normalized_delta": 1.400167093379423e-10,
+    "closed_json": true,
+    "sha256": "3f9dd1f258dc48b5d0ee86200818022139e4465939c286564ac0debbdb85517f"
+  },
+  "csv": {
+    "rows": 156,
+    "first": [
+      4.75e-06,
+      0.6800000000000002
+    ],
+    "last": [
+      11.785844009999998,
+      0.32000000007269713
+    ],
+    "first_value_exact": true,
+    "last_deviation": 7.269707058554786e-11,
+    "accepted_last_deviation": 1e-10,
+    "min_adjacent_normalized_delta": 1.4122136793304207e-10,
+    "all_adjacent_changes_at_least_dirty_threshold": true,
+    "ends_newline": true,
+    "sha256": "144ab085c6139379ea91822aacac6f94eb823e2c61ab346e9ced5a1f14018785"
+  }
+}

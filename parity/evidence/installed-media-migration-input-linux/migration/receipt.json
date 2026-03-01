@@ -1,0 +1,12 @@
+[
+  {
+    "name": "desktop-v1",
+    "original_sha256": "a8a67b406d6e72ee149a4f1f22f22b298975f0d1048f2a4c3dadf0419059bde4",
+    "width": 1200
+  },
+  {
+    "name": "original",
+    "original_sha256": "ad00faa534882caaaa4107b978d2c3e240b8657593fdfca71647ea7a406025ba",
+    "width": 1200
+  }
+]

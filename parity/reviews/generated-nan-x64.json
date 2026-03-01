@@ -1,0 +1,88 @@
+{
+  "scope_verdict": "PASS for generated-invalid distinction and current interpolation replay on tested x64 debug/release configurations",
+  "overall_verdict": "FAIL/pending: ARM full execution belongs to separate ongoing check; original Windows and full product parity remain pending",
+  "reviewed_at_utc": "2026-11-17T10:46:31.186984+00:00",
+  "source_sha256": {
+    "crates/rfp-core/src/math.rs": "569f144e659a7f23479a5406742e1803efb011a73af74a5617e1b297b72f2bf2",
+    "crates/rfp-core/src/math/nan.rs": "b290787d7f87b1d99d15598551e56044d880ac5cf7f4bd0022dc3dfd2f3fbd17",
+    "crates/rfp-core/src/math/tests.rs": "7c58f881a82d24069a1a21aa118e1c3378f0b7ab64cad810db65b6ac7d1b1b0d"
+  },
+  "evidence_sha256": {
+    "results.json": "6a3e96cb7e0f8cfe683658c9e22c36001c221bf79047f4500f2b1e9ddbbae604",
+    "cases.jsonl": "d32b94a53c2bb31298db59ba8c6aa22c3db3e393cfd7574b87c5019bcd372d64",
+    "finite-cases.jsonl": "019b075c7d89232bb95c2101dd966daa7b1e7853ce756dec2d4b3ee0d8427e67",
+    "minimal-cases.jsonl": "eda94b41d1c955f118dac99542cf2d5d06160ac24225ebca013c7189204fed3f",
+    "debug.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "release.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "finite-debug.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "finite-release.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "debug-build.log": "f79401c84323c9217745adcf5d3ee38e7bcf8c8040d7e4d57f9e91ac755135ff",
+    "release-build.log": "22a607ac1deb09bc806def9e3f64c913551b929cfe6691192baa3428cb1e7c8c",
+    "rust/Cargo.toml": "2409f65524f713ba72de43bc7e689cde334b7ee725ccca8224b3d95c25841905",
+    "rust/Cargo.lock": "acd90a1a2307e76c0c9cbf0e495befbc9926cd4d31b77905142feff4bbc80de4",
+    "rust/src/main.rs": "f885e1ce63cbbcefd4f7d387cb710584b04cc8e2f2cf2094cf419905e689c16a",
+    "rust/src/math.rs": "569f144e659a7f23479a5406742e1803efb011a73af74a5617e1b297b72f2bf2",
+    "rust/src/math/nan.rs": "b290787d7f87b1d99d15598551e56044d880ac5cf7f4bd0022dc3dfd2f3fbd17",
+    "rust/target/debug/hermite-probe": "fea287e83bed61ba71160c0daac873c73fdcbb1dcfa537f9a02778a3436423f2",
+    "rust/target/release/hermite-probe": "fa308b82ce9a7e3c05c68e06a2b54eb38d31ae5be792864bda32502a92d10ec3",
+    "repo-debug-test.log": "7465d73ad459aea17473301de05de4f3d0d35882c6ecbbd67333c938b6f31e52",
+    "repo-release-test.log": "90c8a019112589a408dcdc1a8afbd5022643b9e09c45f4886df8d239d58d7f70",
+    "generated-vs-marked-examples.json": "c59bfe131d8ee16f71cbe796b3d909a16dbb64ef6e7f3582e666943656face84"
+  },
+  "reference_sha256": {
+    "/tmp/mfp-hermite-review/original.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "/tmp/mfp-hermite-review/original-finite.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "/tmp/mfp-hermite-review/original-jit.asm": "47d968c7b7188328d069a3bda0caf0096cfa00cd799e4765eb8bce053fe6786f",
+    "/tmp/mfp-hermite-review/generate.py": "b10b407a32b5ff330024340a1158ffb20d5b0ba06f7e6491c3719b7698d15bad",
+    "/tmp/mfp-hermite-review/generate_finite.py": "bb796e2cb515370bf20e9e08acecf9348f2108e0da1e9121305bb1f796a90b71",
+    "/tmp/mfp-hermite-review/review.json": "47682491e63e80b4d10292e226006bdf7e6fc66efa3ab34c6416f3c2dae44c2e"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "rust": "1.100.0; LLVM23.1.5; x86_64-unknown-linux-gnu",
+    "profiles": "Cargo default debug and release lto=thin debug=1",
+    "original_reference": "Untouched MathUtils.cs, SDK9.0.100/runtime9.0.0 Release default tiering, Linux x64 AVX FullOpts; previous exact output/JIT artifacts reused and hashed"
+  },
+  "results": {
+    "debug": {
+      "mixed": {
+        "count": 19556,
+        "mismatches": []
+      },
+      "finite": {
+        "count": 40000,
+        "mismatches": []
+      }
+    },
+    "release": {
+      "mixed": {
+        "count": 19556,
+        "mismatches": []
+      },
+      "finite": {
+        "count": 40000,
+        "mismatches": []
+      }
+    }
+  },
+  "repository_tests": {
+    "debug": "1 passed; 0 failed",
+    "release": "1 passed; 0 failed",
+    "test": "math::tests::marked_and_generated_nan_interpolation_matches_original_bits"
+  },
+  "assessment": [
+    "math/nan.rs:first checks every actual operation operand for a NaN before handling the arithmetic fallback. A selected marked operand retains its sign/payload and is only quieted, matching observed original arithmetic.",
+    "The negative canonical fallback is used only when the actual arithmetic result is NaN and no operation operand is NaN. This identifies an invalid operation (for example infinity-infinity, zero/zero or infinity*zero), reproducing the pinned original x64 invalid-result bits. Finite, infinity and signedzero fallbacks remain unchanged.",
+    "This is a source-operation compatibility rule, not blanket normalization of all NaN results. The six explicit marker/signaling/infinity examples distinguish these behaviors.",
+    "Lerp now replays distance subtraction, multiplication and scaled+from in original operand order; Linear also replays elapsed/duration arithmetic. Generated intermediate NaNs are assigned original bits at their creation, then participate in the original priority chain.",
+    "Hermite keeps the prior validated operand order. No priority regression was found among19556 mixed cases, including15694 original NaN results, nor among40000 additional finite cases.",
+    "Public finite formulas remain unchanged; only NaN results take replay. No finite/infinity/signedzero bit difference was found in either profile.",
+    "No allowances were expanded and no production files were edited by this review."
+  ],
+  "limitations": [
+    "This reviewer did not independently rerun ARM/qemu for this task; parent runs full ARM core tests separately. A portable source rule and x64 rerun are not an ARM execution pass.",
+    "Original Windows ABI/JIT and other runtime/CPU configurations still require their own observed evidence.",
+    "This review does not establish that every arithmetic operation elsewhere in the application has been replayed; operations outside the reviewed interpolation paths remain outside scope.",
+    "Full engine/controller lifecycle, UI, plugin compatibility, adapters and complete Linux/NixOS acceptance remain unapproved."
+  ]
+}

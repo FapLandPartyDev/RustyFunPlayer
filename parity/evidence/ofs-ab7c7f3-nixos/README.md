@@ -1,0 +1,9 @@
+# Booted NixOS OFS and serial checkpoint
+
+The installed x86-64 package ran inside a booted NixOS QEMU guest, using GPUI, the shared playback engine and a guest kernel PTY. All 877 package source files match commit `ab7c7f3`. The unchanged published OFS 3.2.0 Linux application ran on the host. The guest reached it over the QEMU host gateway. The source and binary identities and the executed test configuration are retained.
+
+The guest changed the source and scan settings, edited both endpoint fields, loaded the streamed script, and issued native seek and play/pause actions. It reached L0 codes 3200 and 6799 with configured output limits. It disconnected and exited, restored settings, reconnected to the real peer and displayed the script after restart. The independent reviewer checked all 9,359 guest PTY frames against the raw byte capture and replayed 56,154 commands with their original timing. All six axes reached their exact targets. The guest ran the workflow as root with an owned PTY. Physical USB and ordinary-user serial permissions remain open. [Independent audit](../../reviews/ofs-ab7c7f3-nixos.md)
+
+Two earlier guest attempts stopped in the X11 harness. The first sampled a label when it needed a blank dialog pixel. The second resized a centered window beyond the X11 root, so the screenshot request failed. The passing driver waits for a fully visible window and uses a blank dialog corner for readiness.
+
+The separate complete mpv regression on this package exceeded the 1,800-second TCG test limit. The recovered disk copy shows that it reached connected PTY output, the speed freeze, exact home code 5000 and held stepper release. Its observed home time was 45.253 seconds in that guest, with a configured 0.5-second delay and 0.5-second duration. This partial evidence leaves the full mpv runtime and real-time timing gate open. The earlier passing NixOS checkpoints remain scoped to their recorded sources.

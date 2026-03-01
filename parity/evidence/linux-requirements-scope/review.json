@@ -1,0 +1,185 @@
+{
+  "scope": "Independent read-only Linux-scope and release-policy audit; network peers and portable workflows retained, actual Windows-only dependencies may be skipped",
+  "verdict": "HOLD: one overbroad active integration exclusion plus two scope clarifications. Full release remains FAIL.",
+  "reviewed_inputs": {
+    "docs/PORT-PLAN.md": "3c81835c5ced188342327ceda41cbd41338b4f6d6165d24182ace308ceed841d",
+    "parity/requirements-policy.json": "79c996d1f3b0a4baca9c47786b535739115536e04bd6235cc3fa4ad5880dbb4e",
+    "tools/parity/check.py": "224cb22e0c52aa66b25703b95e1b13c7b166aa2b504d52e01d3f8b9fe414f793",
+    "tools/parity/test_gates.py": "5afbc09b22ea05f023a4827257f6f2acbf0c4507945d89f8c6bf13ef3886b1cb",
+    ".github/workflows/quality.yml": "efd4b1d2a3c0d76306093707dbdbcc913526bdc2e8fcb5be5ecf4f4d63519193",
+    ".github/workflows/delivery.yml": "decec7262cd4a7c45befa0017d4610d7f88019658a901c81cf8fd47d668d56f8",
+    "parity/acceptance.json": "abff99b5d4ff5626ac5600ddab180a9cfa3a4a2d60de965f25d66b4c13d01b18",
+    "parity/patreon-acceptance.json": "36c37da303c5d3d1b07a4a38b2d7e99f45d256c3e4a9abd825d1a60ebe5ce0f1"
+  },
+  "findings": [
+    {
+      "id": "LINUXPOL001",
+      "severity": "high",
+      "title": "MPC HTTP interoperability is incorrectly retired because the player runs on Windows",
+      "policy": "requirements-policy.json userExcluded MPC-HC/BE; PORT-PLAN.md Linux exclusions paragraph",
+      "affected": [
+        "baseline.dfdafff9de3a",
+        "patreon.f2e04afa09ad",
+        "12 controls in MediaSource/Views/MpcMediaSource.xaml"
+      ],
+      "source_evidence": {
+        "MFP_MpcMediaSource.cs": [
+          "26 configurable EndPoint, default loopback13579",
+          "41 HttpClient;49 HTTP URI;50 GET connection probe",
+          "90 variables.html;97 200ms polling",
+          "165-198 GET command.html?wm_command and browser.html?path controls",
+          "219-232 configurable endpoint action and property"
+        ],
+        "official_remote_evidence": [
+          "https://github.com/clsid2/mpc-hc/blob/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/WebServerSocket.cpp#L28-L33",
+          "https://github.com/clsid2/mpc-hc/blob/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/WebServer.cpp#L337-L351",
+          "https://github.com/clsid2/mpc-hc/blob/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/PPageWebServer.cpp#L60",
+          "https://github.com/Aleksoid1978/MPC-BE/blob/dd6953f6fb322130be31987ec820e687641a031d/src/apps/mplayerc/WebServer.cpp#L286-L299",
+          "https://github.com/Aleksoid1978/MPC-BE/blob/dd6953f6fb322130be31987ec820e687641a031d/src/apps/mplayerc/PPageWebServer.cpp#L54",
+          "https://learn.microsoft.com/en-us/cpp/mfc/reference/casyncsocket-class?view=msvc-170#create"
+        ]
+      },
+      "conclusion": "A Linux client can implement this ordinary HTTP protocol to a reachable native Windows peer. Only local installation/launch of the Windows player is inherently unavailable; the public MFP MPC adapter itself has no local process/HWND dependency. This is source-backed feasibility, not successful real-peer testing.",
+      "authentication": "Reviewed HC and BE server/request/UI paths expose no built-in credential setting or Authorization/401 challenge. They mint MPCSESSIONID without credentials; that cookie is not authentication. Non-loopback operation requires disabling localhost-only and permitting network access. An authenticated proxy/tunnel would be separate untested deployment, not native player auth proof.",
+      "required_action": "Remove MPC whole-integration exclusion, restore named adapter/final-state/control obligations as open Linux interop. Keep unsupported Windows-local launch outside scope if such a separate workflow is added."
+    },
+    {
+      "id": "LINUXPOL002",
+      "severity": "medium clarification",
+      "title": "Limit the Wayland system-repeat exception to unsupported background access",
+      "policy": "linuxWorkflowScope baseline.487b092193e3 excluded text and PORT-PLAN Known hard constraints",
+      "source": "https://raw.githubusercontent.com/wayland-mirror/wayland/f2ecaa61a3a82944ae069de5413104ab7ba2109f/protocol/wayland.xml",
+      "source_anchor": "wl_keyboard.repeat_info since4, repeat rate/delay supplied before key presses; later changes supported",
+      "conclusion": "Focused key repeat is deliverable via standard Wayland information. Broad wording excluding exact system repeat can mistakenly waive focused repeat and its rate-zero/update behavior. No current release pass is being inferred.",
+      "required_action": "State explicitly that focused key capture and compositor-provided repeat behavior remain required; exclude only passive/background guarantees unavailable through the compositor or portal."
+    },
+    {
+      "id": "LINUXPOL003",
+      "severity": "medium clarification",
+      "title": "A window-position caveat is attached to the entire Settings acceptance row",
+      "policy": "linuxWorkflowScope baseline.d67ed53b1d62",
+      "actual_requirement": "Settings: device editor/import/export, input, shortcuts, general, theme.",
+      "conclusion": "The retained text mentions only native window controls/restoration/stacking. The validator keeps this ID active but a reviewer could incorrectly read the narrowed prose as replacing all Settings obligations.",
+      "required_action": "Explicitly retain every device/input/shortcut/general/theme workflow and constrain the exclusion to General absolute toplevel placement/stacking through standard Wayland alone; preferably attach detail to specific controls where available."
+    }
+  ],
+  "supported_exclusions_and_splits": [
+    {
+      "area": "PotPlayer",
+      "decision": "Existing local-Win32 adapter exclusion is supported",
+      "source": [
+        "PotPlayerMediaSource.cs104-106 WPF HwndSource and process.MainWindowHandle",
+        "156-186 WM_USER/WM_COPYDATA receive",
+        "209-263 SendMessage control",
+        "290-292 Windows Registry installation lookup",
+        "313-314 user32.dll PInvoke"
+      ],
+      "external": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendmessagew",
+      "limit": "Do not infer that every Windows-hosted player is excluded. Current PotPlayer Patreon wording mentions Windows peer, but reviewed transport is local HWND IPC, not ordinary network. No claim that every conceivable third-party PotPlayer bridge is impossible."
+    },
+    {
+      "area": "DeoVR/HereSphere",
+      "decision": "Retain explicit named user exclusions; their portability is not the exclusion basis. Independent SLR remains active."
+    },
+    {
+      "area": "DPAPI",
+      "decision": "Exclude original Windows account-key decryption; retain native credential storage and unavailable-key/import handling. Whole baseline.2d0ff72edce4 remains active."
+    },
+    {
+      "area": "mpv named-pipe portion",
+      "decision": "Native Unix socket/discovery/launch/reconnect remain active. Excluding Windows mpv IPC does not exclude portable Pipe output or Linux .NET pipe interoperability."
+    },
+    {
+      "area": "WPF infrastructure",
+      "decision": "Concrete WPF converter/bootstrap instances can be retired as implementation details while observable styles, conversion effects, controls and portable plugin views remain required. No blanket plugin/UI exemption should follow."
+    },
+    {
+      "area": "Windows/macOS runtime acceptance",
+      "decision": "Linux-only runtime delivery scope is consistent; quality.yml still has Ubuntu x64/ARM, Windows and macOS matrix and delivery.yml depends on quality. Retain portable implementations/CI."
+    },
+    {
+      "area": "Other retained Windows mentions",
+      "decision": "No additional standalone inherently Windows-only retained feature found in keyword/source scan. Mixed DPAPI/mpv rows already split. Native browser replacement, portable .NET helper/XAML companion views and explicit unsupported-plugin diagnostics retain observable portable obligations."
+    }
+  ],
+  "validation": {
+    "release_command": "python3 tools/parity/check.py --release",
+    "release_exit": 1,
+    "release_result": "Expected FAIL:2249 baseline missing/unverified,74 Patreon missing/unverified; Oracle integrity344sourcefiles/77views/2289UIentries passes",
+    "gate_test_command": ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /nix/store/lb0394iz6d5lp0w05fji3zadj7a1yyi1-python3-3.14.10-env/bin/python -m unittest discover -s tools/parity -p test_gates.py",
+    "gate_test_exit": 0,
+    "gate_tests": 21,
+    "host_python_attempt": "13 tests passed,8 errored solely because hostPython lacksPillow; corrected pinned-Pillow run passes all21. Both logs retained.",
+    "current_retired_counts": {
+      "retired_count": 115,
+      "patreon_excluded_count": 4,
+      "mpc_controls": 12,
+      "mpc_all_retired": true
+    },
+    "validator_limit": "release_exclusions validates IDs, view names and nonempty reason/scope strings. It does not verify platform infeasibility/source evidence. Existing tests therefore pass despite MPC semantic over-exclusion; add a regression retaining reachable MPC networking after correcting policy."
+  },
+  "sources": {
+    "external": {
+      "clsid2/mpc-hc": {
+        "revision": "369f3da885aa87f73e46e5d91d69cb8e9d88d01e",
+        "branch": "develop",
+        "files": [
+          {
+            "path": "src/mpc-hc/WebServer.cpp",
+            "url": "https://raw.githubusercontent.com/clsid2/mpc-hc/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/WebServer.cpp",
+            "sha256": "5307c729b7ef49d4ca1bd7a594c96f8abe3cd8cdb1caa4977180855ab1b5e7c8"
+          },
+          {
+            "path": "src/mpc-hc/WebServerSocket.cpp",
+            "url": "https://raw.githubusercontent.com/clsid2/mpc-hc/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/WebServerSocket.cpp",
+            "sha256": "979781bd84fe88e13f482c427c74daab345c16c79d2f00ccb036336aa7ed120a"
+          },
+          {
+            "path": "src/mpc-hc/WebClientSocket.cpp",
+            "url": "https://raw.githubusercontent.com/clsid2/mpc-hc/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/WebClientSocket.cpp",
+            "sha256": "fa221c76cd654fd0d319a4de628438fb0bce1633c4c54aa721cccc2bf45dad05"
+          },
+          {
+            "path": "src/mpc-hc/PPageWebServer.cpp",
+            "url": "https://raw.githubusercontent.com/clsid2/mpc-hc/369f3da885aa87f73e46e5d91d69cb8e9d88d01e/src/mpc-hc/PPageWebServer.cpp",
+            "sha256": "b03a1078ecee51f6b1175d94979008da6c3530ad8227d313e32f5a8e93a24b33"
+          }
+        ]
+      },
+      "Aleksoid1978/MPC-BE": {
+        "revision": "dd6953f6fb322130be31987ec820e687641a031d",
+        "branch": "master",
+        "files": [
+          {
+            "path": "src/apps/mplayerc/WebServer.cpp",
+            "url": "https://raw.githubusercontent.com/Aleksoid1978/MPC-BE/dd6953f6fb322130be31987ec820e687641a031d/src/apps/mplayerc/WebServer.cpp",
+            "sha256": "2dd981aec1ae0f1c263008a519f1acb46a59207392d7d8939a2e59037c13fbfe"
+          },
+          {
+            "path": "src/apps/mplayerc/WebClient.cpp",
+            "url": "https://raw.githubusercontent.com/Aleksoid1978/MPC-BE/dd6953f6fb322130be31987ec820e687641a031d/src/apps/mplayerc/WebClient.cpp",
+            "sha256": "2cc2266f7a2727674f7a2fd4dfcc1967ad5c77b52ce66bab7c4a6f157d758f08"
+          },
+          {
+            "path": "src/apps/mplayerc/PPageWebServer.cpp",
+            "url": "https://raw.githubusercontent.com/Aleksoid1978/MPC-BE/dd6953f6fb322130be31987ec820e687641a031d/src/apps/mplayerc/PPageWebServer.cpp",
+            "sha256": "639dc4c0d41c7fe3f7061a04b809e0f09d7991d8cca033669e99de1ca473dec6"
+          }
+        ]
+      }
+    },
+    "wayland": {
+      "repo": "wayland-mirror/wayland",
+      "revision": "f2ecaa61a3a82944ae069de5413104ab7ba2109f",
+      "url": "https://raw.githubusercontent.com/wayland-mirror/wayland/f2ecaa61a3a82944ae069de5413104ab7ba2109f/protocol/wayland.xml",
+      "sha256": "4831fd1cdbca6319037660bec5da0f3c5636fd81573cb61e01e4709570dac294"
+    },
+    "source_license_limit": "External MPC source snapshots are GPL reference research only. They were not added to MIT production; use the original MIT MFP protocol boundary/independent implementation.",
+    "primary_only": "No DeepWiki/forum statements used as technical evidence."
+  },
+  "limits": [
+    "Read-only policy/source/protocol research and existing Python validation only. No production edits, builds, VM launch, guest action, account access or real MPC/PotPlayer peer test.",
+    "Findings bind the frozen policySHA79c996d1\u2026; subsequent parent fixes require a scoped recheck rather than retagging this initial audit.",
+    "Full release and all unverified real services/devices remain open; missing accounts/hardware do not justify exclusions."
+  ]
+}

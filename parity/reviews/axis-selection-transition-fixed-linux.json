@@ -1,0 +1,71 @@
+{
+  "scope": "Recheck only the concrete mouse-release selection bug and related keyboard/release/reclick regressions. No full animation/UI/product acceptance.",
+  "verdict": "Concrete interrupted-mouse-release defect FIX VERIFIED in nativeLinux; broader transition/full-product parity remainsFAIL/open.",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "frozen": {
+    "binary": "978de7a80bf65db9a3e4ff8422c8fdf8a3b0de96d7b075154df6b4d8557be168",
+    "app_source": "0dae03cb04ca60d36755d2f733d411b531341268ddd155e2cdb50a06156e2c25",
+    "axis_source": "0982fb0bbf823383fa47e03bbf582b1020d1296d1f351ae978ac46a0fd6bfc2e",
+    "axis_source_unchanged_from_initial": true
+  },
+  "initial_failure": {
+    "path": "/tmp/mfp-axis-transition-review-0io7a4wg/initial-report.json",
+    "sha256": "b716212c8b190a494ae7f9e8d1aa98889be94509525d02c80b1807933e3e0d3c",
+    "original867frames_preserved": true,
+    "original_binary": "2fa545087ad0a201fb0d15c273c7c2273719a75fbf24a4bc3e0a8aa3a5c25fc9",
+    "actual": "HeldL1\u2192RightL2\u2192releaseL1 endedL1."
+  },
+  "fix_source": "app.rs click handler ignores only ClickEvent.Mouse; MouseDown still selects. Existing Keyboard and Touch branches retained. select_axis/Selection/paint/easing source unchanged.",
+  "native_checks": {
+    "fresh_high_rate_frames": 868,
+    "scenarios": 6,
+    "final_selected_axes": {
+      "short-click": [
+        1
+      ],
+      "held-click": [
+        1
+      ],
+      "same-tab-reclick": [
+        1
+      ],
+      "rapid-other-tab": [
+        2
+      ],
+      "held-keyboard-interrupt": [
+        2
+      ],
+      "keyboard-interrupt": [
+        2
+      ]
+    },
+    "held_interruption": "Old-coordinate downL1\u2192RightL2\u2192releaseoverL1 now endsL2 and retainsL2 transition.",
+    "short_release": "No clock restart after60ms release; final background appears around212ms after host down in this run.",
+    "held_release": "No restart after350ms release; background already completed around224ms and remains selected.",
+    "same_tab_reclick": "Second down/up at80/100ms does not restart; background around212ms after initial down, rather than after second down.",
+    "keyboard_interactions": 32,
+    "keyboard_failures": 0,
+    "selected_underline_pixels": 2,
+    "keyboard_coverage": [
+      "Home/End",
+      "contained Left/Right edges",
+      "CtrlTab/CtrlShiftTab wrapping and repeated cycles",
+      "Tab to content and ShiftTab return",
+      "Home/End/CtrlTab/CtrlShiftTab from content",
+      "mouse-down selection and off-tab release",
+      "native status hover remains alive without font panic"
+    ],
+    "logs": "Both independent owned-Xvfb runs remain responsive. Only existing Xinput warning recorded, no panic."
+  },
+  "environment": "Owned Xvfb:214 high-rate run and:212 keyboard run, Openbox, Mesa25llvmpipe, pinned minimal fontconfig. Actual new debug binarySHA978de7a8\u2026 in both provenance records. Host perf_counter/read timestamps are not direct RustInstant/WPFclock timestamps.",
+  "limits": [
+    "Original runtime matched animation timing/curve/background-handoff captures remain unavailable in this scope",
+    "Startup initial selected None\u2192settled behavior remainsunverified",
+    "No rawDoubleAnimation value/tick identity claim",
+    "Themes, fractionalDPI, render/border snapping, AA and complete geometry remainopen",
+    "Keyboard/Touch branch preservation is source-level non-regression; no native touch or UIA/AT-SPI semantic approval",
+    "Full GUI, plugins, nativeLinux/NixOS compatibility and first commit remainFAIL"
+  ],
+  "hash_manifest_sha256": "8367a157540ac4f646006ba47c41bf9932158a64d1093b9c2cbc84180b29eb80"
+}

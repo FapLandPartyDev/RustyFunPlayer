@@ -1,0 +1,37 @@
+{
+  "max-blur": {
+    "kind": "axis_threshold",
+    "threshold": 1.0,
+    "mode": "both"
+  },
+  "plain-invalid-blur": {
+    "kind": "axis_threshold",
+    "threshold": 1.0,
+    "mode": "both"
+  },
+  "min-enter": {
+    "kind": "axis_threshold",
+    "threshold": 0.0,
+    "mode": "both"
+  },
+  "empty-enter": {
+    "kind": "axis_threshold",
+    "threshold": 0.0,
+    "mode": "both"
+  },
+  "accepted-decimal": {
+    "kind": "axis_threshold",
+    "threshold": 0.6755,
+    "mode": "both"
+  },
+  "decimal-restart": {
+    "kind": "axis_threshold",
+    "threshold": 0.6755,
+    "mode": "both"
+  },
+  "invalid-lone-minus": {
+    "kind": "axis_threshold",
+    "threshold": 0.6755,
+    "mode": "both"
+  }
+}

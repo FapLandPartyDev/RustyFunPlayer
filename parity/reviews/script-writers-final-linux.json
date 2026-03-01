@@ -1,0 +1,189 @@
+{
+  "scope_verdict": "PASS for reviewed writer formatting and tested native file lifecycle on Linux x86_64",
+  "overall_verdict": "FAIL: Windows execution, full application lifecycle/UI/plugins and full product parity remain pending",
+  "reviewed_at_utc": "2026-11-17T08:51:00.799403+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "review_scope": [
+    "crates/rfp-core/src/formatting.rs",
+    "crates/rfp-core/src/script/writer.rs",
+    "crates/rfp-adapters/src/script_file.rs",
+    "corresponding writer/native golden tests and untouched-source fixtures"
+  ],
+  "source_sha256": {
+    "crates/rfp-core/src/formatting.rs": "14336580eeb69ffd29dcd22f5fabdaf22953b57a4a25c7a067e208c75629a301",
+    "crates/rfp-core/src/script/writer.rs": "8c7efd535b91d7d6735ac2a0f6df6c093b74c2443c5685f1661023371577b8d7",
+    "crates/rfp-core/src/tcode.rs": "83316cfe5fc3e52868df3d2504a5bd82bd5f47767f0054ff97fe975a1ce200dd",
+    "crates/rfp-adapters/src/script_file.rs": "6fc0765ba28415e621adc1e0fa2b5face25fdb31b12cc68de6d39a7606210dde",
+    "crates/rfp-core/tests/upstream_writers.rs": "f3554b92d9703a2897de29085ba1ec801e2f07371b9db59ffa04ab07e0956653",
+    "crates/rfp-adapters/tests/script_files.rs": "eea7896b420e67c96146ae491f01d986795df76c82acab8329268b26c536036d",
+    "tools/oracle/WriterFixtures.cs": "9e2e3315327259b968cb7876c172e5c7f389257f1ad2072c182ed65cb53b0f76",
+    "tools/oracle/UpstreamOracle.csproj": "818024914849f3ddf925b28da96b756f42566f055a482d9b868677fbea037371",
+    "reference/upstream/Source/MultiFunPlayer/Script/IScriptWriter.cs": "af83eb3b3c8479f04e7513837ba7492b95e69977bc673fec69416422c5049f77",
+    "Cargo.toml": "1d0c347f4308936b6e3a6cb5a0a1c613a34fa2f7d8f1376bfc756ec578d31703",
+    "Cargo.lock": "5c92a873b0e31067f626a52ba8c892e4983dea3433a60623c3df01be2fe1ad92",
+    "crates/rfp-core/Cargo.toml": "8f52c3b2e43774602839a130808f70f1f0b4c2a481806c06ca91a1d3f748507f",
+    "parity/fixtures/upstream-engine.json": "bbaf084b88d91d4efa55ac07bdd7bf0af71031b9576fed3c7dda3ff0d4fa9483"
+  },
+  "artifact_sha256": {
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "source-hashes.json": "5d5af7c941efaa894c70d838a954c75724eba9d2c674bd519b1bfc4e9624a96f",
+    "fixture-coverage.json": "65256873fc34ede86fbd3613df93465d7d6b5cc4405e25cf0e7ac999d3be595e",
+    "results.json": "1f56d7b52e2dfd144bf8afe70cf89c0d2a3ca32dd75f86c8baeb604f4791c616",
+    "rust/Cargo.toml": "7b7d76c8cc4c6b7272215b56d33c09b001f5126bc1ea4f8a90a092190a2ce52a",
+    "rust/Cargo.lock": "5708528866e485e1bc5c2ab8fca87aee53b3a404db8063ae856a236b78554d7b",
+    "rust/src/main.rs": "b3c80e5cda023c26e3dca928972685224d7a3d72684a04df25b80290cd105c31",
+    "rust/src/formatting.rs": "14336580eeb69ffd29dcd22f5fabdaf22953b57a4a25c7a067e208c75629a301",
+    "rust/src/bin/fail.rs": "3ddff49c0ac71998b2d6aa316ede1d22ac7f91076be105f2cefa37a3663ac6db",
+    "rust/src/bin/native.rs": "b391a2da825edebc1584dd989809c69fccec8aa32ef1797f479dad1e4a905898",
+    "rust/src/bin/native-modes.rs": "74aba8b266bd0678b73213c418af2093b47a089dec4b657f9a8f31d75949c12b",
+    "debug-build.log": "b6bd8acc97e1e9b74bd00c772fd5a6db9e32f71d0674644cfecc5332857bb373",
+    "release-build.log": "e806e8553dd008c68e58ed159bf0a411b4afb61b05d215c2c30592beffc751ce",
+    "writer-golden-test.log": "7240ec911fae7b7e5c32a208e1284d915598f49893a58e77aeeb7f7f8c110ac3",
+    "native-script-test.log": "b9cfb2320f0368fcc60f5588521ba22c802c69fe2b539b81bb3b2525445e49e8",
+    "numbers.jsonl": "b6b46cc0bd8e80215acda9897af4ba1321d12687860f3d3ae34d46d6f4ef84b0",
+    "sequences.jsonl": "d92dbcb56d35d87e1adc83f0851fadf5279cdf41da0a723c23d629b413438712",
+    "minimal.jsonl": "ac43f90e83eaf2b57ce9c3be524028bbece7921dab1b2ebea6ec37741b5bca79",
+    "funscript-boundaries.jsonl": "f3042a0ce00a991ccddd10d807a0224bb515d0bb839daebb5458c8d0f287ae9d",
+    "signed-power-neighbors.jsonl": "cf443cc3a36bb1657fd26f7fb9d927d0e753fd85a0657055845e96dbe6171bd5",
+    "failure-cases.jsonl": "000ad7ce4152aaad90d616149eb24cd7e8195f2247e78ebf76408f52f29146ac",
+    "numbers-debug.txt": "2b70017ce26dc1cffbcf7ecb05278644e4ada4ffc32ab526fe91094f9430af77",
+    "sequences-debug.jsonl": "f9cba0c073595b23ffd0b46f658c6a7e0c0ee5559a6f5371d3263ad13a960238",
+    "minimal-debug.jsonl": "a3f8794e4a06c90af2f9d94b5eb4e4e8d9664bb850efed390eaea0f4325aa96d",
+    "funscript-boundaries-debug.jsonl": "e6cc33a36dcd5ec636d65e2717f9f3e194d0c5ac1d268bd7629b21a376f5fd2b",
+    "signed-power-neighbors-debug.txt": "c7d5bf76b5b49b0b1752e617a73b910ed198e5d102385baa9e7016fdd8d39500",
+    "failure-debug.jsonl": "62012b1c7d209cbba719173aba45acc23a8c25edf4e6bf07fd13be6a63debf66",
+    "native-modes-debug.jsonl": "612572f027e7f104195c6fde850c15f6ab7054122990d8a0d4cf8752d8a29328",
+    "rust/target/debug/writer-probe": "5662f969daae728c261c3cbed65d5095317693ef86fd7c80536f514fd476f32c",
+    "rust/target/debug/fail": "270a55428a6aec13af7d55c3e132d615da96e128fa02e51e3d280a141c80c245",
+    "rust/target/debug/native-modes": "922fcae57e3c03caab6ea7fab9ea1d76348239f2ba79822f1ff5a4d9fe1659ab",
+    "numbers-release.txt": "2b70017ce26dc1cffbcf7ecb05278644e4ada4ffc32ab526fe91094f9430af77",
+    "sequences-release.jsonl": "f9cba0c073595b23ffd0b46f658c6a7e0c0ee5559a6f5371d3263ad13a960238",
+    "minimal-release.jsonl": "a3f8794e4a06c90af2f9d94b5eb4e4e8d9664bb850efed390eaea0f4325aa96d",
+    "funscript-boundaries-release.jsonl": "e6cc33a36dcd5ec636d65e2717f9f3e194d0c5ac1d268bd7629b21a376f5fd2b",
+    "signed-power-neighbors-release.txt": "c7d5bf76b5b49b0b1752e617a73b910ed198e5d102385baa9e7016fdd8d39500",
+    "failure-release.jsonl": "62012b1c7d209cbba719173aba45acc23a8c25edf4e6bf07fd13be6a63debf66",
+    "native-modes-release.jsonl": "612572f027e7f104195c6fde850c15f6ab7054122990d8a0d4cf8752d8a29328",
+    "rust/target/release/writer-probe": "ba55fa4150e2ee92268a5151b3d5b95f306d9e9b7c1c6f1d0b8a326d148758b2",
+    "rust/target/release/fail": "7c40b531533ad8cd594027da6f200703bc6978ab6de5ce5e22e052cced3d3f22",
+    "rust/target/release/native-modes": "96b7ba4b0d4555e970011c6f51e5f5f5ddbe5a637fd9fcd70061c818b53706f4"
+  },
+  "reference_sha256": {
+    "/tmp/mfp-writer-probe/numbers-csharp.txt": "2b70017ce26dc1cffbcf7ecb05278644e4ada4ffc32ab526fe91094f9430af77",
+    "/tmp/mfp-writer-probe/sequences-csharp.jsonl": "8522fdb19293124be8f1303ffdcab5273b7be22477c2cee492c5fcfae0adf0ee",
+    "/tmp/mfp-writer-probe/minimal-csharp.jsonl": "68d94c7b07f4909b2914591b42afd6baec739feb9aa16e9d100b68aaa02cb1fb",
+    "/tmp/mfp-writer-probe/funscript-boundaries-csharp.jsonl": "7abbbd4665b2e0e26b53488cff828446559153dfd7e4872f469b672d859aecf5",
+    "/tmp/mfp-dragon4-review/signed-power-neighbors-csharp.txt": "c7d5bf76b5b49b0b1752e617a73b910ed198e5d102385baa9e7016fdd8d39500",
+    "/tmp/mfp-writer-probe/failure-csharp.jsonl": "9e7e140ab5cd050b49a90f66069b269096e71e975180c61892f41ce5fc985e1e",
+    "/tmp/mfp-writer-recheck/native-modes-csharp.jsonl": "01ce45ddc20ec3d01131de33b869e48ebfa1c545b38e1fe67a0da1328782acbc"
+  },
+  "prior_reports_sha256": {
+    "/tmp/mfp-writer-probe/review.json": "ab276b350291cc24af665a7b12101489b4e5a236a749d7951990ee1ce9b2bed4",
+    "/tmp/mfp-writer-recheck/review.json": "e046a0d9603afc729eb601eaf7bd3b16f2cf11fa7c95044cff8f7c68eebf80b5",
+    "/tmp/mfp-dragon4-review/review.json": "60f4334b85060591a0562763f6b602c48e5a51fcae0acdfaa8e6191e403c7d3d"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "architecture": "x86_64",
+    "rust": "rustc1.100.0 (0ef1bc386 2026-11-09), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "ryu": "pinned1.0.23 in production and direct probe dependency",
+    "external_debug_profile": "Cargo default dev, no profile override",
+    "external_release_profile": "Cargo release, lto=thin, debug=1 (same release settings as production)",
+    "production_test_commands": [
+      "cargo test --locked -p mfp-core --release --test upstream_writers",
+      "cargo test --locked -p mfp-adapters --release --test script_files"
+    ],
+    "external_build_commands": [
+      "cargo build --manifest-path /tmp/mfp-writer-final-review/rust/Cargo.toml --bins",
+      "cargo build --manifest-path /tmp/mfp-writer-final-review/rust/Cargo.toml --release --bins"
+    ],
+    "reference_dotnet": "SDK9.0.100; .NET9.0.0 --fx-version9.0.0 --roll-forward Disable; Release DebugType none/DebugSymbols false; default tiering; invariant culture",
+    "reference_runtime_sha256": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9"
+  },
+  "independent_results": {
+    "debug": {
+      "numbers": {
+        "count": 301298,
+        "mismatches": []
+      },
+      "sequences": {
+        "count": 20367,
+        "mismatches": []
+      },
+      "minimal": {
+        "count": 1,
+        "mismatches": []
+      },
+      "funscript-boundaries": {
+        "count": 4,
+        "mismatches": []
+      },
+      "signed-power-neighbors": {
+        "count": 20962,
+        "mismatches": []
+      },
+      "failure": {
+        "count": 56,
+        "mismatches": []
+      },
+      "native-modes": {
+        "count": 10,
+        "mismatches": []
+      }
+    },
+    "release": {
+      "numbers": {
+        "count": 301298,
+        "mismatches": []
+      },
+      "sequences": {
+        "count": 20367,
+        "mismatches": []
+      },
+      "minimal": {
+        "count": 1,
+        "mismatches": []
+      },
+      "funscript-boundaries": {
+        "count": 4,
+        "mismatches": []
+      },
+      "signed-power-neighbors": {
+        "count": 20962,
+        "mismatches": []
+      },
+      "failure": {
+        "count": 56,
+        "mismatches": []
+      },
+      "native-modes": {
+        "count": 10,
+        "mismatches": []
+      }
+    }
+  },
+  "fixture_coverage": {
+    "writer_cases": 5251,
+    "signed_binary_powers": 4196,
+    "missing": []
+  },
+  "production_tests": {
+    "upstream_writers_release": "1 passed; 0 failed",
+    "native_script_files_release": "2 passed; 0 failed"
+  },
+  "implementation_assessment": [
+    "The two exceptional finite magnitude bit patterns are checked after NaN/infinity/signed-zero handling. Sign is emitted once before the magnitude match; neither neighbor nor unrelated values enter the compatibility paths.",
+    "The mapping preserves observed pinned .NET9 default-G text, including non-roundtripping outputs caused by the confirmed32bit Dragon4 shift. Corrected comments name Grisu3/Dragon4 and distinguish the Ry\u016b substitute.",
+    "Ry\u016b fixed/scientific rendering retains original exponent thresholds and signed exponent width. Midpoint, extreme/subnormal, NaN/infinity, signedzero and timestamp cases in all frozen corpora compare byte-for-byte.",
+    "ScriptFile takes its optional encoder before finalization, preventing Drop from duplicating a footer after explicit finish. Empty/normal/early-return/panic scopes and CSV/funscript formats match original using/Dispose output.",
+    "No remaining concrete defect or serious readability/efficiency concern was found within this reviewed scope."
+  ],
+  "limits": [
+    "No final product acceptance and no authorization for a first milestone commit.",
+    "Original Windows .NET and Rust execution remain a separate acceptance gate; Linux evidence does not substitute for hosted execution.",
+    "Independent numeric corpus is not exhaustive over all2^64 bit patterns. The identified unequal-margin affected class is source-bounded and exhaustively tested across every binary power/sign plus neighbors.",
+    "56 injected failures compare explicit core encoder finish, bytes, callback errors and write/flush counts. They do not establish timing/exception equivalence for real hardware disk-full/permission/flush failures or buffered native FileStream behavior.",
+    "Drop suppresses I/O errors. Production recording orchestration must explicitly finish and report errors; that orchestration/UI is not implemented or approved by this review.",
+    "Observed-original NaN arithmetic variant approval does not relax this review: every generated writer byte comparison remains exact.",
+    "Review applies only to recorded source/dependency/profile hashes. Subsequent source changes invalidate the corresponding scoped evidence."
+  ]
+}

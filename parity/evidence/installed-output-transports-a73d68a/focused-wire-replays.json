@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "a73d68a74a37ef7d9ca0f445ab6cbd0b54e888ae",
+  "elfSha256": "a7b0d49c7281888b8b442e1daa7691f646a282a2bd286f4a07c5d2b080e6648c",
+  "fixedCommands": 235866,
+  "fixed": {
+    "rangeSerial": {
+      "frames": 14058,
+      "commands": 84348,
+      "captureSeconds": 151.36748160399998,
+      "streamSha256": "9e6434442ae307ab4931d04b2f190b4f7139d43788b6675f7d7d5de3f59e208c",
+      "rawBytesMatch": true,
+      "jsonlSha256": "fa8ed4a9129959e69331e9ca1eab55adfa241cc457bc585e1feb8a2f6a7ac14e",
+      "timedReplay": "PASS independent SR6 emulator: 84348 serial commands; six axes reached exact targets"
+    },
+    "rangeTcp0": {
+      "frames": 11609,
+      "commands": 69654,
+      "captureSeconds": 125.08105805300002,
+      "streamSha256": "364d2bdca3450d9098e2e5f1f7b91c2323e5aafa741514100e2d3dd63778d8df",
+      "jsonlSha256": "2e4379413f067039b7897af7257bb6a3d8f0973ede666428f13363815baadce3",
+      "timedReplay": "PASS independent SR6 emulator: 69654 serial commands; six axes reached exact targets"
+    },
+    "rangeTcp1": {
+      "frames": 10545,
+      "commands": 63270,
+      "captureSeconds": 113.59669174500002,
+      "streamSha256": "3a6d2a985cc4559a35b066276841ede01fbb46a3b5c0285f74a873d16e153cad",
+      "jsonlSha256": "e20afe7441b6432712627f6d82988645e77faf50066c67b2caab702f99993a61",
+      "timedReplay": "PASS independent SR6 emulator: 63270 serial commands; six axes reached exact targets"
+    },
+    "tcpFixedReconnect": {
+      "frames": 3099,
+      "commands": 18594,
+      "captureSeconds": 69.922920643,
+      "jsonlSha256": "c4cb8657272e2b449e5ac3a12ddaa357d0ba90f20fcae518479b239d1562fd8a",
+      "timedReplay": "PASS independent SR6 emulator: 18594 serial commands; six axes reached exact targets"
+    }
+  },
+  "cubicV04": {
+    "frames": 7,
+    "motionCommands": 6,
+    "rawSha256": "61dad18ec8ea58c7b3726f93be2baff23f3f669c7c3dba27ea4d68311d5a94b5",
+    "rawBytesMatch": true,
+    "jsonlSha256": "1826070a6f1f06f1488f41dcbf118181e5f2ee97805e1a9f67b1a021636e522d",
+    "modelRevision": "762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1",
+    "replay": "PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 6 commands, 5 gradients, 31657 samples",
+    "firmwarePositionBounds": [
+      2000,
+      8000
+    ],
+    "observedL0Samples": [
+      3620,
+      6198
+    ],
+    "finalL0": 3620,
+    "samplesCsvSha256": "f4e9993540964bdd993b92a904339eaa23e5e6e9c0c5da460dec7b76859cdebe"
+  }
+}

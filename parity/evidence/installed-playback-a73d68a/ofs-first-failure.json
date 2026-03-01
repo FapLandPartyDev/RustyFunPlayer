@@ -1,0 +1,123 @@
+{
+  "rawMatches": true,
+  "frames": 29631,
+  "totalCommands": 177786,
+  "serialRawSha256": "0b3e49651968485a0946ecc1315faa18a3272f231f311d4760bbc5f20ccd2130",
+  "durationSeconds": 476.935295074,
+  "scriptPoints": [
+    {
+      "at": 0,
+      "pos": 20
+    },
+    {
+      "at": 12000,
+      "pos": 20
+    },
+    {
+      "at": 16000,
+      "pos": 80
+    },
+    {
+      "at": 29000,
+      "pos": 80
+    }
+  ],
+  "guestPlateaus": {
+    "imported": [
+      {
+        "seek": 10,
+        "expected": 3200,
+        "frames": 1182,
+        "range": [
+          3200,
+          5000
+        ],
+        "longestExpectedRun": 196
+      },
+      {
+        "seek": 20,
+        "expected": 6799,
+        "frames": 1197,
+        "range": [
+          5000,
+          6799
+        ],
+        "longestExpectedRun": 196
+      },
+      {
+        "seek": 10,
+        "expected": 3200,
+        "frames": 1205,
+        "range": [
+          3200,
+          5000
+        ],
+        "longestExpectedRun": 196
+      }
+    ],
+    "reopened": [
+      {
+        "seek": 20,
+        "expected": 6799,
+        "frames": 13268,
+        "range": [
+          5000,
+          5000
+        ],
+        "longestExpectedRun": 0
+      }
+    ]
+  },
+  "finalPeerSequence": [
+    [
+      "ofs-to-app",
+      {
+        "data": {
+          "time": 20.899999618530273
+        },
+        "name": "time_change",
+        "type": "event"
+      }
+    ],
+    [
+      "ofs-to-app",
+      {
+        "data": {
+          "playing": false
+        },
+        "name": "play_change",
+        "type": "event"
+      }
+    ],
+    [
+      "app-to-ofs",
+      {
+        "type": "command",
+        "name": "change_time",
+        "data": {
+          "time": 20.0346
+        }
+      }
+    ],
+    [
+      "ofs-to-app",
+      {
+        "data": {
+          "time": 20.03459930419922
+        },
+        "name": "time_change",
+        "type": "event"
+      }
+    ],
+    [
+      "ofs-to-app",
+      {
+        "data": {
+          "time": 20.100000381469727
+        },
+        "name": "time_change",
+        "type": "event"
+      }
+    ]
+  ]
+}

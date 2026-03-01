@@ -1,0 +1,10 @@
+{
+  "pid": 1341675,
+  "command": [
+    "node",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/emulator/node_modules/tsx/dist/cli.mjs",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/emulator/verify.ts",
+    "/tmp/mfp-media-path-installed-review-ry44qmkk/guest-media-path/serial-wire.jsonl",
+    "--live"
+  ]
+}

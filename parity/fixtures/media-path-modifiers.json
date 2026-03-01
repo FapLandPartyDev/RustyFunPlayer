@@ -1,0 +1,275 @@
+[
+  {
+    "name": "ordered cascade",
+    "path": "https://catalog.example/Movies%2FPart+One.mp4",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_url_decode"
+      },
+      {
+        "kind": "find_replace",
+        "find": "https://catalog.example",
+        "replace": "/gallery",
+        "match_case": true,
+        "use_regular_expressions": false
+      }
+    ],
+    "expected": "/gallery/Movies/Part One.mp4"
+  },
+  {
+    "name": "order matters",
+    "path": "https://catalog.example/Movies%2FPart+One.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "/Movies/Part One",
+        "replace": "/local",
+        "match_case": true,
+        "use_regular_expressions": false
+      },
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_url_decode"
+      }
+    ],
+    "expected": "https://catalog.example/Movies/Part One.mp4"
+  },
+  {
+    "name": "literal repetition and ignored case",
+    "path": "D:/MOVIES/Movie.MKV/MOVIE.mkv",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "movie.mkv",
+        "replace": "script.mp4",
+        "match_case": false,
+        "use_regular_expressions": false
+      }
+    ],
+    "expected": "D:/MOVIES/script.mp4/script.mp4"
+  },
+  {
+    "name": "ordinal sigma and Turkish I",
+    "path": "/Video/σ/ς/ı/I/K/K",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "Σ",
+        "replace": "s",
+        "match_case": false,
+        "use_regular_expressions": false
+      },
+      {
+        "kind": "find_replace",
+        "find": "i",
+        "replace": "x",
+        "match_case": false,
+        "use_regular_expressions": false
+      },
+      {
+        "kind": "find_replace",
+        "find": "k",
+        "replace": "c",
+        "match_case": false,
+        "use_regular_expressions": false
+      }
+    ],
+    "expected": "/Vxdeo/s/s/ı/x/K/c"
+  },
+  {
+    "name": "literal empty is inert",
+    "path": "/gallery/clip.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "",
+        "replace": "x",
+        "match_case": true,
+        "use_regular_expressions": false
+      }
+    ],
+    "expected": "/gallery/clip.mp4"
+  },
+  {
+    "name": "invalid regular expression is inert",
+    "path": "/gallery/clip.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "[",
+        "replace": "x",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/gallery/clip.mp4"
+  },
+  {
+    "name": "numbered replacement",
+    "path": "https://video.example/watch/1234.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "^https://video\\.example/watch/(\\d+)\\.mp4$",
+        "replace": "/media/$1.wav",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/media/1234.wav"
+  },
+  {
+    "name": "named and numbered slots",
+    "path": "/gallery/part/12.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(?<clip>part)/(\\d+)\\.mp4",
+        "replace": "${clip}-$1-$2-$$-$3",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/gallery/part-12-part-$-$3"
+  },
+  {
+    "name": "all context substitutions",
+    "path": "/old/clip.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(old)",
+        "replace": "$`-$&-$'-$+-$0-$_",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "//-old-/clip.mp4-old-old-/old/clip.mp4/clip.mp4"
+  },
+  {
+    "name": "unmatched capture is empty",
+    "path": "/video/clip",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(clip)(\\d+)?",
+        "replace": "$1,$2,$+",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/video/clip,,"
+  },
+  {
+    "name": "lookbehind",
+    "path": "/gallery/clips/42.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(?<=/clips/)\\d+(?=\\.mp4)",
+        "replace": "full",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/gallery/clips/full.mp4"
+  },
+  {
+    "name": "backreference in pattern",
+    "path": "Stash/Stash/123.mp4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(Stash)/\\1",
+        "replace": "Library",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "Library/123.mp4"
+  },
+  {
+    "name": "case-insensitive regex",
+    "path": "/directory/CLIP.MP4",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(clip)\\.mp4",
+        "replace": "$1.wav",
+        "match_case": false,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "/directory/CLIP.wav"
+  },
+  {
+    "name": "regex zero-width",
+    "path": "/video/clip",
+    "rules": [
+      {
+        "kind": "find_replace",
+        "find": "(?=/)",
+        "replace": ".",
+        "match_case": true,
+        "use_regular_expressions": true
+      }
+    ],
+    "expected": "./video./clip"
+  },
+  {
+    "name": "URI malformed percent and plus",
+    "path": "/clips/%2F%C3%A9%ZZ%FF+%25",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "uri_unescape_data_string"
+      }
+    ],
+    "expected": "/clips//é%ZZ%FF+%"
+  },
+  {
+    "name": "form URL UTF-8 and percent-u",
+    "path": "/clips/A+%C3%A9+%uD83D%uDE10%2B%FF%80%ZZ",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_url_decode"
+      }
+    ],
+    "expected": "/clips/A é 😐+��%ZZ"
+  },
+  {
+    "name": "form URL unpaired surrogate",
+    "path": "/clips/%uD800+%2B",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_url_decode"
+      }
+    ],
+    "expected": "/clips/� +"
+  },
+  {
+    "name": "HTML entities and invalid scalars",
+    "path": "/clips/&amp;&#x1F610;&#  +65 ;&nbsp;&apos;&NotEqualTilde;&#xD800;&amp;lt;",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_html_decode"
+      }
+    ],
+    "expected": "/clips/&😐A '&NotEqualTilde;&#xD800;&lt;"
+  },
+  {
+    "name": "HTML malformed entity followed by valid",
+    "path": "/clips/&bad&amp;&lt",
+    "rules": [
+      {
+        "kind": "decode",
+        "decode_type": "http_utility_html_decode"
+      }
+    ],
+    "expected": "/clips/&bad&&lt"
+  }
+]

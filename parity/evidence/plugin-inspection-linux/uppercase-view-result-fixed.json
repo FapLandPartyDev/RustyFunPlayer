@@ -1,0 +1,13 @@
+{
+  "kind": "result",
+  "id": 1,
+  "value": {
+    "name": "View",
+    "version": null,
+    "author": null,
+    "description": null,
+    "url": null,
+    "references": [],
+    "viewPath": "/tmp/mfp-review-viewcase-fyotv9o6/View.XAML"
+  }
+}

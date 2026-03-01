@@ -1,0 +1,39 @@
+{
+  "freeze_frame_count": 2072,
+  "freeze_codes": [
+    3411
+  ],
+  "home": {
+    "pauseToObservedHomeSeconds": 45.25305114999992,
+    "targetCode": 5000,
+    "configuredDelaySeconds": 0.5,
+    "configuredDurationSeconds": 0.5
+  },
+  "artifact_hashes": {
+    "endpoint-settings.png": "50c7f83da95c6d9da9b0cc44e58c3623ccd853158477242636228bd3a60ebdb1",
+    "serial-home-observation.json": "ba97e3db7eecec45d14057e5820a4ba02e619a61e4eed9387894f9f03f75c8a7",
+    "initial.png": "2a42f348bda30d8f29751be6688cd401a1e4500810f4217a63a99c994c03aec7",
+    "axis-values-bookmark.png": "e80926e34dcbe4a6a7c20b0ba44e47132a66fc93fed69db2b67c09ed14d3f33f",
+    "axis-keyboard.png": "d64f384054b348ed94ae2023092ed3026ca3468c3ccb79123a645528195575ca",
+    "axis-values-chapter.png": "05549b8a9dba46b79341131836a4244036642e8ea75dd02b35ed821a8ea377d6",
+    "app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "mpv.log": "3457fb6a234bc93516a769a009e5a5c508356be9e8cdf45c134a98c9a7baeaf9",
+    "expanded.png": "1dd1e3743114d1729345d65114d496ad9b34f78b66e19eb9265078434eb2a009",
+    "openbox.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "playing.png": "c1ca53925cf0a638d5708fcf83595103ebe438533c4bda9b37281cc5dd37ec00",
+    "serial-connected.png": "879b819e8e9d584ec63ee476839e74c67173324d85ddf4393194281ad78e5fe0",
+    "speed-limit-frozen.json": "61890b89b35cf23d36fdfe6ae4b03054657c2dacb8949c56cf13a0176aa7e014",
+    "axis-values-expanded.png": "c147693369c7aecb308c3edbca52f3ec2fe19c34d6bb561dbfe3119f8307c978",
+    "markers.png": "ac5ccfc7af74ab021563a70547affc5f1872be1e51b18e0bb5815feea622c612",
+    "source-menu.png": "134a33b2654248f0d861d8476fa7e1666b329527dcd0c901754fe436b698e3d2",
+    "auto-home-settings.png": "df0a24ddca17239b708b2426eb3b0d711e1a0674a97a8f9e6f09bae4d9fed823",
+    "mpv-seek.png": "82d6be44263efbd724168e357375d2def2853aab3502a349976021e25a7481d5",
+    "speed-stepper-released.png": "306d2f0de9b81a84d247271a4151c367138e958ddf02756f24d307f51be2829d",
+    "speed-limit-off.png": "81b5a30a59d39f3756ba4fc28aa78a2fc53eca18448399a5cf0c4b7c72d58587",
+    "axis-values-inverted.png": "8dbba212d5514a2a6eb7ee4c1a4dce2a36ef335f49a09bfc61cc39df0d30b9ce",
+    "backend-seek-baseline.json": "aedc0d16c1ceb3a7fc973739e5081a0844c0d9e309a1e3b5e14d9351d195834e",
+    "serial-ranges-edited.png": "37851efdafa6784b898db7e61a0928daf9dec176731cc3b9b7da67ef07ba2048",
+    "speed-limit-on.png": "6797f0146aefc14c522ba7e611f06c853f4b23ae8eaa14df77c7825740c8e262"
+  },
+  "complete_wire_present": false
+}

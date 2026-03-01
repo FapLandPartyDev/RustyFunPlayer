@@ -1,0 +1,34 @@
+{
+  "upstream": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "authorization": "User approved observed original NaN variants; all other values exact,2026-11-17",
+  "runtime": ".NET9.0.0 Release/default tiering Linux x86_64",
+  "origin": {
+    "observationFile": "/tmp/mfp-engine-probe/warmup-differences.json",
+    "observationSha256": "9e1eba683e319546631cc169a09235a5226057884d86517a6d46f9de9f608ea1",
+    "inputSha256": "42b0fb5272e3e711d4d22fd0d11e563beae9ee8f431b61b72cc8b84b72548ea6",
+    "referenceAssemblySha256": "72f2ad0fa06df227220fdaf898371db50021823f710409684477cef8e7bd9efb",
+    "reviewReportSha256": "525a13b8d75595692bce3f4ab6de45d32a6a51ec984575b98e7ca73de3b2d81b",
+    "sdk": "Not captured in the original warm-up report; not inferred.",
+    "files": {
+      "observations": {
+        "path": "parity/evidence/original-nan/warmup-differences.json",
+        "sha256": "9e1eba683e319546631cc169a09235a5226057884d86517a6d46f9de9f608ea1"
+      },
+      "inputs": {
+        "path": "parity/evidence/original-nan/minimal-cases.jsonl",
+        "sha256": "42b0fb5272e3e711d4d22fd0d11e563beae9ee8f431b61b72cc8b84b72548ea6"
+      },
+      "review": {
+        "path": "parity/evidence/original-nan/review.json",
+        "sha256": "525a13b8d75595692bce3f4ab6de45d32a6a51ec984575b98e7ca73de3b2d81b"
+      }
+    },
+    "historicalAssemblyVerification": "Descriptive hash only: the historical assembly is not archived and its SDK was not captured; no historical rebuild reproducibility claim."
+  },
+  "source": {
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b"
+  },
+  "fixtures": {
+    "parity/fixtures/upstream-nan-variants.json": "c1eda8505797e946604a07bf08c3e148af7d478b5679756945c58cae17d92afc"
+  }
+}

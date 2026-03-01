@@ -1,0 +1,146 @@
+{
+  "commit": "1b19db17d639b14f5f83408a09e926258bfe98f1",
+  "package": {
+    "path": "/nix/store/z7f6l8fqcwpr1a9zlb1fmwviy5f0qyjp-multifunplayer-0.1.0",
+    "hash": "sha256:414baff5332d8485ec4c4ba09302dd67478633ed6f6b2ed088d225fc3c6b05c4",
+    "bytes": 81633192,
+    "derivation": "/nix/store/fd89nz15lvvxxw4v8gpddhyc33m5ra1x-multifunplayer-0.1.0.drv"
+  },
+  "result": {
+    "path": "/nix/store/r59pcr427nvysz4l0djqyxbrb9h7mmk8-vm-test-run-multifunplayer-native",
+    "hash": "sha256:b84a6106db19f1a1ef1356c78a9e9e01df72d57c1d53267f1d5281d40e09f520",
+    "bytes": 5718848,
+    "derivation": "/nix/store/ljiq7k2rgwb6s01xx94a6syc579diyf6-vm-test-run-multifunplayer-native.drv"
+  },
+  "guestSystem": "/nix/store/xg1grvaw8sglc3vpixzsnnn7gvc3minh-nixos-system-machine-test",
+  "guestUid": 1000,
+  "guestCleanupPid": 40463,
+  "packageSource": {
+    "storePath": "/nix/store/0i9qa9apmkwkrf8dynvkg606734kdf8n-source",
+    "verifiedFiles": 1022,
+    "manifestSha256": "31f06d06234bd05c3c677bdae0d89781551216dadc68b92131e584bbc82acf3e"
+  },
+  "runtimeFixtures": {
+    "storePath": "/nix/store/83mdfmpc06jd7d212967idkyvdbim9cf-source",
+    "verifiedFiles": 44,
+    "manifestSha256": "38fb9906585b5830b05498abae536d4d611f6fa9736ae7d3c8385bbd8a2579a8"
+  },
+  "elfSha256": "0090e1b7f03250bd6a972deecacaa827551a60dc3fa7c5c105220236b94c6fe4",
+  "wrapperSha256": "c218540a8031a6333a2f493a7b62912c486ce224f48b505f14b31d3affc8f74a",
+  "mpc": {
+    "frames": 5046,
+    "axisCommands": 30276,
+    "bytes": 302754,
+    "rawSha256": "b1c29cd40f5818ca6b2a1bd413788777b5b433350053c16f406a3b354a048930",
+    "jsonlSha256": "1b44f52908196d7f50441d757737f569066ac0df17cc514886df164a5181d162",
+    "spanSeconds": 53.314652274999986,
+    "valueBounds": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        5000
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        3930,
+        5912
+      ],
+      "R1": [
+        3932,
+        5409
+      ],
+      "R2": [
+        4207,
+        6273
+      ]
+    },
+    "durationMillisBounds": [
+      0,
+      15
+    ],
+    "witness3200": true,
+    "witness4100": true,
+    "witness6799": true,
+    "httpCommands": [
+      "/command.html?wm_command=887",
+      "/command.html?wm_command=888",
+      "/command.html?wm_command=-1&position=00:00:21"
+    ]
+  },
+  "marker": {
+    "frames": 19973,
+    "axisCommands": 119838,
+    "bytes": 1198374,
+    "rawSha256": "b51b25b6459ac67e4f4600fc137fdf98098a7fdd432c2e862d2f7d31d06b93dd",
+    "jsonlSha256": "4b4b47ac4cab9f0cf685800b4695807c25f4efa86599cb2373936f1f329fb19d",
+    "spanSeconds": 212.29943244499998,
+    "valueBounds": {
+      "L0": [
+        3200,
+        6799
+      ],
+      "L1": [
+        5000,
+        5000
+      ],
+      "L2": [
+        5000,
+        5000
+      ],
+      "R0": [
+        5000,
+        5000
+      ],
+      "R1": [
+        5000,
+        5000
+      ],
+      "R2": [
+        5000,
+        5000
+      ]
+    },
+    "durationMillisBounds": [
+      0,
+      15
+    ],
+    "witness3200": true,
+    "witness4100": false,
+    "witness6799": true,
+    "exactWireSeeks": [
+      "16.0000",
+      "24.0000",
+      "5.0000",
+      "24.0000",
+      "25.0000",
+      "25.0000",
+      "14.0000",
+      "3.0000"
+    ]
+  },
+  "wayland": {
+    "actions": [
+      "ready",
+      "left",
+      "release",
+      "right",
+      "bare",
+      "repeat",
+      "repeat",
+      "repeat",
+      "repeat",
+      "barrier",
+      "hold",
+      "bare"
+    ],
+    "leave_seconds_after_press": 4.112782210999967,
+    "savedChord": "65477,65508",
+    "holdTimeoutSeconds": 6.5
+  }
+}

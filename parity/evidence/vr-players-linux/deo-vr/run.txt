@@ -1,0 +1,1 @@
+PASS native deo_vr protocol fixture, local script, Serial TCode and restart

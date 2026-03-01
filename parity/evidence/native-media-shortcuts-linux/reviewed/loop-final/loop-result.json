@@ -1,0 +1,11 @@
+{
+  "first_seek": [
+    6.25,
+    10.5
+  ],
+  "after_group_seek": [
+    10.5
+  ],
+  "second_loop_complete": true,
+  "pause": true
+}

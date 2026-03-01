@@ -1,0 +1,136 @@
+{
+  "commands": [
+    {
+      "at": 856080.368907453,
+      "request": {
+        "command": [
+          "observe_property_string",
+          1,
+          "pause"
+        ]
+      }
+    },
+    {
+      "at": 856080.368950057,
+      "request": {
+        "command": [
+          "observe_property_string",
+          2,
+          "duration"
+        ]
+      }
+    },
+    {
+      "at": 856080.368960673,
+      "request": {
+        "command": [
+          "observe_property_string",
+          3,
+          "time-pos"
+        ]
+      }
+    },
+    {
+      "at": 856080.368965422,
+      "request": {
+        "command": [
+          "observe_property_string",
+          4,
+          "path"
+        ]
+      }
+    },
+    {
+      "at": 856080.36897108,
+      "request": {
+        "command": [
+          "observe_property_string",
+          5,
+          "speed"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "at": 856080.46504485,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "yes"
+      }
+    },
+    {
+      "at": 856080.465049669,
+      "response": {
+        "event": "property-change",
+        "name": "path",
+        "data": "/tmp/mfp-polled-stalled-te7vwidy/lagged-media.wav"
+      }
+    },
+    {
+      "at": 856080.465052114,
+      "response": {
+        "event": "property-change",
+        "name": "duration",
+        "data": 30.0
+      }
+    },
+    {
+      "at": 856080.465054558,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.0
+      }
+    },
+    {
+      "at": 856081.265500853,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "no"
+      }
+    },
+    {
+      "at": 856082.165985927,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.26
+      }
+    },
+    {
+      "at": 856082.596425241,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.51
+      }
+    },
+    {
+      "at": 856082.646720334,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "yes"
+      }
+    },
+    {
+      "at": 856082.646722638,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 4.2
+      }
+    },
+    {
+      "at": 856083.997292651,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.3
+      }
+    }
+  ]
+}

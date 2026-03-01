@@ -1,0 +1,10 @@
+{
+  "driver": "/nix/store/g5pgc0d6pd2f576lzkl15lj00zgqa9sa-nixos-test-driver-multifunplayer-native",
+  "configuration": "/nix/store/12mv5ycish015dvyslyhhir8z4z4fy7l-driverConfiguration.json",
+  "system": "/home/node/.nix-portable/nix/store/y21awpr5nc47vz51r6ci1l9flf0j3bgs-nixos-system-machine-test",
+  "app": "/home/node/.nix-portable/nix/store/g3pgzm9ds1mhgly7d5b4xw73dfj92yyk-multifunplayer-0.1.0/bin/multifunplayer",
+  "fixture": "/nix/store/0b9bv9kc4r125g369cgkrzqzkz6a1qg2-source",
+  "fixture_diffs": [],
+  "wrapper_sha256": "1dec2f3540eb5f9346e9791c0dc57b308e1307309c3ad088e63fb3532cf95db8",
+  "helper": "/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll"
+}

@@ -1,0 +1,8 @@
+39799a023049f63712a6fe14f5b76a6e2e6d5be3feb77052bece26c3f07fcdf9  crates/mfp-adapters/src/media.rs
+b4886c40cf5ac9be1643126f637c0000293f9ba47bb8f6e6b84c7ff63a177686  crates/mfp-ui/src/app/source.rs
+3849a4bc8e7750f112a3c6a3d8d412fb501b95de6000728dfda153f7164a5ba5  crates/mfp-ui/src/app/tcp_source.rs
+1143084a7e291bca0d76f9a184119cd0d94551f304265bed64bf7822651567c8  crates/mfp-ui/src/app/vlc.rs
+691487e20151090223770eb0f2405377207c51a425608bee5108eb7a12cdca96  crates/mfp-ui/src/app/shortcuts/native.rs
+0b7f5907f7dec31a7c6e13bef94e0e774760db0434c1a850001e3cdb41d2ec30  tools/gui/smoke_vlc_x11.py
+8e517d8779aa8aedbfe1d1484b80cc093e0911a76f337b08106758f15a9ad3df  tools/gui/smoke_mpc_x11.py
+d3776e39d3c15349fd2a407b2fe3200f5c8d9f470c7a51f1f158473b1010cc78  tools/gui/smoke_whirligig_x11.py

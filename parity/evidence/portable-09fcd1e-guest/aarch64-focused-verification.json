@@ -1,0 +1,99 @@
+{
+  "verdict": "scoped-pass",
+  "cases": {
+    "x11-media_shortcuts": 0,
+    "plugin-protocol": 0
+  },
+  "source_commit": "09fcd1efa2125a25b7064088e55c9f0d8f02e08d",
+  "source_subject": "f4f60bc1b24e4cf8bdfeedcdd9c113acd2bbb3c422739ec62e7e93d08e050688",
+  "packaged_files": 1264,
+  "archive_sha256": "f83cbe7bcd97782acdae8f85c105cd9f94542369875e1ca6616adb61d68c8601",
+  "elf_sha256": "76ca40baa4022292d166eb246cd61a35f451cc39c64c82b3c55f8eab30128455",
+  "outside_fixture_calibration": "096fa0c606abb30610a59bb5597dbfe3502789c1",
+  "fixture_git_changed_paths": [
+    "tools/gui/smoke_media_shortcuts_x11.py"
+  ],
+  "external_fixtures_sha256": {
+    "media": "1a25fa6df9938a46f663ff124dea78efc3d7c8b4d988c34d4fd2359099b54c3c",
+    "plugin": "d935cbd3ea473e1b94dac997d28d5f83b6fedeef4d8bfb222e1e65213345ee3e"
+  },
+  "helper_checks": [
+    "Native helper: awaited axis actions retain submission order, exact bits and shutdown ownership",
+    "Native helper: UTF-8 fragments, u64 IDs, shutdown and five malformed frames pass",
+    "Native helper: bounded strict UTF-8 bootstrap and open-stdin deadline pass",
+    "Native helper: plugin source header, UTF BOMs and companion discovery pass",
+    "Native helper: source compilation, activation, settings, worker joins and failure cleanup pass"
+  ],
+  "raw_mpv_seek_peers": {
+    "5.7000": [
+      {
+        "to_mpv": 654.052702368,
+        "from_mpv": 654.065276816,
+        "mpv_returned": "5.700000"
+      }
+    ],
+    "22.5000": [
+      {
+        "to_mpv": 381.468795328,
+        "from_mpv": 381.490932336,
+        "mpv_returned": "22.500000",
+        "serial_witness": {
+          "l0_raw": 6799,
+          "count_before_next_seek": 812,
+          "first_time": 383.886010688
+        }
+      }
+    ],
+    "9.2530": [
+      {
+        "to_mpv": 612.710938016,
+        "from_mpv": 612.763876656,
+        "mpv_returned": "9.253000"
+      }
+    ],
+    "6.2500": [
+      {
+        "to_mpv": 392.901867904,
+        "from_mpv": 392.998722976,
+        "mpv_returned": "6.250000",
+        "serial_witness": {
+          "l0_raw": 3200,
+          "count_before_next_seek": 802,
+          "first_time": 395.397795456
+        }
+      },
+      {
+        "to_mpv": 426.099616528,
+        "from_mpv": 426.182551648,
+        "mpv_returned": "6.250000",
+        "serial_witness": {
+          "l0_raw": 3200,
+          "count_before_next_seek": 983,
+          "first_time": 428.627557616
+        }
+      }
+    ]
+  },
+  "mpv_wire_frames": 40,
+  "media_loads": [
+    {
+      "command": [
+        "loadfile",
+        "/tmp/mfp-media-shortcut-hxhqxvb3/auto skip \u00e9t\u00e9 enabled.wav"
+      ]
+    },
+    {
+      "command": [
+        "loadfile",
+        "/tmp/mfp-media-shortcut-hxhqxvb3/auto skip \u00e9t\u00e9 \"disabled\" \\ path.wav"
+      ]
+    },
+    {
+      "command": [
+        "loadfile",
+        "/tmp/mfp-media-shortcut-hxhqxvb3/auto skip \u00e9t\u00e9 manually edited.wav"
+      ]
+    }
+  ],
+  "original_failing_guest_retained_sha256": "8e7f9f8b7ff03cb04bfbaeccaa26f9434c45a8219dcd49e325e38de405544c15"
+}

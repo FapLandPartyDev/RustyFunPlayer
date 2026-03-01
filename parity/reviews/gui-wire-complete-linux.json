@@ -1,0 +1,121 @@
+{
+  "Review": "GPUIV002 final raw-wire and genuine GUI EOF recheck",
+  "DateUTC": "2026-11-18T01:21:11.690702+00:00",
+  "Verdict": "SCOPED PASS for GPUIV002",
+  "FullGuiProductVerdict": "FAIL; no full GUI visual/feature parity or first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuilds": false,
+  "CoordinateCorpusRepeated": false,
+  "SubjectHashesBefore": {
+    "tools/gui/mpv.py": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622",
+    "tools/gui/smoke_x11.py": "3d1b1c07653c48ca48b2a77f68e4db975f7070c30149698e5e76bc06cc9ebaab"
+  },
+  "SubjectHashesAfter": {
+    "tools/gui/mpv.py": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622",
+    "tools/gui/smoke_x11.py": "3d1b1c07653c48ca48b2a77f68e4db975f7070c30149698e5e76bc06cc9ebaab"
+  },
+  "HistoricalReports": [
+    {
+      "Path": "/tmp/mfp-gpui-xinput-review-g3etrsmt/report.json",
+      "SHA256": "4423b0ce53319dafebc276c97abf60ff63a0bf66dc16389ce7cbfa9729129ee2",
+      "Finding": "Original parsed-frame helper ignored partial trailing bytes"
+    },
+    {
+      "Path": "/tmp/mfp-gui-wire-recheck-gt8pmx3x/report.json",
+      "SHA256": "531db5396eb451d194cf639a3856e3777c5943c2d7a57b93bbca692fc96ac1e6",
+      "Finding": "First fix accepted generic upstream EOF/forced stop as successful completion"
+    },
+    {
+      "Path": "/tmp/mfp-gui-wire-recheck-gt8pmx3x/client-eof-only",
+      "SourceHashes": {
+        "tools/gui/mpv.py": "da228875fc999d0994c3e793762c9a2a6895357c1bac346f13acea3f91b11fb4",
+        "tools/gui/smoke_x11.py": "3d1b1c07653c48ca48b2a77f68e4db975f7070c30149698e5e76bc06cc9ebaab"
+      },
+      "Finding": "Separate client_eof still accepted local shutdown induced by capture.close; failing controls preserved"
+    }
+  ],
+  "VerifiedFix": [
+    "raw_bytes returns a locked copy preserving every byte, including any unterminated suffix.",
+    "verify_complete explicitly rejects stopped capture, missing worker finish, missing genuine client EOF, recorded failure and any raw byte mismatch. Explicit checks survive python-O.",
+    "Worker tags client_eof only on GUI client recv0 while not stopped. Upstream EOF terminates fail-closed and cannot certify an exact prefix.",
+    "Smoke sends WM_DELETE_WINDOW, waits actual app exit, checks exit0 in normal interpreter mode, waits worker completion, then calls strict verifier before capture.close.",
+    "Successful verifier after finished is a stable snapshot: no future worker writes occur after finally sets finished. GUI source EOF establishes no further bytes on that stream.",
+    "Failure finally preserves full raw bytes; nested finally still closes capture and all spawned process groups."
+  ],
+  "SocketTests": {
+    "Profiles": [
+      "Python default",
+      "Python-O"
+    ],
+    "CasesPerProfile": 388,
+    "ControlsPerProfile": 7,
+    "RaceStopAndFragmentedPerProfile": 301,
+    "ControlledBothReadyOrdersPerProfile": 80,
+    "UnexpectedResults": 0,
+    "ControlNames": [
+      "gui-eof-control",
+      "partial-tail",
+      "full-extra",
+      "incomplete-open",
+      "upstream-eof",
+      "forced-stop",
+      "no-client-stop"
+    ],
+    "RaceMethod": "200 simultaneous suffix/upstream shutdown trials and100forced-stop trials, plus a102400-byte valid17-byte-fragment control per profile. Ordinary simultaneous trials selected upstream first; that fact is retained in race-summary, not presented as coverage of both read orders.",
+    "ControlledOrderMethod": "Private selector wrapper pauses the worker before its second real select. Actual GUI socket queues1/17/4097/65539suffix bytes then write-EOF, and upstream socket queues EOF. Both sockets must be truly readable. Wrapper reorders only these real ready keys to exercise GUI-first and upstream-first,10trials each length/order/profile. No fake socket data/events or production algorithm edits. GUI-first records some suffix; upstream-first records only prefix. Both reject, never certifying missing GUI EOF.",
+    "RawComparison": "Partial tail and extra full frame reject after actual GUI EOF; exact complete control passes; incomplete live connection, upstream-only EOF and explicit close reject in both profiles."
+  },
+  "NativeReplay": {
+    "Result": "PASS",
+    "Binary": "/home/node/.t3/projects/multifunplayer-linux/target/debug/multifunplayer",
+    "BeforeAfterSHA256": "228fbea4d14541fb9e1054e7c67bb31a04fc9a2a60e8afd2e6711ec08e00b7b6",
+    "RawByteCount": 593,
+    "FrameCount": 11,
+    "EntireRawEqualsIndependentExpected": true,
+    "Environment": "Copied final harness, actual native GPUI executable, actual mpv, isolated Xvfb/proot keyboard bindings, Mesa25 lavapipe. All screenshots/logs private.",
+    "Lifecycle": "Normal WM_DELETE_WINDOW shutdown; strict final helper requires genuine GUI EOF and non-stopped capture before full-byte comparison.",
+    "NoIndependentWholeGuiBuild": "Existing application binary executed, unchanged hash before/after. No root build or coordinate corpus repeated."
+  },
+  "RemainingLimits": [
+    "Accepts GPUIV002 capture completeness only. Does not alter broader XInput report limitations, floating-point coordinate precision, marker clipping, popup support, layout rounding, original feature/visual parity or product verdict.",
+    "Native replay used normal Python; other smoke asserts still disappear under-O. Only strict completion verifier and these actual-socket controls are explicitly approved under-O.",
+    "Upstream EOF can end capture before buffered GUI suffix is recorded; current design intentionally rejects rather than certifying an incomplete prefix. This is fail-closed evidence tooling, not a lossless general proxy claim.",
+    "No full native process ownership/network security review is implied by this narrow regression; synchronous execute helper and unrelated GUI assertions are outside scope."
+  ],
+  "FindingsClosed": [
+    "GPUIV002 partial-tail omission",
+    "GPUIV002a generic worker-finish false EOF acceptance",
+    "Local forced-stop induced EOF false acceptance"
+  ],
+  "OutstandingFindingsInThisScope": [],
+  "EvidenceSHA256": {
+    "source-hashes.json": "b2492e5ae89ae6fa215a81b2a545083a5bef991833b6232383b8a43c98067140",
+    "probe.py": "728db6cf59dd157e3aa8937613d4dfc7de55e623106bfca4ec726e3c4ccc2c2d",
+    "controls-default.json": "8200167918a8edb5262505e6421d0c6afd7afc0fcae4d3d3f9e5b3be9e5864d0",
+    "controls-optimized.json": "8200167918a8edb5262505e6421d0c6afd7afc0fcae4d3d3f9e5b3be9e5864d0",
+    "races.py": "6b7a13918f4199bd11d052423747a83dc5ab799f62f6a034f5175fbab24656c2",
+    "races-default.json": "4dda35432aa6c7d99ff8687cd162b2b121ef1d53b10773d79e9f82134ddbb703",
+    "races-optimized.json": "4dda35432aa6c7d99ff8687cd162b2b121ef1d53b10773d79e9f82134ddbb703",
+    "race-summary.json": "88688c36a2fc6e3c15db360a4f612f4dc2b8a758ad72250b4037d01ed59bf89d",
+    "ordered_race.py": "6b148248c2ab9a2be0a58e8077410d1101b06ccd636428f19d03be1e1698e14a",
+    "ordered-race-default.json": "09abb7fb2a8041949c9f5ac9bd7631c8766176b52e871fa7d1f254d1da01fac0",
+    "ordered-race-optimized.json": "09abb7fb2a8041949c9f5ac9bd7631c8766176b52e871fa7d1f254d1da01fac0",
+    "run-native.py": "2e5bc7f728592f067694b5081a3c8c4cd348ed66a835c27ecb60e21eb06ba3dd",
+    "native.log": "e7e5329bdf303091efc08ba3e3a68815a1cc9068950787ba1919a72a60633985",
+    "native-xvfb.log": "87e9572cf030493a1f7ba83d385129046b224374ca1414911674b30fc44276d7",
+    "binary-before.sha256": "43a4c3a17245aaa335098a09da2b40cabe815cd860857d1018d7e6020d74d886",
+    "snapshot/tools/gui/mpv.py": "53031f4f0b959bf0f89bef28a9130eba585308134f6c61373e7cf0213f999622",
+    "snapshot/tools/gui/smoke_x11.py": "3d1b1c07653c48ca48b2a77f68e4db975f7070c30149698e5e76bc06cc9ebaab",
+    "native-artifacts/openbox.log": "6f748c3cd02a858c087697c3afac639205c62b7b206558bd40d1bcbd98165a5c",
+    "native-artifacts/mpv.log": "6004fbcf9f13944fc7bb0a099b79fd51104679e5a2c6ef62c5888122a8385686",
+    "native-artifacts/app.log": "c9f735ffbdcd74a802ff9482a9c973b669beef55b66b9588148c012fa73d7d6f",
+    "native-artifacts/backend-seek-baseline.json": "aedc0d16c1ceb3a7fc973739e5081a0844c0d9e309a1e3b5e14d9351d195834e",
+    "native-artifacts/initial.png": "2cbcdf2b095f10ced3125f7e7250d3b285dab72380c4b842369cbb0ed1e3fc8f",
+    "native-artifacts/expanded.png": "fe234fed2feb6fc09095a27646e44ee40504282658db78c730566d5bceec0d0a",
+    "native-artifacts/markers.png": "def8ef379aafa104c6489767c87795b808dbda44ecceeaa8c3c1999eddfb7429",
+    "native-artifacts/mpv-seek.png": "31e0b94b60c2736bc38beeb069684563c794f5f0f692caa7060cfd4593f79632",
+    "native-artifacts/last-state.png": "31e0b94b60c2736bc38beeb069684563c794f5f0f692caa7060cfd4593f79632",
+    "native-artifacts/gui-wire.jsonl": "6c4fc01820e870391c4ee347ed7e938385302da6498b2610867fa1a059122fdb"
+  },
+  "WriterProvenance": "All review files/build-free probes/artifacts private under /tmp/mfp-gui-wire-recheck-gt8pmx3x. No production edits. Explicit parent fixes snapshotted separately; initial failed evidence retained unchanged. Final subject hashes verified before/after."
+}

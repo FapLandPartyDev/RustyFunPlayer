@@ -1,0 +1,152 @@
+{
+  "schema": "mfp-withdrawn-independent-review-v1",
+  "scope": "Historical native DeoVR and HereSphere local-protocol source-card experiments; review terminated at explicit user exclusion",
+  "verdict": "WITHDRAWN / NOT ACCEPTED: user excluded both sources. Captured component successes remain historical evidence only.",
+  "termination": {
+    "instruction": "Parent relayed explicit user exclusion: end review now, retain captured evidence, carry shared endpoint issue to remaining adapters.",
+    "no_additional_runs_after_instruction": true,
+    "production_edits": false,
+    "guest_runs": false
+  },
+  "subjects": {
+    "initial": {
+      "elf_sha256": "47568de1b3ac2aa1db84f9ae7a8a0248512cacdf6f85b3baff34404da0dba21c",
+      "original_elf": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/vr-player-app",
+      "original_launcher_sha256": "302a056a0de36404a3908b0828f20504669ff4f9b0d2dd01410be64ac469835d",
+      "displays": [
+        196,
+        197
+      ]
+    },
+    "fixed": {
+      "elf_sha256": "e4779539f785c1ff96bd30d26bbfc3018e33ca1ecb6d06faecd50c3513401194",
+      "original_elf": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/vr-player-fixed-app",
+      "launcher_sha256": "009b0cf4640557bb0a6bc30cc144ba93eea5a7979ccb9b23f9700c80edfa038c",
+      "previous_failed_subject": "/tmp/mfp-vr-player-independent-review-5m2hd2a_"
+    },
+    "source_binding_limit": "Copied relevant source snapshots and exact runtime ELFs retained. No independent reproducible full source-to-binary build performed."
+  },
+  "historical_initial_result": {
+    "elf_sha256": "47568de1b3ac2aa1db84f9ae7a8a0248512cacdf6f85b3baff34404da0dba21c",
+    "ordinary_deovr": "PASS: endpoint edit, protocol, local-library script, Serial low/high targets, manual disconnect and restart auto-connect.",
+    "ordinary_heresphere": "PASS: local resource URI wins over wrong path; live EOF auto-reconnect and restart;4sessions/4closed.",
+    "null_resource_failure": {
+      "status": "REPRODUCED native failure",
+      "input": "resource:null plus valid local path, playerState1, duration30,currentTime0,playbackSpeed1",
+      "expected_source_contract": "Original JsonExtensions.TryToObject<string> returns false for Null, so HereSphere falls back to valid path.",
+      "observed": "TCP remains Connected and keepalives flow, but local script and chapters do not load; native fixture times out.",
+      "evidence": "/tmp/mfp-vr-player-independent-review-5m2hd2a_/here-null",
+      "log": "/tmp/mfp-vr-player-independent-review-5m2hd2a_/here-null.log",
+      "later_fix": "Fixed candidate loads this fallback; historical failure retained."
+    }
+  },
+  "historical_fixed_flows": {
+    "deo-extended": {
+      "status": "Completed historical local probe; not milestone acceptance",
+      "sessions": 4,
+      "closed_sessions": 4,
+      "keepalives": 14,
+      "serial_frames": 1457,
+      "serial_commands": 8742,
+      "raw_matches_jsonl": true,
+      "trace_seconds": 14.676624679937959,
+      "native_log": "PASS native deo_vr protocol fixture, local script, Serial TCode and restart\n",
+      "sr6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-vr-player-fixed-review-j3trsv0m/deo-extended/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 8742 serial commands; six axes reached exact targets\n",
+      "source_tcp_raw_trace": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/deo-extended/peer-evidence.json",
+      "saved_settings": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/deo-extended/settings-final.json"
+    },
+    "here-null-extended": {
+      "status": "Completed historical local probe; not milestone acceptance",
+      "sessions": 4,
+      "closed_sessions": 4,
+      "keepalives": 13,
+      "serial_frames": 1383,
+      "serial_commands": 8298,
+      "raw_matches_jsonl": true,
+      "trace_seconds": 14.094964114017785,
+      "native_log": "PASS native here_sphere protocol fixture, local script, Serial TCode and restart\n",
+      "sr6_log": "\n> verify\n> tsx verify.ts /tmp/mfp-vr-player-fixed-review-j3trsv0m/here-null-extended/serial-wire.jsonl --live\n\nPASS independent SR6 emulator: 8298 serial commands; six axes reached exact targets\n",
+      "source_tcp_raw_trace": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/here-null-extended/peer-evidence.json",
+      "saved_settings": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/here-null-extended/settings-final.json"
+    }
+  },
+  "natural_layout_probe": [
+    {
+      "player": "deo_vr",
+      "expanded": [
+        600,
+        510
+      ],
+      "collapsed": [
+        600,
+        444
+      ],
+      "reexpanded": [
+        600,
+        510
+      ],
+      "source_body_delta": 66,
+      "exit": 0
+    },
+    {
+      "player": "here_sphere",
+      "expanded": [
+        600,
+        510
+      ],
+      "collapsed": [
+        600,
+        444
+      ],
+      "reexpanded": [
+        600,
+        510
+      ],
+      "source_body_delta": 66,
+      "exit": 0
+    }
+  ],
+  "captured_behavior": [
+    "Both fixed local peers sent approximately1Hz telemetry with immediate control replies and numeric-string clocks.",
+    "HereSphere null-resource fallback loads local script; explicit whitespace resource still resets, and restoring same media reloads.",
+    "DeoVR missing-path resets clear script and reachesL05000 fallback; restoring path reloads.",
+    "Each fixed flow exercised UI endpoint edit, connect, serial target3200/6799, play/pause/seek, manual disconnect, enable auto-connect, remote EOF\u2192live reconnect, normal close, persisted endpoint and startup reconnect;4sessions/4closed.",
+    "Both exact serial captures replayed with original wall-clock gaps through pinned EroScripts SR6 emulator15a0c58793ebecba599a2c2cd9e2a12166ce6353;8,742 and8,298commands reached exact six-axis final targets.",
+    "Both source cards naturally fit600\u00d7510, collapse to600\u00d7444 and re-expand to600\u00d7510 without manual resize. This confirms66px local body delta only, not a matched Windows visual pass."
+  ],
+  "required_shared_followup": {
+    "id": "ENDPOINT-CLIP-001",
+    "status": "OPEN; carry to retained adapters",
+    "observation": "After editing a five-digit port, the disabled endpoint may retain horizontal scroll and hide leading digits. Fixed Here screenshot shows trailing393 while saved endpoint is127.0.0.1:50393; fresh unedited23554 layout shows all five digits. Connection and persistence use the full value, but active endpoint is not fully readable.",
+    "evidence": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/here-null-extended/path-restored.png",
+    "saved_value_source": "/tmp/mfp-vr-player-fixed-review-j3trsv0m/here-null-extended/settings-final.json",
+    "affected_shared_code": "EndpointFields in crates/mfp-ui/src/app/source.rs (byte unchanged versus HEAD at review time); likely caret scroll/padding at40px max width.",
+    "limit": "Visual observation preserved; review stopped before further measurement or fix. No new run authorized after exclusion."
+  },
+  "source_visual_comparison": {
+    "reference": "Authenticated upstream MIT1.32.1 source/XAML; no matched native DeoVR/HereSphere screenshot available.",
+    "structure": "Original toolbar36px with Connect19px andAuto-connect20px icons; endpoint-only body margin20,24px text boxes; native has matching compact structure and66px body.",
+    "remaining_minor_differences": [
+      "Endpoint input font12 versus original inherited13.",
+      "Native disabled endpoint keeps dim solid underline; original uses dashed disabled adorner and hover primary-color feedback."
+    ],
+    "no_visual_approval": true
+  },
+  "protocol_reference": {
+    "url": "https://deovr.com/documentation",
+    "section": "8.Remote control; page labels this DeoVR Classic documentation",
+    "checked_contract": "TCP23554,4-byte UTF8-byte-length prefix, zero-payload ping, client packets about every second,3-second peer idle timeout, path/duration/currentTime/playbackSpeed/playerState with0playing/1paused.",
+    "access_provenance": "Read successfully through web tool; separate raw urllib download returned403 and error is retained. No actual headset/player was used.",
+    "upstream_source": "Local copied MIT MediaSource classes/XAML and JsonExtensions are retained under initial source snapshot."
+  },
+  "limitations": [
+    "Both VR adapters are now excluded from the requested product scope; no further validation or inclusion is recommended here.",
+    "No actual DeoVR/HereSphere runtime, headset, Windows/macOS or installedNixOS acceptance.",
+    "Local-library repository only; no private HereSphere repository/API or plugin context integration approval.",
+    "No fullJSON.NET coercion/rawUTF16/exception grammar parity: typed protocol strings/numbers and selected numeric-string cases only.",
+    "Manual5-second timeout and128KiB packet bound differ from unbounded original; adversarial saturation/write-failure drain and concurrent source switching were not independently probed in this slice.",
+    "Original localhost process-name gate is omitted to allow ordinary native local peers; this is a known functional extension.",
+    "Temporary media/script files were created by preserved deterministic fixture function and deleted on exit; raw protocol, config, screenshots and script-generator source remain.",
+    "Source/compact screenshots are source-guided evidence only; wholeUI/release parity remains open."
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "schema": 2,
+  "status": "PASS_NATIVE_CAPTURE_TEST_INITIAL_COVERAGE_PARTIAL",
+  "scope": "Initial native Windows reference states only; 2289 GUI requirements, Rust parity and first commit approval are outside this test",
+  "bundle": {
+    "archiveSha256": "3603d24b335db7204e128fc8880fae6d1b41072d56ce54d13ee0ca77c32908f8",
+    "archiveSize": 37612,
+    "source": "Exact base64 ZIP from user message; size and SHA verified before extraction/execution",
+    "files": [
+      {
+        "path": "global.json",
+        "sha256": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+        "match": true
+      },
+      {
+        "path": "Provenance.cs",
+        "sha256": "35cf73ddf3e90dc945d7839a79100244b226b020af7ed8e05bc285df7d1adee8",
+        "match": true
+      },
+      {
+        "path": "capture.ps1",
+        "sha256": "21482bb12f5f236ce7915229b0abdefcf1adb107c183c0ae58b4eb8a5370ab70",
+        "match": true
+      },
+      {
+        "path": "StateEvidence.cs",
+        "sha256": "f863f24d721ca73ed92c7a8ab1de455978f40f75b9799845f05fa44141b9fd31",
+        "match": true
+      },
+      {
+        "path": "WindowReference.csproj",
+        "sha256": "00cd64e78ce6b5141a415634bdbfb774f2d5f29983dcc99b08792dcec64812e7",
+        "match": true
+      },
+      {
+        "path": "packages.lock.json",
+        "sha256": "04311f831d71befedc72f7080c39274d1aef5b49e440bc372977161f1800496d",
+        "match": true
+      },
+      {
+        "path": "Program.cs",
+        "sha256": "02460ffa9b87f88ae3486824d6bec9ab11e14163800554a4097bbefbb1dd60f0",
+        "match": true
+      },
+      {
+        "path": "README.md",
+        "sha256": "201bfdccd9d93f09a5826a916ce58c7eef447938cab711171fabc0958844d179",
+        "match": true
+      },
+      {
+        "path": "DoubleBitsConverter.cs",
+        "sha256": "24585855a67469d0b1d1ed380d9dbf1b2f9848fb60ca47549582cad2fcce6e3c",
+        "match": true
+      },
+      {
+        "path": "Native.cs",
+        "sha256": "622ba1d3af75b7228483e2fcef16c18bb9fc52a637a2f760fcb029a29c7f445e",
+        "match": true
+      },
+      {
+        "path": "bin/Release/net9.0-windows/WindowReference.dll",
+        "sha256": "9caa8bab078a91caa74b54b398f4f481f1c9c2d7e4062111db806c179a05a281",
+        "match": true
+      },
+      {
+        "path": "bin/Release/net9.0-windows/WindowReference.deps.json",
+        "sha256": "f021090d19844147772c1d412ac51b100e20ef8fc60f5d4a8939a7bbdf792050",
+        "match": true
+      },
+      {
+        "path": "bin/Release/net9.0-windows/WindowReference.runtimeconfig.json",
+        "sha256": "fe6806d09ea772015c1617e30778de38a3b8f18bc1ca0f3cc950779a7652ef8e",
+        "match": true
+      }
+    ]
+  },
+  "runtime": {
+    "PackageVersion": "9.0.0",
+    "NativeModules": [
+      {
+        "Module": "coreclr.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.0\\coreclr.dll",
+        "Sha256": "8324c9324006bd22f33ad109f8d30d677c349942ae322a5612599908d2ed8663",
+        "ProductVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+        "FileVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3"
+      },
+      {
+        "Module": "clrjit.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.0\\clrjit.dll",
+        "Sha256": "fd1a7c2382d7e9184c8eccecd3b40222875303ec23c7555cc4bfba869602862f",
+        "ProductVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+        "FileVersion": "9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3"
+      },
+      {
+        "Module": "PresentationNative_cor3.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App\\9.0.0\\PresentationNative_cor3.dll",
+        "Sha256": "55795fe646eb3fcd6388ae50fdab844f51ed44df286289d320e1976b3ef70653",
+        "ProductVersion": "9.0.0-rtm.24474.4 @Commit: c7dea8ec4c32ed09d3cedbdd1f967a276b3f75c0",
+        "FileVersion": "9,0,24,47404 @Commit: c7dea8ec4c32ed09d3cedbdd1f967a276b3f75c0"
+      },
+      {
+        "Module": "wpfgfx_cor3.dll",
+        "Path": "C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App\\9.0.0\\wpfgfx_cor3.dll",
+        "Sha256": "8742dabb23d84d79c08013a04a52904e8157278c7257e61ecc5689ff462abe10",
+        "ProductVersion": "9.0.0-rtm.24529.2 @Commit: a04736acb8edb533756131d3d5fc55f15cd03d6a",
+        "FileVersion": "9,0,24,52902 @Commit: a04736acb8edb533756131d3d5fc55f15cd03d6a"
+      }
+    ]
+  },
+  "runtimePinProvenanceSha256": "db86339c80f3c5c91590aafe3be0b552a6e98c1ed094e56cdc666cf9186bd000",
+  "runtimePinProvenance": {
+    "MetadataUrl": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/9.0/releases.json",
+    "MetadataSha256": "7cc4de7ebb00fa4f4c35fe2df0af4b94e90c6590e6e3514f35b57c235c6b02e1",
+    "PackageVersion": "9.0.0",
+    "Rid": "win-x64",
+    "Packages": [
+      {
+        "Family": "runtime",
+        "Url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.0/dotnet-runtime-9.0.0-win-x64.zip",
+        "Sha512": "23ae6ce34fe1271a5a48675a9cb7ed728af4be4014a7ee4a6a60a84fc23e55b50a5cafd7ec20197bd73ee47901e4239e0c4cd8fd0f5deeb34cc3da1de3960e46",
+        "Bytes": 35994848
+      },
+      {
+        "Family": "windowsdesktop",
+        "Url": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.0/windowsdesktop-runtime-9.0.0-win-x64.zip",
+        "Sha512": "b1c4a49d33cebaee3abcec44d151ba49784a5f221daaba3fc16249386fbd285a97bdd29124dc290b5615071a1f45be9bb0fd8c173626de20a0b7d2e399880d13",
+        "Bytes": 39141752
+      }
+    ],
+    "NativeModules": {
+      "clrjit.dll": {
+        "Entry": "shared/Microsoft.NETCore.App/9.0.0/clrjit.dll",
+        "Sha256": "fd1a7c2382d7e9184c8eccecd3b40222875303ec23c7555cc4bfba869602862f",
+        "Package": "runtime"
+      },
+      "coreclr.dll": {
+        "Entry": "shared/Microsoft.NETCore.App/9.0.0/coreclr.dll",
+        "Sha256": "8324c9324006bd22f33ad109f8d30d677c349942ae322a5612599908d2ed8663",
+        "Package": "runtime"
+      },
+      "PresentationNative_cor3.dll": {
+        "Entry": "shared/Microsoft.WindowsDesktop.App/9.0.0/PresentationNative_cor3.dll",
+        "Sha256": "55795fe646eb3fcd6388ae50fdab844f51ed44df286289d320e1976b3ef70653",
+        "Package": "windowsdesktop"
+      },
+      "wpfgfx_cor3.dll": {
+        "Entry": "shared/Microsoft.WindowsDesktop.App/9.0.0/wpfgfx_cor3.dll",
+        "Sha256": "8742dabb23d84d79c08013a04a52904e8157278c7257e61ecc5689ff462abe10",
+        "Package": "windowsdesktop"
+      }
+    }
+  },
+  "executableSha256": "6c1500e3cbe1bdc6f39e2323bbf4a602e049c719eef7aa90ba037014c39efb21",
+  "installedReleaseFiles": {
+    "Buttplug.Net.dll": "9076d621c0d0a6b638c4e30a1b7b23917190e66c13810557b3c56d98fe92aff3",
+    "Buttplug.Net.NewtonsoftJson.dll": "d6453de00fcdf0c379cd818682615363730be0ac82c96d603d8c98cd39104ce9",
+    "ControlzEx.dll": "3eceee9042e90da4a433007729778f72516f762599f7920839c751e180a47cb0",
+    "MahApps.Metro.dll": "8287fa1fe7e02d1d6bf38715276a3f5c71f2cd18f2a3ae4c8782ab722e6f90a4",
+    "MaterialDesignColors.dll": "9b57ea4710d170ccb780d97a118b1e735472aaa8ba80dcff0d6c823213697e08",
+    "MaterialDesignThemes.MahApps.dll": "273c9790fb67ed16695aa276ceb94fdbfc504a57735ec79f7d8d12913d94cb41",
+    "MaterialDesignThemes.Wpf.dll": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+    "Microsoft.CodeAnalysis.CSharp.dll": "53302acca07700e9bb10dcf21034435d6e0454c8eebf2481164ec13e520004c9",
+    "Microsoft.CodeAnalysis.dll": "395736b2d0e02be77bedc3847b269da7a93bf8e49cd3431a4a8e68d2c52d5846",
+    "Microsoft.Xaml.Behaviors.dll": "8f782ad7adfdeeaa933183065aa7a0be9387abce6038e912455e78527b04adca",
+    "MultiFunPlayer.deps.json": "2b257b2b48867809d14ceee8f1cc802cd14c0f41934f584e1b42414c7276bf82",
+    "MultiFunPlayer.dll": "17fe2172b49590e67f588f2a3fee7ffd23341bc8faa0866efeb983f6cfea292c",
+    "MultiFunPlayer.exe": "6c1500e3cbe1bdc6f39e2323bbf4a602e049c719eef7aa90ba037014c39efb21",
+    "MultiFunPlayer.runtimeconfig.json": "05917b409d59af31bc8d3021bc06302a0c21c7d05b449603d6cc9f0301a2b66c",
+    "Newtonsoft.Json.dll": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b",
+    "NLog.dll": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+    "RawInput.Sharp.dll": "d38c2ae9fbc0f3c8043dab393d383395a92dbbe2c49813f4bcbd073d8e4f626c",
+    "Stylet.dll": "76420707fb313586644da472457a0ee457a6482d5a5c956e8896b3f5a183a535",
+    "System.CodeDom.dll": "394291fe777f4e8169efb5e9acaec26e847bd228066f099973d291802db39957",
+    "System.IO.Ports.dll": "3c44f1d11ffbba88c3dbcc4d87002a03df52a07b185efc9c289a6c08e19b10a7",
+    "System.Management.dll": "a1b253c9c2191b019177aadb21b8d740a46cd2d88c185971dadc7dfd4d26b5ec",
+    "Vortice.XInput.dll": "2cc9a69c25496f63c8dba3134e7c27983976b4621da2c929595b82dcf58fe7c8"
+  },
+  "configuration": {
+    "selectedDevice": "TCode-0.3",
+    "theme": {
+      "EnableColorAdjustment": false,
+      "PrimaryColor": "#FF718792",
+      "Contrast": "Medium",
+      "ContrastRatio": 4.5,
+      "IsDarkTheme": false
+    },
+    "initialSha256": "57d994bde43b8e4c6b28d5c1162fde6aec39fddccb6e8014f2213c368fda47a6",
+    "savedSha256": "5651fa83ff56c6d95182da0c1392620ac8fa95c13fa74cee3b95089e7e94cbcc",
+    "savedOrientation": "Horizontal",
+    "inversionRestored": true,
+    "fixtureFiles": [],
+    "pluginFiles": [],
+    "changes": [
+      {
+        "path": "Script.AxisContentVisible",
+        "initial": false,
+        "saved": true
+      },
+      {
+        "path": "AppOrientation",
+        "initial": "Vertical",
+        "saved": "Horizontal"
+      },
+      {
+        "path": "WindowHeight",
+        "initial": 408,
+        "saved": 410
+      },
+      {
+        "path": "MediaSource.Items",
+        "initial": [],
+        "saved": [
+          "MPV"
+        ]
+      },
+      {
+        "path": "MediaSource.ActiveItem",
+        "initial": null,
+        "saved": "MPV"
+      }
+    ]
+  },
+  "requiredInitialStates": {
+    "idle": "PASS: idle-default natural600x408 at96DPI",
+    "mpv": "PASS: mpv-source-expanded600x545 disconnected",
+    "l0": "PASS: l0-settings-expanded600x538; File/Offset/Scale panel, toolbar inventory and five owned popups; interpolation/auto-home popup retries incomplete",
+    "rootSettings": "PASS: General, Device, Theme, Input, Shortcut; XInput/Shortcut Settings sub-tabs and Device bottom scroll also captured",
+    "horizontal": "PASS: horizontal-default1200x410; original ComboBox SelectionPattern verified Horizontal"
+  },
+  "states": [
+    {
+      "id": "horizontal-default",
+      "width": 1200,
+      "height": 410,
+      "dpi": 96,
+      "hwnd": "30184",
+      "files": {
+        "window.png": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50",
+        "client.png": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50",
+        "automation.json": "ade4698e26cdea30da82550c96c0c7d8aff6a1f9dc83b3c568657f06476bfa5e",
+        "state.json": "e86708eb1fd5d4e6f0db403932027dfae5b7d6e4f653d106f5b57c64acf5519d"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 56
+    },
+    {
+      "id": "idle-default",
+      "width": 600,
+      "height": 408,
+      "dpi": 96,
+      "hwnd": "30184",
+      "files": {
+        "window.png": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f",
+        "client.png": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f",
+        "automation.json": "7e0dc614d98826ea845fc8e5af376c3be4fc07d9a345a657918c76bfff207f71",
+        "state.json": "899a9b0d542e2d9eaecd7ed0e07117e32a025771cc4912f627ab961a94e1f976"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 53
+    },
+    {
+      "id": "l0-popup-bypass",
+      "width": 180,
+      "height": 171,
+      "dpi": 96,
+      "hwnd": "b0344",
+      "files": {
+        "window.png": "72223e0f5d61fe6ec82ca2165a404d4a5b3a77a4f1d267cda93888328c421e9a",
+        "client.png": "72223e0f5d61fe6ec82ca2165a404d4a5b3a77a4f1d267cda93888328c421e9a",
+        "automation.json": "6f6d086956cf97d4f75b5be55d6bb3614e6d8c774d22f6a92d41ba27fe3c2d1f",
+        "state.json": "5c961d45c9bb431704d659a48fa3091e9558fc65d43fefeb92409c068a107d00"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 11
+    },
+    {
+      "id": "l0-popup-link",
+      "width": 130,
+      "height": 99,
+      "dpi": 96,
+      "hwnd": "d0344",
+      "files": {
+        "window.png": "1953173d846cba29d5f8dca10c19090e747c72ced8d0a3364fca885bede207c3",
+        "client.png": "1953173d846cba29d5f8dca10c19090e747c72ced8d0a3364fca885bede207c3",
+        "automation.json": "fbd510177b9f4afee15fd4a9fcd91ec47dd0f3a96afcad16dc571d767edfb637",
+        "state.json": "b48b22633fa2ed8d1d7c192fccf52d807834f6e801ed039e4d22e2b376d3f0ed"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 7
+    },
+    {
+      "id": "l0-popup-motion",
+      "width": 280,
+      "height": 101,
+      "dpi": 96,
+      "hwnd": "2f035a",
+      "files": {
+        "window.png": "7b68e03f75db7e51101eef18ada22851cf20be0b18858682225e110c0aeacadf",
+        "client.png": "7b68e03f75db7e51101eef18ada22851cf20be0b18858682225e110c0aeacadf",
+        "automation.json": "64f90e3c33f117d669f46db7302286d1560ff59ecd441682fbcf88becaa5bb0b",
+        "state.json": "57117b365e24229f23694650cfbe2e9d1193e432c9c6b82d18fdc13ce32c6aa2"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 10
+    },
+    {
+      "id": "l0-popup-smart-limit",
+      "width": 225,
+      "height": 423,
+      "dpi": 96,
+      "hwnd": "a0356",
+      "files": {
+        "window.png": "2fc761b43201c6a09e79d8a6bd542ce10c8dfb1c820a4476866f35866f6d5b23",
+        "client.png": "2fc761b43201c6a09e79d8a6bd542ce10c8dfb1c820a4476866f35866f6d5b23",
+        "automation.json": "6137cfe365c4e178cb6c2fd17394b700eba209eb257902d284a2bdf6e8904512",
+        "state.json": "8ab606105066ddb778940499b8d4a5d9619b4d7212c7840b21bcbf2833564d98"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 43
+    },
+    {
+      "id": "l0-popup-speed",
+      "width": 230,
+      "height": 123,
+      "dpi": 96,
+      "hwnd": "4037c",
+      "files": {
+        "window.png": "4838c8278ad2f5234821a8679e8f6c0fb03adce42d13a3091032ff6960929561",
+        "client.png": "4838c8278ad2f5234821a8679e8f6c0fb03adce42d13a3091032ff6960929561",
+        "automation.json": "16ccf0704e4c5e2482357b9a4843c9cdfa03a8146fb416276c15e85517ac809e",
+        "state.json": "e10428387961865bd1a24c33d8c62a643cbca5e90bd002dd6b229485c1d58cd6"
+      },
+      "review": "NONBLANK_CORRECT_CONTENT_LIVE_SCREEN_NOT_RECHECKED",
+      "rawNodes": 18
+    },
+    {
+      "id": "l0-restored-expanded",
+      "width": 600,
+      "height": 538,
+      "dpi": 96,
+      "hwnd": "30184",
+      "files": {
+        "window.png": "e763e63e209ed01ec58f643ef6d7d895f0316fc9237594e4239fad17de36fc89",
+        "client.png": "e763e63e209ed01ec58f643ef6d7d895f0316fc9237594e4239fad17de36fc89",
+        "automation.json": "0ed7dfa64a6a63512aa6d9e26a8af2249636d46bc20d8071b4ab39147c7a0468",
+        "state.json": "c80bfca73d67c4809a79f98e7b545ebf516c3699766620669e1c9d3a2d810bf0"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 56
+    },
+    {
+      "id": "l0-settings-expanded",
+      "width": 600,
+      "height": 538,
+      "dpi": 96,
+      "hwnd": "30184",
+      "files": {
+        "window.png": "74335d9cf116af532a99f3d8eb56ffec9d8a9fc0e49b950b74def087e5fde093",
+        "client.png": "74335d9cf116af532a99f3d8eb56ffec9d8a9fc0e49b950b74def087e5fde093",
+        "automation.json": "faf963044ba6de9e9ef52322d0c568b26db5722d29749013d8eccd9a7fc82441",
+        "state.json": "64b1bb05f74c3889abf702a66a27814a84bb37e24f98e229f7f74351843ee8f6"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 56
+    },
+    {
+      "id": "mpv-source-expanded",
+      "width": 600,
+      "height": 545,
+      "dpi": 96,
+      "hwnd": "30184",
+      "files": {
+        "window.png": "e354616173287a855851792e42927b07d03c29c5ed4c9cd52b7265bd9ca97f77",
+        "client.png": "e354616173287a855851792e42927b07d03c29c5ed4c9cd52b7265bd9ca97f77",
+        "automation.json": "52e1140b75c766651a4dda3d8f08fc873fbacf9e52143b4e16063215e486c205",
+        "state.json": "854765f6a47652197d37cf0e7755c8dcb2e885db2cc9601bb72c3087aa03deec"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 56
+    },
+    {
+      "id": "settings-device",
+      "width": 697,
+      "height": 800,
+      "dpi": 96,
+      "hwnd": "1e02ce",
+      "files": {
+        "window.png": "163109e2ee6ea14c4337406f32d1a7f18ba2544708cc58f7dcfb97e535bf1fee",
+        "client.png": "163109e2ee6ea14c4337406f32d1a7f18ba2544708cc58f7dcfb97e535bf1fee",
+        "automation.json": "143e000ae1971f5f9e779f151253d1a15d5b6d7a328c9937b1364d69a4797fc6",
+        "state.json": "1e7fbf57cd68a6df162265f9d5577be747229321c1fb413c4309dda8bf95a2c0"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 404
+    },
+    {
+      "id": "settings-device-bottom",
+      "width": 697,
+      "height": 800,
+      "dpi": 96,
+      "hwnd": "a0332",
+      "files": {
+        "window.png": "ffc79ce2a59310bbd555baf06f5c9f8aee65ac9d07123c26e4f04cc554ca619d",
+        "client.png": "ffc79ce2a59310bbd555baf06f5c9f8aee65ac9d07123c26e4f04cc554ca619d",
+        "automation.json": "3c04d09a829dcef36c6e84660339b9a3cd97cc9f12bd16a58224570778e1c396",
+        "state.json": "b41835833fd0416e96c71f6772f47e0cdcf1457d7ff570da2c071486fcf35208"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 374
+    },
+    {
+      "id": "settings-general",
+      "width": 570,
+      "height": 345,
+      "dpi": 96,
+      "hwnd": "1e02ce",
+      "files": {
+        "window.png": "6f35499bb138eaf64b868b96910c542ecef794ae9a377cd5861a25404d8943db",
+        "client.png": "6f35499bb138eaf64b868b96910c542ecef794ae9a377cd5861a25404d8943db",
+        "automation.json": "3f5fd8d51c382ff729f656504e5202f53be4217dc8cdeb2528c9433c0d017523",
+        "state.json": "cf017c2c6da550404fcb5fc420868ccbb8f03a74c7d5a78bfe39a901a7e2b0ed"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 39
+    },
+    {
+      "id": "settings-input",
+      "width": 570,
+      "height": 350,
+      "dpi": 96,
+      "hwnd": "1e02ce",
+      "files": {
+        "window.png": "bebd852fa8856813b80394a8d5184ba7b6f687bb787ca4fbff45e62a475157d0",
+        "client.png": "bebd852fa8856813b80394a8d5184ba7b6f687bb787ca4fbff45e62a475157d0",
+        "automation.json": "465869730af4bd9dbc702c98e3f08feba45cfbdfaf1d01f5a2c8e1ae93d1efea",
+        "state.json": "278a1c493d55789f66c076ecbf90e0c102c611fc30fe0870c188766bac44f174"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 92
+    },
+    {
+      "id": "settings-input-xinput",
+      "width": 570,
+      "height": 298,
+      "dpi": 96,
+      "hwnd": "a0332",
+      "files": {
+        "window.png": "5311bd1913aac35b8349f4b154570ab1cf103eb012b2d265d44690de548ec290",
+        "client.png": "5311bd1913aac35b8349f4b154570ab1cf103eb012b2d265d44690de548ec290",
+        "automation.json": "d37764ebe732a8cc30e006bc71db3b6ac39dc27e2a18f69aea7125e57f6819d1",
+        "state.json": "e9f743b070cdf27baea30b3952cff565d89ffdde2ad0e0f71dcd8b26bf737ef0"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 64
+    },
+    {
+      "id": "settings-shortcut",
+      "width": 660,
+      "height": 566,
+      "dpi": 96,
+      "hwnd": "1e02ce",
+      "files": {
+        "window.png": "d2e985801b4347974c5ffdd76f8f9c6bdf18e4052f1c83d9b4f3a1a7bf658ac7",
+        "client.png": "d2e985801b4347974c5ffdd76f8f9c6bdf18e4052f1c83d9b4f3a1a7bf658ac7",
+        "automation.json": "6080cc5be85afb1320ed23a358cba669f20b140a28a826e35dc511ba65e711d5",
+        "state.json": "9a86455690800604dd2bca62f83435b429bb02a8cf9586ad3bed22e3e226c5a3"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 38
+    },
+    {
+      "id": "settings-shortcut-settings",
+      "width": 660,
+      "height": 566,
+      "dpi": 96,
+      "hwnd": "a0332",
+      "files": {
+        "window.png": "ced7f62808a114dfa40ed262bb81adecc5dcac0139a68200955b20300cba8f08",
+        "client.png": "ced7f62808a114dfa40ed262bb81adecc5dcac0139a68200955b20300cba8f08",
+        "automation.json": "787a0edfad099a6d9c5d48fda05ed9c6d28187ac9197c55db316563b968d122b",
+        "state.json": "5021c3be463430825d3aa3b2948e3a1bb7ac8b5f7c55a5cb12379d87047147d3"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 38
+    },
+    {
+      "id": "settings-theme",
+      "width": 570,
+      "height": 580,
+      "dpi": 96,
+      "hwnd": "1e02ce",
+      "files": {
+        "window.png": "d0c89e3116356d3058731a3a5a54cb3722b042b9b278676e0c5f329d7f17d9ef",
+        "client.png": "d0c89e3116356d3058731a3a5a54cb3722b042b9b278676e0c5f329d7f17d9ef",
+        "automation.json": "14488bc1fb91734b93f695b81ea3f7d26f4630378642e1a34d2354dc60c31119",
+        "state.json": "fbd89d8597440c3fbec35af27ee652992698277fc50d092b1b170ede1726e2c7"
+      },
+      "review": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+      "rawNodes": 40
+    }
+  ],
+  "wrapper": {
+    "PSVersion": "5.1.26100.1591",
+    "results": [
+      {
+        "TargetStillRunning": true,
+        "FakePid": 3672,
+        "SameTargetStart": true,
+        "Milliseconds": 571,
+        "Error": null,
+        "State": "fake-zero",
+        "FailureExists": false,
+        "ManifestExists": true,
+        "FakeStillRunning": false
+      },
+      {
+        "TargetStillRunning": true,
+        "FakePid": 4484,
+        "SameTargetStart": true,
+        "Milliseconds": 215,
+        "Error": "Capture failed with exit code 7; see C:\\MFPReference\\capture-b8d1047b\\evidence\\fake-seven.stderr.txt",
+        "State": "fake-seven",
+        "FailureExists": true,
+        "ManifestExists": false,
+        "FakeStillRunning": false
+      },
+      {
+        "TargetStillRunning": true,
+        "FakePid": 5520,
+        "SameTargetStart": true,
+        "Milliseconds": 1028,
+        "Error": "Capture timed out after 1 seconds",
+        "State": "fake-timeout",
+        "FailureExists": true,
+        "ManifestExists": false,
+        "FakeStillRunning": false
+      }
+    ],
+    "repeatedEvidencePreserved": true
+  },
+  "priorFailuresPreserved": [
+    {
+      "source": "Provenance.cs:48",
+      "error": "System.IO.InvalidDataException: Expected original .NET9.0.0; loaded 9,0,24,52809 @Commit: 9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3\r\n   at Provenance.TargetRuntime(Process process)\r\n   at Program.Main(String[] args)",
+      "impact": "Runs installation verification, then rejects coreclr native resource ProductVersion before window capture and UIAutomation; no window/client PNG or manifest produced"
+    },
+    {
+      "source": "capture.ps1:49",
+      "error": "Capture failed with exit code ; see idle-default.stderr.txt",
+      "reproduction": {
+        "WaitReturned": true,
+        "ExpectedExit": 7,
+        "ExitCode": null,
+        "HasExited": true,
+        "Host": "5.1.26100.1591",
+        "Method": "Same Start-Process, WaitForExit, ExitCode sequence as supplied capture.ps1",
+        "Framework": "4.0.30319.42000"
+      },
+      "impact": "Windows PowerShell5.1 Start-Process/WaitForExit returns null ExitCode; capture failure record persists"
+    }
+  ],
+  "resizeClamp": {
+    "Dpi": 96,
+    "Client": [
+      0,
+      0,
+      600,
+      408
+    ],
+    "Window": [
+      340,
+      153,
+      940,
+      561
+    ],
+    "Method": "SetWindowPos on verified original HWND; no configuration file edits",
+    "State": "idle-600x480"
+  },
+  "visualEvidence": {
+    "idle": "Rendered window DC exact RGB match,244800 pixels; separately observed task guest live UI",
+    "mpv": "Rendered window DC exact RGB match,327000 pixels",
+    "l0": "First L0 expanded window DC differs2/322800 pixels; same live layout, no blank/stale content",
+    "horizontal": "Rendered window DC exact RGB match,492000 pixels",
+    "settings": "Independent live screen crops match opaque dialog content; differences include transparent margins, shadows, hover state and Device taskbar occlusion; no blank PrintWindow success accepted",
+    "layeredWindowDc": "Black DC images retained as failed diagnostics; never used to approve a PrintWindow dialog"
+  },
+  "validationTotals": {
+    "captures": 32,
+    "pass": 32,
+    "rawNodes": 2382,
+    "doubles": 8162,
+    "NaNs": 128,
+    "utf16Fields": 9721,
+    "unpairedObserved": 0
+  },
+  "incomplete": [
+    "L0 interpolation and auto-home popup attempts contain smart-limit instead; correct retries stopped after original speed popup ignored Escape",
+    "Per-popup live review of speed and nested XInput/Shortcut Settings/Device bottom not separately repeated; PrintWindow content and raw artifact validation pass",
+    "Full GUI inventory and port parity remain unverified"
+  ],
+  "limitations": [
+    "Full 2289 GUI requirement coverage",
+    "Rust implementation/visual parity or first commit approval",
+    "Synthetic unpaired-surrogate and signed-zero witnesses were not injected into original MFP; observed UTF16 and double records are validated",
+    "No 600x480 reference: original resize clamp finding is retained"
+  ],
+  "exploratoryAudit": [
+    "l0-panel-02 toggled InvertScript false->true, rather than changing a settings tab. l0-panel-03..09 opened original toolbar popups but selected the main HWND, so their PNGs omit popup content. Their StateEvidence original-values-unchanged declarations are incorrect; preserve as exploratory failed evidence. Inversion was explicitly restored false before l0-restored-expanded and later states.",
+    "settings-general/device/theme/input/shortcut were captured while underlying L0 inversion was true from exploration; root Settings control values themselves stayed at original defaults. Later saved config proves inversion restored false.",
+    "l0-popup-speed-limit/interpolation/auto-home contain the still-open smart-limit popup, not their intended popup; retained and invalid for those state labels."
+  ],
+  "sourceEvidence": {
+    "commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+    "repository": "https://github.com/Yoooi0/MultiFunPlayer",
+    "readOnlyUpstreamSourceSha256": {
+      "GeneralSettingsView.xaml": "43742031d3f1ec93d277ae243cd4365c8e1e5847d85100b80169c6680dcf9581",
+      "RootView.xaml": "4540fb99c4f6d5f9be334feb557bdc0d1fccbc4d40d213a08ce1e5e999895e6e",
+      "ScriptView.xaml": "f42527b6cef4181e2935974f2a275d5eef0d06b976435a6cfd2afb88ebb86336"
+    },
+    "layout": "RootView default ResizeMode=CanMinimize, SizeToContent=Height; original natural idle 600x408 at 96DPI is authoritative; never forced 600x480"
+  },
+  "cleanup": {
+    "ReleaseFiles": 22,
+    "NormalCloseRequested": true,
+    "FixtureFiles": [],
+    "FinalSelectedDevice": "TCode-0.3",
+    "FinalL0InvertScript": false,
+    "Exited": true,
+    "ReleaseArchiveSha256": "96018FC98D1C49F9BA6731691C2C05DDE789CEFE4E2473A5FB77837B4A5E13F2",
+    "InitialConfigSha256": "57D994BDE43B8E4C6B28D5C1162FDE6AEC39FDDCCB6E8014F2213C368FDA47A6",
+    "FinalTheme": {
+      "EnableColorAdjustment": false,
+      "PrimaryColor": "#FF718792",
+      "Contrast": "Medium",
+      "ContrastRatio": 4.5,
+      "IsDarkTheme": false
+    },
+    "FinalConfigSha256": "5651FA83FF56C6D95182DA0C1392620AC8FA95C13FA74CEE3B95089E7E94CBCC",
+    "PluginFiles": [],
+    "FinalOrientation": "Horizontal",
+    "NoSDKInstalled": true,
+    "BundleSha256": "3603D24B335DB7204E128FC8880FAE6D1B41072D56CE54D13EE0CA77C32908F8",
+    "AllReleaseFilesUnchanged": true
+  },
+  "resources": {
+    "verifiedUtc": "2026-11-17T23:33:24.409Z",
+    "taskOperationalFilesAbsent": {
+      "qemu.pid": true,
+      "qmp.sock": true,
+      "swtpm.pid": true,
+      "swtpm.sock": true,
+      "server.pid": true
+    },
+    "ports": [
+      {
+        "port": 5961,
+        "closed": true,
+        "code": "ECONNREFUSED"
+      },
+      {
+        "port": 18080,
+        "closed": true,
+        "code": "ECONNREFUSED"
+      }
+    ],
+    "personalVmAccessed": false,
+    "normalShutdownRequested": true,
+    "runbookCleanupSucceeded": true,
+    "pass": true
+  },
+  "artifacts": {
+    "hostEvidence": "/home/user/.t3/scratch/2026-11-17-act-as-the-test-sub-b8d1047b/capture-evidence",
+    "guestEvidence": "C:\\MFPReference\\capture-b8d1047b\\evidence",
+    "fullRemoteArchive": "C:\\MFPReference\\capture-b8d1047b\\native-test-evidence.zip",
+    "runbook": "/home/user/.t3/scratch/2026-11-17-act-as-the-test-sub-220e22bc/MFP-reference/windows-vm/RUNBOOK.md",
+    "guestHostUploads": "/home/user/.t3/scratch/2026-11-17-act-as-the-test-sub-220e22bc/MFP-reference/windows-vm/guest",
+    "fullHostArchive": "/home/user/.t3/scratch/2026-11-17-act-as-the-test-sub-b8d1047b/capture-evidence/native/uploads/b8-native-test-evidence.zip",
+    "fullHostArchiveSha256": "85d0858cefc7bf4e481fa8737b2caa3f39809233bfd15cc22a02fc1e12ac6daa",
+    "fullHostArchiveBytes": 3676716
+  },
+  "fullReportSha256": "a689220ea398d82d275f897318e8819ab29e9e1234c7ea23ebcf9bd7d8127e1f"
+}

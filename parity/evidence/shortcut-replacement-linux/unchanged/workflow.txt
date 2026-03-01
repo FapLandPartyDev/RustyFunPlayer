@@ -1,0 +1,1 @@
+PASS native GPUI shortcut → serial button → unchanged C# action → mpv → TCode L0=3200, including disabled state across restart

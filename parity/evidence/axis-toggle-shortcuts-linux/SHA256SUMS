@@ -1,0 +1,7 @@
+431c6e8e60f730ed8aebb54c93d71ba624772507255ff8c6a2e7f91f928f17a0  ./README.md
+fe5a78b2171fa8643932eabe761cbe681ec47ac4f3c141da2dbf245bcb61e329  ./independent.tar.gz
+b0f2785f8dd7d2d9c3dc31ae3a70ee234a71dc5ce14f7dc144d6da525e2247a2  ./managed-receipt.json
+5f7f017d65efdaa50ab6d3a61af5017c21419e1b276b4a94d742ec282833d842  ./ofs-regression.tar.gz
+cd60b5fc2e63629f91a7c1d01b1d8ab7bb463740411cbd260c496f6f7c06cb47  ./ofs-regression.txt
+82ff656650556c31f2ca573772d2c0c949def368fdc71bdbbc84b40a7e1aa371  ./wire-audit.json
+f017215e12e8e59daced1070bb714b0d8b33f52c2b9e0b3c209b025c53e2ac01  ./workspace-tests.txt

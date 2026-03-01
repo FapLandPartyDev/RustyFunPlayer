@@ -1,0 +1,7 @@
+# Native indexed Serial targets
+
+The reviewed executable `399162fac39961cb85b1ec0e3baa7f541a4fe506f2006c8f3b2ca4d15f79a2da` drove two independently configured kernel PTYs from real mpv. The two Polled workers received different exact ranges and interval extensions. Removing index 0 closed its PTY while index 1 kept writing and completed its pending hold. Re-adding index 0 created fresh Fixed settings. Restart restored both profiles and the selected tab. The original single-target profile passed through the same executable. [Independent review](independent-review.md) · [Verified archive](independent.tar.gz) · [Two native targets](dual-connected-selected-1.png)
+
+The pinned SR6 emulator accepted all 5,106 independently recorded commands. The maintained mixed-mode fixture exercises both ports, input from the nonselected target, restart, removal and index reuse. The parent replay verified 1,079 Fixed commands and 36 Polled commands. Clippy and 300 workspace tests passed. At 600 px, the single-row tabs scrolled while Add and Common Settings stayed visible. The Linux wheel direction follows the platform convention and differs from the original WPF mapping. [Parent native run](native-final.log) · [Fixed replay](fixed-sr6.log) · [Polled replay](polled-sr6.log)
+
+This milestone covers Serial instances. Installed NixOS results for this executable, physical devices, paired Windows visuals and the remaining output instance types remain open.

@@ -1,0 +1,12 @@
+# Native axis links and C# script callbacks
+
+The unchanged AutoConfigureL1 source from the EroScripts thread ran in the native .NET helper with real mpv and a kernel serial PTY. The fixture is 654 bytes with SHA-256 `2c1ea36c5575c869ee7e8354a16892b6f242f703e6d1ba90ebdc9fc44329a90a`. Obtain it separately from the original post and pass it to the smoke test with `--fixture`. [EroScripts source post](https://discuss.eroscripts.com/t/23006/1942)
+
+- The settings run enabled Priority without a target and kept the direct repository script. Choosing L0 applied scale 50% and offset −1 second to L1. The serial frame at the requested mpv position contained `L03750` and `L14250`. Clearing the target restored the direct script and retained the priority preference after normal exit. The independent SR6 emulator accepted 1,422 recorded commands. [Link settings](settings/link-target-and-priority.png) · [Saved settings](settings/saved-l1.json) · [Wire capture](settings/serial-wire.jsonl)
+- The drag-and-drop run started with an L0 link and loaded a direct L1 script through native Xdnd. The plugin restored 100% and 0 seconds, and the observed frame contained `L03875` and `L16499`. The independent SR6 emulator accepted 768 recorded commands. [Linked state](drop/linked-axis-settings.png) · [Direct state](drop/direct-axis-settings.png) · [Wire capture](drop/serial-wire.jsonl)
+
+The playback owner rejects a late adjustment for a superseded axis assignment. A matching clear event remains valid across a source reconnect until the axis receives a new assignment. The helper orders and joins adjustments submitted during the callback. [Owner regression](owner-regression.txt)
+
+The reviewed application SHA-256 was `f2dad1d6c246df09a1095e258743a62c1f825383fe5d67b6a25b174f678771da`. The helper SHA-256 was `813139a9c801fc3a041db5d8fe9f71d3bd0e540742b443a5615ccb1dc78dd55a`. The review matched wire JSONL against raw serial bytes, checked all six axes against their configured limits, and confirmed that the corrected opaque popup fits the compact toolbar. [Rejected transparent popup](rejected/transparent-popup.png) · [Original 1.32.1 closed-toolbar capture](../../../reference/windows-1.32.1/native-initial/l0-settings-expanded.png)
+
+The actual 1.34.6 popup, installed NixOS for this revision, physical serial hardware, timed output with this plugin, general typed actions, and the complete script resource API still need evidence.

@@ -1,0 +1,7 @@
+2026-11-20T02:23:34.702Z Info  multifunplayer MultiFunPlayer 0.1.0 started
+2026-11-20T02:23:34.702Z Info  mfp::json Read desktop settings
+2026-11-20T02:23:34.896Z Info  mfp::ui Main window opened
+2026-11-20T02:23:35.099Z Info  mfp::ui Settings opened
+2026-11-20T02:23:35.149Z Info  mfp::ui Settings opened General tab
+2026-11-20T02:23:35.258Z Info  multifunplayer::app::shortcuts::editor Changing log level to Error
+2026-11-20T02:23:35.400Z Error multifunplayer::app::manual_scripts Cannot load script /tmp/mfp-logging-fcz5a4ta/malformed-at-error-level.funscript: invalid funscript: expected ':' at byte 8

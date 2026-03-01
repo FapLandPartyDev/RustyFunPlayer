@@ -1,0 +1,1 @@
+/home/node/.t3/projects/multifunplayer-linux/.artifacts/ofs-research/run-installed-ofs: line 3: MFP_OFS_LIBS: unbound variable

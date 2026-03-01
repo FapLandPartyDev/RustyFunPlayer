@@ -1,0 +1,8 @@
+{
+  "untouchedFocusBlurExact": true,
+  "keyboardSpeedDelayDurationExact": true,
+  "buttonSteppingAfterRestartExact": true,
+  "targetOriginalNormalizedStep": "0x1.ae147ae147ae2p-3",
+  "targetPort": "0x1.ae147ae147ae1p-3",
+  "nativeBinary": "b5f7baeefc8dcf469d4d24d581bb4039bc7efdffe36aa52c71988796d17c005c"
+}

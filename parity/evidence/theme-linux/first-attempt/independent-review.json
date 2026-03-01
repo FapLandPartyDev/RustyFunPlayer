@@ -1,0 +1,119 @@
+{
+  "scope": "Independent initial native Theme Settings review",
+  "verdict": "HOLD: dark mode unreadable/incomplete; source palette/hue/accent differences retained",
+  "binding": {
+    "artifacts": {
+      "theme-app": {
+        "sha256": "9d582c5c68e569823ef28656d5e6437d3eab2face2a9569e189348c28c5ab287",
+        "bytes": 112310424
+      },
+      "theme-launcher": {
+        "sha256": "5b5e90476d3b96024e52197a9a2bb222dcfe4a35ef5b1e19718c1b1d177a70d3",
+        "bytes": 4742
+      }
+    },
+    "HEAD": "5be62034db12e6613c67487b12dadba589bb94a7",
+    "source_note": "Source copy captured immediately after first binary freeze notification; initial source snapshot/diff also retained. Parent preparing successor separately."
+  },
+  "production_edits_by_reviewer": false,
+  "native": "Owned Xvfb163/Openbox, isolated config, real mpv+PTY Serial; six normal app exits and restarts, all owned processes stopped; no VM/external services",
+  "passing_observations": [
+    "Default light compact main600x480 and Settings590x496 remain stable; active script and media labels and curve are visible.",
+    "Disabled contrast controls do not change saved default values.",
+    "Mouse dark toggle and keyboard Space off/on change actual background; SV mouse+arrow keyboard and hue mouse+Right change painted RGB and saved primary.",
+    "Color-adjustments checkbox, High/Low selections and ratio mouse+keyboard/Home work; saved float ratio changes and Home persists1.",
+    "Direct Settings close and native app restart retain primary/dark/adjustments/contrast/ratio; Reset restores every exact default and persists through restart.",
+    "Reset initially clipped by scroll viewport but reachable by normal wheel scrolling; no inaccessible-control failure."
+  ],
+  "actual_saved_states": {
+    "settings-1.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-2.json": {
+      "primary": 8895278,
+      "dark": true,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-5.json": {
+      "primary": 8895278,
+      "dark": true,
+      "adjust_colors": true,
+      "contrast": "high",
+      "contrast_ratio": 19.800001
+    },
+    "settings-6.json": {
+      "primary": 8895278,
+      "dark": true,
+      "adjust_colors": true,
+      "contrast": "low",
+      "contrast_ratio": 1.0
+    },
+    "settings-8.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-9.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    }
+  },
+  "pixel_measurements": "pixel-checks.json",
+  "findings": [
+    {
+      "id": "THEME-001",
+      "severity": "BLOCKING",
+      "issue": "Dark custom panels retain light component foreground/background, causing unreadable text/icons and white Serial body.",
+      "witnesses": [
+        "out/dark-mouse.png",
+        "out/dark-loaded-heatmap-preview.png",
+        "contrast-witness.json"
+      ],
+      "contrast": "Observed dark-label pixel10,10,10 against48,48,48 gives approximately1.50:1.",
+      "source_inference": "main.rs preinstalls Theme::default; both preset configs default to light. Theme::change only seeds ThemeRegistry presets if no global exists, then applying a default light config resets mode. Seed real presets while preserving embedded font."
+    },
+    {
+      "id": "THEME-002",
+      "severity": "Original-palette fidelity gap",
+      "issue": "First candidate uses HSL shifts\u00b1.18 and HSL contrast search, while pinned MaterialDesign4.7.0 uses CIELAB ShiftLightness and EnsureContrastRatio; exact palette parity not established."
+    },
+    {
+      "id": "THEME-003",
+      "severity": "Visible original-layout deviation",
+      "issue": "Hue shown above SV; pinned original ColorPicker HueSliderPosition defaults Dock.Bottom. Parent acknowledged and is producing successor."
+    },
+    {
+      "id": "THEME-004",
+      "severity": "Theme propagation gap",
+      "issue": "Shared switch/checkbox/help accents and some popup colors remain fixed initial blue-gray; original sets primary and secondary globally."
+    },
+    {
+      "id": "THEME-005",
+      "severity": "Dark original-palette mismatch",
+      "issue": "Candidate toolbar424242 instead of original212121. Original ScriptView.xaml explicitly uses MaterialDesignToolBarBackground; card remains424242."
+    }
+  ],
+  "primary_source": {
+    "toolkit_revision": "11b6757ab0d8a385b150544030cccee74a56599d (v4.7.0)",
+    "color_algorithm": "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/blob/v4.7.0/MaterialDesignColors.Wpf/ColorManipulation/ColorAssist.cs",
+    "dark_palette": "https://github.com/MaterialDesignInXAML/MaterialDesignInXamlToolkit/blob/v4.7.0/MaterialDesignThemes.Wpf/MaterialDesignDarkTheme.cs",
+    "license": "Pinned MIT sources retained under reference/materialdesign-4.7.0, including LICENSE."
+  },
+  "limits": [
+    "No matched authenticated original Theme runtime capture and no all-popup/all-control visual acceptance.",
+    "No new installed NixOS/macOS/Windows runtime result.",
+    "Actual PTY capture retained and raw/JSONL monotonic guard passes3317frames/33.466848794seconds; no independent emulator replay performed for this color-only review. Prior adapter emulator proofs remain separately scoped.",
+    "Initial private harness setup failed before app launch because SerialProbe expected to create its config directory; bootstrap-note preserves this harness-only correction."
+  ]
+}

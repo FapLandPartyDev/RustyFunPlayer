@@ -1,0 +1,217 @@
+{
+  "commit": "b4f1313932e5ce52ce0b0b418735d4b17104e64c",
+  "snapshotTree": "6f38efc9f3837b9ad9168becad1be1976d733002",
+  "snapshotDifference": [
+    "docs/MILESTONES.md",
+    "parity/evidence/motion-provider-common-linux/README.md",
+    "parity/evidence/motion-provider-common-linux/SHA256SUMS",
+    "parity/evidence/motion-provider-common-linux/bypass-regression.txt",
+    "parity/evidence/motion-provider-common-linux/bypass-sr6.txt",
+    "parity/evidence/motion-provider-common-linux/choices.png",
+    "parity/evidence/motion-provider-common-linux/common-changed.png",
+    "parity/evidence/motion-provider-common-linux/common-defaults.png",
+    "parity/evidence/motion-provider-common-linux/common-restored.png",
+    "parity/evidence/motion-provider-common-linux/independent.tar.gz",
+    "parity/evidence/motion-provider-common-linux/native-run.txt",
+    "parity/evidence/motion-provider-common-linux/workspace-tests.txt"
+  ],
+  "source": {
+    "path": "/nix/store/a26lvdh445x97338010ibqyvxdjyk6ng-source",
+    "checkedFiles": 1027,
+    "manifestSha256": "186913de842bcca70b076e91533bfed6712f79694468558e326278ebfddc99a9"
+  },
+  "fixture": {
+    "path": "/nix/store/hfjk605ckidi5lfr4g67dd5ivkykmk4h-source",
+    "checkedFiles": 47,
+    "manifestSha256": "c813b7075765c17c0bbca2a6412c2cd67950ee4c8c988373a165fe8f5ad54b79"
+  },
+  "guestSystem": "/nix/store/14aj8bsjh8q5a8q2yvyzcdlr7liwcfvv-nixos-system-machine-test",
+  "guestUid": 1000,
+  "package": {
+    "path": "/nix/store/j33kirmn750q9fbmqhlbw7vcx805dz7q-multifunplayer-0.1.0",
+    "hash": "sha256:4d30057941d5b669d502f1443d0ee7e4bd91a750a3038760e2642fb006e24add",
+    "bytes": 81781712,
+    "derivation": "/nix/store/72668mkhbmwd1a9zpci2pbasd0xfbbn8-multifunplayer-0.1.0.drv"
+  },
+  "result": {
+    "path": "/nix/store/ysn77g585qi5rp60r9fqm2hy3vd5ydyh-vm-test-run-multifunplayer-native",
+    "hash": "sha256:29bda928cad497a8db419bd7b7d699b33e4b8f43bf18fa97ac75c8f5f772a07b",
+    "bytes": 6435008,
+    "derivation": "/nix/store/kq96q3qsblzgj8z1xkzsfkhm4vdjhvpc-vm-test-run-multifunplayer-native.drv"
+  },
+  "executableSha256": "13729a2c3ed238cf20831080eca8cf026e1d13eb2a96dc44eaa272dfc867071a",
+  "wrapperSha256": "5880b8a6f943e7c6351a105e73ba238f1df97b1708db04866006c490213906e3",
+  "log": {
+    "passes": [
+      "PASS native motion provider selection, common settings and restart",
+      "PASS native Bypass, Clear, Reload and axis toggles through real mpv and Serial",
+      "PASS native MPC HTTP fixture \u2192 local Windows-path script mapping \u2192 bounded Serial TCode",
+      "PASS native chapter and bookmark shortcuts \u2192 exact mpv seeks \u2192 bounded Serial TCode"
+    ],
+    "packageChecks": {
+      "passed": 187,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "wire": {
+    "bypass": {
+      "frames": 8429,
+      "commands": 50574,
+      "bytes": 505734,
+      "rawSha256": "486c2ddd53cbe58df3d34c5389ae9e826f01984682e09427d5b71fcfd8ef0e6c",
+      "jsonlSha256": "96db1b2e96f9ab01b41617adf18ca7c6539c15b4088c1876bd151a0fb0858cdf",
+      "spanSeconds": 90.61344946399998,
+      "bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          3200,
+          6799
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "intervalMillis": [
+        0,
+        49
+      ],
+      "final": {
+        "L0": 3200,
+        "L1": 5000,
+        "L2": 5000,
+        "R0": 5000,
+        "R1": 5000,
+        "R2": 5000
+      }
+    },
+    "mpc": {
+      "frames": 5887,
+      "commands": 35322,
+      "bytes": 353214,
+      "rawSha256": "34ca421236262e070cbb755079641ab471ad3d3c6c54cb0a642c263b45fcf24a",
+      "jsonlSha256": "431a13bd998c62cf8fe907d747f3984086bca52311dcb3e351385bd52761538c",
+      "spanSeconds": 62.578774949000035,
+      "bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          3503,
+          5850
+        ],
+        "R1": [
+          4365,
+          6127
+        ],
+        "R2": [
+          3878,
+          5759
+        ]
+      },
+      "intervalMillis": [
+        0,
+        16
+      ],
+      "final": {
+        "L0": 4100,
+        "L1": 5000,
+        "L2": 5000,
+        "R0": 5000,
+        "R1": 5000,
+        "R2": 5000
+      },
+      "httpCommands": [
+        "/command.html?wm_command=887",
+        "/command.html?wm_command=888",
+        "/command.html?wm_command=-1&position=00:00:21"
+      ]
+    },
+    "markers": {
+      "frames": 21158,
+      "commands": 126948,
+      "bytes": 1269474,
+      "rawSha256": "2d4b3973be30b7e36ccddd89719dcaa296014fbdc8620439000f63075f4c1fa0",
+      "jsonlSha256": "7ab37199227a466befa6259f65988c50157df87ac4b1aea9fd6f21fa75fc46e0",
+      "spanSeconds": 227.23321201600004,
+      "bounds": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      },
+      "intervalMillis": [
+        0,
+        81
+      ],
+      "final": {
+        "L0": 3200,
+        "L1": 5000,
+        "L2": 5000,
+        "R0": 5000,
+        "R1": 5000,
+        "R2": 5000
+      },
+      "exactMpVWireSeeks": [
+        "16.0000",
+        "24.0000",
+        "5.0000",
+        "24.0000",
+        "25.0000",
+        "25.0000",
+        "14.0000",
+        "3.0000"
+      ]
+    }
+  },
+  "captureFiles": 46,
+  "committedMpVLogScenarios": [
+    "MPC HTTP peer fixture",
+    "real mpv chapter and bookmark seeks"
+  ]
+}

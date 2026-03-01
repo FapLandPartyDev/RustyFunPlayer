@@ -1,0 +1,3 @@
+Preserved initial private validation failure:
+AssertionError: {'time': 904958.404967006, 'data': 'L05000I11 L15000I11 L25000I11 R05000I11 R15000I11 R25000I11\n'}
+Draft guard accepted only I0 or I10; this is invalid for measured elapsed fixed-update durations. Final validation intentionally checks framing and per-frame consistency without claiming fixed interval timing parity.

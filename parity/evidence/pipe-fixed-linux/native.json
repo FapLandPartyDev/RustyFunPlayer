@@ -1,0 +1,13 @@
+{
+  "base_commit": "0c85a68",
+  "tested_binary_sha256": "a56917f87c91b8abd746700c7fd7952b007a3309422ee625ef2bcffc1305a03f",
+  "runtime_scope": "Linux X11",
+  "exact_sr6_replay_command_counts": {
+    "pipe-verified": 3726,
+    "tcp-final": 3606,
+    "websocket-regression": 1554
+  },
+  "workspace_tests_passed": 184,
+  "windows_cross_clippy": "mfp-adapters and native_network, x86_64-pc-windows-msvc, Rust 1.100.0",
+  "windows_runtime": "unverified"
+}

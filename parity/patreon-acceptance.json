@@ -1,0 +1,470 @@
+{
+  "requirements": [
+    {
+      "id": "patreon.0201a3b956a7",
+      "description": "Embedded Web player: video-element synchronization, start URL including custom ports, playback-rate control, fullscreen/F11, browser window controls, private mode and initialization failure handling. Replace the Windows Edge/WebView2 dependency with a genuinely native cross-platform implementation.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.3ce514c5fe6b",
+      "description": "FapTap script repository, Web-source integration and matching.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.c974490f4d56",
+      "description": "SLR repository streaming in place of the older Haptics Connect mechanism, cached-session invalidation and correct chunk fetching.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.dba6dcd09b5b",
+      "description": "SLR login-code browser flow; version-accurate capabilities and diagnostics after 1.33.9 removes headset-local script discovery and Haptics Connect gestures.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.019715233758",
+      "description": "Secure script resources that plugins cannot read.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.835259d87be0",
+      "description": "Dynamic keyframes for live script streaming, including safe updates while playing.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.30a86146fde1",
+      "description": "Multi-axis funscript parsing.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.8f719ab4443b",
+      "description": "Separate-axis heatmap previews.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.78b3841f1b25",
+      "description": "Heat normalization toggle and configurable maximum heat.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.1eee94e00df7",
+      "description": "Configurable engine update frequency and idle behavior.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.37f212b39e8a",
+      "description": "Optional looping for script motion providers.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.e563358f0e28",
+      "description": "PotPlayer rate reading/writing when connected to a supporting native Windows peer.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.edeb94d04c4d",
+      "description": "Configurable TCode duration stretching to compensate for jitter.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.dd8052819da0",
+      "description": "PolledUpdate support for script inversion, scaling, playback speed and correct limits.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.37da33f36611",
+      "description": "Default serial/UDP elapsed-time compensation tuned for smooth updates.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.5abeb36b914e",
+      "description": "Input logging controls for keyboard/mouse/gamepad backends.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.6ce8b5d5acd3",
+      "description": "Resizable action-search/assigned-actions split.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.d80200836d6a",
+      "description": "Script drop onto axis tabs and multiple-file drop.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.01a1128ef437",
+      "description": "Individually disable assigned shortcut actions without deleting them.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.dc3ae42f0a49",
+      "description": "Shortcut/action clipboard import/export.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.9ce5e7f7d032",
+      "description": "Shortcut actions that load scripts.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.d665be933484",
+      "description": "Multi-key gestures can retrigger while some keys remain held.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.b73e5e351f5c",
+      "description": "Password-style entry for all API secrets.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.1f04075840d6",
+      "description": "Coalesced plugin file-watcher changes.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.1eb696a8e6f7",
+      "description": "Plugin FixedUpdate/PolledUpdate helpers.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.b16842012c65",
+      "description": "Plugins can invoke shortcuts and search local scripts.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.7def4c12a91c",
+      "description": "Pre-application script-change and post-search messages for plugins.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.85e241a447ba",
+      "description": "Runtime action/property argument and return-type inspection.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.dcf8e50e5251",
+      "description": "Dynamic-argument action invocation.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.62f6e9422aee",
+      "description": "Plugin view loading from companion XAML rather than CreateView.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.ee1aef0b32cc",
+      "description": "Existing C# plugins compile and execute against the current .NET 10 API/runtime baseline; the application core and frontend remain Rust/GPUI. The managed compatibility architecture is still unresolved.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.d7120d8e9f82",
+      "description": "Multiple candidate scripts per axis and colored script groups.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.1583271f7b01",
+      "description": "Cross-axis group switching while preserving independent selection within a group.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.5a3f088c7ba4",
+      "description": "Next/previous script, within-group script and group shortcut actions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.d60147743344",
+      "description": "Alternative script names with extra text following the video basename.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.c142ebe1fb0e",
+      "description": "Independent synchronization opt-outs for settings/events.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.a280238b5796",
+      "description": "Hide unused axes when heatmaps are split.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.366a91e760f3",
+      "description": "Plex synchronization using user sessions; accurately expose remote-control capabilities.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.c43ad8e84ca1",
+      "description": "ZoomPlayer adapter.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.8e8b86dde190",
+      "description": "High-frequency TCode generation and improved fixed-tick pacing.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.0330d30708f7",
+      "description": "Date-based configuration migrations with backups.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.2c429e6a3aad",
+      "description": "SLR: match every available scene script and multi-axis content.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.34247591e44d",
+      "description": "SLR: Web playback/streaming for both 2D and VR.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.958d1118a88b",
+      "description": "SLR: modern hls_h265 media URL matching.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.cb9668b0fdd9",
+      "description": "FapTap: multi-axis scripts.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.a56180e22778",
+      "description": "Implement the private-only HereSphere repository itself, its library API integration and matching, including all returned scripts; it is absent from the public baseline.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.2fd6eee1ade7",
+      "description": "SLR: recognize local downloads using SLR_/SLRG_/SLRT_ filenames and scene IDs.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.28c2175e6b21",
+      "description": "Preload initial SLR chunks to discover multi-axis content.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.ba59419c2fb5",
+      "description": "Display axes represented by script groups.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.93661ea3f01c",
+      "description": "Web source support for videojs-vr, including Stash players.",
+      "status": "missing",
+      "evidence": ["parity/evidence/stash-videojs-vr-linux/README.md"]
+    },
+    {
+      "id": "patreon.774dc99d1f7c",
+      "description": "Additional duration for PolledUpdate.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.43df208f3983",
+      "description": "Concurrent repository searches and streamed local-library results.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.32c9162941fe",
+      "description": "TCode cubic moves for PolledUpdate/PCHIP/Makima with v0.4-capable firmware.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.0ee0c4f00f45",
+      "description": "Handy firmware-v4 integration: HSSP script upload, HDSP polled actions, HSP buffered positions, each with its supported settings.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.08dcbe645f17",
+      "description": "Static library indexes with explicit rebuild and fast remote-library lookup.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.72b08e950097",
+      "description": "Precise-sleep defaults for newly created outputs.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.6bdc129c892e",
+      "description": "Shortcut replacement workflow.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.660b08617c42",
+      "description": "Configurable local-repository grouping.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.d6fe8c5229a5",
+      "description": "Internal playback obtains scripts through repositories.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.656f456552a6",
+      "description": "Improved AB-loop behavior.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.29bfd8f80bf8",
+      "description": "Front-panel current-media/script details.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.a06ddab99564",
+      "description": "Plugin #:reference directives and #:name/version/author/description/url metadata.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.9cc6a73f143d",
+      "description": "Plugin OnLaunch after settings load; OnClose before settings save.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.60371a085fbf",
+      "description": "Dynamic-keyframe helper extensions.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.0272f1d668ad",
+      "description": "Actions can publish PolledUpdate events.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.f62d38d0781a",
+      "description": "Required #:plugin discovery directive and faster plugin loading.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.6b53a59fadbd",
+      "description": "Browser credential persistence outside private mode.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.8cb4a6f46db0",
+      "description": "Media adapters: correct mpv pause transitions/path deduplication/playlist handling/auto-start dialogs; Jellyfin Android/TV detection; valid Emby/Jellyfin selection; OFS endpoint updates; ZoomPlayer command encoding; Plex timeouts/accounts.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.f2e04afa09ad",
+      "description": "Correct MPC-HC/BE state and reset behavior.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.71d842bcfc82",
+      "description": "Correct PotPlayer timing, path and auto-start behavior.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.8e5e205a31f2",
+      "description": "Script selection/loading: cancellation during rapid media changes; malformed scripts; no duplicate candidates; correct clear/reload/drop/wheel/group/link behavior, including disabled selection and internal playback; no circular/self links.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.a21d86d36f45",
+      "description": "Motion: bounded shortcut transitions; no unwanted jumps on live updates or script replacement; playback-speed-aware providers; correct sync opt-outs; safe elapsed-time bounds; Handy ranges; custom-curve duration and tiling; output ranges cannot collapse below supported minimum.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.5ccf4b7f3dc5",
+      "description": "Protocol lifecycle: newline-terminated compensated TCode packets; valid PolledUpdate after scaling; disabled Buttplug axes; receive cancellation after UDP disposal; serial refresh cannot hang.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.b078ae522545",
+      "description": "Heatmap/curve views: negative time handling; faithful stepped/interpolated previews; controlled live-preview updates; bounded tooltips and script-end performance; persisted split/normalize settings; previews reset on media clear.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.54d7cc385a00",
+      "description": "Plugin lifecycle: safe compile/dispose/file-change concurrency; constructor recognition; BOM handling; references; initialization/disposal exceptions; cancellation token access after disposal; action cleanup; direct nested action execution without deadlock; safe DynamicKeyframeCollection.RemoveRange; compile after native UI initialization.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.c3521b083094",
+      "description": "Settings/UI: device fallback when missing or axis-less; custom device rename/clone/edit; all secret inputs protected; no duplicate list entries or reordered clones; window/session restoration; errors accessible from notifications; preserved action enabled state on paste; late action registration revalidates bindings; accurate UTC logs without duplicate/expensive disabled JSON formatting; theme contrast.",
+      "status": "missing",
+      "evidence": []
+    },
+    {
+      "id": "patreon.4ac5abb0167c",
+      "description": "Reproduce removal of local ZIP script discovery in 1.34.5; do not implement obsolete ZIP discovery as a prerequisite.",
+      "status": "missing",
+      "evidence": []
+    }
+  ],
+  "review": {
+    "verdict": "fail",
+    "evidence": []
+  }
+}

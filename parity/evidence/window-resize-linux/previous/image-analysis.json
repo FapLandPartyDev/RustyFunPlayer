@@ -1,0 +1,375 @@
+{
+  "row_pixels": {
+    "original": {
+      "text_bbox": [
+        55,
+        146,
+        175,
+        156
+      ],
+      "dark_colors": [
+        [
+          71,
+          [
+            62,
+            62,
+            62
+          ]
+        ],
+        [
+          42,
+          [
+            133,
+            133,
+            133
+          ]
+        ],
+        [
+          32,
+          [
+            66,
+            66,
+            66
+          ]
+        ],
+        [
+          18,
+          [
+            99,
+            99,
+            99
+          ]
+        ],
+        [
+          18,
+          [
+            75,
+            75,
+            75
+          ]
+        ],
+        [
+          14,
+          [
+            122,
+            122,
+            122
+          ]
+        ]
+      ]
+    },
+    "native": {
+      "text_bbox": [
+        21,
+        127,
+        137,
+        137
+      ],
+      "dark_colors": [
+        [
+          20,
+          [
+            10,
+            10,
+            10
+          ]
+        ],
+        [
+          14,
+          [
+            96,
+            10,
+            51
+          ]
+        ],
+        [
+          10,
+          [
+            20,
+            35,
+            122
+          ]
+        ],
+        [
+          8,
+          [
+            69,
+            10,
+            85
+          ]
+        ],
+        [
+          5,
+          [
+            129,
+            46,
+            10
+          ]
+        ],
+        [
+          2,
+          [
+            111,
+            41,
+            67
+          ]
+        ]
+      ]
+    }
+  },
+  "screenshots": {
+    "general-before-orient-1.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "general-before-orient-4.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "horizontal-collapsed-autofit.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-compact.png": {
+      "size": [
+        1200,
+        316
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-expanded-autofit.png": {
+      "size": [
+        1200,
+        410
+      ],
+      "bottom5": [
+        0,
+        0,
+        0
+      ]
+    },
+    "horizontal-manual504.png": {
+      "size": [
+        1200,
+        504
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-manual600.png": {
+      "size": [
+        1200,
+        600
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-min300-expanded-cutoff.png": {
+      "size": [
+        1200,
+        300
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-min300-restored.png": {
+      "size": [
+        1200,
+        300
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-min300-scrolled-bottom.png": {
+      "size": [
+        1200,
+        300
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "horizontal-min300.png": {
+      "size": [
+        1200,
+        300
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "initial.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "orientation-menu-1.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "orientation-menu-4.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "resize-disabled.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "resize-enabled.png": {
+      "size": [
+        590,
+        496
+      ],
+      "bottom5": [
+        248,
+        248,
+        248
+      ]
+    },
+    "vertical-compact-recovered.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-disabled-drag-blocked.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-disabled-restored.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-manual-settled.png": {
+      "size": [
+        600,
+        504
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-min300-scrolled-bottom.png": {
+      "size": [
+        600,
+        300
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    },
+    "vertical-min300.png": {
+      "size": [
+        600,
+        300
+      ],
+      "bottom5": [
+        249,
+        249,
+        249
+      ]
+    },
+    "vertical-return-autofit.png": {
+      "size": [
+        600,
+        408
+      ],
+      "bottom5": [
+        250,
+        250,
+        250
+      ]
+    }
+  }
+}

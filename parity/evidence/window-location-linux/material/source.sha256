@@ -1,0 +1,6 @@
+e23d560716a293a61441847e25b443036d78d88f551184cab7cc1a14370c6e7d  crates/mfp-ui/src/app/window_location.rs
+376119bd50f11b7d4e2efab548e5f5c587fc21eefc35e028b24f915bccf37df2  crates/mfp-ui/src/app/shortcuts/editor.rs
+cc29ed123e148dfce9c42f137e825f7424c6fb96eba33bb99930e05d1e24b988  crates/mfp-ui/src/main.rs
+e7a272619d6d2bfeec24cbb6571beeae1b5b13e9e09c435a1470fe372dec12d0  crates/mfp-ui/src/app/settings.rs
+e8bafc4f390245533d2621d303153ad6ad27f1946f41e4000e31d49ea51dab66  crates/mfp-ui/src/app.rs
+05b2cc15d2e80d69fc8092f139c6f3a8b3aad4535dc39e79de00f20d31704e1c  tools/gui/smoke_window_location_x11.py

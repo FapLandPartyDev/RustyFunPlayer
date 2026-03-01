@@ -1,0 +1,285 @@
+{
+  "package": "/home/node/.nix-portable/nix/store/bsghfp5w105s634w9590nm5rlxrlqya4-multifunplayer-0.1.0",
+  "elf_sha256": "a7b0d49c7281888b8b442e1daa7691f646a282a2bd286f4a07c5d2b080e6648c",
+  "source_commit": "a73d68a74a37ef7d9ca0f445ab6cbd0b54e888ae",
+  "source_files": 3405,
+  "nix_tests_passed": 202,
+  "mpv": {
+    "wire": {
+      "frames": 29996,
+      "commands": 179976,
+      "recorded_duration_s": 326.12587406100005,
+      "raw_sha256": "546383f5667e786b1eb750e26f7af9dff4c32fdc164971c6dcde5c4ccd0bd775",
+      "jsonl_sha256": "e0b2312c8b869ce3e0ec94a0251be020c6c437029df54827ba14618548861613",
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          5000,
+          5000
+        ],
+        "R1": [
+          5000,
+          5000
+        ],
+        "R2": [
+          5000,
+          5000
+        ]
+      }
+    },
+    "exact_stages": [
+      {
+        "visit": 0,
+        "closedAt": 163.146662643,
+        "requestedAt": 163.727412431,
+        "media": "second.wav",
+        "peerPosition": 19.850133,
+        "serialCode": 6199,
+        "paintedAt": 178.298887575,
+        "checkedAt": 178.351967784,
+        "independent_serial_run": 217
+      },
+      {
+        "visit": 1,
+        "closedAt": 196.047593623,
+        "requestedAt": 196.556956126,
+        "media": "first.wav",
+        "peerPosition": 19.825122,
+        "serialCode": 6799,
+        "paintedAt": 210.785632115,
+        "checkedAt": 210.839831182,
+        "independent_serial_run": 207
+      },
+      {
+        "visit": 2,
+        "closedAt": 228.970602829,
+        "requestedAt": 229.453028109,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 245.052841212,
+        "checkedAt": 245.10465506,
+        "independent_serial_run": 353
+      },
+      {
+        "visit": 3,
+        "closedAt": 263.362357363,
+        "requestedAt": 263.869484666,
+        "media": "first.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6799,
+        "paintedAt": 279.435000114,
+        "checkedAt": 279.486547168,
+        "independent_serial_run": 343
+      },
+      {
+        "visit": 4,
+        "closedAt": 297.231679298,
+        "requestedAt": 297.698262062,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 311.731755144,
+        "checkedAt": 311.783357792,
+        "independent_serial_run": 210
+      },
+      {
+        "visit": 5,
+        "closedAt": 329.714023,
+        "requestedAt": 330.176256608,
+        "media": "first.wav",
+        "peerPosition": 19.833555,
+        "serialCode": 6799,
+        "paintedAt": 342.052081607,
+        "checkedAt": 342.103619722,
+        "independent_serial_run": 354
+      },
+      {
+        "visit": 6,
+        "closedAt": 360.229471469,
+        "requestedAt": 360.728484053,
+        "media": "second.wav",
+        "peerPosition": 20.0,
+        "serialCode": 6199,
+        "paintedAt": 378.934966718,
+        "checkedAt": 380.99634463,
+        "independent_serial_run": 5
+      },
+      {
+        "visit": 7,
+        "closedAt": 395.316464644,
+        "requestedAt": 395.756591532,
+        "media": "first.wav",
+        "peerPosition": 19.830616,
+        "serialCode": 6799,
+        "paintedAt": 407.161429855,
+        "checkedAt": 407.212893937,
+        "independent_serial_run": 346
+      }
+    ],
+    "sr6_pass": true
+  },
+  "first_ofs": {
+    "wire": {
+      "frames": 29631,
+      "commands": 177786,
+      "recorded_duration_s": 476.935295074,
+      "raw_sha256": "0b3e49651968485a0946ecc1315faa18a3272f231f311d4760bbc5f20ccd2130",
+      "jsonl_sha256": "dbe26e0c93ed29d6be8358c8e87fd7a750d40823981106332160493b8330470a",
+      "ranges": {
+        "L0": [
+          3200,
+          6799
+        ],
+        "L1": [
+          5000,
+          5000
+        ],
+        "L2": [
+          5000,
+          5000
+        ],
+        "R0": [
+          3285,
+          5737
+        ],
+        "R1": [
+          4274,
+          5874
+        ],
+        "R2": [
+          4752,
+          6341
+        ]
+      }
+    },
+    "seek_receipts": {
+      "imported": [
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 577.033504079,
+          "serialStartFrame": 4894,
+          "phase": "",
+          "paintedAt": 594.923671682,
+          "serialSettledAt": 590.928399379,
+          "serialObservedAt": 595.117594932,
+          "independent_serial_run": 196,
+          "observed_l0_range": [
+            3200,
+            5000
+          ]
+        },
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 606.984992603,
+          "serialStartFrame": 6852,
+          "phase": "",
+          "paintedAt": 624.982621629,
+          "serialSettledAt": 620.98133236,
+          "serialObservedAt": 625.188080144,
+          "independent_serial_run": 196,
+          "observed_l0_range": [
+            5000,
+            6799
+          ]
+        },
+        {
+          "seconds": 10,
+          "serialCode": 3200,
+          "requestedAt": 651.989085297,
+          "serialStartFrame": 9795,
+          "phase": "-after-reconnect",
+          "paintedAt": 670.064594612,
+          "serialSettledAt": 666.035687587,
+          "serialObservedAt": 670.283722462,
+          "independent_serial_run": 196,
+          "observed_l0_range": [
+            3200,
+            5000
+          ]
+        }
+      ],
+      "reopened": [
+        {
+          "seconds": 20,
+          "serialCode": 6799,
+          "requestedAt": 776.198499608,
+          "serialStartFrame": 16363,
+          "phase": "",
+          "paintedAt": 794.475809711,
+          "independent_serial_run": 0,
+          "observed_l0_range": [
+            5000,
+            5000
+          ]
+        }
+      ]
+    },
+    "peer_tail": [
+      [
+        "ofs-to-app",
+        {
+          "data": {
+            "time": 20.899999618530273
+          },
+          "name": "time_change",
+          "type": "event"
+        }
+      ],
+      [
+        "ofs-to-app",
+        {
+          "data": {
+            "playing": false
+          },
+          "name": "play_change",
+          "type": "event"
+        }
+      ],
+      [
+        "app-to-ofs",
+        {
+          "type": "command",
+          "name": "change_time",
+          "data": {
+            "time": 20.0346
+          }
+        }
+      ],
+      [
+        "ofs-to-app",
+        {
+          "data": {
+            "time": 20.03459930419922
+          },
+          "name": "time_change",
+          "type": "event"
+        }
+      ],
+      [
+        "ofs-to-app",
+        {
+          "data": {
+            "time": 20.100000381469727
+          },
+          "name": "time_change",
+          "type": "event"
+        }
+      ]
+    ],
+    "status": "fail-on-reopen"
+  }
+}

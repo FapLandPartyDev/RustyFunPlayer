@@ -1,0 +1,15 @@
+{
+  "frames": 278,
+  "commands": 1668,
+  "duration": 0.04272526299996571,
+  "L0_counts": {
+    "3200": 278
+  },
+  "files": [
+    "last-state.png",
+    "app.log",
+    "mpv.log",
+    "openbox.log",
+    "pipe-wire.jsonl"
+  ]
+}

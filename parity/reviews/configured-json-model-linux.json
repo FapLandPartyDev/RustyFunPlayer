@@ -1,0 +1,138 @@
+{
+  "Verdict": "SCOPED PASS for tested immutable-model graphs/acquisition/recovery and supplied policy boundaries only; full configured reader/resource/product acceptance remains FAIL/open.",
+  "Scope": "crates/rfp-core/src/script/configured/{mod.rs,model.rs}; actual original source-linked FunscriptReader private model deserialization and metadata/list/creator behavior.",
+  "ReviewedFiles": {
+    "crates/rfp-core/src/script/configured/mod.rs": "52e61091f9ed4290489272154f74908578be1795b501f8ef8a9fd1bf3060c6b5",
+    "crates/rfp-core/src/script/configured/model.rs": "f85f40cb9e7e0ce39c43399034db6fcad245b7342de8df3fb44b6ba4004efe21"
+  },
+  "FinalResults": {
+    "debug": {
+      "Cases": 1105,
+      "DifferenceCases": 0,
+      "Fields": {},
+      "DiagnosticPathHandledDifferences": 160
+    },
+    "release": {
+      "Cases": 1105,
+      "DifferenceCases": 0,
+      "Fields": {},
+      "DiagnosticPathHandledDifferences": 160
+    }
+  },
+  "NativeControls": {
+    "Batches": {
+      "main": {
+        "Cases": 822,
+        "TypedCalls": 8776,
+        "Recoveries": 296
+      },
+      "supplemental-": {
+        "Cases": 126,
+        "TypedCalls": 1790,
+        "Recoveries": 43
+      },
+      "confirmation-": {
+        "Cases": 18,
+        "TypedCalls": 290,
+        "Recoveries": 10
+      },
+      "culture-": {
+        "Cases": 20,
+        "TypedCalls": 298,
+        "Recoveries": 2
+      },
+      "identity-": {
+        "Cases": 21,
+        "TypedCalls": 492,
+        "Recoveries": 0
+      },
+      "date-culture-": {
+        "Cases": 16,
+        "TypedCalls": 120,
+        "Recoveries": 4
+      },
+      "wrapper-": {
+        "Cases": 72,
+        "TypedCalls": 888,
+        "Recoveries": 113
+      },
+      "fault-": {
+        "Cases": 10,
+        "TypedCalls": 75,
+        "Recoveries": 35
+      }
+    },
+    "Cases": 1105,
+    "NativeVariantRuns": 3315,
+    "TypedCalls": 12729,
+    "TypedRecoveries": 503,
+    "ControlDifferences": []
+  },
+  "Provenance": {
+    "ProductionEdits": false,
+    "RootOrArchivedOracleBuilds": false,
+    "Subagents": false,
+    "PriorReportsUnchanged": [
+      "/tmp/mfp-generic-json-reader-review/report.json",
+      "/tmp/mfp-configured-json-model-review/report.json"
+    ],
+    "Platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "Rust": "1.100.0; LLVM23.1.5;x86_64-unknown-linux-gnu",
+    "Profiles": [
+      "dev unoptimized core",
+      "Release optimized thinLTO debug1"
+    ],
+    "Dotnet": "SDK9.0.100 Release DebugType=None DebugSymbols=false; forced runtime9.0.0 rollforwardDisable; normal tiering;ICU72.1",
+    "Policy": "Actual unchanged ConfigureJson extraction; bare/app/app-trace controls. Native private DTO Type obtained by reflection from the untouched source-linked archived oracle.",
+    "InputPolicyBoundary": "DateParser and MetadataFormatter are supplied from actual original observed outputs/failures; production live calendar/culture adapter remains unimplemented/unapproved."
+  },
+  "InitialFindings": [
+    {
+      "Finding": "Distinct equal record IDs incorrectly collide under structural reverse-map equality",
+      "Status": "Fixed by ObjectId identity",
+      "Cases": 21,
+      "Evidence": "initial-comparison.json,initial-differences.json,snapshot/"
+    },
+    {
+      "Finding": "Eager StartArray requirement alters malformed $values list acquisition/recovery",
+      "Status": "Guard removed",
+      "Cases": 5,
+      "Evidence": "corrected-comparison.json,corrected-differences.json,corrected-before-list-fix/"
+    },
+    {
+      "Finding": "Trace wrapper private position must remain default0 for nonvirtual GetPosition",
+      "Status": "Wrapper-specific index restored",
+      "Cases": 5,
+      "Evidence": "list-fixed-comparison.json,list-fixed-differences.json,before-trace-index-fix/"
+    }
+  ],
+  "Compared": [
+    "Model rawUTF16, exactDouble bits, TimeSpan ticks, nullable fields and list order",
+    "record/list sharing and distinct identities",
+    "Deserialize completion and unhandled exception category mapping",
+    "ordered byte and character requests/results/error calls, consumed byte counts",
+    "final active reader state/token/depth/path/value/cursor/used buffer before native disposal",
+    "app-policy ordered diagnostic path/handled observations"
+  ],
+  "Limits": [
+    "No exact diagnostic messages or native inner exception/CLR error-context bridge approval",
+    "No production MetadataFormatter/calendar adapter or default date implementation approval",
+    "No trace text/log delivery approval",
+    "No script-resource/disposal/reader application integration approval",
+    "No plugin/UI/Linux product/baseline approval",
+    "Generic post-I/O retry remains outside the immediate-stop application contract"
+  ],
+  "Evidence": [
+    "REVIEW.md",
+    "REPLAY.md",
+    "prepare.py",
+    "check_current.py",
+    "final-source-hashes.json",
+    "native-control-comparison.json"
+  ],
+  "DiagnosticComparison": {
+    "AppAndAppTracePathHandledDifferencesPerProfile": 0,
+    "BareInternalDiagnosticDifferencesPerProfile": 160,
+    "Explanation": "The bare original policy has no passive Error observer subscribed, so its Recovery array is empty. Rust internal diagnostics are not claimed as an equivalent bare CLR event stream. Exact messages, inner exceptions, member/context identity and runtime logger bridge remain open."
+  }
+}

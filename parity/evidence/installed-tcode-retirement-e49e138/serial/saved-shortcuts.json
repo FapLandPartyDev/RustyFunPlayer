@@ -1,0 +1,1337 @@
+[
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "rising"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::rising",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "falling"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::falling",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "both"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::both",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "button_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "PROBE",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::probe",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "CLICK",
+    "trigger": {
+      "kind": "button_click",
+      "count": 2,
+      "maximum_interval_ms": 400
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::click",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "HOLD",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 300,
+      "maximum_duration_ms": 5000,
+      "mode": "on_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::released",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "TIMED",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 400,
+      "maximum_duration_ms": 500,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::held",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "RETIRING",
+    "trigger": {
+      "kind": "button_hold",
+      "minimum_duration_ms": 8000,
+      "maximum_duration_ms": -1,
+      "mode": "while_holding"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::retired",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "ABSOLUTE",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "absolute",
+      "invert": true
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      },
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "POSITIVE",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "relative_positive_only",
+      "invert": true
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      },
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "NEGATIVE",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "relative_negative_only",
+      "invert": false
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      },
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "JOYSTICK",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "relative_joystick",
+      "invert": false
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      },
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "RELATIVE",
+    "trigger": {
+      "kind": "axis_drive",
+      "mode": "relative",
+      "invert": true
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      },
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "PLAIN",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "OFFSET",
+    "trigger": {
+      "kind": "axis_offset",
+      "mode": "absolute",
+      "speed": 0.25,
+      "invert": true
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::Axis",
+        "value": 0.125,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER00",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER01",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER02",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER03",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER04",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER05",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER06",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER07",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER08",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER09",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER10",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER11",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER12",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER13",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER14",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER15",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER16",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER17",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER18",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER19",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER20",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER21",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER22",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER23",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER24",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER25",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER26",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER27",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER28",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER29",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER30",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER31",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER32",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER33",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER34",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER35",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER36",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER37",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER38",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER39",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER40",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER41",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER42",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER43",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER44",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER45",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER46",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER47",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER48",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER49",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER50",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER51",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER52",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER53",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER54",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER55",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER56",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER57",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER58",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER59",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER60",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER61",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER62",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "BARRIER63",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

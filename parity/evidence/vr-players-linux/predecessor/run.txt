@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-vr-player-independent-review-5m2hd2a_/gui/smoke_vr_player_x11.py", line 221, in <module>
+    exercise(arguments)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/tmp/mfp-vr-player-independent-review-5m2hd2a_/gui/smoke_vr_player_x11.py", line 180, in exercise
+    drive(controls, peer, serial, args.output)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mfp-vr-player-independent-review-5m2hd2a_/gui/smoke_vr_player_x11.py", line 125, in drive
+    wait(
+    ~~~~^
+        lambda: controls.screenshot().getpixel((155, controls.marker_y)) == (217, 68, 82),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "local library script and chapters loaded for remote media",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/mfp-vr-player-independent-review-5m2hd2a_/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for local library script and chapters loaded for remote media

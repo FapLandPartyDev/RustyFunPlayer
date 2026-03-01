@@ -1,0 +1,223 @@
+{
+  "scope": "Independent Button Click successor review: settings/live Serial+UDP behavior and per-transport generation fix",
+  "verdict": "SCOPED PASS for valid click settings, exact-count quiet-window behavior tested, editor barrier and reviewed per-kind generation fix. No full original concurrenttimer/overflow/visual/platform/release parity approval.",
+  "binding": {
+    "ELF_sha256": "bea644890838a4f8952a054fdf5b7706a2c13bc5f40ede3b5c390fcaed0ade89",
+    "bytes": 113611792,
+    "launcher_sha256": "0918e486d765666d2a4443cb2968b1d2515cfb5b9297b576759b52fc7ccfb7dc"
+  },
+  "production_edits_by_reviewer": false,
+  "native": "Owned X172/Openbox/Xvfb, isolated configs,4GUI persistence app sessions plus2Serial and2UDP action sessions, normal exit0. Native .NET10.0.15 companion via exact Nix path/managed-bindings.json. No builds/VM/physical ports/external services.",
+  "exact_GUI_states": {
+    "1": {
+      "kind": "button_click",
+      "count": 3,
+      "maximum_interval_ms": 317
+    },
+    "2": {
+      "kind": "button_click",
+      "count": 17,
+      "maximum_interval_ms": 2000000001
+    },
+    "3": {
+      "kind": "button_click",
+      "count": 18,
+      "maximum_interval_ms": 2000000002
+    },
+    "4": {
+      "kind": "button_click",
+      "count": 18,
+      "maximum_interval_ms": 2000000002
+    }
+  },
+  "live_input_checks": {
+    "serial": {
+      "GUI_before": {
+        "kind": "button_click",
+        "count": 2,
+        "maximum_interval_ms": 400
+      },
+      "GUI_after_saved": {
+        "kind": "button_click",
+        "count": 3,
+        "maximum_interval_ms": 317
+      },
+      "sessions": {
+        "first": {
+          "click_callbacks": 1,
+          "ordered_barriers": 15,
+          "complete_observations": [
+            "ready",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "both",
+            "barrier",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "barrier",
+            "release",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "click",
+            "barrier"
+          ]
+        },
+        "restarted": {
+          "click_callbacks": 1,
+          "ordered_barriers": 15,
+          "complete_observations": [
+            "ready",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "both",
+            "barrier",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "barrier",
+            "release",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "click",
+            "barrier"
+          ]
+        }
+      }
+    },
+    "udp": {
+      "GUI_before": {
+        "kind": "button_click",
+        "count": 2,
+        "maximum_interval_ms": 400
+      },
+      "GUI_after_saved": {
+        "kind": "button_click",
+        "count": 3,
+        "maximum_interval_ms": 317
+      },
+      "sessions": {
+        "first": {
+          "click_callbacks": 1,
+          "ordered_barriers": 15,
+          "complete_observations": [
+            "ready",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "both",
+            "barrier",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "barrier",
+            "release",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "click",
+            "barrier"
+          ]
+        },
+        "restarted": {
+          "click_callbacks": 1,
+          "ordered_barriers": 15,
+          "complete_observations": [
+            "ready",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "both",
+            "barrier",
+            "both",
+            "barrier",
+            "rising",
+            "both",
+            "barrier",
+            "barrier",
+            "barrier",
+            "release",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "barrier",
+            "click",
+            "barrier"
+          ]
+        }
+      }
+    }
+  },
+  "live_behavior": [
+    "Private test seed is count2/400; actual UI edits both controls to3/317 before gestures, avoiding rawfile mutation.",
+    "After UI edit,1/2/4complete clicks produce no action, exactly3 produces one C# callback; no duplicate callback after another quiet interval.",
+    "Exactly3 sent while native Settings editor open does not invoke; after close/restart same behavior and exact3/317persisted.",
+    "Threshold/rising/both/release markers and ordered barrier baseline also pass on both owned transports."
+  ],
+  "generation_review": {
+    "fix": "Per-transport generations array retains history across interleaved descriptor-equivalent transports. A generation change clears sequence and pendingtimer while retaining other kind histories. Same-name cross-kind matching remains original descriptor-based.",
+    "proof": "Source inspected and hashed; producer mixed-kind state regression and ordinary2click tests pass in generation-rust.log. Independent native source-specific Serial andUDP runs pass. No live alternating-transport reconnect scenario executed independently.",
+    "boundary": "Generation reset occurs on the next accepted event of that kind; an already-admitted timer can complete after bare disconnect without new gesture, consistent with earlier originaldelay scope. No stronger connection-lifecycle cancellation claim."
+  },
+  "original_comparison": {
+    "normal": "Defaults1click/200ms, duplicate-edge handling, next-press delay cancellation and exact-release count match pinned original normal cases. Native fields preserve80/150widths andms suffix.",
+    "intentional_safety_difference": "Native Settings lifetime clears pending clicks and epoch-gates queuedgestures. Original Shortcut screen only disables new manager gesture handling; preexisting timers can survive. Extra native cancellation is intentional operator safety, not exact oldtimerlifetime parity.",
+    "limits": "No original threadpool scheduling-race or integer-overflow equivalence. Native bool/u32 saturation model is not the original unchecked signed statecounter overflow model; ordinary tested counts are in scope."
+  },
+  "preserved_failure": {
+    "path": "input-serial-unfocused-driver-failure",
+    "actual": "Initial private live probe typed317 intoCount while interval400remained because it did not wait for input focus. Its screenshot explains missing triple action.",
+    "correction": "Corrected private driver waits actual blue focus border for each input; then both Serial/UDP pass on same immutable ELF. Original unfocused driver, logs and screenshots retained.",
+    "limit": "No claim that every extremely rapid user focus/type sequence is verified; native acceptance here requires settled actual focus."
+  },
+  "old_HOLD": "Original b6bf5036 generation hole and independent GUI exactvalue passes retained in old-HOLD-report.json and original collection, never retagged.",
+  "managed_runtime": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet; helper/numeric models immutable Nix assembly hashes retained. Input action fixture is a generated real PluginBase marker probe, not an external EroScripts compatibility claim.",
+  "source_hashes": {
+    "shortcuts.rs": "44b04c66a985bbcac32760075c6b2087a62d7d3d563cfa84bdb5bec76ed25965",
+    "shortcuts__click.rs": "e146d80a1dad282f19d25d0f48fd9ca2e235bebc26c1d3e95c9f95759053da89",
+    "shortcuts__editor.rs": "7549896cb42319b6e26c7247160e4f037857f63cdaa173534c44f655b161ff39"
+  },
+  "driver_sha256": "8d407fd92850fd7ee973d139d7a00341404b73d078b0995bd3f1a775e206d4ae",
+  "limits": [
+    "No complete shortcut type matrix, wholeUI visual, original NumericUpDown locale/invalidinput grammar or settings migration acceptance.",
+    "No installed NixOS/macOS/Windows/Wayland or hardware result.",
+    "Native mixed-kind generation reset independently source-reviewed, not live stress/reconnect tested.",
+    "Producer generation Serial emulator receipt is separate; this input-only scope does not re-certify output encoders/firmware."
+  ]
+}

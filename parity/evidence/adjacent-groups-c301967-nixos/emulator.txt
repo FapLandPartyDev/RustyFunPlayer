@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /home/node/.nix-portable/nix/store/c9g729bpqdjxka3sg6bji9z4mn0vpgv1-vm-test-run-multifunplayer-native/native-gui/mfp-gui-smoke/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 333162 serial commands; six axes reached exact targets

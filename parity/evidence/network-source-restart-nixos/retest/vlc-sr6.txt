@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /tmp/mfp-whirligig-vlc-installed-retest-elfarjxf/guest/native-vlc/mfp-vlc-smoke/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 23388 serial commands; six axes reached exact targets

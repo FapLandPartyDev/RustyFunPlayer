@@ -1,0 +1,9 @@
+{
+  "mode": "minimum",
+  "bound": 0.55555,
+  "delivered": "L05555I2000\n",
+  "compliant": false,
+  "first_socket_port": 37582,
+  "fresh_socket_port": 38516,
+  "post_close_frames": 0
+}

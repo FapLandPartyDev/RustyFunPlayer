@@ -1,0 +1,11 @@
+{
+  "package_source": "/home/node/.nix-portable/nix/store/f77lz0ndf52wg72p0n46wlh01gfp8wwv-source",
+  "files": 942,
+  "frozen_differences": [],
+  "vm": "/home/node/.nix-portable/nix/store/xr2npz9xfmyv9k1gb518l74xbj2bp15m-nixos-vm",
+  "system": "/home/node/.nix-portable/nix/store/7sgmkwr18mkxndywhk3i1id389hqh5k8-nixos-system-machine-test",
+  "wrapper": "/home/node/.nix-portable/nix/store/g6bk9dnhls9rxsnf0237wrapij8z2sy6-multifunplayer-0.1.0/bin/multifunplayer",
+  "wrapper_sha256": "56705aa9bf43128b8825683b83e4186b869f4142e1a7b7f373ca59781a7097ac",
+  "ELF_sha256": "a6c99d59c5c640c71fca0d6f260144ec301af9afee03aebdd192d6c332377192",
+  "vm_start_sha256": "4f199a631b7089e66ba4107db7cd9eddd07ca3946ba742c699b1e127793b0aea"
+}

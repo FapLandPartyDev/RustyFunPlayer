@@ -1,0 +1,14 @@
+{
+  "SimplePluginLifecycle.cs": {
+    "url": "https://gist.githubusercontent.com/Yoooi0/a5976f75574e09cc683aec01a1df804c/raw/b84704bd4309d01b4e9cf8e6575a92692b1f80e6/SimplePluginLifecycle.cs",
+    "sha256": "d64fbb73f39e15ccf883cfb9ad4ddda83dbc99d9cd0944fd7a3ee53dec272e3a"
+  },
+  "ViewPlugin.cs": {
+    "url": "https://gist.githubusercontent.com/Yoooi0/a5976f75574e09cc683aec01a1df804c/raw/b84704bd4309d01b4e9cf8e6575a92692b1f80e6/ViewPlugin.cs",
+    "sha256": "fa6b31898e0cea8d7cdd4c61572bdcb0e7930d707c34341d7d8e7ecfc0efdf26"
+  },
+  "ViewPlugin.xaml": {
+    "url": "https://gist.githubusercontent.com/Yoooi0/a5976f75574e09cc683aec01a1df804c/raw/b84704bd4309d01b4e9cf8e6575a92692b1f80e6/ViewPlugin.xaml",
+    "sha256": "94dfab4c1ca4c5f1dabd9a83a667e97c547fb46d041e49c7dcd3c5f536dfe336"
+  }
+}

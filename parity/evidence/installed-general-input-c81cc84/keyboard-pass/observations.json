@@ -1,0 +1,66 @@
+{
+  "first": {
+    "sequence": [
+      "ready",
+      "probe",
+      "left",
+      "release",
+      "right",
+      "repeat",
+      "repeat",
+      "repeat",
+      "repeat",
+      "barrier",
+      "probe",
+      "left",
+      "bare"
+    ],
+    "counts": {
+      "ready": 1,
+      "probe": 2,
+      "left": 2,
+      "release": 1,
+      "right": 1,
+      "repeat": 4,
+      "barrier": 1,
+      "bare": 1
+    },
+    "no_repeat_after_barrier": true,
+    "gesture_order_exact": true
+  },
+  "restarted": {
+    "sequence": [
+      "ready",
+      "probe",
+      "left",
+      "release",
+      "right",
+      "repeat",
+      "repeat",
+      "repeat",
+      "barrier",
+      "probe",
+      "left",
+      "bare"
+    ],
+    "counts": {
+      "ready": 1,
+      "probe": 2,
+      "left": 2,
+      "release": 1,
+      "right": 1,
+      "repeat": 3,
+      "barrier": 1,
+      "bare": 1
+    },
+    "no_repeat_after_barrier": true,
+    "gesture_order_exact": true
+  },
+  "saved_capture": {
+    "button": "65477,65508",
+    "label": "Right Ctrl + F8",
+    "trigger": "button_press",
+    "actions": [],
+    "all9bindings_exact": true
+  }
+}

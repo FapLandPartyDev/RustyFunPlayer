@@ -1,0 +1,17 @@
+{
+  "mode": "seek",
+  "frames_released_after_pressure": [
+    "L03800I2000\n"
+  ],
+  "all_frames": [
+    "D1\n",
+    "L03800I2000\n"
+  ],
+  "passed": true,
+  "release_seconds": 0.09012657206039876,
+  "axis_settings": {
+    "enabled": true,
+    "minimum": 0.3,
+    "maximum": 0.7
+  }
+}

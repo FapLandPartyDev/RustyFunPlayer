@@ -1,0 +1,15 @@
+{
+  "base_tree": "c64bace9bd41b442c313c2aad558d64a27cfbc42",
+  "base_files": 3094,
+  "only_changes": [
+    "nix/integration-test.nix",
+    "tools/gui/smoke_internal_x11.py"
+  ],
+  "package_source_files_unchanged": 965,
+  "installed_GUI_files": 27,
+  "installed_GUI_source": "/nix/store/0jxz35hw8c4rwk2rv7id8nylg13hkvz7-source",
+  "app_package": "/nix/store/j1286zzhcngzq1cfa7cli16gw6da7d0c-multifunplayer-0.1.0",
+  "ELF_SHA256": "c207e47a5e4c620f92919408ca9e9f1b4cf74531106d3df97b544fcb9f5da6bd",
+  "application_unchanged_from_prior_failures": true,
+  "registered_result": "/nix/store/rswfgxslci36pbwfb37rxq1krqdyrq9j-vm-test-run-multifunplayer-native"
+}

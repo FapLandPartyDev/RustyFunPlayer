@@ -1,0 +1,22 @@
+{
+  "previous": {
+    "callbacks_in_order": {
+      "Axis::Lock::Toggle": "8000000000000000",
+      "Axis::InvertScript::Toggle": "3FE0000000000000",
+      "Axis::SpeedLimitEnabled::Toggle": "BFC0000000000000",
+      "Axis::AutoHomeEnabled::Toggle": "3FF4000000000000",
+      "Axis::AutoHomeInsideScript::Toggle": "3FA0000000000000"
+    },
+    "settings_bits_match": true
+  },
+  "current": {
+    "callbacks_in_order": {
+      "Axis::Lock::Toggle": "8000000000000000",
+      "Axis::InvertScript::Toggle": "3FE0000000000000",
+      "Axis::SpeedLimitEnabled::Toggle": "BFC0000000000000",
+      "Axis::AutoHomeEnabled::Toggle": "3FF4000000000000",
+      "Axis::AutoHomeInsideScript::Toggle": "3FA0000000000000"
+    },
+    "settings_bits_match": true
+  }
+}

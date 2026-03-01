@@ -1,0 +1,405 @@
+# Funlink v1
+
+Status: draft. The name and port range are provisional.
+
+Funlink lets an application tell other local applications that it is running
+and which services it offers. A hub such as RustyFunPlayer can then offer the
+user a one-click "Connect" prompt instead of manual endpoint setup.
+
+Funlink only handles discovery. The actual connection still uses the
+application's existing protocol, such as the OFS WebSocket API or Buttplug.
+
+## Quick start
+
+To announce your application, send this JSON every 5 seconds:
+
+```
+POST http://127.0.0.1:<port>/funlink/v1/announce
+Content-Type: application/json
+```
+
+to each port from 37420 to 37429. Ignore connection errors: no hub is
+listening on that port. That is all a peer must do.
+
+```json
+{
+  "id": "8d0c6a8e-3f0e-4c38-9a57-2f1d6b0c9e11",
+  "session": "f3a91c0e5b7d",
+  "name": "FapLand",
+  "version": "1.4.0",
+  "services": [
+    { "protocol": "ofs-ws", "endpoint": "ws://127.0.0.1:8080/ofs" }
+  ]
+}
+```
+
+Optionally send `POST /funlink/v1/bye` on a clean exit so the hub removes the
+entry immediately.
+
+## Terms
+
+- **Peer**: an application that announces itself, for example FapLand.
+- **Hub**: an application that receives announcements and offers to connect,
+  for example RustyFunPlayer.
+- **Service**: one endpoint that a peer offers, identified by a protocol.
+
+The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
+
+## Transport
+
+- HTTP/1.1 over TCP on the loopback interface, without TLS.
+- Hubs listen on `127.0.0.1` and bind the first free port from 37420 to 37429.
+- Peers connect to `127.0.0.1`. They SHOULD NOT use `localhost`, which may
+  resolve to `::1` first.
+- Bodies are UTF-8 JSON with `Content-Type: application/json`.
+- If the environment variable `FUNLINK_PORT` is set, hubs bind and peers send
+  to that single port only. This is meant for tests and unusual setups.
+
+## Announce
+
+```
+POST /funlink/v1/announce
+```
+
+A peer MUST send an announce when it starts and then every 5 seconds while it
+runs. Each announce carries the complete record; there are no partial updates.
+Peers SHOULD use a request timeout of about 1 second.
+
+### Record
+
+| Field | Required | Type | Rules |
+| --- | --- | --- | --- |
+| `id` | yes | string | Stable for one installation of the peer. 1 to 64 characters from `A-Z a-z 0-9 . _ -`. A random UUID created on first run is recommended. |
+| `session` | yes | string | Random for each launch of the peer. 8 to 32 characters from `A-Z a-z 0-9`. |
+| `name` | yes | string | Display name, 1 to 64 characters. |
+| `version` | no | string | Display version, up to 32 characters. |
+| `icon` | no | string | `data:image/png;base64,...`, square, 128 px recommended, at most 512 px on each side. The whole URI is at most 64 KiB. |
+| `services` | yes | array | 1 to 8 service objects. |
+| `ext` | no | object | Application-specific data. Keys MUST be reverse domain names such as `org.fapland`. |
+
+### Service
+
+| Field | Required | Type | Rules |
+| --- | --- | --- | --- |
+| `protocol` | yes | string | A registered protocol name, or `x-<vendor>-<name>` for unregistered ones. |
+| `endpoint` | yes | string | Absolute URL. The host MUST be a loopback address: `127.0.0.0/8` or `[::1]`. The scheme MUST match the protocol. |
+| `features` | no | array | Up to 16 strings that describe optional capabilities. |
+
+### Response
+
+On success the hub answers `200 OK`:
+
+```json
+{
+  "hub": { "id": "4b1e...", "name": "RustyFunPlayer", "version": "0.1.0" },
+  "supported": ["ofs-ws", "buttplug-ws"],
+  "state": "available"
+}
+```
+
+| `state` | Meaning |
+| --- | --- |
+| `available` | The hub knows the peer and may offer it to the user. |
+| `connected` | The hub is connected to one of the peer's services. |
+| `dismissed` | The user declined for this session. The hub will not prompt again until the session changes. |
+| `unsupported` | The hub cannot use any of the announced services. |
+
+Peers MAY ignore the response. Peers that read it can, for example, show
+"Connected to RustyFunPlayer".
+
+## Bye
+
+```
+POST /funlink/v1/bye
+```
+
+```json
+{ "id": "8d0c6a8e-3f0e-4c38-9a57-2f1d6b0c9e11", "session": "f3a91c0e5b7d" }
+```
+
+The hub answers `204 No Content` and removes the entry. Sending `bye` is
+optional; without it the entry expires.
+
+## Errors
+
+Errors use an HTTP status and this body:
+
+```json
+{ "code": "invalid_announce", "message": "services[0].endpoint must use a loopback host" }
+```
+
+| Status | `code` | Cause |
+| --- | --- | --- |
+| 400 | `invalid_announce` | The record does not follow this specification. |
+| 403 | `forbidden` | The `Host` or `Origin` header was rejected. |
+| 404 | `not_found` | Unknown path, including unsupported versions. |
+| 413 | `too_large` | The body exceeds 96 KiB. |
+| 429 | `rate_limited` | Requests for the same `id` less than 200 ms apart, or more than 64 peers. |
+
+## Hub rules
+
+A hub:
+
+- MUST forget an entry 15 seconds after its last announce, or immediately on
+  `bye`.
+- MUST treat an announce with the same `id` and a new `session` as a restart
+  of that peer.
+- MUST reject requests whose `Host` header is not `127.0.0.1:<port>`,
+  `localhost:<port>` or `[::1]:<port>`. This blocks DNS rebinding.
+- MUST NOT connect to a service because of an announce alone. It connects only
+  after the user confirms, or after the user earlier chose to always connect
+  to that `id`.
+- SHOULD prompt at most once per `session` and SHOULD NOT prompt while it is
+  already connected to a source.
+- MUST reject bodies larger than 96 KiB.
+- SHOULD refuse connections from other users of the machine where the
+  operating system names the owner of a loopback socket, as Linux does.
+
+### Browsers
+
+Browser-based peers can announce with `fetch`. Because the body is JSON, the
+browser sends a CORS preflight. A hub that accepts browser peers answers
+`OPTIONS` with `Access-Control-Allow-Origin` set to the request origin,
+`Access-Control-Allow-Methods: POST` and
+`Access-Control-Allow-Headers: Content-Type`. Browsers may additionally ask
+the user for local network access.
+
+When an `Origin` header is present, the hub MUST show that origin in the
+prompt and MUST store "always connect" decisions per origin and `id`, never per
+`id` alone. A hub MAY reject all browser origins.
+
+## Compatibility rules
+
+- Receivers MUST ignore unknown fields, unknown `state` values, unknown
+  protocols and unknown features.
+- Fields keep their meaning and type in all v1 revisions.
+- Only incompatible changes create a new path, such as `/funlink/v2/`. A peer
+  MAY announce to several versions.
+
+## Protocol registry
+
+| `protocol` | Endpoint schemes | Description |
+| --- | --- | --- |
+| `ofs-ws` | `ws`, `wss` | OpenFunscripter WebSocket API. Feature `fapland-native`: the earlier name of `ofs-ws-fapland`, which FapLand keeps announcing for older hubs. |
+| `ofs-ws-extended` | `ws`, `wss` | OpenFunscripter WebSocket API with device state and range edits. See [ofs-ws-extended](https://github.com/FapLandPartyDev/funlink/blob/main/OFS-WS-EXTENDED.md). Announced beside an `ofs-ws` service with the same endpoint. |
+| `ofs-ws-fapland` | `ws`, `wss` | Alias of `ofs-ws-extended` that FapLand announces. Hubs that support one of the two MUST support both. |
+| `buttplug-ws` | `ws`, `wss` | Buttplug protocol server, such as Intiface. |
+| `vlc-http` | `http` | VLC HTTP interface. |
+| `mpc-http` | `http` | MPC-HC web interface. |
+| `whirligig-tcp` | `tcp` | Whirligig timecode server. |
+| `tcode-ws` | `ws`, `wss` | TCode device over WebSocket. |
+| `tcode-tcp` | `tcp` | TCode device over TCP. |
+| `tcode-udp` | `udp` | TCode device over UDP. |
+| `edi` | `http` | A game that expects an EDI server at the endpoint. The hub serves it instead of connecting to it. |
+| `mpv-ipc` | `unix` | An mpv player's JSON IPC socket. The endpoint's path is the socket on this machine, such as `unix://127.0.0.1/run/user/1000/mpv.sock`. |
+| `tcode-serial` | `serial` | A TCode device on a serial port of this machine. The endpoint's path is the port, such as `serial://127.0.0.1/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`. The hub connects an output to it, beside any source. |
+
+New entries are added by request with a short description and a link to the
+protocol's documentation. Names starting with `x-` need no registration.
+
+## Examples
+
+### An EDI game
+
+A game with an EDI mod announces the `edi` service on the port it calls, and
+tells RustyFunPlayer where it is installed. The paths are absolute paths of the
+host system, so a game under Wine translates its `Z:\` paths first. The program
+and the configuration lie inside `root`, and the configuration is the game's
+`EdiConfig.json`. Use your own `id`; RustyFunPlayer recognizes the game by its
+`config`, so its card replaces the one for the same game found by
+`rustyfunplayer-detect`.
+
+```json
+{
+  "id": "castle-of-temptation",
+  "session": "b81c4e0a92d3",
+  "name": "Castle of Temptation",
+  "services": [{ "protocol": "edi", "endpoint": "http://127.0.0.1:5000/" }],
+  "ext": {
+    "org.rustyfunplayer.edi": {
+      "root": "/games/Castle",
+      "executable": "/games/Castle/Castle.exe",
+      "config": "/games/Castle/Edi/EdiConfig.json"
+    }
+  }
+}
+```
+
+### Shell
+
+```sh
+curl -sS -X POST http://127.0.0.1:37420/funlink/v1/announce \
+  -H 'Content-Type: application/json' \
+  -d '{"id":"test","session":"abcdefgh","name":"Test","services":[{"protocol":"ofs-ws","endpoint":"ws://127.0.0.1:8080/ofs"}]}'
+```
+
+### JavaScript (Node.js 18+ and Electron)
+
+The same code runs in a browser, but RustyFunPlayer refuses browser requests
+(see [Browsers](#browsers)).
+
+```js
+const record = {
+  id: installId, // stored on first run
+  session: crypto.randomUUID().replaceAll("-", ""),
+  name: "FapLand",
+  version: "1.4.0",
+  services: [{ protocol: "ofs-ws", endpoint: "ws://127.0.0.1:8080/ofs" }],
+};
+
+function announce() {
+  for (let port = 37420; port <= 37429; port++) {
+    fetch(`http://127.0.0.1:${port}/funlink/v1/announce`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record),
+      signal: AbortSignal.timeout(1000),
+    }).catch(() => {});
+  }
+}
+
+announce();
+setInterval(announce, 5000);
+```
+
+### Python
+
+```python
+import json, secrets, time, urllib.request
+
+record = {
+    "id": install_id,  # stored on first run
+    "session": secrets.token_hex(8),
+    "name": "Example",
+    "services": [{"protocol": "ofs-ws", "endpoint": "ws://127.0.0.1:8080/ofs"}],
+}
+body = json.dumps(record).encode()
+
+def announce():
+    for port in range(37420, 37430):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{port}/funlink/v1/announce",
+            data=body,
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            urllib.request.urlopen(request, timeout=1).close()
+        except OSError:
+            pass
+
+# Run this loop on a background thread in a real application.
+while True:
+    announce()
+    time.sleep(5)
+```
+
+## Implementations
+
+- **RustyFunPlayer** is a hub. It supports `ofs-ws`, `ofs-ws-extended`, `ofs-ws-fapland`, `edi`, `mpv-ipc`, `tcode-serial`, `vlc-http`, `mpc-http` and `buttplug-ws`.
+  It plays `ofs-ws-fapland`, and `ofs-ws` with the feature `fapland-native`,
+  in its FapLand source, and `ofs-ws-extended` and other `ofs-ws` services in
+  its OFS source; a peer that announces an extended service beside `ofs-ws`
+  gets one card, for the extended service. Both sources speak
+  [ofs-ws-extended](FAPLAND.md) and its earlier names. It rejects every
+  request with an `Origin` header, so web pages cannot announce, and on Linux
+  every connection from another user's process. It shows one card at a time
+  while no source is connected. **Connect** or **Play** connects the matching
+  source; if that fails, the card returns so the user can retry, and once it
+  succeeds the peer is not offered again until its session changes. **Not now**
+  hides the peer until its session changes. **Connect** or **Play** also adds
+  the app or game to the always-connect list: its later announcements connect
+  by themselves while no source plays, and while another source plays its card
+  asks to **Switch** from that source, the one offer shown while connected.
+  A game announced only by `rustyfunplayer-detect` waits up to 5 seconds for
+  the game's own announcement, which knows its port. **Settings > Funlink**
+  lists these apps and games for removal, and the app keeps the answers in
+  `always-connect.json` beside its settings and applies them over
+  `funlink.always_connect`. **Never for this app** or **Never for this game**
+  also takes the peer off the always-connect list. With
+  **Connect next time without asking** off, `funlink.remember = false`, new
+  apps and games ask each time; the ones already on the list still connect.
+  **Never for this app** or **Never for this game** adds the peer to the
+  never-ask list, which **Settings > Funlink** lists for removal. The app keeps
+  these answers in `never-ask.json` beside its settings and applies them over
+  `funlink.never_ask`.
+  `funlink.enabled` turns the hub off.
+  The card rises into place with a brief glow unless `funlink.animate` is
+  false or the desktop asks for reduced motion. The first time a launch is
+  offered, `funlink.sound` plays a short chime through `pw-play`, `paplay`
+  or `aplay`, and `funlink.notify` also offers it in a desktop notification
+  whose **Connect** or **Play** and **Not now** buttons answer like the card's.
+  Both are off by default.
+- **FapLand** announces its OFS bridge as `ofs-ws-fapland` and, for older
+  hubs, as `ofs-ws` with the feature `fapland-native`, both with the same
+  endpoint, while the RustyFunPlayer integration is on, and answers
+  `ofs-ws-extended` messages on it. Older releases announce only the `ofs-ws`
+  service and answer with the extension's earlier names.
+- **rustyfunplayer-detect** announces running games that ship an EDI gallery as
+  `edi` with the ID `edi-` plus a hash of the game's `EdiConfig.json` path
+  with links resolved. RustyFunPlayer
+  answers every announcement of the same game together, so a game
+  that also announces itself gets one card, and the game's own announcement
+  is preferred. Its extension `org.rustyfunplayer.edi` holds the game folder
+  (`root`), the running program (`executable`), its `EdiConfig.json`
+  (`config`) and `detected: true`, which tells the hub that the endpoint port
+  only repeats the hub's own EDI setting. A game that announces itself sets
+  no such flag, and its port is used. The session lasts
+  while the game runs. See [EDI games](EDI.md#detecting-running-games).
+  While IVE is installed and `ive.enabled` is not false, it also runs the
+  [IVE bridge](IVE.md) and, while IVE's extension is connected through it,
+  announces `ofs-ws` with the feature `ive-bridge` under the ID
+  `iveplay-bridge` and the name IVE. Each connection of the extension is a
+  new session. RustyFunPlayer plays this offer in its IVE source.
+  It also announces a running OpenFunscripter whose WebSocket API server is
+  turned on as `ofs-ws` under the ID
+  `openfunscripter`, with the port it finds among the sockets the program
+  listens on, natively or under Wine. The session lasts while that
+  OpenFunscripter runs. RustyFunPlayer plays this offer in its OFS source,
+  unless **Settings > Funlink > Detect running OpenFunscripter** is off,
+  `funlink.detect_ofs = false`.
+  An OpenFunscripter that runs without its API gets the API turned on in its
+  saved state (`state.ofs`) once it closes, on its port or the next free one,
+  so its next start connects without setup; it reads the setting only when it
+  starts. RustyFunPlayer does the same before it starts OpenFunscripter from
+  its Source page, on the port of its OFS source.
+  It announces each running mpv that listens on an IPC socket, from
+  `--input-ipc-server` on its command line or in `mpv.conf`, as `mpv-ipc`
+  under the ID `mpv-` plus a hash of the socket's path, so the answer for a
+  socket set in `mpv.conf` holds from one start to the next. An mpv that
+  RustyFunPlayer started is left out. RustyFunPlayer connects its mpv source to
+  the socket (`funlink.detect_mpv`).
+  It announces each USB serial device as `tcode-serial` under the ID
+  `serial-` plus a hash of the device's ID, with that ID, as a serial output
+  saves it, in the extension `org.rustyfunplayer.serial` (`device_id`). It
+  never opens a port, since opening one resets many boards, such as a 3D
+  printer's while it prints; the serial output asks the device about itself
+  once the user connects it. RustyFunPlayer's own virtual USB device is left
+  out. The card asks whether to play on it as a TCode device while any source
+  plays, and **Connect** adds a serial output set to it, or uses the one
+  already set to it (`funlink.detect_devices`). A device whose output connects
+  by itself gets no card.
+  It announces each running VLC whose web interface listens and has a password,
+  from its command line or its `vlcrc`, as `vlc-http` under the ID `vlc-` plus
+  its port. The password is never announced: the extension
+  `org.rustyfunplayer.vlc` names the process (`pid`, `start`), and
+  RustyFunPlayer reads the password from that process once the user connects,
+  and only while it still runs as the same user. A VLC without a password is
+  left out, since VLC refuses every request without one. It announces a running
+  MPC-HC or MPC-BE, natively or under Wine, whose web interface listens as
+  `mpc-http` under the ID `mpc-hc-` or `mpc-be-` plus its port. **Connect**
+  plays either in its source (`funlink.detect_players`). It announces a running
+  Intiface Central, or `intiface-engine`, as `buttplug-ws` under the ID
+  `intiface-` plus its port. Each is found by its program and the port it
+  listens on, preferring the program's default port. The card asks whether to
+  play on Intiface's devices while any source plays, and **Connect** connects
+  an Intiface output set to it, or adds one (`funlink.detect_intiface`). An
+  Intiface output that connects by itself gets no card.
+
+## Planned extensions
+
+These are intentionally left out of v1:
+
+- Coordination between several hubs, so that a service used by one hub is not
+  offered by another.
+- A peer request such as "connect me now" for a button in the peer's UI.
+- Discovery on the local network through DNS-SD with the same fields.

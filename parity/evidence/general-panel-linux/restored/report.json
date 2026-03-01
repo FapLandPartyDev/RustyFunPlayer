@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "verdict": "PASS_SCOPED_DEFAULT_GENERAL_VISUAL_AND_X11_FUNCTIONAL_PANEL",
+  "binding": {
+    "candidate": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-layout.gyuq65fO/restore-app",
+    "sha256": "e51811ffae194db75558b4c62670696f48c026b2dc88ba8e69cd8cff666243f9",
+    "launcher_sha256": "2e989649d8766ace4a619e8592e18cd11b7e3c5ff6262ed9945dce8d444f799e",
+    "source_root": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/general-layout.gyuq65fO/source/crates/mfp-ui/src",
+    "source_sha256": {
+      "serial_discovery.rs": "ba1969c9d21100f2d16e86b5b3ddee701379324fde9203589f9264a85a70f4df",
+      "main.rs": "17610bef4ff52f37b17926fda8d3b4e1ae014d8b3814930bae6693999df9d378",
+      "assets.rs": "854579f0a6567e1f2f1782cef73e9367ef4c017326bb941e0d7845277913e74d",
+      "app.rs": "1ecb56463e15176a59589e343276c88d552587721064814fa824f7c2a275d6fc",
+      "logging.rs": "4b1ebf8480428be515b9a476d699c439fcdc14f675a57aecb820a61c33bd9fe7",
+      "app/device_catalog.rs": "c3ae2217c84202989d13845e9b1dfb3619a1f9b37ddaa70f7c6fd67576fd8dce",
+      "app/shortcuts.rs": "6477e92d278df4f3f0eb36511f00e428a3b6d0083b581ae53b9ad446e28b8b15",
+      "app/theme.rs": "c721b166ded899a804fbb8a3a9aff67d5d0c7a8659ef08fcd904c76905fbcdea",
+      "app/web_source.rs": "abd6c638263e81c2b454f9df2ade9ed696cb30f5c9e9518584ac8bdf4bdadc43",
+      "app/device_editor.rs": "05f5ff0933dc130bcdb832cb49ab9986c34c96bd529ed9520fa2bbdc4521d8f6",
+      "app/errors.rs": "af4e5c49d5d71237c1b67f02f11ea42c53bd63d6279b3b85b5e8088078b14d00",
+      "app/media_server.rs": "b5c40bb984123ac06399dfc609acf2c1cc18084eac579e0527316218d7e31164",
+      "app/manual_scripts.rs": "1425acc83e8b7219037b18bbffe687ca5cb104b545da5671516708b0ed7f4136",
+      "app/markers.rs": "886752845ce2adaa9ffa8fb19510a8c484eaa4663f0002912c1d9444de3f5a53",
+      "app/internal.rs": "4d8394157ff23feea939c94476553afa8e0499fe08b3c6c78c7fd6e575323709",
+      "app/values.rs": "fb3e9be9e8a581f06df1cd895ec66c07c662371e6a25657c3d3292b2f1bbeaca",
+      "app/window_location.rs": "30b6a16f62588f23844e9f23c7d7cb4e99b71f2c6d8b1ba875e2785c2a88996a",
+      "app/media_path.rs": "1a343383db86ff26b640eaf44890793ca721a68fb81dd4a9eae6fe309423b5c3",
+      "app/information.rs": "adf0250ed574d5ad453201a1c91b7146678e1a3a9bd70d13389a9899e8a7483c",
+      "app/window_resize.rs": "70cd8b883b89b329f0ef7c4b2eb989017cc6677497c5e69f64c0cae6a8bc5dc3",
+      "app/media_card.rs": "7341f1b02485b0f555de644e512d5aa12f227436245d46dcf027a2a7c35a4854",
+      "app/repository.rs": "67116438c7804a91f0379a3b765b2c77e4575df1aa20c253788246ff3aede738",
+      "app/widgets.rs": "7d5358511e235825ffe49d9d74fce70193f9a3d4348756eec2e31d8d7f6647d1",
+      "app/media_navigation.rs": "32f033313601b15b41e1f38c31f40c752965aa58060ab6993ad393bea7b9d599",
+      "app/sync_settings.rs": "9cc93fbd12a23e1fac3f1208f0e981ac1ce0fc03ab26ff7b4bf5d8193682a48c",
+      "app/playback.rs": "7787f5f4ac28bef477ecb8fb4f7dcb06136766a7f66f7e69b45776e58c7dfe4e",
+      "app/window_stacking.rs": "862cc526675f9d6bb19bfcbedbbdcb11e8bd33067270ae4517a75cdeeb4daaaf",
+      "app/repository_settings.rs": "f859e5948fc7a8ffa55809400281fe68be9b28d390a56afdcba9739c0e918bc2",
+      "app/motion.rs": "4da174b3101774be66b0a29d33096f01a8bf4809f213d7a4743c9fc9283e2885",
+      "app/timeline.rs": "b547293881fe0e221558bbbe154a94530d0f29c69a9bfc9de31cf94634d5920a",
+      "app/tcp_source.rs": "6ab73a105ce6c62611b48877334b3f65166991c9c25eac2334afd30a654dd258",
+      "app/axis.rs": "12177a90bb5594e7530bccb90fc2b78d77b610ac99b4187d83515cd345422cc6",
+      "app/plugins.rs": "57c4129d0178d9aa71ce8018b248c131d68497e0178edaaea993f501f06d48eb",
+      "app/output.rs": "af925274d5929597c9105c4137ac39839f6995e55e344dccd2694734aecba057",
+      "app/ofs.rs": "ee62bafad9aa968cee93352b35ad29b30c1a51eb2acd9393c6e2dfa9d2436b30",
+      "app/vlc.rs": "f3d0a8c08de55836b3c9517be951df3b0001f4c3acb815b87d675ec898732611",
+      "app/source.rs": "65cced6a510c340f19df600f3dcd8e6b6bbc6bc5793688c909683522102efd2f",
+      "app/settings.rs": "93686779bd6852712625c72b0b647883aa0a5c63bb9bd3afe4034da454acd6e8",
+      "app/library_settings.rs": "15bbeb4429e481ffd5b35f88ef7de43139e1a71055a88c576f54f5ebc89a1e0a",
+      "app/x11.rs": "d8b35b4951b7060221868ab7ed91af2ca20eea73b44b8c08f84fa615d7c007f4",
+      "app/plugins/views.rs": "5930109848c996e496dcd98e184145c1dcd309496abb8dcf8371b801a4dbf5a0",
+      "app/plugins/catalog.rs": "bdc9f0a33c444623075b10f1ea527ecf2edc26e76b561dc3657fef1b1c2e88f7",
+      "app/shortcuts/hold.rs": "8b3b1ce114c0f6e4bb082347caa89d306a128b14211e129a6e41ab1678586b39",
+      "app/shortcuts/keyboard.rs": "2e26c92aa8aeea98d8ab9844c71a9172c59959f1a99c660ab9f2d0e5543559dd",
+      "app/shortcuts/click.rs": "009ae7d8b043ddb418014d926916223bd1867773a220fa1fbb433bb37f60f8f1",
+      "app/shortcuts/editor.rs": "e06a48fd0bbf02d2a140416493d86a6faca0a5ba64bea518d6b0c7dc1a0a3dc8",
+      "app/shortcuts/axis_offset.rs": "cf32d6d7d906b23c8b2b29fed3d69624eb121d999f0d0357d393537f49190b48",
+      "app/theme/editor.rs": "834e9393373a15d3e5c9f5388c635043e08df9ce25d9bd9090ca8d1aab4fcd9f",
+      "app/theme/color.rs": "8bf7535f4fec64a0d19977274cbd9e8dbaf49eb2c22d5f1c644f2f0aed7bcb2e",
+      "app/output/buttplug.rs": "b0a032e2caa9dfc076a11e00619c57a69bead8da4c8239bf2b89ca068c87a025",
+      "app/output/network.rs": "98735a7adb78fd2b4cd8d0c9af3f6e7409336ecc9995bd3feeef242aa4dd030b",
+      "app/output/file.rs": "526c490b2cebed1e895ca810d915bdfd823ea500869371e19bc5eb3302fe052b",
+      "app/output/handy.rs": "010f36ad08df937070e7b0ac20d5928e9916473e6465ae2b2f534ba43924e3e3",
+      "app/timeline/preview.rs": "dcfdcffc682f0d4de93897f2a1ff840d0bd892f1f279759ac43d8bcd1d735839",
+      "app/x11/keyboard.rs": "c23497f97385dca2f3abb1f0d06a7946f1b965953a0bbc557bdaed396eecf748",
+      "app/motion/interpolation.rs": "67132c77990fbad014eda676a57ea7c22e58767564440b6629d7a61cac799cc6",
+      "app/motion/selection.rs": "d7f1aa2e94f8dc2ee33b95ab1888d63e81b0ed6da4e5b41bcb87849a0bb2089e",
+      "app/motion/smart_limit.rs": "d38b0c0900d3f4bdc52bc36d6c90e0a09d6fd58abc97c1536e2a8e63b187d72d",
+      "app/motion/link.rs": "ee9278ad90831591df40c2b654eef960d25bd7bef98f8123a76b73ad0b84f133"
+    }
+  },
+  "runtime_result": {
+    "orientation_restores_actionable_focus": true,
+    "errors_restores_actionable_focus": true,
+    "log_restores_actionable_focus": true,
+    "first_exit": 0,
+    "restart_exit": 0,
+    "fresh_tab_keyboard_toggles_and_persists": true,
+    "selector_values_persist": true,
+    "geometry_and_session_tab_retention": true,
+    "restart_general_and_values": true,
+    "PASS": true
+  },
+  "command": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-general-restore-review-j3n80jfh/verify.py",
+  "command_exit": 0,
+  "findings_resolved": [
+    {
+      "id": "GEN-001",
+      "history": "10da16 HOLD",
+      "resolution": "Tab labels now14px bold, selector values13px. General and Device ink dimensions match reference exactly; Info matches21x10. Vertical and Snackbar only1px narrower."
+    },
+    {
+      "id": "GEN-002",
+      "history": "10da16 fresh focus and dismissal HOLD; d69 Orientation mouse dismissal HOLD",
+      "resolution": "Initial focus anchor allows actual fresh Tab navigation. All three selectors explicitly restore their actionable FocusHandle on close. Actual previous-checkbox focus \u2192 mouse-open \u2192 Escape \u2192 Space and Return cases each pass without modifying previous checkbox."
+    }
+  ],
+  "independent_checks": [
+    "Native fresh General500x275 with all8rows and authenticated96DPI Windows reference normalized by removing35px capture border.",
+    "Fresh six Tabs reaches Always on top; Space toggles it without prior pointer focus; exacttrue saved.",
+    "For each Orientation/Error/Log selector, focus a checkbox first, mouse-open selector, move pointer away, Escape; both Space and Return reopen the selector. Prior checkbox state remains unchanged.",
+    "Keyboard arrow/Enter selects Horizontal; main becomes1200x316. ErrorNone and loggingOff selected; values saved exactly.",
+    "Device590x496 closes/reopens Device in-session; switching General returns500x275.",
+    "Normal application restart starts General500x275; restored Horizontal/None/Off/UItrue and AlwaysTrue displayed and saved.",
+    "Both application sessions and outer native wrapper exit0."
+  ],
+  "visual": {
+    "evidence": [
+      "out/reference-inner.png",
+      "out/initial.png",
+      "out/comparison-2x.png",
+      "measurement.json"
+    ],
+    "reference_size": [
+      500,
+      275
+    ],
+    "candidate_size": [
+      500,
+      275
+    ],
+    "ink_sizes": {
+      "General": {
+        "reference": [
+          47,
+          11
+        ],
+        "candidate": [
+          47,
+          11
+        ]
+      },
+      "Device": {
+        "reference": [
+          41,
+          10
+        ],
+        "candidate": [
+          41,
+          10
+        ]
+      },
+      "Vertical": {
+        "reference": [
+          43,
+          10
+        ],
+        "candidate": [
+          42,
+          10
+        ]
+      },
+      "Snackbar": {
+        "reference": [
+          54,
+          10
+        ],
+        "candidate": [
+          53,
+          10
+        ]
+      },
+      "Info": {
+        "reference": [
+          21,
+          10
+        ],
+        "candidate": [
+          21,
+          10
+        ]
+      }
+    },
+    "minor_deviations": [
+      "Tab ink1px left and1\u20132px higher. Values/body labels1\u20134px higher, small cumulative compression near bottom. No clipped controls.",
+      "Chevron is a tiny outline v rather than larger filled down triangle. Checkbox outlines use native accent versus gray reference.",
+      "Body248vs250 RGB; unselected tab242vs245; selected tab231/235/237 vs229/231/233. Header113/135/146 exactly matches. Font raster/foreground details differ."
+    ],
+    "judgment": "Individually and together these residual differences are minor for the closed default General panel; former dimension/text-density differences are resolved. This is close visual parity in the scoped panel, not pixel-identical rendering."
+  },
+  "historical_reports": [
+    {
+      "path": "/tmp/mfp-general-panel-review-v9gwa25v/report.json",
+      "sha256": "3742224b97a077b37e28736da80053493229f194a94f16f36827d3a5459026ec"
+    },
+    {
+      "path": "/tmp/mfp-general-focus-review-uyb5koo8/report.json",
+      "sha256": "e9406ff84154b48bbe30426f9a30e2e8c4b0cb484f4129d610a26adcfe3b9ff2"
+    }
+  ],
+  "limits": [
+    "No native installed NixOS/Windows/Wayland test or complete release approval.",
+    "Other Settings pages remain separate unfinished/review scopes; no original final-version1.34.6 matched runtime claim.",
+    "Default closed General visual was matched; opened selector popup appearance lacks authenticated opened-popup reference and was functionally tested only.",
+    "This focused regression does not repeat playback, complete logging/placement/resize implementation or all previously tested callbacks; those remain their own hash-bound receipts.",
+    "Standalone dialog owner-centering versus originalRootDialog when opener is moved remains outside this focused matched-panel test."
+  ],
+  "constraints": {
+    "production_edits": false,
+    "builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

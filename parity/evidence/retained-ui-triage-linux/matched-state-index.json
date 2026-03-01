@@ -1,0 +1,532 @@
+[
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/idle-default/client.png",
+    "nativeManifestSha256": "d8ffa013144dae82027037d920e659e7c9b00796c6b82929d4a6303d963e4bf3",
+    "pngSha256": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f",
+    "rawSize": [
+      600,
+      408
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Default idle at natural 600x408, 96 DPI; original TCode-0.3 preset and light theme",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "No UI changes after launch"
+    ],
+    "state": "main-idle",
+    "reference": "original-verified/main-idle/client.png",
+    "candidate": "compact-473/idle.png",
+    "nativeSize": [
+      600,
+      408
+    ],
+    "inventoryViews": [
+      "RootView.xaml",
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.367e17902a7b",
+      "baseline.362fcd4f07ef"
+    ],
+    "pairingNotes": "natural whole-window dimensions agree",
+    "nativePngSha256": "86d2a8f8a059aa922beb55ab4513c9f34de154da60cf44930612b67d6cd429ac"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/horizontal-default/client.png",
+    "nativeManifestSha256": "e8c301b238262bccfcf487f7e4ba4cc594e9c2e9c143aa9cdeca2379725248bb",
+    "pngSha256": "7cc0ba10a45048801d27d5816ac8c5f675bdaa7f4fe7d4f4d9d8f5d9c08a2d50",
+    "rawSize": [
+      1200,
+      410
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Horizontal selected in original General App Orientation; MPV disconnected, L0 expanded with inversion restored false, light TCode-0.3; natural dimensions",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Restore exploratory inversion false",
+      "Select Horizontal via original orientation ComboBox ItemContainer and SelectionItem patterns; verify selected name",
+      "Close Settings; never request a manual resize"
+    ],
+    "state": "main-horizontal",
+    "reference": "original-verified/main-horizontal/client.png",
+    "candidate": "orientation-479/horizontal-mpv-and-l0.png",
+    "nativeSize": [
+      1200,
+      410
+    ],
+    "inventoryViews": [
+      "RootView.xaml",
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.367e17902a7b",
+      "baseline.362fcd4f07ef"
+    ],
+    "pairingNotes": "MPV visible and disconnected, L0 open; whole dimensions agree",
+    "nativePngSha256": "eea6348a7c60b84118ee67608bf2ff48cf7f40fd980193d257a78f44357882ef"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/mpv-source-expanded/client.png",
+    "nativeManifestSha256": "ee4adcfa458a25b8813979426d19dcc6f85202ef886ddaf0498de3ca79762b73",
+    "pngSha256": "e354616173287a855851792e42927b07d03c29c5ed4c9cd52b7265bd9ca97f77",
+    "rawSize": [
+      600,
+      545
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "MPV selected and Disconnected; per-source connection options expanded, executable unset; no connect action; light TCode-0.3 vertical",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Add MPV via source plus",
+      "Close global media-source settings popup using its unique 24x24 close button",
+      "Expand per-source connection options with right-chevron below MPV tab"
+    ],
+    "state": "mpv-source-expanded",
+    "reference": "original-verified/mpv-source-expanded/client.png",
+    "candidate": "compact-473/mpv-expanded.png",
+    "nativeSize": [
+      600,
+      545
+    ],
+    "inventoryViews": [
+      "MediaSource/Views/MpvMediaSource.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.1fa8a0634b7e",
+      "baseline.362fcd4f07ef"
+    ],
+    "pairingNotes": "natural whole-window dimensions agree; prior independent scoped result has a different binary",
+    "nativePngSha256": "9ecba5d7f61a07644c4f6724ee5dbdde31e94828f905879dd99047a88b9c81af"
+  },
+  {
+    "archiveSha256": "a22b15de6bf9e8a50ce2617c069d201472dea6ec5ddc75c610d8be7ab39ceb69",
+    "archiveMember": "additional-transfer/captures/normal-script-loaded-link-drop/client.png",
+    "nativeManifestSha256": "8f7f09206a57568e8a16d2681c7a1f1b385466349c9023bf83bd9044c9f12731",
+    "pngSha256": "10c3142edd0b1c432a042a983254f0fa8d8b5938c3af7f297d708ca222015f9a",
+    "rawSize": [
+      600,
+      601
+    ],
+    "dpi": 96,
+    "originalReview": "PASS_REVIEWED_ORIGINAL_CONTENT",
+    "description": "Original normal script through original OLE Link-effect handler; task-owned fixture only, outputs and MPV disconnected",
+    "steps": [
+      "Launch unchanged MFP1.32.1 from original saved configuration; TCode-0.3 light theme; MPV and outputs disconnected; any task-owned fixtures are explicitly listed and hashed",
+      "Pinned original ScriptViewModel.OnPreviewDragOver requests DragDropEffects.Link",
+      "Perform real Windows OLE FileDrop with allowed Link effect onto original L0 File textbox",
+      "No original methods invoked directly, no source or binary changes"
+    ],
+    "actualFixtureSha256": "cdb747968c9143be643e7670109cc312cfa9e0255a6f64d85bb6700d826faa48",
+    "state": "loaded-script-axis",
+    "reference": "original-verified/loaded-script-axis/client.png",
+    "candidate": "axis-490/loaded-script-axis.png",
+    "nativeSize": [
+      600,
+      603
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.71d5d36cd208"
+    ],
+    "pairingNotes": "same exact fixture by XDND; native Axis Values is 2 pixels taller and native media bar shows the script name",
+    "nativePngSha256": "58f3fd0150091ca6620037f28f85c15245f374c9c2a51a998b990e22c21db1ae"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/l0-settings-expanded/client.png",
+    "nativeManifestSha256": "3dc71db301125328a7926d40567cfdad2ba0df1e010ec08e7e3bc35acea44804",
+    "pngSha256": "74335d9cf116af532a99f3d8eb56ffec9d8a9fc0e49b950b74def087e5fde093",
+    "rawSize": [
+      600,
+      538
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "L0 axis settings expanded at natural dimensions; MPV selected disconnected, source settings collapsed; light TCode-0.3 vertical",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "After MPV source capture collapse source connection settings",
+      "Select L0 tab",
+      "Expand L0 axis settings using right-chevron in axis toolbar"
+    ],
+    "state": "axis-controls-expanded",
+    "reference": "original-verified/axis-controls-expanded/client.png",
+    "candidate": "axis-490/axis-controls-expanded.png",
+    "nativeSize": [
+      600,
+      538
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.019ec8057fc8"
+    ],
+    "pairingNotes": "natural whole-window dimensions agree",
+    "nativePngSha256": "4bf1b0dd91434db34e3e6c2da16660f7d3298c175040ec916df6d50a69b80c5d"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/l0-popup-smart-limit/client.png",
+    "nativeManifestSha256": "14db007cbab4647248ee525ff3306928c69ee6cf28286458ae8d2ebda8355ae8",
+    "pngSha256": "2fc761b43201c6a09e79d8a6bd542ce10c8dfb1c820a4476866f35866f6d5b23",
+    "rawSize": [
+      225,
+      423
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Original L0 smart-limit toolbar popup; original axis values restored; MPV disconnected; light TCode-0.3",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Expand L0 settings at initial values; restore accidental inversion toggle false",
+      "Open original L0 smart-limit toolbar popup; select its owned HWND; no controls changed"
+    ],
+    "state": "axis-smart-limit",
+    "reference": "original-verified/axis-smart-limit/client.png",
+    "candidate": "axis-490/axis-smart-limit.png",
+    "nativeSize": [
+      600,
+      538
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.e11b36ede596",
+      "baseline.c3592a6bbace"
+    ],
+    "pairingNotes": "original owned popup and native in-window surface; extract equal content surfaces before matched review",
+    "nativePngSha256": "db10904011665a409723e0d36a5bbb9924617fb80f9d91b800e5b2f3dcfbefe7"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/l0-popup-speed/client.png",
+    "nativeManifestSha256": "b40aeb8464dad7b53e3baa4a1781b6a19d8ce44c96a13065219fe41368027611",
+    "pngSha256": "4838c8278ad2f5234821a8679e8f6c0fb03adce42d13a3091032ff6960929561",
+    "rawSize": [
+      230,
+      123
+    ],
+    "dpi": 96,
+    "originalReview": "NONBLANK_CORRECT_CONTENT_LIVE_SCREEN_NOT_RECHECKED",
+    "description": "Original L0 speed popup with explicit owned HWND; inversion restored false; MPV disconnected; light TCode-0.3 vertical; no values edited",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Restore accidental inversion false",
+      "Close prior popup with Escape after verifying task-owned foreground PID",
+      "Open speed toolbar popup at y=313; select owned HWND"
+    ],
+    "state": "axis-speed-limit",
+    "reference": "original-verified/axis-speed-limit/client.png",
+    "candidate": "axis-490/axis-speed-limit.png",
+    "nativeSize": [
+      600,
+      538
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.e11b36ede596",
+      "baseline.c3592a6bbace"
+    ],
+    "pairingNotes": "use authenticated l0-popup-speed; alternative speed-limit label is wrong",
+    "nativePngSha256": "9bd3de5e7538ee33318088a581ec7a7d8ed67dbf2839f2ca015663921ce3e92a"
+  },
+  {
+    "archiveSha256": "a22b15de6bf9e8a50ce2617c069d201472dea6ec5ddc75c610d8be7ab39ceb69",
+    "archiveMember": "additional-transfer/captures/l0-auto-home-top4/client.png",
+    "nativeManifestSha256": "ec5d77998f36e5b8a56694d364bcdbbd3358340ecc8bf656c05d9e19bcbf8807",
+    "pngSha256": "920c1b92703262b862a8fec40c8b2d4a0c0d20dca7b86c13ba5929d04ef5a2a3",
+    "rawSize": [
+      230,
+      186
+    ],
+    "dpi": 96,
+    "originalReview": "PASS_REVIEWED_ORIGINAL_CONTENT",
+    "description": "Original L0 auto-home popup top; light TCode-0.3; MPV disconnected; no value changes",
+    "steps": [
+      "Launch unchanged MFP1.32.1 from original saved configuration; TCode-0.3 light theme; MPV and outputs disconnected; any task-owned fixtures are explicitly listed and hashed",
+      "Click original auto-home toolbar icon at relative 317,313",
+      "Select unique target-owned popup HWND"
+    ],
+    "state": "axis-auto-home",
+    "reference": "original-verified/axis-auto-home/client.png",
+    "candidate": "axis-490/axis-auto-home.png",
+    "nativeSize": [
+      600,
+      538
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.2a77b7a1a369",
+      "baseline.c3592a6bbace"
+    ],
+    "pairingNotes": "original owned popup and native in-window surface; compare stable config and content region",
+    "nativePngSha256": "38a17e4219c774fa5266bcc7f86ea9af0f353ac5224c95b70b41bd138297efe2"
+  },
+  {
+    "archiveSha256": "a22b15de6bf9e8a50ce2617c069d201472dea6ec5ddc75c610d8be7ab39ceb69",
+    "archiveMember": "additional-transfer/captures/axis-values-expanded/client.png",
+    "nativeManifestSha256": "4b934ab2ca52152bf54ac5e7f1d5c5bff11bb4181203d809f2e8aaced184ec02",
+    "pngSha256": "58392726a9472e7fea3bdcb3d8721544dd264e3313c99e0ea1128e2c32b2d69e",
+    "rawSize": [
+      600,
+      601
+    ],
+    "dpi": 96,
+    "originalReview": "PASS_REVIEWED_ORIGINAL_CONTENT",
+    "description": "Original Axis Values expander; L0 expanded, MPV disconnected, original light TCode-0.3",
+    "steps": [
+      "Launch unchanged MFP1.32.1 from original saved configuration; TCode-0.3 light theme; MPV and outputs disconnected; any task-owned fixtures are explicitly listed and hashed",
+      "Click Axis Values original right-chevron at root relative571,499; no axis values edited"
+    ],
+    "state": "axis-values-expanded",
+    "reference": "original-verified/axis-values-expanded/client.png",
+    "candidate": "axis-490/axis-values-expanded.png",
+    "nativeSize": [
+      600,
+      603
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/ScriptView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.c3592a6bbace",
+      "baseline.28f8e7f84546"
+    ],
+    "pairingNotes": "same cold L0 and MPV state; native whole window +2 pixels",
+    "nativePngSha256": "02db9f79e62b6de7f4c110cb1939fb4d3b3b1c233f42b01017164a906b1353dd"
+  },
+  {
+    "archiveSha256": "7db781325e05016d3ded365d5151cfd04c537861043ba5fd3a96e02b0302927e",
+    "archiveMember": "output-serial-0-fields.png",
+    "pngSha256": "cc2568d10a3728086991c14d3d9bc655b3e7338f47042d7fd76b8555a57121b2",
+    "rawSize": [
+      175,
+      318
+    ],
+    "dpi": 96,
+    "originalReview": "AUTHENTICATED_ORIGINAL_ADVANCED_SERIAL_POPUP",
+    "description": "Serial/0 selected; original advanced field values 9600 baud and Even parity.",
+    "steps": [
+      "Choose Serial/0 and open its Advanced fields."
+    ],
+    "state": "serial-settings",
+    "reference": "original-verified/serial-settings/client.png",
+    "candidate": "serial-478/primary-advanced.png",
+    "nativeSize": [
+      175,
+      276
+    ],
+    "inventoryViews": [
+      "OutputTarget/Views/SerialOutputTarget.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.a64c0b7a3039",
+      "baseline.ce225e3e191c"
+    ],
+    "pairingNotes": "9600 baud Even and same native popup surface prefix; original includes Windows buffer fields, native Preserve DTR/RTS",
+    "nativePngSha256": "0876d570af8de8b70659ae16081fc2ce6536ae42374943d45c8fef0cfad53a9e"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/settings-general/client.png",
+    "nativeManifestSha256": "d1e035cce4ca0f7528b5fc6fdb4e42b3a050a992423dc66bc85ca229475beec5",
+    "pngSha256": "6f35499bb138eaf64b868b96910c542ecef794ae9a377cd5861a25404d8943db",
+    "rawSize": [
+      570,
+      345
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Original Settings General tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Click original title-bar Settings gear",
+      "Select Settings General tab; no value changes",
+      "Select verified owned Popup HWND for capture"
+    ],
+    "state": "settings-general",
+    "reference": "original-verified/settings-general/client.png",
+    "candidate": "settings-491/settings-general.png",
+    "nativeSize": [
+      500,
+      275
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/GeneralSettingsView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.d67ed53b1d62"
+    ],
+    "pairingNotes": "whole opaque content dimensions agree",
+    "nativePngSha256": "0afe2687c323f5515395b8bf9ad1afa7d324b665ab453c6f78b835d985494090",
+    "originalOpaqueCrop": [
+      35,
+      35,
+      535,
+      310
+    ],
+    "opaqueSize": [
+      500,
+      275
+    ],
+    "opaqueSha256": "3a877583ba2782eb6cf21c4daaa135d639f2e3558a4b7625d7c0027887b2d0d2"
+  },
+  {
+    "archiveSha256": "a22b15de6bf9e8a50ce2617c069d201472dea6ec5ddc75c610d8be7ab39ceb69",
+    "archiveMember": "additional-transfer/captures/settings-device-unoccluded3/client.png",
+    "nativeManifestSha256": "fe754cb1e46dcaaa687f67e33909c8e968d8c03df5550ec5eb10e94318127431",
+    "pngSha256": "ffc9c37e38567933c66a447b99744ee6239f80a4859357f00cce57846b4319b1",
+    "rawSize": [
+      697,
+      800
+    ],
+    "dpi": 96,
+    "originalReview": "PASS_REVIEWED_ORIGINAL_CONTENT",
+    "description": "Correct original owned Settings Device tab, moved without resize so opaque content fits above guest taskbar; light TCode-0.3; outputs and MPV disconnected",
+    "steps": [
+      "Launch unchanged MFP1.32.1 from original saved configuration; TCode-0.3 light theme; MPV and outputs disconnected; any task-owned fixtures are explicitly listed and hashed",
+      "Open original Settings gear",
+      "Select Device tab by owned original point",
+      "Move unique owned popup native HWND to150,-35 without resize; only transparent top shadow is offscreen"
+    ],
+    "state": "settings-device",
+    "reference": "original-verified/settings-device/client.png",
+    "candidate": "settings-491/settings-device.png",
+    "nativeSize": [
+      590,
+      496
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/DeviceSettingsView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.28f8e7f84546",
+      "baseline.d67ed53b1d62"
+    ],
+    "pairingNotes": "original 627\u00d7730 vs native 590\u00d7496; shorter device viewport and rearranged top cards",
+    "nativePngSha256": "5dac2d200c2df14c76b7d51e403f3c620ddbeab00b984ba29ba9c835e137b3dd",
+    "originalOpaqueCrop": [
+      35,
+      35,
+      662,
+      765
+    ],
+    "opaqueSize": [
+      627,
+      730
+    ],
+    "opaqueSha256": "d55774f09c3aee83930e877056f26e96ab17abb63e237e2a5bb05c52be6a9a70"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/settings-input/client.png",
+    "nativeManifestSha256": "a1bfac5a03c40d8c8c0d30123174a4ebab6009331834c5d74bb9b36fc5411c3e",
+    "pngSha256": "bebd852fa8856813b80394a8d5184ba7b6f687bb787ca4fbff45e62a475157d0",
+    "rawSize": [
+      570,
+      350
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Original Settings Input tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Click original title-bar Settings gear",
+      "Select Settings Input tab; no value changes",
+      "Select verified owned Popup HWND for capture"
+    ],
+    "state": "settings-input",
+    "reference": "original-verified/settings-input/client.png",
+    "candidate": "settings-491/settings-input.png",
+    "nativeSize": [
+      500,
+      306
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/InputSettingsView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.487b092193e3",
+      "baseline.d67ed53b1d62"
+    ],
+    "pairingNotes": "original 500\u00d7280 vs native 500\u00d7306; platform labels and added logging",
+    "nativePngSha256": "acadafd24db0425be9cc2f0952d651b10dda7bdbc52f4ca708c3f05758cfb7c8",
+    "originalOpaqueCrop": [
+      35,
+      35,
+      535,
+      315
+    ],
+    "opaqueSize": [
+      500,
+      280
+    ],
+    "opaqueSha256": "6de5e824e94e33b2f3036aab30982ebfc3136e99d3e64040e2cec01146d86d38"
+  },
+  {
+    "archiveSha256": "405b0615d0d2cd2058fcb38c0268276723376e813df2b7fa893890307d7690c6",
+    "archiveMember": "prior32/captures/settings-shortcut/client.png",
+    "nativeManifestSha256": "2e13a1dfcb547ef280a39783d453007249e7a5eed2825b7585fcc9c8d5fb818f",
+    "pngSha256": "d2e985801b4347974c5ffdd76f8f9c6bdf18e4052f1c83d9b4f3a1a7bf658ac7",
+    "rawSize": [
+      660,
+      566
+    ],
+    "dpi": 96,
+    "originalReview": "REVIEWED_NONBLANK_CORRECT_CONTENT",
+    "description": "Original Settings Shortcut tab in owned dialog; default values, light TCode-0.3; MPV disconnected",
+    "steps": [
+      "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+      "Click original title-bar Settings gear",
+      "Select Settings Shortcut tab; no value changes",
+      "Select verified owned Popup HWND for capture"
+    ],
+    "state": "settings-shortcuts",
+    "reference": "original-verified/settings-shortcuts/client.png",
+    "candidate": "settings-491/settings-shortcuts.png",
+    "nativeSize": [
+      590,
+      496
+    ],
+    "inventoryViews": [
+      "UI/Controls/Views/SettingsView.xaml",
+      "UI/Controls/Views/ShortcutSettingsView.xaml"
+    ],
+    "baselineWorkflowIds": [
+      "baseline.e56ba6b0bccb",
+      "baseline.04368b63e860"
+    ],
+    "pairingNotes": "whole opaque content dimensions agree; native built-in interactions remain required",
+    "nativePngSha256": "983f98b12f9c9b80bdf06ed785298feb91fea7f2ed7fe448cd10fbd6be399b2c",
+    "originalOpaqueCrop": [
+      35,
+      35,
+      625,
+      531
+    ],
+    "opaqueSize": [
+      590,
+      496
+    ],
+    "opaqueSha256": "2e03fd38aaa5eea3053da2d23f4594c175601d683f2c54785c0c2429c89ff2f7"
+  }
+]

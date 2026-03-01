@@ -1,0 +1,220 @@
+{
+  "schema": "mfp-independent-installed-intiface-diagnostic-review-v1",
+  "scope": "Second installed mapping witness and repeated Polled failure, exact unchanged34d6a23 app with diagnostic fixture/proxy only",
+  "verdict": {
+    "mapping_fixed_linear_configuration_playback_restart": "SCOPED PASS",
+    "Polled_disable_silence": "FAIL preserved; settings-adoption boundary unknown",
+    "aggregate_guest": "FAIL duePolled assertion",
+    "definite_Polled_adapter_bug": "NOT ESTABLISHED",
+    "full_visual_device_release_compatibility": "NOT APPROVED"
+  },
+  "binding": {
+    "commit": "34d6a23ad2b8f358f3a20c04b386bf2131c0849a",
+    "package": "/nix/store/q57bpjyab7w6dwal3jhnxqb49q6ibk5d-multifunplayer-0.1.0",
+    "ELF_SHA256": "16915151cf8c44d72f8643c118f23fbf96cffe9f75a654730978c6daf536cca0",
+    "package_inputs_unchanged": 974,
+    "GUI_source": "/nix/store/y4g00p36k5kc1mx3rm59sv22irrf1maa-source",
+    "GUI_files": 28,
+    "changed_GUI_file": [
+      "smoke_buttplug_x11.py"
+    ],
+    "VM": "/nix/store/b412zdqzp73q3lnggir7yh17riqkzs4k-run-nixos-vm",
+    "detail": "binding.json",
+    "guest_UID": 1000,
+    "platform": "Booted native x86_64 NixOS, X11/Xvfb/Openbox/Mesa, genuineIntiface Engine and controlled websocketTCode peer; realmpv"
+  },
+  "guest_result": {
+    "mapping": "PASS482.37s",
+    "Polled": "FAIL107.41s, disabledpolledaxisstillemittedmotion; this is an assertion, not a seektimeout",
+    "cleanup": "completed794.74s, builderexit1",
+    "kept_build": "/nix/var/nix/builds/nix-2110840-1127134184",
+    "failed_nominal_output": "/nix/store/802a0lnsk00ddz6xscbc58mrx25a23nz-vm-test-run-multifunplayer-native"
+  },
+  "mapping": {
+    "hardware_packets": 17,
+    "wire_guard": "All17frames exactL0three-digitIinteger syntax; positions200..799 andduration16..200; timestampsfiniteandmonotonic.",
+    "positive_control": "Independentbackend20\u21920 produced679 then319. Helpers use backend socket; appusesdistincttransparentproxy, so helpercommands are not misattributed asGUIactions.",
+    "actual_GUI_chain": {
+      "outgoing": {
+        "time": 399.958787722,
+        "direction": "to_mpv",
+        "data": {
+          "command": [
+            "set_property",
+            "time-pos",
+            "19.9827"
+          ]
+        }
+      },
+      "property": {
+        "time": 400.021128327,
+        "direction": "from_mpv",
+        "data": {
+          "event": "property-change",
+          "id": 3,
+          "name": "time-pos",
+          "data": "19.982700"
+        }
+      },
+      "hardware": {
+        "time": 400.099921022,
+        "wire": "L0679I52\n",
+        "position": 679,
+        "duration": 52
+      },
+      "property_to_target_ms": 78.79269500000419
+    },
+    "freshness": "GUI679 follows reset319 and actualcapturedGUIcommand, not merely earlierpositivecontrol679.",
+    "restart": "Boundfixture asserts exactsavedLinear0/device0/L0/fixedmapping andrange.2..8, bothnormalappexits0. Reopenedproxy seescurrent~20s; nativepeerconnectionramp ends678 (within documentedfive-stepdirtythresholdfixturetolerance), not exact679.",
+    "saved_mapping_valid": true,
+    "last_restored_packet": {
+      "time": 517.049897892,
+      "wire": "L0678I53\n",
+      "position": 678,
+      "duration": 53
+    },
+    "GUI_attempts": 4,
+    "captured_GUI_seeks": [
+      {
+        "time": 399.958787722,
+        "direction": "to_mpv",
+        "data": {
+          "command": [
+            "set_property",
+            "time-pos",
+            "19.9827"
+          ]
+        }
+      },
+      {
+        "time": 415.228763094,
+        "direction": "to_mpv",
+        "data": {
+          "command": [
+            "set_property",
+            "time-pos",
+            "20.3460"
+          ]
+        }
+      },
+      {
+        "time": 421.877037106,
+        "direction": "to_mpv",
+        "data": {
+          "command": [
+            "set_property",
+            "time-pos",
+            "19.9827"
+          ]
+        }
+      }
+    ],
+    "qualification": "Fourpressattempts andthreecapturedoutgoingseeks; commands can arriveafterfixtureobservesposition. This proves functionalpipeline, not exactonce/latency or click-to-commandmatching for everyattempt.",
+    "screenshots": [
+      "mapping/buttplug-after-seek.png",
+      "mapping/buttplug-reopened.png",
+      "mapping/device-map-menu-*.png"
+    ]
+  },
+  "independent_emulator": {
+    "upstream": "https://github.com/Eroscripts/osr-emu/tree/15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "source_proof": "41installedfiles hash-match integrity-verified originalarchive receipt; emulator/upstream-files.json and archive retained. Unchangedfirmwareimplementation.",
+    "harness": "replay.mjs, singleL0trace withoutinventedotheraxiscommands",
+    "runtime": "/nix/store/p6qz7sbyrk15sq92zqad72xvq3lg2r5r-nodejs-slim-24.22.2 via ownedhostproot/Nixmapping, tsxloader",
+    "exit": 0,
+    "result": {
+      "result": "PASS",
+      "commands": 17,
+      "original_relative_timing": true,
+      "trace_seconds": 167.16219070699998,
+      "axis": "L0",
+      "final_target": 0.678,
+      "observed": 0.678
+    },
+    "limit": "Original167.162s relativegaps, Iparser/interpolation/finalcapturedtarget only; no physicalhardware or G-modeclaim"
+  },
+  "Polled": {
+    "packets": [
+      {
+        "time": 598.24482545,
+        "wire": "L0319I10000\n",
+        "position": 319,
+        "duration": 10000
+      },
+      {
+        "time": 621.190800425,
+        "wire": "L0679I15000\n",
+        "position": 679,
+        "duration": 15000
+      },
+      {
+        "time": 644.794605095,
+        "wire": "L0319I10000\n",
+        "position": 319,
+        "duration": 10000
+      }
+    ],
+    "causal_sequence": {
+      "toggle_press": {
+        "time": 643.548072366,
+        "wall": 1795109855.888387,
+        "action": "stroke-toggle-press",
+        "expected": false,
+        "x": 40,
+        "y": 563
+      },
+      "paint_claim": {
+        "time": 644.390958822,
+        "wall": 1795109856.7312772,
+        "action": "stroke-toggle-painted",
+        "enabled": false,
+        "mpv": 19.982625
+      },
+      "source3": {
+        "time": 644.754928265,
+        "direction": "from_mpv",
+        "data": {
+          "event": "property-change",
+          "id": 3,
+          "name": "time-pos",
+          "data": "3.000000"
+        }
+      },
+      "new319": {
+        "time": 644.794605095,
+        "wire": "L0319I10000\n",
+        "position": 319,
+        "duration": 10000
+      }
+    },
+    "source3_to_packet_ms": 39.67682999996214,
+    "paint_claim_to_packet_ms": 403.6462729999357,
+    "what_is_proved": "The actualbackend3.000 observation reached appproxy before disputed319packet; so earliermissing-MPVseek evidence gap is now closed.",
+    "what_is_not_proved": "Noapp\u2192IntifaceStopDeviceCmd/Ok or appliedsettingsgeneration; buttonappearance is not callback/workeradoption. Backendevent and packet order do not establish whichsettingssnapshot admittedcommand.",
+    "input_scheduling_evidence": "TwoGUIpresses in thisPolledrun take7.6253s and7.5801s to appearasoutgoingmpvcontrols. Subsecondstablepixelwait is not an inputprocessingbarrier.",
+    "delays_seconds": [
+      7.625328358000047,
+      7.580089927000017
+    ],
+    "harness_limit": "Threeidenticalregion samples separatedby.12s stillreuse nonprimary-colorpredicate; sourcepollcompletion is not established by1.2swalltime.",
+    "next_observation": "RealWebSockettransport observer needed to timestampLinearCmd andStopDeviceCmd/Ok arounddisable; parentpreparingit. Requirepost-adoptionfreshsourceevent, not justlaterGUIpaint.",
+    "unreached": [
+      "re-enable no-stale event test",
+      "fresh12s\u2192679/5000",
+      "savedsettings/restart/normalshutdownacceptance"
+    ]
+  },
+  "proxy_limits": "Retainedapp-mpv-wire.jsonl is decodedtimestampedprotocolrecords from transparentrawforwarding. No exactrawbytefile or finalEOFgate wasretained; encodingbyteparity and completecommandstreamclaims remainoutside scope.",
+  "history": {
+    "prior_mapping_failure": "prior-mapping-failure.json remainsFAIL; currentSCOPEDPASS is separateattempt withunchangedapp.",
+    "prior_persistent_polled": "prior-persistent-polled-review.json preservespersistent/rotationSCOPEDPASS and firstPolledFAIL.",
+    "original_failure_not_reclassified": "The improvedwitness demonstratesoutcome, not proof that everyearlierfailurewas solelyharnesscaused."
+  },
+  "actions": "Read/copy completedguestartifacts, verify frozen/storeinputs, inspectsource andrunprivateexternalemulator only; no productionedits/builds/guestactions.",
+  "limits": [
+    "No actualdevice, visualmatching, otherplatform, fullIntifacefunctionality or releaseapproval.",
+    "CurrentPolledandaggregate remainFAIL.",
+    "GuestdoesnotemitindependentrunningELFhash; immutablepackage/source/VMclosurebinding verified."
+  ],
+  "reviewed_at_UTC": "2026-11-19T17:49:54.853690+00:00"
+}

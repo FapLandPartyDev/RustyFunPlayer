@@ -1,0 +1,19 @@
+{"time": 214.528394419, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 214.528394419, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 214.528394419, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 214.528394419, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 214.528394419, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 214.530637721, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 214.530637721, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 214.532536287, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 214.532536287, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 214.533927804, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 214.533927804, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 214.533927804, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 214.534298522, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "12.000000"}}
+{"time": 214.534298522, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-intiface-3fdj0_7p/Intiface test.wav"}}
+{"time": 214.534298522, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}
+{"time": 238.265545647, "direction": "from_mpv", "data": {"event": "seek"}}
+{"time": 238.269531908, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "21.000000"}}
+{"time": 238.274455718, "direction": "from_mpv", "data": {"event": "playback-restart"}}
+{"time": 238.31344112, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "20.999875"}}

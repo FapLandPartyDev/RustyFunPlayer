@@ -1,0 +1,5 @@
+680313ef1ddf196414fdfb60c8849ad09e05926101ae208791cddc782af72661  crates/mfp-ui/src/app.rs
+157f4c9a52b74c58f09bd47061953eede2f1b5c10be0eb930661bdfd374e507c  crates/mfp-ui/src/app/plugins.rs
+12bf5b375d5feef2087c85eb9de2e5889427e79c43466542477d04eae5e20e93  crates/mfp-ui/src/main.rs
+d8b58025b5d7587e961c892bdf84eae83778bfee483f38d6bdba3492159515e8  crates/mfp-adapters/src/plugin_host.rs
+0cfa42815ed94c802e95bb093bcb327e37255003f4ce559ca85be31c4686bbba  tools/gui/smoke_plugin_x11.py

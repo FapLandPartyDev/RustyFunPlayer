@@ -1,0 +1,61 @@
+{
+  "source": "Unchanged public MFP 1.32.1 running natively in task-owned Windows 11",
+  "dpi": 96,
+  "members": [
+    {
+      "file": "curve-points-default.png",
+      "bytes": 11498,
+      "sha256": "2e7e26b594ed945cb2f78866c5bc61215648c7f1d2f2d522cfe0a69e7880b2d0"
+    },
+    {
+      "file": "curve-points-step-edited.png",
+      "bytes": 12970,
+      "sha256": "570923232b5829e2233ebdfbf566d6c76c9725d83bcfbd444c50dfa590278c28"
+    },
+    {
+      "file": "curve-reset-default.png",
+      "bytes": 2277,
+      "sha256": "311c78a58c88de1892736bac79fd051ffd13357f3c608f962633c067aa24ed3f"
+    },
+    {
+      "file": "geometry.json",
+      "bytes": 42839,
+      "sha256": "fc1b184d6d142577d31e561cf5bb9d661b45c643e806037a5009e9373c9615f4"
+    },
+    {
+      "file": "loop-script-default.png",
+      "bytes": 2026,
+      "sha256": "f7a5777a2436830171a1631f4be276d1403fd2b56616ddb5bd7dd78a8144d54b"
+    },
+    {
+      "file": "loop-script-edited.png",
+      "bytes": 4561,
+      "sha256": "c335538c0dfa487c4798c212c1b52aefba0c998bc53eae6e8ee49d100a602103"
+    },
+    {
+      "file": "pattern-speed-default.png",
+      "bytes": 2028,
+      "sha256": "660a873ceae585c16508dc03b8e4d3f1dccd288743b89d3c81ae0c1a9f2955fe"
+    },
+    {
+      "file": "random-direct-advanced.png",
+      "bytes": 13374,
+      "sha256": "4c8e7da9cdf6082e2723c3f7f743da11e9081102604fdda49c2ee4c4207bdf6d"
+    },
+    {
+      "file": "random-lacunarity-default.png",
+      "bytes": 2159,
+      "sha256": "ce0cfb4af48fd122041d087fbcd25dc0f4777d95535811b79809d268892f8733"
+    },
+    {
+      "file": "random-octaves-default.png",
+      "bytes": 2021,
+      "sha256": "424df6156619b562cfb227380ff8345ebab91aa8357e9a57bcbf998237ca253d"
+    },
+    {
+      "file": "random-persistence-default.png",
+      "bytes": 2241,
+      "sha256": "554ccea77ceeaa64e5dac57c48458851202a7ddee10625b595797cae3d6c72f7"
+    }
+  ]
+}

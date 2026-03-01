@@ -1,0 +1,2 @@
+x86_64 native-runtime /nix/store/fsn7zl0m85jhb8qlg3hfnmmh0xayjjx6-vm-test-run-multifunplayer-native.drv
+aarch64 package /nix/store/z7hi47frk12p443hr31w9ph5y9cv0n73-multifunplayer-0.1.0.drv

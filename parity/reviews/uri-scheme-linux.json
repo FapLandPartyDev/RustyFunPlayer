@@ -1,0 +1,157 @@
+{
+  "scope": "Read-only adversarial review of the first System.Uri scheme-recognition stage only: zero initial Uri.Flags and default CLR parser registry. No later URI acceptance, authority, resource, plugin or product approval.",
+  "baseline": "dotnet/runtime v9.0.0, actual Microsoft.NETCore.App9.0.0 on Linux; selected MultiFunPlayer baseline public1.32.1.",
+  "verdict": {
+    "tested_native_scheme_projection": "PASS",
+    "default_parser_syntax_flags_and_ports": "PASS",
+    "full_zero_initial_UriFlags_projection": "PASS",
+    "both_OS_modes_against_extracted_managed_source": "PASS; not native Windows execution",
+    "complete_URI_builder_MPV_and_product": "FAIL / OPEN",
+    "first_commit_approval": false
+  },
+  "in_scope_implementation_defects": [],
+  "independent_native": {
+    "cases": 98056,
+    "mismatches": 0,
+    "fields": "Error, canonical scheme name, default port, exact syntax flags, UTF16 position, implicit DOS/UNC/Unix kind and FULL Uri.Flags reconstructed from the model (not just low16 position).",
+    "family_counts": {
+      "catalog-casing-and-not-full-URI": 5880,
+      "non-ASCII-builtin-mutations": 1136,
+      "DOS-error-order": 240,
+      "UNC-and-leading-whitespace": 660,
+      "scheme-limit-and-invalid-order": 112,
+      "whole-size-precedence": 28,
+      "valid-ASCII-scheme-random-tail": 40000,
+      "arbitrary-UTF16": 40000,
+      "structured-UTF16": 10000
+    },
+    "error_counts": {
+      "BadFormat": 43338,
+      "success": 43543,
+      "BadScheme": 10386,
+      "MustRootedPath": 187,
+      "EmptyUriString": 586,
+      "SchemeLimit": 2,
+      "SizeLimit": 14
+    },
+    "implicit_counts": {
+      "none": 96813,
+      "Dos": 60,
+      "Unix": 533,
+      "Unc": 650
+    },
+    "checks": [
+      "Default built-in and unregistered scheme catalog, case variations and non-ASCII near-lookalikes",
+      "LWS exactly TAB/LF/CR/SPACE; excluded whitespace controls/Unicode spaces",
+      "DOS colon/pipe rootedness and short-input error ordering",
+      "UNC mixed/repeated slash consumption and offsets; Unix single-slash priority",
+      "1024-code-unit scheme limit with invalid-character precedence",
+      "65520-code-unit total limit before fast paths or whitespace trimming",
+      "40000valid ASCII schemes with arbitrary UTF16 tails,40000arbitrary UTF16 strings and10000structured mutations",
+      "All error paths preserve zero Flags and null syntax under stated zero-state precondition"
+    ],
+    "oracle": "Fresh external .NET reflection harness invokes actual private Uri.ParseScheme, reads actual UriParser default port and private syntax flags, plus full Uri.Flags. Actual Flags enum values are reflected for independent Rust projection; production algorithms are path dependencies. Rust built Release with thinLTO."
+  },
+  "portable_managed_source": {
+    "inputs": 98056,
+    "comparisons": 196112,
+    "modes": [
+      "Unix",
+      "Windows"
+    ],
+    "mismatches": 0,
+    "provenance": "ParseScheme, ParseSchemeCheckImplicitFile and CheckSchemeSyntax copied verbatim from pinned Uri.cs; only OperatingSystem.IsWindows() is injected as a mode flag. verify_source.py checks exact method text and the single OS substitution.",
+    "boundaries": "Parser wrappers delegate to real CLR built-in fields and real unknown-syntax registry. IsLWS, lowercase helper and scheme SearchValues are real CLR implementations exposed via delegates/reflection. Enum names/values come from actual CLR metadata. These are not stubbed parsing algorithms.",
+    "control": "Portable Unix results equal actual private CLR invocation for every one of98056native cases.",
+    "limit": "This proves managed algorithm correspondence for both flavor branches under default registry, not native Windows runtime execution or later platform URI behavior."
+  },
+  "source_review": [
+    "default_port and syntax combinations agree with all sixteen named built-in parsers in UriSyntax.cs; unregistered schemes use unknown-v1 syntax with no default port.",
+    "Implicit Unix file syntax retains name=file/port=-1 but excludes ConvertPathSlashes. Explicit file and implicit DOS/UNC retain ordinary FileUri flags. The typed implicit kind preserves the distinction for later stages.",
+    "Position occupies the original flags index field during this stage; those low bits must not be treated as completed canonicality flags before minimal parsing clears them.",
+    "Success only recognizes a scheme/implicit file prefix. Invalid authority/ports/escapes can still pass this stage. Whole-size checks and grammar errors correctly precede later validation."
+  ],
+  "registered_parser_negative_control": {
+    "result": "Explicitly outside the stated default-registry precondition. Registering review+custom with GenericUriParser changes CLR DefaultPort to4242 and SyntaxFlags to65146993; Rust returns default unknown port=-1 and flags351473662.",
+    "evidence": [
+      "registered-case.jsonl",
+      "registered-original.jsonl",
+      "registered-rust.jsonl"
+    ],
+    "requirement": "A future full URI/plugin compatibility layer must account for CLR UriParser.Register state and custom parser behavior if exposed to plugins. This review does not waive that requirement or treat it as an in-scope default-registry defect."
+  },
+  "repository_check": "Independently reran differential_uri_scheme.py:273652native-host cases pass. That script uses temporary corpus files; this report retains its separate independent inputs/results.",
+  "primary_sources": [
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/Uri.cs",
+      "support": "The three scheme methods, initial flags and size/grammar/error ordering."
+    },
+    {
+      "url": "https://github.com/dotnet/runtime/blob/v9.0.0/src/libraries/System.Private.Uri/src/System/UriSyntax.cs",
+      "support": "Default ports and syntax flags, unknown registry caching and mutable user registration."
+    }
+  ],
+  "open_requirements": [
+    "Nonzero initial URI flags and dynamic/custom parser registry are not modeled by this API.",
+    "Authority/userinfo/host/IPv4/IPv6/IDN/IRI/ports, escaping, normalization, relative-or-absolute dispatch, LocalPath and all later URI stages remain open.",
+    "Builder string/reference identity, resource/context/modifier behavior and managed plugin interactions remain unapproved.",
+    "Native Windows/macOS integration, full MPV/source grammar, engine wiring, visual/feature parity and product remain FAIL."
+  ],
+  "source_sha256": {
+    "crates/rfp-core/src/media/uri.rs": "01da5e45de6a1c0dbdaf8df1c415951a709db7cc158162395368f1813d03f49f",
+    "crates/rfp-core/src/media/uri/syntax.rs": "5e361a96891aaf94224a792d6ff5d49179cce3f259e7bbdea4da393d9805755a",
+    "crates/rfp-core/src/text.rs": "0ede6414a3f23585bb807172a31bef0a56a4d601cadbe0a9b02992eafec09d29",
+    "crates/rfp-core/examples/uri_scheme_probe.rs": "4a8239d215a722830e9a81f7308ed8643581e82a1c64077fca31c63ae9b784a6",
+    "tools/oracle/UriSchemeProbe.cs": "d9d69d9d9499951fb493ac4cdc88265eb9ee57f7a67e004083e3fa398a1823b1",
+    "tools/oracle/differential_uri_scheme.py": "f2b2b81632cbddd7e722b0f125e281a579c32d2cf60727f26b59d576ae2e5af3"
+  },
+  "runtime_assembly_sha256": "b1691ba2ec3630f6cbee48dd5164ef038854d93e96c7c0c11659cc25da8480cf",
+  "evidence_sha256": {
+    "repository-differential.log": "6159c41b5a4e0cb4c468624b298925d6ad888475fec3f83b5482fe652bda2c76",
+    "rust-build.log": "660ff4188be82d949fdfc02efb2691cca3b9d4ace60022d47760f503041d2bce",
+    "generate.py": "dad08394bfcb448b926055352b066572008fe7a5e6223f7823f5f48afb05ece2",
+    "cases.jsonl": "91d85f48f0f17fa45e3784130d2ce5d8344bbd19eac338f3cae5f374386c8a33",
+    "registered-case.jsonl": "ba83102c2368f06b9f92a19cb7448367f54aa96bdb626e2770295716caacfd3d",
+    "dotnet-build.log": "d1fd26976656962042e7ae0d8d3a68b1a1365d8d637a677ebcf5eab68367f239",
+    "original.jsonl": "c2c63d27f34cdd8016d6e2f68c48d15f75036923bd47b2e4dc53ecb4bfe5751d",
+    "flag-values.json": "ee0437650d8593b2fa17c0a0ed3a5ea8ed28ae1db4c17fa3697f1415cb6988df",
+    "rust.jsonl": "e07c7cdfb27ceeac6e029fbcf4dba3c79e1211ffe2db854a7d4936d9953324d3",
+    "differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "registered-original.jsonl": "6b25b4336e19bf2cca3216e9f3a4070a0619254bf1320315c2d73005e84c0f2d",
+    "registered-rust.jsonl": "227b836a5bcb0c49bd28a3c713df3d3b773f1dec203e09522545485f1a360b66",
+    "portable-build.log": "de669b6d1bf67e2130ef209bc324b08e3dded86e3c67e252b51a1e09d2e5968a",
+    "both-flavors.jsonl": "72e50ae3886512c81fbafa8d2e1f37c256e9b2bf143fe09c4ed712828c8ff5d5",
+    "portable-original.jsonl": "65500748b4638cd90aa601255769c4259607e814580b4b889db102df6d2450ed",
+    "both-flavors-rust.jsonl": "03cfb90c5c5b633be19aea4c5d34b1b63aef70161e0d2bbfcdca93b516a50dd9",
+    "portable-differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "verify_source.py": "1d6936e4d274f3309cff234d1f257993b959b48c1444ae73c45cf27ec5f5523d",
+    "source-hashes.json": "7f16581e1b7e7fe70f49a15bb6da5e30348c2d50ac86e930509618ea07d48406",
+    "final-rust-build.log": "7905e9db2a03c4a29ee1ee1f9ab4545620e7814e3d8f9bc5208c8c34d791fb1f",
+    "both-flavors-rust-final.jsonl": "03cfb90c5c5b633be19aea4c5d34b1b63aef70161e0d2bbfcdca93b516a50dd9",
+    "write_report.py": "25035b475b9b1fff0eb90ab19ecfb72615f80a67753b7ba7efb50f80960a3140",
+    "reference/Uri.cs": "82a32bdddb5d5fef6ee159da6bcebbfa83c030266fab05cf214fabb0cba94f59",
+    "reference/UriSyntax.cs": "7cad90624920516cad6ff010e8a66e153e9630a34420cecbf6a20c1912ff654a",
+    "dotnet/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "dotnet/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "dotnet/Program.cs": "e257d5ddae10357abc76aa5331dacc1eee6d7ce2de3424703b055e63fffe7aa4",
+    "rust/Cargo.toml": "99f50d5ee93ed324b0709777d0e042c1b9c221021663512dc35c5744ef5bb755",
+    "rust/Cargo.lock": "e359377c7f207aba444efb0ccb17ddfa40e72ef72460ddfedbd2d028bc9e991a",
+    "rust/src/main.rs": "2e213894d0bf639bd1d7ee2b01c67053a253d627e4eada65c2961fde9ed35156",
+    "portable-dotnet/Review.csproj": "63da801c211816452553ab8baabd1eb3b540f6811e15f262fc899d068c157317",
+    "portable-dotnet/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "portable-dotnet/Stage.cs": "c7848a43a8a27bcc9628f25d2d523c127273cd90b92f69b8251169eaba2630d3",
+    "portable-dotnet/Program.cs": "29feeb4c1743b2ca7b0a3bf265ceb9b24bbe9ab5025f1b47f1187b29d0f04b32",
+    "portable-dotnet/Boundary.cs": "82424724e1a5070efac88cfdc88e59713ff1b2bfeb5f3db1c243ff45ea004f23",
+    "portable-dotnet/Enums.cs": "5d83ceab468bb92a18249753db8cb90bd2bddf5c8f089f3cfabafe3134333895",
+    "enum-dump/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "enum-dump/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "enum-dump/Program.cs": "90e75dd2d3d29576a6ed9410828835b2a18e060f0376efe8e790545049f1fc25",
+    "production-source/crates/rfp-core/src/text.rs": "0ede6414a3f23585bb807172a31bef0a56a4d601cadbe0a9b02992eafec09d29",
+    "production-source/crates/rfp-core/src/media/uri.rs": "01da5e45de6a1c0dbdaf8df1c415951a709db7cc158162395368f1813d03f49f",
+    "production-source/crates/rfp-core/src/media/uri/syntax.rs": "5e361a96891aaf94224a792d6ff5d49179cce3f259e7bbdea4da393d9805755a",
+    "production-source/crates/rfp-core/examples/uri_scheme_probe.rs": "4a8239d215a722830e9a81f7308ed8643581e82a1c64077fca31c63ae9b784a6",
+    "production-source/tools/oracle/UriSchemeProbe.cs": "d9d69d9d9499951fb493ac4cdc88265eb9ee57f7a67e004083e3fa398a1823b1",
+    "production-source/tools/oracle/differential_uri_scheme.py": "f2b2b81632cbddd7e722b0f125e281a579c32d2cf60727f26b59d576ae2e5af3"
+  },
+  "reviewer_production_edits": []
+}

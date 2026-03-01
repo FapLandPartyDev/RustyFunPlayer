@@ -1,0 +1,7 @@
+# Awaited managed axis moves on Linux
+
+The managed helper now accepts the awaited three-argument Axis::Value::Set contract. Default synchronous and asynchronous calls share a per-plugin FIFO. Explicit direct calls retain their existing behavior. An acknowledgement follows application ownership of the accepted command. The existing Rust engine still applies motion limits. Plugin disposal completes pending actions and their acknowledgements.
+
+The native .NET 10.0.15 protocol fixture held acknowledgements, injected a rejection, checked exact double bits including signed zero, exercised an incompatible type, and checked ordered shutdown. Independent review reproduced the initial synchronous overtake and verified the corrected order, plus a final disposal action whose caller discarded its awaitable. The native GPUI tests used real mpv and a kernel Serial PTY. Independent SR6 replay accepted 8,580 timed commands across the maintained and independent final traces. The initial GUI attempt used a half-second transition within the active seek sync, and the maintained five-second fixture reached its requested targets with the same safety settings.
+
+This is a preserved native helper milestone. Third-party plugin compatibility remains deferred for the retained Linux delivery scope. [Independent review](INDEPENDENT.md) · [Independent raw evidence](independent.tar.gz) · [Maintained validation](validation.tar.gz)

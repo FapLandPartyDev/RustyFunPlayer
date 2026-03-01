@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-stream-polled-review.PU1IM4/first-byte-range.py", line 95, in <module>
+    wait(lambda: controls.screenshot().getpixel((158, axis_button[1])) != (113,135,146),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "narrower range painted before first byte")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for narrower range painted before first byte

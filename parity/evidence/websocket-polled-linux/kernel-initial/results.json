@@ -1,0 +1,13 @@
+{
+  "mode": "kernel",
+  "first_marker_dummy_bytes": 24000,
+  "released_after_seconds": 0.06289513595402241,
+  "empty_pongs_drained": 14000,
+  "stream_eof": false,
+  "motion": [
+    "L06799I2000\n",
+    "L03200I2000\n"
+  ],
+  "partial_remaining": "",
+  "exit": 0
+}

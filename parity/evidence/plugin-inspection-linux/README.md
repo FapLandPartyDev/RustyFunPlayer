@@ -1,0 +1,7 @@
+# Native plugin source inspection
+
+The native .NET 10.0.15 helper inspected the unchanged lifecycle and view samples from the author's pinned public Gist. It returned their declared metadata and references and located the companion view file. The pinned EroScripts ManagerBridge source lacks the current discovery directive and returned no manifest. Fixture bytes remain external. The local record includes their hashes and the helper responses. [Author's samples](https://gist.github.com/Yoooi0/a5976f75574e09cc683aec01a1df804c) · [ManagerBridge source](https://github.com/Enderbeacon/funscript-manager/blob/9051befc52878eb0b02891bc4229ed76c8c8d2b3/resources/mfp-plugin/ManagerBridge.cs)
+
+The independent review reproduced a missing uppercase companion path on Linux and confirmed the correction against the final helper DLL, including exact-path priority and case-insensitive sibling fallback. A real blocked source read verified that cancellation closes the transport, subsequent calls fail promptly and shutdown reaps the helper. A separate run exercised the helper's 10-second inspection deadline. UTF BOMs, invalid paths, framed replies and ordinary startup/shutdown also passed. [Independent review](../../reviews/plugin-inspection-linux.md)
+
+Managed build and formatting, the Rust workspace tests and Clippy, and the independent Python wire test passed. This checkpoint covers metadata and transport ownership. C# compilation, actual plugin execution, GPUI-backed views, legacy discovery and NixOS packaging remain open.

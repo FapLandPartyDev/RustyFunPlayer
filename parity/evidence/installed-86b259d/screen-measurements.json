@@ -1,0 +1,127 @@
+{
+  "native-mpv-settings": {
+    "windowSize": [
+      600,
+      545
+    ],
+    "installedUnderlines": [
+      {
+        "y": 156,
+        "minimumX": 113,
+        "lastMeasuredX": 505,
+        "centralRGB": [
+          138,
+          138,
+          138
+        ]
+      },
+      {
+        "y": 190,
+        "minimumX": 108,
+        "lastMeasuredX": 511,
+        "centralRGB": [
+          138,
+          138,
+          138
+        ]
+      }
+    ],
+    "publicReferenceUnderlines": [
+      {
+        "y": 160,
+        "minimumX": 112,
+        "lastMeasuredX": 505,
+        "centralRGB": [
+          118,
+          118,
+          118
+        ]
+      },
+      {
+        "y": 195,
+        "minimumX": 108,
+        "lastMeasuredX": 511,
+        "centralRGB": [
+          118,
+          118,
+          118
+        ]
+      }
+    ],
+    "installedButtons": [
+      {
+        "x": 528,
+        "accent": 162,
+        "black": 30
+      },
+      {
+        "x": 562,
+        "accent": 142,
+        "black": 30
+      }
+    ],
+    "publicReferenceButtons": [
+      {
+        "x": 528,
+        "accent": 190,
+        "black": 36
+      },
+      {
+        "x": 562,
+        "accent": 105,
+        "black": 60
+      }
+    ]
+  },
+  "native-internal": {
+    "settledHover": {
+      "view": [
+        600,
+        603
+      ],
+      "band": [
+        304,
+        340
+      ],
+      "rows": {
+        "330": 320,
+        "400": 318,
+        "470": 315.0,
+        "540": 313
+      },
+      "scrubberColumns": [
+        9,
+        12
+      ]
+    },
+    "settledMidpoint": {
+      "view": [
+        600,
+        603
+      ],
+      "band": [
+        304,
+        340
+      ],
+      "rows": {
+        "330": 320,
+        "400": 318,
+        "470": 315.0,
+        "540": 313
+      },
+      "scrubberColumns": [
+        298,
+        301
+      ]
+    }
+  },
+  "native-plugin-checkbox": {
+    "windowSize": [
+      600,
+      740
+    ],
+    "nullableSharedMarkReturnsToInitialPixels": true,
+    "mixedMarkBetweenRowsChannelDifferences": 12,
+    "ordinaryActivationChangedChannels": 456
+  }
+}

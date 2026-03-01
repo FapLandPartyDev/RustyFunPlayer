@@ -1,0 +1,137 @@
+{
+  "recorded_utc": "2026-11-17T04:28:32.066206+00:00",
+  "scope": "Read-only extraction and test-boundary audit, before Rust tick implementation",
+  "verdict": "FAIL overall; not end-to-end engine acceptance",
+  "source_sha256": {
+    "tools/oracle/extract_engine.py": "0a01dcab9ed128049020490ffadeb0508be0d6ac7dc97172a8942cf5ba190298",
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "tools/oracle/EngineBoundary.cs": "8deb4a07491989af53e0ca4bba835fcab457df0ff8b1edf01c360a4db04c77a3",
+    "tools/oracle/EngineTickFixtures.cs": "0fe2e9c5df3d5818db430d3352311b507aefff99203361ab66f5962129b201ea",
+    "tools/oracle/EngineFixtures.cs": "fcf0212e2d3a007648f74c255de4b8e0afdb5666955e8881ebdc0bfe72950ad1",
+    "tools/oracle/UpstreamOracle.csproj": "99329c7f71f79b3ca0cdde0fd3221990ec6a118bd8a87059ced6393d8c8bf92c",
+    "tools/oracle/BoundaryTypes.cs": "7e58476a98fd54e1896e129e2cad15c09f6e2d3e4d57ea75f35ff18454467b1d",
+    "parity/fixtures/upstream-engine.json": "e5c563bcf6b531b3e3824322378939a4cf1862c12ea7dbdca002758376965d1d"
+  },
+  "fixture_coverage": {
+    "pchip": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "linear": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "makima": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "step": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "inverted-scaled-offset": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "provider-blend": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "provider-gap-fill": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "provider-axis-gate": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "provider-axis-speed": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "provider-paused-without-script": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "auto-home": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 49
+    },
+    "auto-home-inside": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 25
+    },
+    "smart-value": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 50,
+      "auto_homing": 0
+    },
+    "smart-speed": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 50,
+      "auto_homing": 0
+    },
+    "speed-limit": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "no-end-sync": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "no-sync": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "transition-without-script": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "transition-bypasses": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    },
+    "transition-suppressed": {
+      "ticks": 50,
+      "speed_limited": 0,
+      "smart_limited": 0,
+      "auto_homing": 0
+    }
+  }
+}

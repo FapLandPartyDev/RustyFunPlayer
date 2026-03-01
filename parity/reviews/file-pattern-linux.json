@@ -1,0 +1,146 @@
+{
+  "scope": "Translated Win32 FilePattern boundary only; compare FilePattern::win32/expression/matches against actual .NET9 FileSystemName.TranslateWin32Expression + MatchesWin32Expression. Read-only production; no subagents.",
+  "scoped_verdict": "PASS AFTER FIX within pinned .NET9/ICU72 domain; no remaining correctness difference found",
+  "full_repository_search_verdict": "OPEN / NOT ACCEPTED",
+  "full_product_verdict": "FAIL / NOT ACCEPTED",
+  "baseline_commit_approval": "NOT APPROVED",
+  "final_source_sha256": "efbaf556de42e76967e21012897386af797efb3d1e84e11d831b462433e83bf6",
+  "executed_functional_source_sha256": "2cf2707b19c45dfda960174cbb810fa0f97b37c2586193750c5b5fad8903ab78",
+  "source_delta": "Final efbaf556 source differs from executed2cf2707b source only in three comment lines: increasing/dedup claim corrected to nondecreasing/pruning. Independently checked exact diff. No executable change.",
+  "primary_source": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.Private.CoreLib/src/System/IO/Enumeration/FileSystemName.cs",
+  "original_source_license": "MIT, official dotnet/runtime v9.0.0 source saved in FileSystemName.v9.cs",
+  "native_oracle": {
+    "api": "Actual framework public FileSystemName APIs, never a Rust-derived expected model. Raw UTF16 code units transported through JSON arrays, including NUL and isolated surrogates. Both Sensitive/Insensitive and exact translated units compared.",
+    "runtime": {
+      "Runtime": ".NET 9.0.0",
+      "CoreAssembly": "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.Private.CoreLib.dll"
+    },
+    "sdk": "9.0.100",
+    "build": "Release, DebugType none/DebugSymbols false; SDK9.0.100; pinned runtime --fx-version9.0.0 --roll-forward Disable; native ICU72.1; default tiering.",
+    "initial_setup_correction": "Initial scratch build occurred before copied global.json; rebuilt under SDK9.0.100 before final corpus and metadata. Actual framework oracle executions pinned9.0.0 throughout."
+  },
+  "rust": "rustc1.100.0 (0ef1bc386), LLVM23.1.5, x86_64-unknown-linux-gnu; debug + thin-LTO Release against production crate.",
+  "results": {
+    "Cases": 1174845,
+    "SensitiveTrue": 453650,
+    "InsensitiveTrue": 529737,
+    "Differences": 0
+  },
+  "cases_per_profile": 1174845,
+  "differences_debug": 0,
+  "differences_release": 0,
+  "generator": {
+    "seed": "0xADFE11",
+    "categories": {
+      "short-exhaustive": 397885,
+      "five-unit-patterns": 184877,
+      "all-BMP-cross-casing": 458752,
+      "supplementary-and-split": 7476,
+      "generated-mixed-raw-units": 125000,
+      "dense-and-growth-boundaries": 855
+    },
+    "count": 1174845
+  },
+  "bmp_uppercase_direct_check": {
+    "units": 65536,
+    "differences": 0,
+    "expected": "Actual char.ToUpperInvariant for every char, actual-bmp-uppercase.json.",
+    "actual": "Unchanged production private upper body exposed only by an appended helper in the instrumented scratch copy, rust-bmp-uppercase.json. Same production upper is also exercised in full native/Rust public-API corpus in both build profiles.",
+    "limit": "This is exact per-unit casing, distinct from whole-string OrdinalIgnoreCase shortcut."
+  },
+  "findings": [
+    {
+      "id": "PATTERN-001",
+      "severity": "correctness",
+      "historical_verdict": "FAIL",
+      "status": "FIXED AND RECHECKED",
+      "source": "crates/rfp-core/src/script/file_pattern.rs:149",
+      "minimal": {
+        "Pattern": [
+          383
+        ],
+        "Name": [
+          83
+        ],
+        "IgnoreCase": true,
+        "Original": true,
+        "InitialRust": false
+      },
+      "also_failed": [
+        "Reverse S/long-s",
+        "Pattern a+long-s, Name AS"
+      ],
+      "explanation": "The NFA uses Char.ToUpperInvariant; reusing ordinal uppercase excluded the long-s\u2192S mapping. Only per-unit NFA mapping was fixed. Leading-star literal suffix intentionally keeps OrdinalIgnoreCase, where *+long-s versus S remains false. Dotless-i also intentionally remains unchanged.",
+      "historical_artifacts": [
+        "interim-report.json",
+        "snapshot/file_pattern.rs",
+        "minimal.jsonl",
+        "minimal-native.jsonl",
+        "minimal-debug.jsonl"
+      ],
+      "regression": "All BMP uppercase mappings exact;1,174,845 main corpus cases/profile exact."
+    },
+    {
+      "id": "PATTERN-002",
+      "severity": "documentation",
+      "status": "CORRECTED, NOT A SEMANTIC DEFECT",
+      "source": "crates/rfp-core/src/script/file_pattern.rs:126",
+      "detail": "State lists are nondecreasing but may contain equal states. Pattern *?* / name aa yields [0,1,4] then [0,1,4,4,5,6] in Rust and the independently extracted original source algorithm. Claim of visiting each state once was too strong. Parent corrected comment without behavioral edits.",
+      "evidence": [
+        "strict-dedup-counterexample.stderr",
+        "original-source-state-trace.json",
+        "trace/TracedPattern.cs"
+      ]
+    }
+  ],
+  "nfa_instrumentation": {
+    "result": {
+      "Cases": 1174845,
+      "MaxExcessOverTwicePatternPlusOne": 0,
+      "MaxStates": 10240,
+      "RowsWithDuplicateStates": 175017
+    },
+    "method": "Private scratch copy of frozen production module; only appended counters/helpers and assertions added. Both case modes exercised on all1,174,845 inputs. Assert every state in bounds and list nondecreasing; record duplicates and bound excess.",
+    "observed": "No descending/out-of-bounds state, no list longer than2*translatedPatternLen+1; duplicates are inherited and harmless in this corpus.",
+    "not_a_proof": "Finite differential/instrumentation coverage is not a formal proof for all possible input lengths."
+  },
+  "scaling": {
+    "profiles": [
+      "debug",
+      "release"
+    ],
+    "cases_per_profile": 28,
+    "pattern_units_up_to": 8192,
+    "name_units_up_to": 4096,
+    "method": "Scratch counting GlobalAlloc active only during matches (patterns/names prebuilt); records live/peak bytes, allocation calls, elapsed time. Release/debug runs contain single samples and are hardware/load-dependent, not benchmark guarantees.",
+    "retained_bytes_after_every_call": 0,
+    "largest_pure_star_or_DOS_star": {
+      "pattern_units": 2048,
+      "name_units": 2048,
+      "peak_bytes": 131072
+    },
+    "largest_mixed": {
+      "pattern_units": 8192,
+      "name_units": 4096,
+      "peak_bytes": 262144,
+      "release_nanoseconds": 32655797,
+      "debug_nanoseconds": 582304973
+    },
+    "leading_star_literal_shortcut": "Zero matcher allocations in every measured case.",
+    "assessment": "Observed matcher working memory grows with pattern length; no sort/all-match-list growth issue found. Dense active NFA work remains proportional to both name and pattern lengths; do not describe it as globally linear time. Precomputed last dot avoids repeated lookahead without changing tested semantics.",
+    "artifacts": [
+      "scaling-debug.jsonl",
+      "scaling-release.jsonl",
+      "rust/src/bin/bench.rs"
+    ]
+  },
+  "limits": [
+    "Only translated Win32 expression boundary, not MatchesSimpleExpression or arbitrary un-translated expression API.",
+    "Native .NET oracle ran on Linux with ICU72.1, not actual Windows. Other globalization backends/Unicode versions remain unapproved.",
+    "No filesystem enumeration, platform path validity, actual filename discovery/culture ordering/ZIP/library behavior accepted.",
+    "Translated string reference identity is not a FilePattern API capability; this owned-pattern boundary compares exact code units and matching behavior only.",
+    "No claim that matching whole paths reproduces directory enumeration separators or OS filename restrictions.",
+    "No UI/plugins/native-output/product pass or baseline commit permission follows from this scope."
+  ],
+  "evidence_integrity": "hashes.json binds original and corrected source snapshots, official runtime source, actual native probe, production Rust probe, frozen input/output corpus, scratch invariant/allocator code and reports. Historical FAIL retained untouched."
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/mfp-serial-discovery-review.9fwgqx/check-state.py", line 116, in <module>
+    report = check(args.binary, args.library, args.output, args.mode)
+  File "/tmp/mfp-serial-discovery-review.9fwgqx/check-state.py", line 90, in check
+    assert duration < 2.5, processes
+           ^^^^^^^^^^^^^^
+AssertionError: [(0.06292617798317224, 'State:\tZ (zombie)'), (7.857350397040136, 'gone')]

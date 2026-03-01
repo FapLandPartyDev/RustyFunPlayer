@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "milestones": {
+    "foundation": {
+      "requirements": [
+        {
+          "id": "foundation.engine",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "foundation.mpv",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "foundation.serial",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "foundation.nixos",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "foundation.quality",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "foundation.licensing",
+          "status": "missing",
+          "evidence": []
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "evidence": []
+      }
+    },
+    "mpv-serial": {
+      "requirements": [
+        {
+          "id": "mpv-serial.ui",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.playback",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.limits",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.lifecycle",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.persistence",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.emulator",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.nixos",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "mpv-serial.licensing",
+          "status": "missing",
+          "evidence": []
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "evidence": []
+      }
+    },
+    "ofs-serial": {
+      "requirements": [
+        {
+          "id": "ofs-serial.ui",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.playback",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.limits",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.lifecycle",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.persistence",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.emulator",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.nixos",
+          "status": "missing",
+          "evidence": []
+        },
+        {
+          "id": "ofs-serial.licensing",
+          "status": "missing",
+          "evidence": []
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "evidence": []
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Installed NixOS media shortcuts, profiles and controller input
+
+The independent review verified the real release-built package `g3pgzm9d…`, including its registered Nix archive and all 1,019 production source files. The first booted guest ran the installed native mpv and Serial workflow and the dated configuration upgrade as an ordinary user. Independent SR6 replay accepted all 58,644 commands at recorded timing. The profile test checked General settings, private backups and restart. [Provenance and review](report.json) · [Serial replay](media/sr6.txt) · [Profile receipt](migration/receipt.json)
+
+The first guest suite failed while opening Input settings. A focused retest on the exact same package passed the Linux kernel uinput workflow with the installed C# helper. Two controllers repeated independently before and after restart. The right stick produced exact absolute values of 2/3 and 1/2. A connected Hold completed, and an armed Hold was canceled by unplugging before its 8-second deadline. [Initial guest log](prior/nixos.log.gz) · [Focused registered result](retry-registration.json) · [Controller guest log](controller/nixos.log.gz)
+
+The guest captured stale content during Input page changes. The independent review held those images from visual acceptance. The functional controller evidence comes from kernel events, typed C# callbacks and persisted numeric settings. Physical controllers, the later thumb-direction implementation, and full release acceptance remain open. [Screenshot findings](controller/png-checks.json)

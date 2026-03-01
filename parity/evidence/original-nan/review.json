@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-11-17T04:50:06.286789+00:00",
+  "verdict": "FAIL; strict NaN bit mismatches unresolved, full product parity incomplete",
+  "runtime": {
+    "dotnet": "9.0.0",
+    "os": "Linux",
+    "arch": "x86_64",
+    "rust": "1.100.0",
+    "dotnet_launch": [
+      "dotnet",
+      "--fx-version",
+      "9.0.0",
+      "--roll-forward",
+      "Disable",
+      "Probe.dll",
+      "cases.jsonl"
+    ],
+    "dotnet_default_tiering": "No DOTNET_TieredCompilation or COMPlus_TieredCompilation override in Debug/Release normal runs or both warm-up runs",
+    "dotnet_fullopts_comparison_only": "Release with DOTNET_TieredCompilation=0; not used for same-process variation proof",
+    "dotnet_debug_build": "dotnet build Probe.csproj -v q (default Debug; JIT disassembly MinOpts)",
+    "dotnet_release_build": "dotnet build Probe.csproj --configuration Release -v q (Optimize true; normal default tiering)",
+    "rust_debug_build": "cargo build --manifest-path rust/Cargo.toml (external workspace default dev profile)",
+    "rust_release_build": "cargo build --release --manifest-path rust/Cargo.toml (external workspace default release profile; no LTO override)",
+    "warmup": "One unchanged Release process:24 marker cases,12000 finite scenarios,identical24 marker cases",
+    "paced_warmup": "One unchanged Release process:24 marker cases,400 finite scenarios,identical24 marker cases; Thread.Sleep(2) after each tick; no tiering flags"
+  },
+  "matrix": {
+    "csharp.jsonl vs rust.jsonl": {
+      "cases": 7000,
+      "strict_mismatches": 39,
+      "finite_scenarios": 2000,
+      "finite_mismatches": 0
+    },
+    "csharp.jsonl vs rust-release.jsonl": {
+      "cases": 7000,
+      "strict_mismatches": 480,
+      "finite_scenarios": 2000,
+      "finite_mismatches": 0
+    },
+    "csharp-release.jsonl vs rust.jsonl": {
+      "cases": 7000,
+      "strict_mismatches": 923,
+      "finite_scenarios": 2000,
+      "finite_mismatches": 0
+    },
+    "csharp-release.jsonl vs rust-release.jsonl": {
+      "cases": 7000,
+      "strict_mismatches": 958,
+      "finite_scenarios": 2000,
+      "finite_mismatches": 0
+    }
+  },
+  "warmup_changed_identical_cases": 4,
+  "paced_warmup_changed_identical_cases": 4,
+  "source_sha256": {
+    "crates/mfp-core/src/playback/engine.rs": "6fb8d28b59eb78078e861ee41079474a81463b163f02989c9af12046c593c7a5",
+    "crates/mfp-core/src/playback/settings.rs": "f73fc140f648abb77e61333ead96584b5627e372a12e07275e08b6b0ef270246",
+    "crates/mfp-core/src/playback/state.rs": "bef48ae46a503be1449719d5ae84d1f93979467cb14663fcf2d16c904b59fdb8",
+    "crates/mfp-core/src/playback/mod.rs": "567d03931faf39cae04902f9811cdc172bf97f0883512657ac9e79cfa4a38e3f",
+    "crates/mfp-core/src/math.rs": "728f4ec5559f09efd1109c14265ef549dfa4de3b7c5b087b54cf3e82285162c4",
+    "crates/mfp-core/src/keyframes.rs": "4c06baf14e236ef2c607ab2479c075cc4171340572b7e5523857816533f0cfae",
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "tools/oracle/EngineBoundary.cs": "1b616e9480dbc9c048f8619a6696d8266c601296d57c7aa30a93f4eeeeb812e0"
+  },
+  "evidence_sha256": {
+    "cases.jsonl": "8a8378c5bb5c55eb44a938aa0dc9092fadae524344a93c07ec774af74cac39f8",
+    "csharp.jsonl": "fdab5d1752ead0357e283a6c57612f0daa3d8de18ee0587a1590ec0152481a0f",
+    "rust.jsonl": "d30a686f57e20b4b7741c25e4e02b085f573c149b35ca2da321e3b7bf4e445b1",
+    "csharp-release.jsonl": "6882e2a24dfb14e341601402442bbc2478f07091f8f363bc2d6b21ec412b29fe",
+    "rust-release.jsonl": "200bcfebb5de5e81590390f0f71f57d278fceb3e4c258a8415b213319da3b752",
+    "minimal-cases.jsonl": "42b0fb5272e3e711d4d22fd0d11e563beae9ee8f431b61b72cc8b84b72548ea6",
+    "minimal-csharp.jsonl": "199fcf44466bbe95e7cb03ed74b32988c7f18f2a00d89025dffd9652b28b5d26",
+    "minimal-csharp-release.jsonl": "0b44d049dfeafbe3ed34a05e85e4fb6089f5d4153c772de8d5e3aa8144de11e6",
+    "minimal-csharp-fullopts.jsonl": "199fcf44466bbe95e7cb03ed74b32988c7f18f2a00d89025dffd9652b28b5d26",
+    "minimal-rust-debug.jsonl": "bc5132a530c916cf9033544ad798f8c71146a75c0c0aa236f37c3afb30697f83",
+    "minimal-rust-release.jsonl": "771a2431c0621a3d5aa5cb1fdc8019c81b8912bb4d0798ecf8b377f50dfceb5e",
+    "warmup-cases.jsonl": "9c64a4c0da44cab78c65206ef41683d54112090e5899c271583db4d19d0694be",
+    "warmup-csharp-release.jsonl": "b9dd3797cd9d90e23fc2224f84e0540d23fa693b7ae0e556a8c304f7c17b57f7",
+    "warmup-differences.json": "9e1eba683e319546631cc169a09235a5226057884d86517a6d46f9de9f608ea1",
+    "paced-warmup-cases.jsonl": "36dd4e1623b7c09589f6de4ab0dabe56cdc5ab0b454a14649bc67a121a9966d1",
+    "paced-warmup-csharp-release.jsonl": "683fc6535369ad833a4c740365c5095cae4a5299dfc6555b05f0d41c626e6a6f",
+    "paced-warmup-differences.json": "9e1eba683e319546631cc169a09235a5226057884d86517a6d46f9de9f608ea1",
+    "jit-disassembly.txt": "601089ea5d64d9fc1c96f1360c3ceb5251f647159d367f4f3dcb7665258e3aae",
+    "jit-release.txt": "b2ee988428d0202e1bbe1e769a9a26a360adaff5d05ea19f55aa3c33a40cfb39",
+    "jit-fullopts.txt": "065cbd86302574ef2fb0dc6a0d1eec89ed78fed34d1a7f876cb3c83cda637fd9",
+    "generate.py": "f77ee2aa7d57cf7905b31ad08f6260668c360cc212463a064f06709b1679ce87",
+    "minimize.py": "6cc52390723565d619588fbf81c6f0c1b5160f52a0799826105f290697085dd6",
+    "dotnet/Program.cs": "ff9d49afdb7636b9e4334bec28a2a3072d680a227e593280385deff609d090d5",
+    "dotnet/Probe.csproj": "0eee094efaf2ba77841a0873f5c8537f9882faa6bf7c814bad0849736005bd08",
+    "dotnet/bin/Debug/net9.0/Probe.dll": "cb00a1a2b5b8dc9acc949e9c77ce6ea4d051ccc4ef54112717b816ec97d91547",
+    "dotnet/bin/Release/net9.0/Probe.dll": "72f2ad0fa06df227220fdaf898371db50021823f710409684477cef8e7bd9efb",
+    "rust/src/main.rs": "259e3f888b11d1586dc33767b852c0357daa1e8b7c0f81ba5e50bad81e307bcb",
+    "rust/helpers.rs": "94d071fbf0441cd8ee28305e440a5afc17e4ca414161132852757e01b3b5463c",
+    "rust/Cargo.toml": "84c64973245993c15d5163041cae69ff3c78bcbaaea6f7bee8c4645590fb9b41",
+    "rust/Cargo.lock": "dbac3aba8e0afe072a785a6d88d5f7147bc98ae992c3944ca4e501a2f3d3710f",
+    "rust/target/debug/engine-probe": "c5bd0b20537097665543a6b1503ec83ba55e6ee1b26d75a49d9041f8bb1f06bb",
+    "rust/target/release/engine-probe": "aea48daa43fe8c1de822aa8ea8d5db9833c82a75c41dbdfd0180b7ff041813b3",
+    "non-nan-release-vs-rust.jsonl.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "non-nan-release-vs-rust-release.jsonl.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "comparison_details": {
+    "comparison": "Strict JSON equality of every recorded IEEE754bit string, scalar, full event, ordered provider call and mapped error/partial state; no NaN normalization",
+    "remaining_mismatches": "Every remaining mismatch in all four comparison profiles is a NaN sign or payload bit difference; no flags/calls/events/error kinds or finite numeric result differences remain",
+    "production_profile_limit": "The external Rust release probe uses the default release profile without the workspace thin-LTO override. It demonstrates a strict compatibility failure, not production packaging acceptance."
+  }
+}

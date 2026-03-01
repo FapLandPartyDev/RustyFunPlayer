@@ -1,0 +1,8 @@
+{
+  "endpoint": "127.0.0.1:35731",
+  "auto_connect": true,
+  "accepted_before_restart": 2,
+  "accepted": 3,
+  "closed": 2,
+  "outbound_bytes": 0
+}

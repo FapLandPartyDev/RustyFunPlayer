@@ -1,0 +1,8 @@
+PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 2 commands, 0 gradients, 4311 samples
+PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 2 commands, 0 gradients, 4201 samples
+PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 2 commands, 0 gradients, 4202 samples
+PASS TempestTCode 762a469ed0e5eed25d56c5ec5cb269c4ddeae8b1: 2 commands, 0 gradients, 4203 samples
+captured cadence peaks at 6879
+24 cadence peaks at 6879
+25 cadence peaks at 6879
+26 cadence peaks at 6879

@@ -1,0 +1,221 @@
+{
+  "scope": "Independent read-only audit of release-built installed NixOS package g3pg; initial partial media/config guest result and focused virtual-uinput retry",
+  "verdicts": {
+    "real_release_package_provenance": "PASS",
+    "installed_real_mpv_serial_and_builtin_media_shortcuts": "PASS scoped",
+    "installed_dated_minimal_profile_upgrade": "PASS scoped",
+    "installed_virtual_uinput_actions_and_25_percent_dead_zone_restart": "PASS scoped",
+    "guest_final_Input_screenshot_paint": "HOLD",
+    "initial_aggregate": "FAIL retained",
+    "full_gamepad_physical_hardware_parity_and_release": "HOLD"
+  },
+  "package": {
+    "registration": {
+      "id": 27777,
+      "path": "/nix/store/g3pgzm9ds1mhgly7d5b4xw73dfj92yyk-multifunplayer-0.1.0",
+      "hash": "sha256:93d54fa5d877692ba5379188276926afb5376c4c0ea3efd29fad8aef66b5ba6e",
+      "registrationTime": 1795150131,
+      "deriver": "/nix/store/81l986nr1g2q9dgcmkz57g4gzkjdli7p-multifunplayer-0.1.0.drv",
+      "narSize": 80698672,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "deriver": "/nix/store/81l986nr1g2q9dgcmkz57g4gzkjdli7p-multifunplayer-0.1.0.drv",
+    "build_type": "release",
+    "build_flags": "--package mfp-ui --bin multifunplayer",
+    "immutable_src": "/nix/store/h52ympjn8p66xpwl2x2xzz09kn6asnm7-source",
+    "source_files": 1019,
+    "content_and_executable_bit_differences_vs_initial_frozen": 0,
+    "packaged_production_changes_in_retry": 0,
+    "wrapper_sha256": "1dec2f3540eb5f9346e9791c0dc57b308e1307309c3ad088e63fb3532cf95db8",
+    "ELF_sha256": "65ed56d341b57e7669e76c4036fea77eeaecfbbb102d1e53cab961e83ca14637",
+    "ELF_bytes": 80221712,
+    "NAR": {
+      "bytes": 80698672,
+      "sha256": "93d54fa5d877692ba5379188276926afb5376c4c0ea3efd29fad8aef66b5ba6e"
+    },
+    "NAR_matches_registration": true,
+    "commit_binding": "Exact immutable source manifest, no inferred wholeGitcommit. Frozen source contains overlay recorded in initial-changed-inputs."
+  },
+  "guest_binding": {
+    "uid": 1000,
+    "same_system": "/nix/store/y21awpr5nc47vz51r6ci1l9flf0j3bgs-nixos-system-machine-test",
+    "system_sw_selects_audited_g3_package": true,
+    "initial_fixture": "/nix/store/j69n1y03lmcpddg81zz31kx3ra17405k-source",
+    "retry_fixture": "/nix/store/0b9bv9kc4r125g369cgkrzqzkz6a1qg2-source",
+    "both_39_file_fixtures_match_frozen_inputs": true,
+    "helper": "/nix/store/1kx9i2c04ybnp0c6j4a1xx8m27r0hcxf-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll",
+    "helper_sha256": "e29b82851e48a99d202d9d68133954987fcf5149082534673d59f8777d298716",
+    "helper_runtime": "dotnet-runtime10.0.15",
+    "chain_evidence": [
+      "installed-chain.json",
+      "retry-installed-chain.json",
+      "retry-test-script"
+    ]
+  },
+  "initial_partial": {
+    "path": "/nix/store/818p5g0z4i4k6xrlz6maav54880f63k9-vm-test-run-multifunplayer-native",
+    "registered_success": false,
+    "failure": "Timed out waiting for Input tab paints; specificpixel gate before action witnesses",
+    "controller_created": "input6",
+    "gamepad_only_log_marker": "ready",
+    "hardware_result": false,
+    "media_subtest_seconds": 181.79,
+    "config_subtest_seconds": 63.74,
+    "total_with_cleanup_seconds": 560.9,
+    "cleanup_pid": 2927078,
+    "evidence_copied": true
+  },
+  "media": {
+    "fixture_sha256": "363bc75946823a4cde764697718e6938dbf69cf86132e24229c9f9db5736a441",
+    "wire": {
+      "frames": 9774,
+      "bytes": 586440,
+      "raw_equal": true,
+      "first_time": 182.361742655,
+      "last_time": 287.012987145,
+      "sha256": "0932617d26605dc4b1e065eb6b7f0866e21a6d56fa7d74e194f4d6fe1185131d"
+    },
+    "controls": [
+      "time-pos5.0000 initial",
+      "time-pos22.5000 percent75",
+      "time-pos6.2500 time",
+      "pause no",
+      "pause yes"
+    ],
+    "actual_mpv_and_serial_assertions": [
+      "lowerL03200",
+      "GUIassignPercent0.75 persisted",
+      "upperL06799 after22.5seconds",
+      "returnL03200 after6.25seconds",
+      "mpvclockadvances whenplaying",
+      "pausedagain",
+      "normalexit0 andserialjoin"
+    ],
+    "Csharp_helper_intentionally_unavailable": true,
+    "emulator_command": "npm run verify -- /tmp/mfp-release-input-audit-obxk37ol/native-media-shortcuts/mfp-media-shortcuts/serial-wire.jsonl --live",
+    "emulator_exit": 0,
+    "emulator_result": "PASS independent SR6 emulator: 58644 serial commands; six axes reached exact targets",
+    "emulator_revision": "Eroscripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "timing": "Original captured gaps,104.65124449seconds span",
+    "scope": "I-only,noG;physicalhardware nottested"
+  },
+  "dated_config": {
+    "fixture_sha256": "514203bd47cca5a49af7e975be93e88c42c9c9aa548b7d3f64f454df1d055999",
+    "receipt": [
+      {
+        "name": "desktop-v1",
+        "original_sha256": "a8a67b406d6e72ee149a4f1f22f22b298975f0d1048f2a4c3dadf0419059bde4",
+        "width": 1200
+      },
+      {
+        "name": "original",
+        "original_sha256": "ad00faa534882caaaa4107b978d2c3e240b8657593fdfca71647ea7a406025ba",
+        "width": 1200
+      }
+    ],
+    "assertions": [
+      "schema1 native andsynthetic ConfigVersion44 originalGeneral profiles",
+      "bothhorizontal1200px",
+      "schema>=20260101",
+      "exact originalbytebackup andnative mode0600",
+      "originalfile retainedunchanged",
+      "original warn/ui/jsonlogging andDialog imported",
+      "native negativezeroglobaloffset preserved",
+      "restart nosecondbackup",
+      "allfourappsessionsexit0"
+    ],
+    "limits": "Minimal synthetic general profiles, not full original configuration; temporaryconfig deleted afterassertions, exactsource+receipt+logs retained"
+  },
+  "retry": {
+    "registration": {
+      "id": 27808,
+      "path": "/nix/store/r5bxxazdi6bm9v5bcaa17mpvwrgx52n7-vm-test-run-multifunplayer-native",
+      "hash": "sha256:9960cace06f9663c3b00d885bb7d0c8bdd9e75618cc07721fdc92049139ce0f2",
+      "registrationTime": 1795151597,
+      "deriver": "/nix/store/jyl8vmn0hbdmbmqwkk5n152w3x3hqyk7-vm-test-run-multifunplayer-native.drv",
+      "narSize": 138112,
+      "ultimate": 1,
+      "sigs": null,
+      "ca": null
+    },
+    "NAR_sha256": "9960cace06f9663c3b00d885bb7d0c8bdd9e75618cc07721fdc92049139ce0f2",
+    "NAR_bytes": 138112,
+    "NAR_matches_registration": true,
+    "fixture_sha256": "e47132bfde4c2e49c120546a16b946257795a3eb5ddd0e99617e574b22ab6323",
+    "delta": "testselectionremovedmedia/config; Inputnavigation retries/heightguards/failurecaptures only; packagedapp unchanged",
+    "kernel_devices": [
+      "input6",
+      "input7",
+      "input8",
+      "input9"
+    ],
+    "sessions": {
+      "first": {
+        "ready": 1,
+        "readyInput": 2,
+        "repeat0": 5,
+        "repeat1": 5,
+        "press": 3,
+        "release": 3,
+        "arming": 3,
+        "holdRelease": 3,
+        "retired": 1,
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 4.350107903999998
+        },
+        "axis": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] "
+        ]
+      },
+      "restart": {
+        "ready": 1,
+        "readyInput": 2,
+        "repeat0": 6,
+        "repeat1": 6,
+        "press": 3,
+        "release": 3,
+        "arming": 3,
+        "holdRelease": 3,
+        "retired": 1,
+        "hold": {
+          "hold_seconds": 8.0,
+          "unplugged_after_seconds": 4.65046702799998
+        },
+        "axis": [
+          "Info [GamepadAxis:3FE5555555555555:True] ",
+          "Info [GamepadAxis:3FE0000000000000:True] "
+        ]
+      }
+    },
+    "exact_axis_bits": [
+      "3FE5555555555555",
+      "3FE0000000000000"
+    ],
+    "saved_right_dead_zone": 0.25,
+    "normal_exit0_twice_asserted": true,
+    "hold": "ConnectedHoldfiresonce, secondarmedunplug4.3501/4.6505seconds<8, wait8.2seconds andrequirestill1",
+    "total_with_cleanup_seconds": 382.52,
+    "cleanup_pid": 2953296,
+    "cleanup_pid_gone": true,
+    "build_directory_gone": true
+  },
+  "findings": [
+    {
+      "id": "NIXINPUT001",
+      "severity": "visualevidenceHOLD",
+      "description": "retry-gamepad/gamepad-restart.png500x228shows staleRawInputcontent clippedwithinXInputheight; gamepad-dead-zone-edit.pngshowsold26.52%, thoughlatermodel/typedaxisassertionsconfirm25%. Geometry+changed_region are not a settledcontentpaint witness.",
+      "effect": "Functionalkernel/C#values/repeats/Hold/model proof stands;theseimages cannot establishguestvisualacceptance.",
+      "next": "Waitforstableexpectedlabels/values afterresize/edit beforecapture; retainpriorhostvisualproof separately."
+    }
+  ],
+  "limitations": [
+    "No physicalgamepad orfullXInputparity acceptance. Synthetic symmetric-32768..32768 controller tests onlyRightThumbX, A/B, repeats andHold; standard32767range, otheraxes/triggers/hats, virtualthumbdirections, initialheldstate, physicalmapping remainopen.",
+    "Initialaggregate remainsFAIL/unregistered despitevalidscopedcompletedsubtests.",
+    "All12PNGCRCvalid, dimensionsRaw500x280/XInput500x228;finalpaintHOLD above.",
+    "Reviewer didnot launch/build/modify/interactwith/terminate guests ortrackedproduction."
+  ]
+}

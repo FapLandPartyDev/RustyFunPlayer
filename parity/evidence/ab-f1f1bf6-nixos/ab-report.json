@@ -1,0 +1,173 @@
+{
+  "scope": "Independent installed native NixOS Auto-skip/AB/Repeat chapter/Clear workflow audit only.",
+  "verdict": "PASS scoped AB functional receipt and complete captured command validation, with timing limits.",
+  "provenance": {
+    "source": {
+      "ref": "f1f1bf6921dab353089fdcfa704ed15f6140d40a",
+      "git_entries": 2481,
+      "differences": [
+        "nix/integration-test.nix",
+        "tools/gui/smoke_media_navigation_x11.py"
+      ],
+      "production_source_differences": [],
+      "frozen_manifest_entries": 2481
+    },
+    "package": {
+      "package_source": "/home/node/.nix-portable/nix/store/ri1k669s5lrbszb8fk66d0m7n8hzkmsz-source",
+      "package_source_files": 942,
+      "frozen_differences": [],
+      "vm": "/home/node/.nix-portable/nix/store/l0gq7jk7dlx8vb2ym8xy2dbd6psmnz6r-nixos-vm",
+      "system": "/home/node/.nix-portable/nix/store/z91njb93frck4kvqv52j0d74rkk420yg-nixos-system-machine-test",
+      "installed_wrapper": "/home/node/.nix-portable/nix/store/ixvbzj1s07fgqa8n6qjdnm9z9v0kr4r2-multifunplayer-0.1.0/bin/multifunplayer",
+      "wrapper_sha256": "122b438dabc7b316e45bbd4bd47e8e1737ce9b433e1d86568afb41f9158b803b",
+      "ELF_sha256": "a1f060b3ee5808dfefc18ac3cd70ee056928d797ceaedba53a2282982f9694ec",
+      "start_script_sha256": "f436b703d0dae41acf89d1d97a9ac203f1d870cae69f7615bbde8728fce4b14b"
+    },
+    "installed_fixture_count": 21,
+    "installed_fixture_differences": [],
+    "log": "confirmed-build-and-guest.log",
+    "successful_result": "/nix/store/ihimwjl014ydgqkchrz30k13xll8ij97-vm-test-run-multifunplayer-native",
+    "cleanup_driver_seconds": 641.05,
+    "note": "This checkpoint cleaned up; any later parent-owned VM is outside this audit and was not interacted with."
+  },
+  "runtime": {
+    "user": "mfp-test",
+    "UID": 1000,
+    "runuser_pid": 1166,
+    "duration_seconds": 167.72,
+    "real_player": "Nix-installed mpv, paused local30sWAV and actual.funscript metadata",
+    "viewport": "Fixture prepare_view explicitly requests600\u00d7760; this AB receipt is not natural compact-height evidence."
+  },
+  "wire": {
+    "bytes": 699,
+    "sha256": "279f000f65f1f2ce409bd6a47fc021f73124919120df1efc027b32861185860b",
+    "commands": [
+      {
+        "command": [
+          "observe_property_string",
+          1,
+          "pause"
+        ]
+      },
+      {
+        "command": [
+          "observe_property_string",
+          2,
+          "duration"
+        ]
+      },
+      {
+        "command": [
+          "observe_property_string",
+          3,
+          "time-pos"
+        ]
+      },
+      {
+        "command": [
+          "observe_property_string",
+          4,
+          "path"
+        ]
+      },
+      {
+        "command": [
+          "observe_property_string",
+          5,
+          "speed"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "pause",
+          "no"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "pause",
+          "yes"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "6.0000"
+        ]
+      },
+      {
+        "command": [
+          "set_property",
+          "time-pos",
+          "7.0000"
+        ]
+      }
+    ],
+    "strict_entire_trace_match": true,
+    "seek6_before_play": 2,
+    "seek6_total": 5,
+    "seek7_total": 1,
+    "partial_tail": false,
+    "after_final_chapter7": [],
+    "timing_limitation": "No per-frame timestamps; pending seek6 afterpauseYes cannot be separately timed/classified from raw bytes alone."
+  },
+  "duplicate_seek_interpretation": [
+    "Two seek6 requests precede pause=no: one initial Auto-skip and one Set end return. Exact prefix excludes the historical runaway paused-loop pattern.",
+    "Two more seek6 requests occur while playback is commanded on; repeats during actual cycles are expected AB behavior, not globally duplicate target errors.",
+    "One seek6 is ordered after pause=yes. Without timestamps/source-event transcript, this receipt cannot distinguish an already admitted return from a fresh post-pause decision; no broad zero-pending-seek or latency claim is made.",
+    "Repeat chapter seek7 appears exactly once; no second7, malformed command, partial final frame or command after final7 occurs.",
+    "Successful exact fixture checks paused Set-end seek count remains unchanged, observes resumed real playback crossing B, deactivates Clear and checks no deferred loop seek after manual11s; complete raw EOF trace preserves whole command stream."
+  ],
+  "verified_steps": [
+    "Initial Auto-skip exactly to6.0000 from8s scriptstart with\u22122s setting.",
+    "Set start/Set end through actual menu, greenactiveAB indicator and paused return toA.",
+    "Actual play/pause commands and observed loopback during playback.",
+    "Repeat chapter selects7.0000 and Clear deactivates loop; subsequent external manual seek11 causes no GUI loop request.",
+    "Auto-skip popup renders; actual persisted auto_skip enabledtrue/offset\u22122.0 asserted; app exits0 and client EOF observed."
+  ],
+  "fixture_change": "Only one conditional clear_disabled argument was added to Repeat chapter menu navigation; outcome still requires exact7seek. Installed script byte-matches frozen source; application sources unchanged fromf1f1bf6.",
+  "captures": "successful-guest/native-media-navigation/mfp-media-navigation-smoke/",
+  "historical_failures": {
+    "predecessor": "failed-predecessor-guest/native-media-navigation/mfp-media-navigation-smoke/ and predecessor-build-and-guest.log:Repeat chapter timeout, no7seek in10-command trace.",
+    "69_seek": "historical-69-seek-failure/: retained f599c2e failure has69seek6 requests,74commands, SHA b56c8e1b6e88d0f5a45b58f28d13719251b816282c33ece3e45c31f5134ecaea. Neither failure is retagged."
+  },
+  "limits": [
+    "Exact installed f1f1bf6 checkpoint only; no later source/build approval.",
+    "No full visual/functionality/release parity approval.",
+    "No VM, application or physical device launched by reviewer; this is retained-evidence audit.",
+    "No TCode capture exists in these two subtests; SR6 replay is not applicable to mpv JSON commands.",
+    "Wire has no timestamps; exact per-cycle delay and cross-thread admission timing remain outside this evidence.",
+    "UIA/DPI metadata not captured in guest; screenshots are compared as pixels only."
+  ]
+}

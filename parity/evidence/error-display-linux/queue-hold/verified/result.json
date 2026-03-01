@@ -1,0 +1,7 @@
+{
+  "candidate": "5958c6022605e43c31c5633a51adf7dc4b663a9cdae6deedc2761e14d687f29b",
+  "seconds_minimized": 13.211066505988128,
+  "second_message_present_after_restore": false,
+  "original_contract": "queued next message waits for a visible non-minimized snackbar before starting duration",
+  "source": "pinned SnackbarMessageQueue.cs FindSnackbar/ShowNextAsync"
+}

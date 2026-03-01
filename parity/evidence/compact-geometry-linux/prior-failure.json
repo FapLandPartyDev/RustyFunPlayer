@@ -1,0 +1,124 @@
+{
+  "scope": "Independent read-only comparison of frozen native GPUI executable to authenticated original Windows1.32.1 default and expanded client captures. No1.32.0 evidence used. Parent may modify newer source; this review remains bound to this frozen executable.",
+  "verdict": "FAIL compact layout / minor-deviations acceptance for this frozen executable. Narrow matching subcomponents listed separately; no whole UI, functionality, NixOS or release approval.",
+  "subject": {
+    "original_path": ".artifacts/tcode04/guarded-app through launch-guarded",
+    "private_copy": "/tmp/mfp-compact-visual-review-udypcvom/guarded-app",
+    "ELF_sha256": "9234266c0ef00599ff2a60d5f6d389afed1017c1998b37722cedd692aea5fba3",
+    "profile": "Two fresh empty XDG config/runtime directories; no input settings JSON and no probe profile; MFP_* environment removed. UI interaction later writes its own settings.",
+    "native_environment": "Disposable xvfb-run -a,1280\u00d71024\u00d724,96DPI; Openbox; native GPUI+Mesa lavapipe26.3; Nix libraries exposed by proot store mapping, no Wine/QEMU.",
+    "captures": "idle-default.png / run2-idle-default.png are unchanged fresh defaults. First expansion exploratory capture labels are unreliable because menu-edge click was ignored; corrected run2 captures are the expanded comparison subject.",
+    "application_exit_codes": [
+      0,
+      0
+    ]
+  },
+  "reference": {
+    "version": "1.32.1.36c08fb",
+    "baseline_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+    "runtime": ".NET/WPF9.0.0 native Windows11,96DPI",
+    "exe_sha256": "6c1500e3cbe1bdc6f39e2323bbf4a602e049c719eef7aa90ba037014c39efb21",
+    "verification": "All11members in native-initial/transfer-manifest.json matched SHA256. Idle manifest supplies client600\u00d7408 and UIA bounds; expanded images are authenticated transfer members with run summary provenance.",
+    "integrity": "reference-integrity.json"
+  },
+  "measurements": "layout-deltas.json / pixel-measurements.json / glyph-measurements.json / reference-idle-uia-edges.json",
+  "material_findings": [
+    {
+      "id": "COMPACT001",
+      "finding": "Default600\u00d7480 is72px taller than authenticated idle600\u00d7408. Resizing to408 is accepted, but current output card at374..410 is clipped. Expansion never automatically resizes the native window, leaving controls below the client viewport.",
+      "evidence": [
+        "idle-default.png",
+        "idle-requested-408.png",
+        "native-states-run2.json",
+        "run2-mpv-expanded-default-height.png"
+      ]
+    },
+    {
+      "id": "COMPACT002",
+      "finding": "Card interiors are580px wide atx10 versus original578px atx11. All idle card edges are shifted; accumulated vertical deltas reach+13px at Axis Values/output. Key gap errors are8vs10(media\u2192heatmap),8vs4(heatmap\u2192markers),20vs10(axis\u2192values).",
+      "evidence": [
+        "layout-deltas.json",
+        "pixel-measurements.json"
+      ]
+    },
+    {
+      "id": "COMPACT003",
+      "finding": "Global background is245 rather than250; native media toolbar is242 rather than245; native axis toolbar iswhite255 rather than245. These are actual RGB differences, not font antialiasing. Original rounded/shadowed heatmap/marker/card treatment also differs from native square clipping and flatter card edges.",
+      "evidence": [
+        "idle-default.png",
+        "windows-reference/idle-default/client.png",
+        "pixel-measurements.json"
+      ]
+    },
+    {
+      "id": "COMPACT004",
+      "finding": "Title height33px and RGB match, but title text/glyph sizing and control density do not. Original title style14px, native raster smaller; bright text bbox original48,11..140,25 vsnative45,11..130,24. Original Play bbox19,8..32,25 vsnative20,9..31,23. Version field/dividers, help and native-window buttons are absent; plug/settings move right. Displaying an honest native version is required, not copying1.32.1 text.",
+      "evidence": [
+        "glyph-measurements.json",
+        "upstream-layout/UI/Themes/Window.xaml",
+        "idle-default.png"
+      ]
+    },
+    {
+      "id": "COMPACT005",
+      "finding": "MPV-expanded body adds137px versus original101px, mainly the extra IPC endpoint row. Original toolbar has reconnect and Auto-start icon buttons; native shows Play plus a far-right checkbox. Original executable row has download and load controls; native only load is shown. Field styling is boxed versus original underline. Native output starts547 and is wholly offscreen in a545px client; reference output starts498.",
+      "evidence": [
+        "run2-mpv-expanded-545.png",
+        "run2-mpv-expanded-full.png",
+        "windows-reference/mpv-source-expanded.png"
+      ]
+    },
+    {
+      "id": "COMPACT006",
+      "finding": "Idle axis toolbar leaves three original Bypass/Link/Motion control positions empty. L0-expanded content geometry itself is close, but the missing controls and accumulated13px downstream offset prevent a full matching-state pass.",
+      "evidence": [
+        "run2-l0-expanded-full.png",
+        "windows-reference/l0-settings-expanded.png"
+      ]
+    }
+  ],
+  "WPF_sizing_contract": {
+    "source": "RootView.xaml SizeToContent=Height,ResizeMode=CanMinimize,MinHeight300,MinWidth/MaxWidth600; GeneralSettingsViewModel.OnAllowWindowResizeChanged switches toManual only when user enables resizing.",
+    "observed_natural_clients": {
+      "idle": [
+        600,
+        408
+      ],
+      "MPV_expanded": [
+        600,
+        545
+      ],
+      "MPV_collapsed_L0_expanded": [
+        600,
+        538
+      ]
+    },
+    "growth": "Adding MPV adds36px toolbar; expanding its settings adds101px. L0 white content93px plus separator/border1 adds94px. Native L0 expansion also adds94px; native MPV expansion adds137px.",
+    "native_behavior": "Default480 remained480 after add/expand; explicit650/545/538 requests were only measurement controls and must not be presented as natural native resizing.",
+    "inferred_client_MPValone_collapsed": {
+      "size": [
+        600,
+        444
+      ],
+      "basis": "600\u00d7538 authenticated L0-expanded state minus94px source-derived/measured L0 expansion; no separate MPV-collapsed original capture is retained in this subset."
+    }
+  },
+  "creditable_subcomponents": [
+    "Native main row heights match: source/media/AxisValues/output36px, heatmap36px, markers18px, axis tab+toolbar72px.",
+    "Title bar height33px/RGB match; checkerboard colors and10px cell cadence match.",
+    "L0 expanded white content93px plus1px separator matches reference content height; remaining location error is inherited earlier gaps.",
+    "Common settings fields/axislabel/speed/home shapes are present; this review is geometry/appearance only and does not retest their backend behavior."
+  ],
+  "compact_milestone_acceptance": [
+    "A new executable must independently demonstrate a fresh empty-profile idle client600\u00d7408 with all cards and bottom margin visible, matching child edges/gaps and colors rather than relying on forced window clipping.",
+    "Source add/expand/collapse and L0 expand/collapse must update natural height and preserve the compact reference spacing. Test matched states at96DPI with full content visible and no manual viewport enlargement to hide overflow.",
+    "Restore equivalent title controls, source toolbar density and currently blank axis controls, or explicitly keep their required visual/functional acceptance open; do not call the full UI only minor deviations while these remain.",
+    "Residual platform font antialiasing/shadow-raster differences can be separately documented and assessed as minor only after geometry, density, colors, controls and cumulative layout match. This is a proposed narrow review boundary, not a waiver of user requirements."
+  ],
+  "limits": [
+    "Only authenticated1.32.1 reference is available here; no claim that every latest1.34.6 surface is identical.",
+    "No new implementation/source build is tested by this frozen-subject report.",
+    "First exploratory expansion captures retain mislabeled states; only run2 states matched by visible contents are used for expanded findings.",
+    "No full accessibility, functional workflow, hardware, Windows-native port or release approval."
+  ]
+}

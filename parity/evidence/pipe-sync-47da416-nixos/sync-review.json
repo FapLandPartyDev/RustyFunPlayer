@@ -1,0 +1,127 @@
+{
+  "scope": "Independent read-only audit of completed Sync Settings subtest in the existing parent-owned installed NixOS guest; no VM launched or production edited by reviewer.",
+  "verdict": "PASS scoped Sync Settings workflow. Aggregate guest FAIL due to older navigation fixture; both outcomes retained.",
+  "source_and_package": {
+    "package_binding_rechecked": {
+      "vm": "/home/node/.nix-portable/nix/store/4a5iikisabnm28v20v8kk7vz36fjs7rj-nixos-vm",
+      "system": "/home/node/.nix-portable/nix/store/jbg9grg95wgh324drvz774zw0fa638sv-nixos-system-machine-test",
+      "installed": "/home/node/.nix-portable/nix/store/9qzlq4bak2iqq5mfiikqxv4ihg5v9cis-multifunplayer-0.1.0/bin/multifunplayer",
+      "wrapper_sha256": "4cc55f890bf52116a6e5e745b3f75884d561912d4d8147c7a59da78e3340e46f",
+      "elf_sha256": "92b64b3e8a792ea704f0466fe2c40176d8230b1be3c7b8f237817c95e8a5eab9",
+      "start_script_sha256": "f1a3c8cd88c5e852e2c0e0c45bb5f0db8bc10ee317dfc8dfc039fab153968fdb"
+    },
+    "reference_application": {
+      "manifest_files": 2291,
+      "manifest_differences": [
+        "nix/integration-test.nix"
+      ],
+      "application_ref": "47da41679eb3d9a293671d54bb579c45207ee150",
+      "application_files": 913,
+      "application_differences": [
+        "assets/icons/README.md"
+      ]
+    },
+    "fixture_sha256": "1574ecb7bb45789529f7947041ca601894d44c51654a1c802870da8252e256e4",
+    "preceding_audit": {
+      "report": "/tmp/mfp-pipe-installed-pass-review-10gy1jti/report.json",
+      "sha256": "ab0cf9cc3317cd768e4f7fb826fc8bdbf3362f9d6550a4380233211f7cfcabd9"
+    }
+  },
+  "package_source_basis": "Prior Pipe audit bound 931 actual package source files exactly to frozen source and all 17 installed GUI fixture files exactly. Application/native/vendor/assets/Cargo inputs match 47da416 except a three-line documentation-only icons README provenance addition. Sync fixture was rechecked byte-for-byte against the installed store file; executable hash was rechecked unchanged.",
+  "runtime": {
+    "UID": 1000,
+    "runuser_pid": 1799,
+    "guest_kernel_session_seconds": [
+      185.316771,
+      483.996855
+    ],
+    "driver_start_seconds": 357.16,
+    "driver_complete_seconds": 656.28,
+    "duration_seconds": 299.12,
+    "installed_binary_sha256": "92b64b3e8a792ea704f0466fe2c40176d8230b1be3c7b8f237817c95e8a5eab9"
+  },
+  "capture": {
+    "frames": 23341,
+    "commands": 140046,
+    "raw_bytes": 980322,
+    "raw_sha256": "3c4f96e5363e4aeae0ea9287b11ba13a39a42fd6a2d96e1b5e401ab2322bca62",
+    "raw_bin_matches_JSONL": true,
+    "first_time": 214.983681699,
+    "last_time": 480.129114119,
+    "seconds": 265.14543242,
+    "immediate_low_high": [
+      {
+        "before": {
+          "value": 3200,
+          "first_frame": 0,
+          "first_time": 214.983681699,
+          "frames": 7041
+        },
+        "after": {
+          "value": 6799,
+          "first_frame": 7041,
+          "first_time": 289.401007915,
+          "frames": 4380
+        }
+      }
+    ],
+    "following_smooth_high_low": {
+      "first_changed": {
+        "value": 6792,
+        "first_frame": 11421,
+        "first_time": 335.27181663,
+        "frames": 1
+      },
+      "first_low": {
+        "value": 3200,
+        "first_frame": 11538,
+        "first_time": 336.511376965,
+        "frames": 268
+      }
+    },
+    "all_L0_range": [
+      3200,
+      6799
+    ],
+    "other5axes": 5000,
+    "fixture_sha256": "1574ecb7bb45789529f7947041ca601894d44c51654a1c802870da8252e256e4",
+    "fixture_installed": "/home/node/.nix-portable/nix/store/3km48vq85asqklk9nzwycyf65826vlcx-source/smoke_sync_x11.py"
+  },
+  "independent_replay": {
+    "result": "PASS independent SR6 emulator: 140046 serial commands; six axes reached exact targets",
+    "timing": "All original recorded arrival gaps, 265.14543242 seconds; no acceleration.",
+    "tool": "Unmodified tools/emulator/verify.ts and pinned external @eroscripts/osr-emu 15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "tool_binding": "prior-pipe-emulator-binding.json",
+    "exit_code": 0
+  },
+  "functional_evidence": [
+    "Native GPUI connects real mpv and native serial PTY output; actual paused mpv moves 5\u219220\u21925\u219220 seconds.",
+    "Three configured ignored reasons are visible; GUI changes duration from 4.00s to 2.00s and adds Media::Event::Seek.",
+    "Ignoring Seek yields a direct 3200\u21926799 transition with no intermediate output, independently confirmed in complete raw capture.",
+    "Removing Seek yields a non-endpoint first changed value of 6792, followed by intermediate samples until 3200. This demonstrates smoothing, not an exact wall-clock duration guarantee.",
+    "GUI edits global offset to 12.0 and real output returns to the low target; settings are read after normal close and asserted to contain global_offset=12.0, duration=2.0, and all four exact ignored reason strings.",
+    "A fresh application restart reconnects real media and serial, produces offset-affected low output, restores four ignored reasons and visibly displays 2.00s; both application lifetimes exit normally with code 0."
+  ],
+  "visual_and_persistence_limits": [
+    "sync-restored.png visibly supports 2.00s and the four reason strings. It is not a full visual parity comparison.",
+    "media-offset.png visibly displays 0.00s. The fixture does not wait for the offset text to repaint; this image alone does not establish a displayed 12.00s value. Saved 12.0 assertions and motion behavior passed, so this is recorded as a capture limitation, not an independently reproduced UI defect.",
+    "Actual settings file was asserted by the successful frozen fixture but was not copied into artifacts; persisted field values cannot be independently reread from a retained settings dump.",
+    "Raw serial bytes and JSONL are separately saved and match exactly; capture has no per-action timestamp markers, so action association also relies on the exact successful frozen fixture."
+  ],
+  "aggregate": {
+    "verdict": "FAIL",
+    "Pipe": "PASS (prior independent report)",
+    "Sync Settings": "PASS scoped (this report)",
+    "navigation": "FAIL: frozen older smoke_media_navigation_x11.py line 65 timed out waiting for controls.seeked(8,30), playhead inside chapter. Exact failed artifacts retained under failed-navigation-artifacts; no reinterpretation as PASS.",
+    "derivation": "/nix/store/fjg2k5jxc0pc677v04h6zwnfhb67f0k4-vm-test-run-multifunplayer-native.drv",
+    "declared_output": "/nix/store/hy1lnhwvzbli111da38xx58j88n65avq-vm-test-run-multifunplayer-native",
+    "cleanup_finished_driver_seconds": 933.85,
+    "remaining_qemu_or_test_driver": [],
+    "final_log": "log-final-aggregate-failure.log"
+  },
+  "limits": [
+    "No full application, visual, hardware, Windows/macOS, or release approval.",
+    "Only existing guest evidence was inspected; no rerun and no source corrections by reviewer.",
+    "Prior 24c6ddb Pipe failure remains unchanged; current scoped passes do not retag historical failures."
+  ]
+}

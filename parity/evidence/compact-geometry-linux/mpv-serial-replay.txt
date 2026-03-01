@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts ../../.artifacts/compact-integrated-mpv-serial/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 37573 serial commands; six axes reached exact targets

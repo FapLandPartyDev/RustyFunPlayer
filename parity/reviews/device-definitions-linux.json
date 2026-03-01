@@ -1,0 +1,89 @@
+{
+  "scope": "Independent read-only value/syntax foundation review: device/axis defaults and preset values, clone_as value copying and nullable-collection failure traversal, compact AxisId grammar and wire bytes, axis-specific settings defaults for admitted terminal-LF names.",
+  "baseline": "public1.32.1 / 36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 / .NET9.0.0",
+  "verdict": {
+    "definition_defaults_and_preset_values": "PASS",
+    "clone_as_values_and_null_failure_classes": "PASS",
+    "axis_name_syntax_and_exact_tested_wire_bytes": "PASS",
+    "tested_axis_specific_defaults_including_LF": "PASS",
+    "complete_devices": "FAIL / OPEN",
+    "native_Linux_or_NixOS_product": "FAIL",
+    "first_commit_authorized": false
+  },
+  "findings": [],
+  "evidence": {
+    "independent_case_count": 76134,
+    "family_counts": {
+      "name": 56614,
+      "settings": 7280,
+      "wire": 7240,
+      "clone": 5000
+    },
+    "mismatches": 0,
+    "names": "56,614 inputs: exhaustive length0/1/2 ASCII strings; all128 ASCII suffixes on all260 valid two-character axes; whitespace/newline/NUL suffix combinations;5,000 arbitrary Unicode/ASCII combinations. Original Regex ^[A-Z][0-9]$ accepts ASCII uppercase/digit and exactly one optional terminal LF, as AxisId now does. Null original input throws ArgumentNullException and is represented separately from Rust &str parsing; nullable registry validation remains open.",
+    "clone": "5,000 arbitrary nullable devices/axes/aliases, null axes entries, mixed failure order, null/string clone target names, arbitrary i32 precision, enabled flags, arbitrary default-value bits (including signed zero, nonfinite and signaling/payload NaNs). Actual unchanged model Clone compared to production clone_as.2913 successes,1208 ArgumentNullException cases and879 NullReferenceException cases match exactly. Snapshots retain every float bit; no NaN allowance used. Existing golden also independently checks clone mutation does not modify source.",
+    "settings": "7,280 cases: all520 valid normal/terminal-LF names, both presence/absence of plainL0 and seven default bit patterns. Compared seven constructor-dependent fields: smart limit/auto-home targets, auto-home delay/duration, rotational update-without-script, linked update axis and selected provider. R0/R1/R2 with LF are distinct nonrotational names; Vdigit with LF still gets vibration timing; L0-with-LF does not substitute for plainL0 linking. Nonfinite defaults retain exact bits.",
+    "wire": "7,240 cases: every valid normal/LF name across precisions1/3/4/10 and finite/negative-zero/NaN values, plus1,000 arbitrary multi-axis configurations across precisions1..10 with random float value/interval bits and duplicates. Actual original DeviceAxis activation and ToString methods compared to production AxisId/TCode exact string bytes. Terminal LF is preserved inside commands, and plain/LF identifiers remain distinct. This tests numeric wire formatting, not native serial scheduling or physical device interpretation.",
+    "oracle": "Independently ran full tools/oracle/regenerate.py --check successfully. Recorded core, engine, interpolation, mpv, output, woven and wire fixtures regenerate exactly; new device fixture regenerates exactly. Current MPV fixture also equals the SHA frozen in the preceding command review.",
+    "repository_tests": "Both upstream_devices tests independently pass.",
+    "build": "Independent Rust harness Release/thinLTO against actual path dependencies; external .NET9 reflection harness loads actual linked upstream model/axis/settings implementation from current original oracle assembly.",
+    "clone_outcome_counts": {
+      "success": 2913,
+      "NullReferenceException": 879,
+      "ArgumentNullException": 1208
+    }
+  },
+  "boundary_provenance": {
+    "actual_models": "UpstreamOracle.csproj explicitly Compile Include links unchanged reference/upstream/.../DeviceSettings.cs (both definition classes) and DeviceAxis.cs. Their hashes match frozen upstream-snapshot.json. Current model oracle excludes WovenDeviceBoundary.cs.",
+    "retained_woven_stub": "WovenOracle.csproj explicitly links WovenDeviceBoundary.cs; that file retains the previous numeric-only DeviceSettings/DeviceAxisSettings contract and is not evidence for full model/default/clone compatibility. Existing woven curve fixture remains reproducible.",
+    "remaining_boundaries": "Model oracle still substitutes Stylet PropertyChangedBase and ObservableConcurrentCollection with test boundaries in EngineBoundary.cs. For this pure clone scope, Enumerable.Select and collection-copy/null failures agree with unchanged original collection constructor/new List<T>; notifications, UI-thread dispatch, locks, enumerator snapshot/concurrency and live reference identity are not tested or accepted.",
+    "fixture_reset": "DeviceFixtures.Initialize resets private global fields only between independent test cases, then calls unchanged activation. Its successful independent cases cannot establish real one-time initialization, atomicity or runtime registry lifetime."
+  },
+  "open_requirements_and_actionable_traps": [
+    "Runtime registration is still absent. Original InitializeFromDevice guards _count !=0, not a standalone initialized flag: zero admitted axes permits another activation; partial failure after constructing an earlier axis can leave _count positive and poison retry. Preserve original failure/partial-state/version contract when adding registration.",
+    "Original DeviceSettings.DefaultDevices is a shared static readonly list containing mutable device/axis/alias objects. presets() is explicitly a fresh-value factory. Only values/order/defaults are accepted here; shared template identity and its mutation behavior remain unresolved.",
+    "DeviceAxis copies Name/FriendlyName/DefaultValue values but retains the original alias collection object. Activated identity/id/hash behavior, ordered All, enabled/regex filtering, case-insensitive distinct selection, case-sensitive map Parse, null/duplicate/precision error ordering and live aliases remain open.",
+    "The recorded1838 Names are tested only for syntax/wire and four CloneErrors only for result/error class. Configurations/RepeatedError and all notification/thread behavior are not asserted by upstream_devices; no runtime acceptance should be inferred from those recorded sections.",
+    "The independent7280 LF/default cases live under /tmp. Add focused durable settings regressions for R0\\n/V0\\n/L0\\n and absent plainL0 when maintaining this new name behavior.",
+    "Importer, every migration, device editor, persistence/reload, helper object/API identity, .NET exception transport, complete native output orchestration, cross-platform execution and visual/feature parity remain open."
+  ],
+  "source_sha256": {
+    "crates/rfp-core/src/device.rs": "f65a453a011396dd4dfd228a3c914285dcab395713bd25b738797a65be8a1540",
+    "crates/rfp-core/src/axis.rs": "14eccdbb9f4352f9980d67b84fc3e770dae76ed1d7ee310789cd7471da1351b5",
+    "crates/rfp-core/src/playback/settings.rs": "f73fc140f648abb77e61333ead96584b5627e372a12e07275e08b6b0ef270246",
+    "crates/rfp-core/src/tcode.rs": "83316cfe5fc3e52868df3d2504a5bd82bd5f47767f0054ff97fe975a1ce200dd",
+    "crates/rfp-core/tests/upstream_devices.rs": "83f7fd05167293116cb9e6e9bb300e40bccf97cf192856bdf6da0607e1be28e4",
+    "tools/oracle/DeviceFixtures.cs": "d174f57cd1dd58fa9453cff95f6c2db934b801816c02a187663d9a7ab161fcb9",
+    "tools/oracle/UpstreamOracle.csproj": "08d6f97ca159b1ef218df5a169ab701a46bcd04619d9817fd9d990a8c3a21780",
+    "tools/oracle/EngineBoundary.cs": "507a2fe1d3d5a0db928f962519c10593868bf863c8453f7790daf22a17903b34",
+    "tools/oracle/WovenDeviceBoundary.cs": "6844baab5c2e4e7c12f87f69329d8ccad095460559efc5f0e0990ae873423723",
+    "tools/oracle/Program.cs": "28a9f4f5c8b52e63510d68136ceae101b9ec1d96d050e08da7aa23f46db421b8",
+    "tools/woven-oracle/WovenOracle.csproj": "9cf1cc6438c60c580309642a1ea746c57b2492cc8b13f6cb340c9c289c609d42",
+    "tools/oracle/regenerate.py": "0a154f12bdaeb75964995a53b944f1ae0cb8018af173c39eb12da155a3879d32",
+    "parity/fixtures/upstream-devices.json": "b2c7765a7b416a26e64d51a9a3f323ff13a6e08b9d8ae4b87f51bd10526f1e59",
+    "parity/oracle.json": "edd03259cf856b08aea60a8a16fc7702628d40a9ed190a39fcb54dcaaa70cd7c",
+    "reference/upstream/Source/MultiFunPlayer/Common/DeviceSettings.cs": "c21d300fc1e3b8828fb31afd62a271b89d2c16512685ec039ebf26ced4a53431",
+    "reference/upstream/Source/MultiFunPlayer/Common/DeviceAxis.cs": "c3d8f2193e68871e54b7889415dad681f01c9bbcbc947eabd8cccccaab3d4537",
+    "reference/upstream/Source/MultiFunPlayer/Common/ObservableConcurrentCollection.cs": "7da97fff2eb25f9d2fbc59e650c28c51444de4619ab5fbf7fa559f6dfdd3d748",
+    "tools/oracle/EngineSource.cs": "cdcbce2810920acb75a4cdd2fffedd304035cf6100d10c41a26bbbbf35ff992b",
+    "tools/oracle/bin/Release/net9.0/UpstreamOracle.dll": "ea15b9778f3f8945455567ffde499ba3638539816e91c865cfc6dbbece1e270c"
+  },
+  "evidence_sha256": {
+    "rust-build.log": "f24bd319be5a52f87dbcd13f1b0f90a7b9a574e81f6d67b2a58f2bcb27d562f4",
+    "generate.py": "a6edf869faa0300f0e9c018ac55fc1bad29d8147f75cd156f4453e40d12184b4",
+    "cases.jsonl": "49efba4f6e7a09d4296110aa812e70e93a9c3177bac818ffd785c8cf3b042bb0",
+    "dotnet-build.log": "1dd32a1624a89b3fd410d4fade1379cd0f5c016b2803fa22ed2a9dcdf93cef48",
+    "regenerate-check.log": "699212a28c42e3868987591a15312898fca14e787c1643d93c8a37b3d2b9a5bd",
+    "original.jsonl": "104fc976ec19db24fd5d340c52cfd237b426ada985e15692bb56502b9176cfdc",
+    "rust.jsonl": "0dfce3b8984d767704e3f6c2b96f457c05087a68e327ec15a3504db7a4c5bc0d",
+    "differences.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "repository-tests.log": "527bcf7d7b8005bd1206627b84e844c7e5b8d4740054cdc007709249d5b21efd",
+    "dotnet/Review.csproj": "5a49960ff5c8461402f98dda4ee3f82c0f2b087f6eb761af5d3a119e1fe0524f",
+    "dotnet/global.json": "a0b29c6a4e19e5694872b233ed554a71b53c9cdbf4f679b1a6769d3253f3070f",
+    "dotnet/Program.cs": "5e47a666c2e3c47b32443e13eedaf4a90cf70645caa2c724a9c6758c4a88ea81",
+    "rust/Cargo.toml": "f4a2851b67aba67735d69ad86b3b1ece166d98c7a69a12e99c147893b76a9bf7",
+    "rust/Cargo.lock": "ead089d983005118a1150a826525ed000d71b68dcb049fb9c8b75ff7a5da77cb",
+    "rust/src/main.rs": "6787cb78f2ef05a76830c437b55dbd96dcb4a2156a1f08db02fff25218ea75e9"
+  },
+  "reviewer_production_edits": []
+}

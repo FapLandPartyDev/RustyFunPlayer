@@ -1,0 +1,1 @@
+PASS actual blocked serial enumeration cancelled on tab removal and window close {'desktop_parent': 1602599, 'removed_child': 1602632, 'closed_child': 1602728, 'seconds_until_tab_removal_reaped_child': 0.3243044540286064, 'seconds_until_shutdown_reaped_child': 0.17048876197077334}

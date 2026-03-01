@@ -1,0 +1,27 @@
+{
+  "/home/node/.nix-portable/nix/store/k91f9k6yr65czjmin4qlbjl9ja40blw7-multifunplayer-0.1.0/bin/multifunplayer": {
+    "sha256": "e54141ea0701f00bdbda5cf5418007d6ed3a6b21e1b15f3e53654b690f32f389",
+    "bytes": 4751
+  },
+  "/home/node/.nix-portable/nix/store/k91f9k6yr65czjmin4qlbjl9ja40blw7-multifunplayer-0.1.0/bin/.multifunplayer-wrapped": {
+    "sha256": "d6c94292e59c82efcf0bc525655a93f773293beb78eadd0297b15ee660352481",
+    "bytes": 62812320
+  },
+  "/home/node/.nix-portable/nix/store/k91f9k6yr65czjmin4qlbjl9ja40blw7-multifunplayer-0.1.0/share/doc/multifunplayer/LICENSE.md": {
+    "sha256": "71ef15a2d04a1acef500bdb5a623b1c93280092d8bc92d519c82cb69e938b408",
+    "bytes": 1073
+  },
+  ".artifacts/ofs-research/OFS-64x_5b0c699b84b871eff5534303ce07adeef82679b6.AppImage": {
+    "sha256": "60dcbe4b46c4c7353eee39c368469a6d367728bc44463a9f24d18128f5899843",
+    "bytes": 16360640
+  },
+  ".artifacts/recovery-tools/ofs-nixos-derivation.json": {
+    "sha256": "c0aa3a1a11cc7e7c4c15ed779043cb477d5a4c6f043a1f853ff672bb01b553e0",
+    "bytes": 8695
+  },
+  "elf": {
+    "magic": "7f454c46",
+    "class": 2,
+    "machine": 62
+  }
+}

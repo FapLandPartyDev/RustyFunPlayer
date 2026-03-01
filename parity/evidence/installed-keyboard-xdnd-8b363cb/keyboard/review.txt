@@ -1,0 +1,9 @@
+first exact C# sequence ['ready', 'probe', 'left', 'release', 'right', 'repeat', 'repeat', 'repeat', 'barrier', 'probe', 'left', 'bare'] SHA256 81ae6d00df6da7c0c4aa4b1ec088d81f50e67a7e19395f74421592a44f34e419
+restarted exact C# sequence ['ready', 'probe', 'left', 'release', 'right', 'repeat', 'repeat', 'repeat', 'barrier', 'probe', 'left', 'bare'] SHA256 81ae6d00df6da7c0c4aa4b1ec088d81f50e67a7e19395f74421592a44f34e419
+captured Control_R+F8 and existing chords persisted 9 rows SHA256 019bab455836f945f44b504721b0c05a459fcd84f47a3ca9001d42ecbef37b41
+PNG CRC valid keyboard-captured-menu.png e3c61c8d1b352906f9f4348d22dd552e6886febb6376daf67c3c85f04f7f8116
+PNG CRC valid keyboard-chord-selected.png 11c85a360b19b550f20a39365821e42043c18485a79c56c7844e0ea867da395e
+PNG CRC valid keyboard-press-selected.png a2d6d9b6b7d7cce54eb8e79857fc3abe76e23812bb34675dbddf2c24981a27d5
+PNG CRC valid keyboard-types.png 05af014d8e56cbcfee2bb69096f4c3ed7414fe50ac2e6c85de766f2533bea0d3
+PNG CRC valid settings-first.png a2d6d9b6b7d7cce54eb8e79857fc3abe76e23812bb34675dbddf2c24981a27d5
+PNG CRC valid settings-restarted.png ccba2a6ed98dda564014c6da551fa8490f1834ac4fe23533293aa227647f9573

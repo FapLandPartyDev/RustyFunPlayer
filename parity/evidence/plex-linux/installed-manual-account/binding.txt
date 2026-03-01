@@ -1,0 +1,4 @@
+Application package: /nix/store/0rf3xbi2y3yg1zmf19yw5ndfqdygj8x6-multifunplayer-0.1.0
+NixOS test result: /nix/store/wys3g06jhxwspzq079wjjxfvr0qwnagq-vm-test-run-multifunplayer-native
+11d774536bdc891ef09d4a84de44123814755f03068a96217c59e895a2f9fcd1  /home/node/.nix-portable/nix/store/0rf3xbi2y3yg1zmf19yw5ndfqdygj8x6-multifunplayer-0.1.0/bin/.multifunplayer-wrapped
+4c7ba6069c7fa6d62194dbc994b7b4babe7e871b92f3eab108dc1914ccaaaec2  tools/gui/smoke_plex_x11.py

@@ -1,0 +1,1 @@
+PASS Custom Curve point edits, single cycle, exact serial values and restart

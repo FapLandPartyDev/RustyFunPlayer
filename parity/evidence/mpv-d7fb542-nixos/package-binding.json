@@ -1,0 +1,14 @@
+{
+  "reference": "d7fb542efc4e96ca55e99301f69e730987272758",
+  "frozen_source": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/mpv-reload/nixos-full.8avG1oqR",
+  "package": "/nix/store/m6jvanqwkx7gjscdg7wn66bkri8bl80n-multifunplayer-0.1.0",
+  "package_derivation": "/nix/store/nqgk2cg13qabr48wa70ff2am369x968v-multifunplayer-0.1.0.drv",
+  "package_source": "/nix/store/4kk2r385id7lhwgk2k2d9sypdjim1ws8-source",
+  "package_source_files": 917,
+  "package_source_frozen_differences": [],
+  "kernel_init_system": "/nix/store/lc7j7ngkx2rpbznny80jbrpjxxmh6fhy-nixos-system-machine-test",
+  "system_sw": "/nix/store/fibjaw0agab6a4zva7w52b8p9y9b49jq-system-path",
+  "system_app_link": "/nix/store/m6jvanqwkx7gjscdg7wn66bkri8bl80n-multifunplayer-0.1.0/bin/multifunplayer",
+  "wrapper_sha256": "2b0deff1b86bbd20e8734a44472c61362ca4575fbf6bd641d401e4105a9e35f9",
+  "unwrapped_sha256": "ba85b23fd9c4c7937297627cfae850e4993b091d8894b26d10e4597b1d6e9a69"
+}

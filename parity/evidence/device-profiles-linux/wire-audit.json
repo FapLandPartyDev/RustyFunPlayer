@@ -1,0 +1,10 @@
+{
+  "precision": 3,
+  "commands": 127,
+  "minimum": 320,
+  "maximum": 679,
+  "initial_plateau": 320,
+  "later_plateau": 679,
+  "axisless_serial_bytes": 0,
+  "precision_wire_sha256": "db5b08b13fd040355970fb769ebaec176289524097a49cc0cb16eba3dce08661"
+}

@@ -1,0 +1,155 @@
+{
+  "status": "FAIL: formatter byte mismatches; full product parity independently incomplete",
+  "reviewed_at_utc": "2026-11-17T08:10:28.292067+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "source_sha256": {
+    "crates/rfp-core/src/formatting.rs": "1a4c793093e9b9fe67badf4557840fcae512467a42f8beb94428bd17f5f87dd3",
+    "crates/rfp-core/src/script/writer.rs": "ba52fda3df6e06e3cf6453f4b695ce6853424cd46b5c372421ac4e00fdee92de",
+    "crates/rfp-core/src/tcode.rs": "83316cfe5fc3e52868df3d2504a5bd82bd5f47767f0054ff97fe975a1ce200dd",
+    "crates/rfp-adapters/src/script_file.rs": "ced4bd952b4044e937210ce57afa8455f72567be4136623af8e660b234b4b3fb",
+    "crates/rfp-core/tests/upstream_writers.rs": "f3554b92d9703a2897de29085ba1ec801e2f07371b9db59ffa04ab07e0956653",
+    "crates/rfp-adapters/tests/script_files.rs": "d3bfac95345cf6adf215b96fcbd41e83263a50237d38cdb202c73cda9c569eb7",
+    "tools/oracle/WriterFixtures.cs": "d6388609e68b922c911271739137fe605253324608d94bc9907878f6e06cea28",
+    "tools/oracle/UpstreamOracle.csproj": "818024914849f3ddf925b28da96b756f42566f055a482d9b868677fbea037371",
+    "reference/upstream/Source/MultiFunPlayer/Script/IScriptWriter.cs": "af83eb3b3c8479f04e7513837ba7492b95e69977bc673fec69416422c5049f77",
+    "Cargo.toml": "b806720d4ab8ce507053e6b558a0f35257c18b4a31bda628f0b12f141e81cbc4",
+    "Cargo.lock": "6e026edbd1c0e836f4fa55410484d91f9729792672dc436c405e72ebce8ce1ba"
+  },
+  "evidence_sha256": {
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "72dd80cec19053f49f627d41d56362c4aea94aea8ba5e91a940555287b3c957c",
+    "numbers.jsonl": "b6b46cc0bd8e80215acda9897af4ba1321d12687860f3d3ae34d46d6f4ef84b0",
+    "sequences.jsonl": "d92dbcb56d35d87e1adc83f0851fadf5279cdf41da0a723c23d629b413438712",
+    "numbers-csharp.txt": "2b70017ce26dc1cffbcf7ecb05278644e4ada4ffc32ab526fe91094f9430af77",
+    "numbers-csharp-final.txt": "2b70017ce26dc1cffbcf7ecb05278644e4ada4ffc32ab526fe91094f9430af77",
+    "numbers-rust-debug.txt": "45f1c494921948d103f0b3844a5d3af9ee63f652cd0880f83f233be093f9d054",
+    "numbers-rust-release.txt": "45f1c494921948d103f0b3844a5d3af9ee63f652cd0880f83f233be093f9d054",
+    "sequences-csharp.jsonl": "8522fdb19293124be8f1303ffdcab5273b7be22477c2cee492c5fcfae0adf0ee",
+    "sequences-rust-debug.jsonl": "73d2677d255626fc3ae19c5f46bac9a3b00c31fb784d8f34e4008da717fba7a4",
+    "sequences-rust-release.jsonl": "73d2677d255626fc3ae19c5f46bac9a3b00c31fb784d8f34e4008da717fba7a4",
+    "differences-numbers-debug.json": "8f2979929280df05220f6a2a8ae0ecb692d0e963607aafabd9cf89e5d8b36e84",
+    "differences-numbers-release.json": "8f2979929280df05220f6a2a8ae0ecb692d0e963607aafabd9cf89e5d8b36e84",
+    "differences-sequences-debug.json": "3819a55c63d1f445ca8cc7f91870ce4a656cc117da493f2db76d157749295e6e",
+    "differences-sequences-release.json": "3819a55c63d1f445ca8cc7f91870ce4a656cc117da493f2db76d157749295e6e",
+    "minimal.jsonl": "ac43f90e83eaf2b57ce9c3be524028bbece7921dab1b2ebea6ec37741b5bca79",
+    "minimal-csharp.jsonl": "68d94c7b07f4909b2914591b42afd6baec739feb9aa16e9d100b68aaa02cb1fb",
+    "minimal-rust.jsonl": "03095218b0f0e407cf7e748e8afeea62e03f2ce23a4918e7b55ac0eaa113acdf",
+    "funscript-boundaries.jsonl": "f3042a0ce00a991ccddd10d807a0224bb515d0bb839daebb5458c8d0f287ae9d",
+    "funscript-boundaries-csharp.jsonl": "7abbbd4665b2e0e26b53488cff828446559153dfd7e4872f469b672d859aecf5",
+    "funscript-boundaries-rust.jsonl": "829ab80d8c51136cee383c36ec94a0f8df73fa1ce3180150480e265c787264c4",
+    "differences-funscript-boundaries.json": "556956d748ae9fde797dfe1194755e4d08c0042c20629a1837c4239369e42130",
+    "native-original.json": "6c70adcf58bdaf989806eade92b5cdfbc5b5993ca8591ce18dd78ec3c528cbd9",
+    "native-rust.json": "9c5de48e7e4bfc3958b8efe19bc85c59f8221c10b6255abe200427faaf5bd003",
+    "failure-cases.jsonl": "000ad7ce4152aaad90d616149eb24cd7e8195f2247e78ebf76408f52f29146ac",
+    "failure-csharp.jsonl": "9e7e140ab5cd050b49a90f66069b269096e71e975180c61892f41ce5fc985e1e",
+    "failure-rust.jsonl": "62012b1c7d209cbba719173aba45acc23a8c25edf4e6bf07fd13be6a63debf66",
+    "differences-failure.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "native-script-tests.log": "1e2402dcfa2088e7c09a87b1ee6276e2c0e38d402d023e24860fb07d9c289a50",
+    "writer-golden-tests.log": "5f433120df910e3f7dfd8abff70de51eb9dee1f660d3a820ae1c4b32abf02ef7",
+    "dotnet/Probe.csproj": "417a177df84e1b77e2413303bf5690123134b5d16789c18e8f735da4d371f87d",
+    "dotnet/Program.cs": "2c6ed0fb8e0793866f387654064ec00666f4179c40e16f20a611d1d814dd446b",
+    "dotnet/bin/Release/net9.0/Probe.dll": "0dd3831acc721161361e322daae02cafa263c98ecbbd65d25e230b74a4ed7232",
+    "dotnet-build.log": "e6aace403383c0a6ff642c723953b00b21be2dfed4cb2d20be704575ee6c32db",
+    "dotnet-build-lifecycle.log": "83681687793acd582371ad686acdbd7ee43c7c01a12991e07a5833d7e5a332b9",
+    "dotnet-build-fail.log": "cd59f37155eef59be6d5d18f94066f7cca8ee269daf3491a0d7fbb97596efef6",
+    "rust/Cargo.toml": "15d841117b53b6684db934bd72443b8ce4e2f89403f6bb26fb31d8af4d17bd1f",
+    "rust/Cargo.lock": "b0bbc3cda6ccd7b11af22f81b057bba726edecbbb67c0ad724ac61d667cfeecb",
+    "rust/src/main.rs": "b3c80e5cda023c26e3dca928972685224d7a3d72684a04df25b80290cd105c31",
+    "rust/src/formatting.rs": "1a4c793093e9b9fe67badf4557840fcae512467a42f8beb94428bd17f5f87dd3",
+    "rust/src/bin/fail.rs": "b15413e6c8ba65dd7be4e57bea1aa8dd20fc5a659453573c3b986458d7f3243b",
+    "rust/src/bin/native.rs": "0cb93d9a7783e68953d0893f6fc76a265ecb3a8d950349f1d56cbed558c404ee",
+    "rust/target/debug/writer-probe": "3c870b0411b36b994c9e5b064e41b49bfe9770d39be8d74f73f2e6ad9571aed4",
+    "rust/target/release/writer-probe": "40b30b44677c83ad787d346d6bbb1a4374f8bb9eb5d4e435e1c8fff5c349f8b4",
+    "rust/target/debug/fail": "28b50209a9112056e3bde14e0bd5ae937e4878e8e89487bda7cd088c9c8c432f",
+    "rust/target/debug/native": "b383008671036904493472068e1ae5448dae77ad16ad79c5b9ac2da3b1f25347",
+    "rust-build.log": "54dec2607755b9c38b5b5161dee6d3356eb6620ff9873f1eb6c6e3ceaa1e1986",
+    "rust-release-build.log": "bb1795b7c9ac9ef506556a1e51bfe0d8fba038cd1734937c31e3950b77e3b86a",
+    "rust-build-fail.log": "600ce43c436be4fc7e867bec1cf52464d062544b7d94866e4a6c3e8d9567542b",
+    "native-rust-build.log": "c6109bbba3d8cde44c49c47aa83517f038a309d3160618732559f7ea6cbc931d"
+  },
+  "runtime_sha256": {
+    "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/libcoreclr.so": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "architecture": "x86_64",
+    "rust": "1.100.0; LLVM23.1.5; x86_64-unknown-linux-gnu",
+    "dotnet": "SDK9.0.100 pinned external global.json; runtime9.0.0 forced --fx-version9.0.0 --roll-forward Disable",
+    "csharp_profile": "Release; DebugType none; DebugSymbols false; net9.0; default tiering (no override)",
+    "culture": "CurrentCulture=InvariantCulture; DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1",
+    "rust_profiles": "standalone Cargo default dev/release, no custom LTO; production workspace release profile is thinLTO debug1 (captured Cargo.toml), not asserted by external runs",
+    "rust_formatter": "exact source copy of formatting.rs; writer calls actual mfp-core ScriptEncoder dependency; native calls actual mfp-adapters ScriptFile; no production edits"
+  },
+  "numeric_corpus": {
+    "count": 301298,
+    "source": "seed691703;250000 uniform64bit values plus powers10/powers2 neighbors, exact large quarter-integers, nonfinite/signedzero",
+    "debug_mismatches": 10060,
+    "release_mismatches": 10060,
+    "reference": "exact same invariant default ToString call used by untouched IScriptWriter.cs; no disk I/O for this separate formatter corpus"
+  },
+  "writer_corpus": {
+    "scenarios": 20367,
+    "samples": 32366,
+    "debug_mismatches": 16,
+    "release_mismatches": 16,
+    "reference": "untouched original CsvWriter and FunscriptWriter linked directly; actual FileStream files created/read/deleted; 2 formats per scenario",
+    "targeted_funscript_scenarios": 4,
+    "targeted_funscript_byte_mismatches": 3
+  },
+  "failure_corpus": {
+    "cases": 56,
+    "mismatches": 0,
+    "scope": "reflection replaces only readonly _stream after successful unchanged constructor; original stream disposed and exact header copied; scripted partial/throwing writes and flush failure; compare full bytes, write/flush counts and error occurrence after each of2 writes plus Dispose/finish; encoder owns no target disposal, so stream Dispose count excluded"
+  },
+  "findings": [
+    {
+      "severity": "confirmed byte mismatch",
+      "paths": [
+        "crates/rfp-core/src/formatting.rs:56",
+        "crates/rfp-core/src/script/writer.rs:60"
+      ],
+      "title": "Rust LowerExp does not reproduce .NET invariant default G shortest digits",
+      "minimal_tie": {
+        "value_bits": "430c6bf526340002",
+        "exact_value": "1000000000000000.25",
+        "original": "1000000000000000.2",
+        "rust": "1000000000000000.3"
+      },
+      "minimal_length": {
+        "value_bits": "0410000000000000",
+        "original": "4.104536801298376E-289",
+        "rust": "4.1045368012983762E-289"
+      },
+      "funscript": {
+        "position_bits": "0000000000000000",
+        "value_bits": "3df47ae147ae147b",
+        "original_pos": "2.980232238769531E-08",
+        "rust_pos": "2.9802322387695313E-08"
+      },
+      "applies": "CSV and funscript bytes; no tolerance or normalization used"
+    },
+    {
+      "severity": "lifecycle guarantee not yet established",
+      "paths": [
+        "crates/rfp-adapters/src/script_file.rs:13",
+        "crates/rfp-core/src/script/writer.rs:26",
+        "reference/upstream/Source/MultiFunPlayer/Script/IScriptWriter.cs:49"
+      ],
+      "title": "Explicit finish requires guaranteed finally-style application cleanup",
+      "original": "using/Dispose appends ]} and flushes after normal scope exit and a body exception",
+      "rust": "dropping ScriptFile after write or early Result return only drops BufWriter; resulting funscript omits ]}",
+      "scope": "FileOutputTarget orchestration is explicitly not implemented/claimed. This is an outstanding acceptance boundary, not a claim that the documented explicit finish API promises implicit finalization."
+    }
+  ],
+  "passed_tests": [
+    "native_files_preserve_original_recording_bytes_and_refuse_overwrite:1passed",
+    "streaming_script_bytes_match_original_invariant_formatting:1passed"
+  ],
+  "not_covered": [
+    "hosted Windows original runtime and Rust target execution",
+    "production recording clocks/change-only/per-axis files/disconnect handling/UI (not implemented)",
+    "actual hardware disk-full/flush/permission failure timing; injected-stream tests do not establish OS FileStream buffering equivalence",
+    "post-review formatter fixes: not rerun unless requested"
+  ],
+  "maintainability": "No additional serious readability/efficiency defect identified. Bounded stack encoding is appropriate; preserving shortest decimal digits requires an implementation matching .NET rounding/length, independently verified."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "mfp-independent-scoped-ui-confirmation-v1",
+  "subject": {
+    "original_elf": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/source-delivery-guard-app",
+    "elf_sha256": "eafae5165e00de81a9d45aed9bb220c47bd6d4740c07ba7636c790204d25ae7b",
+    "launcher_sha256": "1159d94a71d00954492ce016b917792e0c67070441a14df1918b26b63837eceb",
+    "previous_evidence": "/tmp/mfp-information-fit-review-77qgedfm",
+    "scope": "Information dialog and link geometry/actions only"
+  },
+  "private_elf_rehashed": true,
+  "verdict": "PASS: final local Information dialog, browser actions and source-matched link widths/gaps only",
+  "results": {
+    "browser_links": [
+      "https://patreon.com/Yoooi",
+      "https://yoooi0.github.io/MultiFunPlayer",
+      "https://github.com/Yoooi0/MultiFunPlayer"
+    ],
+    "information_close_x": true,
+    "information_escape": true,
+    "title_plugins_and_settings_exercised": true,
+    "exit_code": 0
+  },
+  "geometry": {
+    "scan_y": 184,
+    "outline_pairs_inclusive": [
+      [
+        76,
+        220
+      ],
+      [
+        231,
+        370
+      ],
+      [
+        381,
+        525
+      ]
+    ],
+    "widths_px": [
+      145,
+      140,
+      145
+    ],
+    "inter_button_gaps_px": [
+      10,
+      10
+    ],
+    "original_XAML_basis": "Grid450 / UniformGrid3 cells150 each / first margins0,0,5,0; middle5,0,5,0; last5,0,0,0",
+    "information_client_dimensions": [
+      600,
+      408
+    ]
+  },
+  "prior_finding": "INFO-002 link gap/width deviation in previous22297e83 review closed. Source now145/140/145, gap10. Thank-you horizontal40 correction retained. Fixed support-line versus original wrapping/margin difference is unchanged.",
+  "execution": {
+    "command": ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /nix/store/hasnvc0j36gg6qrdsfcx7yivx3c2bpqr-bash-5.3p20/bin/bash /tmp/mfp-information-final-confirm-77zdcm1i/run.sh",
+    "display": 197,
+    "isolation": "Disposable owned Xvfb/Openbox, empty private config, fake local xdg-open, no external browser/network send",
+    "exit": 0,
+    "owned_children_cleaned": true,
+    "production_edits": false,
+    "guest_run": false
+  },
+  "limits": [
+    "Only dialog/link confirmation; motion changes in sameELF are outside scope.",
+    "Original Information native screenshot is unavailable. Width/gap values match source; full matched visual is not certified.",
+    "Previous title/compositor deviations and update backend/release/fullvisual open findings remain.",
+    "No NixOS/Windows/macOS platform or fullUI/workflow approval implied."
+  ]
+}

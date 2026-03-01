@@ -1,0 +1,115 @@
+{
+  "first": {
+    "counts": {
+      "ready": 1,
+      "readyInput": 2,
+      "repeat0": 6,
+      "press": 3,
+      "arming": 3,
+      "release": 3,
+      "holdRelease": 3,
+      "repeat1": 5,
+      "retired": 1
+    },
+    "marker_sequence": [
+      "ready",
+      "readyInput",
+      "repeat0",
+      "press",
+      "arming",
+      "release",
+      "holdRelease",
+      "repeat1",
+      "readyInput",
+      "repeat0",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "press",
+      "arming",
+      "retired",
+      "release",
+      "holdRelease",
+      "press",
+      "arming",
+      "release",
+      "holdRelease"
+    ],
+    "axis_sequence": [
+      "3FE5555555555555:True",
+      "3FE0000000000000:True"
+    ],
+    "hold": {
+      "hold_seconds": 8.0,
+      "unplugged_after_seconds": 4.858569734000014
+    },
+    "missing_asset_errors": 101,
+    "both_held_phase_action_markers": {
+      "repeat0": 5,
+      "repeat1": 4
+    },
+    "both_held_phase_includes_initial_down_actions": true
+  },
+  "restart": {
+    "counts": {
+      "ready": 1,
+      "readyInput": 2,
+      "repeat0": 6,
+      "press": 3,
+      "arming": 3,
+      "release": 3,
+      "holdRelease": 3,
+      "repeat1": 6,
+      "retired": 1
+    },
+    "marker_sequence": [
+      "ready",
+      "readyInput",
+      "repeat0",
+      "press",
+      "arming",
+      "release",
+      "holdRelease",
+      "repeat1",
+      "readyInput",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "repeat0",
+      "repeat1",
+      "press",
+      "arming",
+      "retired",
+      "release",
+      "holdRelease",
+      "press",
+      "arming",
+      "release",
+      "holdRelease"
+    ],
+    "axis_sequence": [
+      "3FE5555555555555:True",
+      "3FE0000000000000:True"
+    ],
+    "hold": {
+      "hold_seconds": 8.0,
+      "unplugged_after_seconds": 4.808183162999967
+    },
+    "missing_asset_errors": 54,
+    "both_held_phase_action_markers": {
+      "repeat0": 5,
+      "repeat1": 5
+    },
+    "both_held_phase_includes_initial_down_actions": true
+  }
+}

@@ -1,0 +1,4 @@
+Cargo Clippy passed with warnings denied.
+Native executable SHA256 867443d17c56d4e594b210cc7148644d45475f54dae9feb2597807066f152f18
+286 passed, 0 failed, 16 opt-in ignored
+The first workspace run failed the unrelated Zoom TCP race assertion. The isolated retry and complete final workspace run passed.

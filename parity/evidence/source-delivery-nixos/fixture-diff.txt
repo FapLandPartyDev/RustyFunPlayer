@@ -1,0 +1,21 @@
+--- full
++++ guest
+@@ -137,6 +137,8 @@
+     failures = []
+
+     def exercise(name: str, script: str, args: str, output: str, artifact: str, session: str = "") -> None:
++        if script not in {"smoke_serial_cubic_x11.py", "smoke_stream_polled_x11.py"}:
++            return
+         with subtest(name):
+             result, log = machine.execute(
+                 user + session + desktop + f"${smokeSource}/{script} --binary /run/current-system/sw/bin/multifunplayer "
+@@ -195,6 +197,9 @@
+              "--timeout 180", "/tmp/mfp-serial-polled-smoke", "native-serial-polled")
+     exercise("Native GPUI Serial TCode v0.4 with real mpv", "smoke_serial_cubic_x11.py",
+              "--timeout 180", "/tmp/mfp-serial-cubic-smoke", "native-serial-cubic")
++
++    exercise("Native GPUI Serial TCode v0.3 fallback with real mpv", "smoke_serial_cubic_x11.py",
++             "--timeout 180 --firmware v03", "/tmp/mfp-serial-legacy-smoke", "native-serial-legacy")
+     assert not failures, "\n".join(failures)
+   '';
+ }

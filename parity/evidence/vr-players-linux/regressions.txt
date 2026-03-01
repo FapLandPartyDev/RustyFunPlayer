@@ -1,0 +1,5 @@
+PASS independent SR6 emulator: 2544 serial commands; six axes reached exact targets
+PASS independent SR6 emulator: 2502 serial commands; six axes reached exact targets
+PASS independent SR6 emulator: 2988 serial commands; six axes reached exact targets
+PASS independent SR6 emulator: 10002 serial commands; six axes reached exact targets
+PASS independent SR6 emulator: 66836 serial commands; six axes reached exact targets

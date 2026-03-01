@@ -1,0 +1,171 @@
+{
+  "schema": "mfp-independent-scoped-ui-review-v1",
+  "scope": "Native title leading controls and static Information dialog; local Linux X11 only",
+  "verdict": {
+    "local_functional_scope": "PASS",
+    "title_leading_geometry": "PASS with minor raster delta",
+    "information_visual_match": "NOT CERTIFIED: no authenticated original Information screenshot",
+    "release_update_feature": "OPEN / unimplemented",
+    "full_visual_parity": "FAIL / outside this milestone",
+    "nixos_or_other_platforms": "NOT TESTED"
+  },
+  "subject": {
+    "original_elf": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-information-fit-app",
+    "elf_sha256": "22297e83496a8f0a82e9588fe38ea58bf55cf553c519b5f6de4496046643d88d",
+    "launcher_sha256": "b22315e5917d59d73c20636affe29c0bc52038984a92bd330b34ac32961ad1e6",
+    "display": 197,
+    "previous_evidence": "/tmp/mfp-information-independent-review-kpvxv72d",
+    "private_elf_final_sha256": "22297e83496a8f0a82e9588fe38ea58bf55cf553c519b5f6de4496046643d88d",
+    "source_binding_limit": "Source snapshots record the title-related implementation present at freeze; full reproducible source-to-binary build was not independently performed. Runtime assertions bind the exact ELF. Current main has unrelated uncommitted work outside scope."
+  },
+  "procedure": {
+    "native_display": 197,
+    "fresh_configuration": "/tmp/mfp-information-fit-review-77qgedfm/config",
+    "screen": "1280x1024x24,96DPI,Openbox,Mesa26.3 llvmpipe",
+    "launch_command": ".artifacts/recovery-tools/proot-current -b /home/node/.nix-portable/nix:/nix /nix/store/hasnvc0j36gg6qrdsfcx7yivx3c2bpqr-bash-5.3p20/bin/bash /tmp/mfp-information-fit-review-77qgedfm/run.sh",
+    "isolation": "Owned Xvfb and fresh private profile. Fake xdg-open records only; no external browser or URL request. No production edits, root builds, guest or other display interactions. All owned children exited.",
+    "exit_code": 0
+  },
+  "results": {
+    "browser_links": [
+      "https://patreon.com/Yoooi",
+      "https://yoooi0.github.io/MultiFunPlayer",
+      "https://github.com/Yoooi0/MultiFunPlayer"
+    ],
+    "information_close_x": true,
+    "information_escape": true,
+    "title_plugins_and_settings_exercised": true,
+    "exit_code": 0
+  },
+  "metrics": {
+    "dimensions": {
+      "native": [
+        600,
+        408
+      ],
+      "reference": [
+        600,
+        408
+      ]
+    },
+    "title_background": {
+      "native": [
+        69,
+        90,
+        100
+      ],
+      "reference": [
+        69,
+        90,
+        100
+      ]
+    },
+    "play_bright_bbox": {
+      "native": [
+        19,
+        8,
+        32,
+        25
+      ],
+      "reference": [
+        19,
+        8,
+        32,
+        25
+      ]
+    },
+    "text_bright_bbox": {
+      "native": [
+        48,
+        10,
+        139,
+        24
+      ],
+      "reference": [
+        48,
+        11,
+        140,
+        25
+      ]
+    },
+    "leading_title_pixel_mismatches": 708,
+    "leading_title_pixel_total": 4851,
+    "initial_modal": {
+      "white_interior_y_at_x70": [
+        17,
+        391
+      ],
+      "height_at_x70": 374
+    },
+    "fit_modal": {
+      "white_interior_y_at_x70": [
+        38,
+        371
+      ],
+      "height_at_x70": 333
+    },
+    "scroll_changes_pixels": null
+  },
+  "findings": [
+    {
+      "id": "TITLE-001",
+      "status": "minor deviation / platform distinction",
+      "detail": "Client title is33px and background#455a64. Native Play bounds match original exactly. MultiFunPlayer bright glyph bbox is1px higher and1px narrower. Honest current application version v0.1.0 replaces reference v1.32.1. The app-controlled Plugins/Settings/Information actions work."
+    },
+    {
+      "id": "TITLE-002",
+      "status": "documented compositor difference / no full title visual pass",
+      "detail": "Openbox supplies a separate20px top decoration plus1px sides/5px bottom, producing602x433 outer versus600x408 client. Original has Windows minimize/maximize/close within33px client title. Candidate app title actions therefore shift120px right (centers483/523/563 versus original363/403/443). External native controls were observed, not exercised; their appearance is compositor-owned. No claim of identical overall title geometry."
+    },
+    {
+      "id": "INFO-001",
+      "status": "fixed in successor; historical failure retained",
+      "detail": "Initial fb31e6eb build used my40 on Thank you; original Margin=40 0 40 0 is horizontal. Successor uses mx40. Observed white interior shrinks374\u2192333px and support/thanks spacing is corrected; do not equate the natural80px requested margin with actual constrained rendered delta41px. Initial source/screens/actions remain under /tmp/mfp-information-independent-review-kpvxv72d"
+    },
+    {
+      "id": "INFO-002",
+      "status": "minor source-derived layout deviation",
+      "detail": "Original three UniformGrid150px cells use adjacent5+5 margins, hence10px gaps and145/140/145px buttons. Current450px flex area has5px gaps and equal~146.7px buttons. Current paragraph uses fixed three lines without original30px side margins. All labels/icons/complete text are visible. No matched native original Information capture is available to quantify final raster/layout parity."
+    },
+    {
+      "id": "INFO-003",
+      "status": "functional PASS",
+      "detail": "Exact three xdg-open URLs match original OnNavigate targets. Custom Close and Escape restore the main view. Info reopens; eight scroll events do not move or clip content. Plugins modal opens and Settings590x496 native window opens/closes. Normal WM_DELETE_WINDOW exits0."
+    },
+    {
+      "id": "INFO-004",
+      "status": "OPEN release feature",
+      "detail": "Original clean builds CheckForUpdate with rate-limit/branch/tag logic, optional expandable update card and pulsing title help icon; dirty original builds skip the request. Current static dialog has no updater/notification backend. Absence of card is only compatible with an appropriate no-update/development state, not evidence that eligibility/checking passed. No live GitHub request was performed."
+    }
+  ],
+  "limits": [
+    "No authenticated original Information screenshot found in the two prior32 authenticated transfer archives; appearance is source-guided only.",
+    "No full main layout, other settings/plugins execution, motion controls, playback regression, NixOS installation or Windows/macOS acceptance is implied.",
+    "Browser handoff arguments verified through local fake xdg-open; no external browser rendering/network success claimed.",
+    "Keyboard Escape tested; complete Tab/focus traversal and native compositor minimize/maximize actions not tested.",
+    "No native update availability/eligibility backend exists in this slice."
+  ],
+  "references": {
+    "original_title": {
+      "path": "/home/node/.t3/projects/multifunplayer-linux/reference/windows-1.32.1/native-initial/idle-default/client.png",
+      "sha256": "a7f59a71531ff366a157312191d13a609627553ee69ce05053fbce0921ec081f"
+    },
+    "source_root": "reference/upstream/Source/MultiFunPlayer",
+    "source_version": "1.32.1 /36c08fbb99ac9398a63ff1cca1bbf68cd2228a94"
+  },
+  "prior_subject": {
+    "sha256": "fb31e6eb4d6662bad40696ed57d4cdd4557bada9aead60b702d30b1f206820b6",
+    "evidence": "/tmp/mfp-information-independent-review-kpvxv72d",
+    "functional_result": {
+      "browser_links": [
+        "https://patreon.com/Yoooi",
+        "https://yoooi0.github.io/MultiFunPlayer",
+        "https://github.com/Yoooi0/MultiFunPlayer"
+      ],
+      "information_close_x": true,
+      "information_escape": true,
+      "title_plugins_and_settings_exercised": true,
+      "exit_code": 0
+    }
+  }
+}

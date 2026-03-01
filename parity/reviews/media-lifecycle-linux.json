@@ -1,0 +1,193 @@
+{
+  "scope_verdict": "PASS for tested serialized media-change/reset state transitions, durable linked-script forwarding and synchronous reload prelude",
+  "overall_verdict": "FAIL/pending: no full application, URI-builder, search-result/scheduler/notification/UI/plugin acceptance",
+  "reviewed_at_utc": "2026-11-17T14:31:26.029199+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "source_sha256": {
+    "crates/rfp-core/src/playback/engine/lifecycle.rs": "37052c79aa5b3f02853f72683ffbc3d8f14880db700175e0466941e082f8e2ca",
+    "crates/rfp-core/src/playback/engine.rs": "ea490fec05fdf4ed6e7adbec521a43470e14b574e4803814cff80c7b0b279a9b",
+    "crates/rfp-core/src/script/mod.rs": "0b6e3f65d965cfed75f21e9c64c05504621b2328c8d5d4845d5e3e4f492fb510",
+    "crates/rfp-core/src/media.rs": "a633e78d3bd0e72cce96adddd3de6adf9e2faed621feaf5e0890641fa7ce63b3",
+    "crates/rfp-core/src/text.rs": "0ede6414a3f23585bb807172a31bef0a56a4d601cadbe0a9b02992eafec09d29",
+    "crates/rfp-core/src/playback/engine/media_lifecycle_tests.rs": "3a1a8b34824c6d92d239602357f7c710fdc07b47b7b6430763e0fdb3a97c95ea",
+    "tools/oracle/MediaLifecycleFixtures.cs": "893b6a79b05d78af9663e9437dd4bc6fd32cbeb175876b5fca2f7823aa2e38dc",
+    "tools/oracle/EngineBoundary.cs": "36c5900fdfa43a28ac7fd2252d5c1f6e30ffd5ac2852d4dfb88e2a46ff24d530",
+    "tools/oracle/LifecycleSource.cs": "538ee5c38a92dd3cab4cbcc10a7e6e46b35f887354d57251f6bf166859e7d0bc",
+    "tools/oracle/extract_lifecycle.py": "6ca9b31d825ab5a6aecd4b93c4235d4f8dfa00d3bab500c81f46d957be2e40f2",
+    "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/ScriptViewModel.cs": "3104cecc1510ef394a786c04239bafc58d33af4465d2b3c04b0409995c19debe",
+    "reference/upstream/Source/MultiFunPlayer/Script/IScriptResource.cs": "99d37b6fbd23d861ebf6545ac25591a485deac52e72357ab2c4ef9c816db05d3",
+    "reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/MediaResourceInfo.cs": "443b2feac2b58e66eaa61dc54c3ef01606711b2348635b58fc82e84eab7c12bd"
+  },
+  "evidence_sha256": {
+    "global.json": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+    "Cargo.toml": "08594514c0c624d468b257e4c96fc826785cd53a23b750531e7ccb703ecaf49e",
+    "Cargo.lock": "aac9b41cd39e7133e036f916bbdecef221307e7dde1a48508a098c2dc1afd7e8",
+    "probe/Cargo.toml": "fe34dc489c421965f4450e5531b8b07ff95e30d4da228bf4330ca683cc8e7f3a",
+    "probe/src/main.rs": "6bb04101e9f9fbb5723c7fd5c22b47d8e4da49b58912415bcb01af09dcc28488",
+    "probe/src/bin/kind-equality.rs": "1a82a028edcb711982e79cad145cbc1afd3b261861a6a738532c4844b8eaee2f",
+    "probe/src/bin/empty.rs": "77e716ff219e98f0df83ac481afe8aa81673a141a3979ee616f1cf87ecb86d11",
+    "core/src/playback/engine.rs": "9396a4d18efa5729e8e82c5690f64c34d2d989051e981a0c0b40fc734fea4083",
+    "core/src/playback/engine/lifecycle.rs": "37052c79aa5b3f02853f72683ffbc3d8f14880db700175e0466941e082f8e2ca",
+    "core/src/script/mod.rs": "0b6e3f65d965cfed75f21e9c64c05504621b2328c8d5d4845d5e3e4f492fb510",
+    "core/src/media.rs": "a633e78d3bd0e72cce96adddd3de6adf9e2faed621feaf5e0890641fa7ce63b3",
+    "core/src/text.rs": "0ede6414a3f23585bb807172a31bef0a56a4d601cadbe0a9b02992eafec09d29",
+    "dotnet/Probe.csproj": "7b0764790f317376eaf269fd5497204feac47a0dc17db5cdb364486f5ee7f727",
+    "dotnet/Program.cs": "d1f3f136485ba0c5387eb72575d4b98b4d524e4b6acdfd3405f708aace784a9e",
+    "dotnet/EngineBoundary.cs": "36c5900fdfa43a28ac7fd2252d5c1f6e30ffd5ac2852d4dfb88e2a46ff24d530",
+    "dotnet/LifecycleSource.cs": "538ee5c38a92dd3cab4cbcc10a7e6e46b35f887354d57251f6bf166859e7d0bc",
+    "dotnet/bin/Release/net9.0/Probe.dll": "bc99e7e31907bbc78ec2e682946aed67fa368725f65ff6b002f009d112bab5d8",
+    "equals-dotnet/Program.cs": "c3511885cbbec840868f4692a89c70573953f5cea0e7b7acb08eb486feff89da",
+    "equals-dotnet/bin/Release/net9.0/Probe.dll": "f3f5c065e5b61bb46808166a03201304de2e1009c8f4cc0549abcedcd963916e",
+    "generate_cases.py": "857060760a0640aee8beb1c211706fec89e6a5078c6d6ec7f2a9d0a5148b9b9e",
+    "recursive-cases.jsonl": "878b0a97e133dec6c79a4394cf22cf286a8a5ce690e4ad326f1d49afa3d3c1a0",
+    "final-results.json": "bbf2f3ce14fb8852010af10f3b9c644ee9884f3bd45e2e2311f46fa2175648de",
+    "equality-results.json": "4368bd28ea3de6c540953e47504f5afae8ab068b10c2ed8ff7047aad9bcec735",
+    "equality-original-sdk9.json": "0066b926766f86ae17d61258555ff5c3e171720a71209cc6b597a10fd2b7dc23",
+    "equality-rust-debug.json": "e0b03b1509fbbf2b513b74172217a9c3df183eda44745a6aa4f3e629e0006825",
+    "equality-rust-release.json": "e0b03b1509fbbf2b513b74172217a9c3df183eda44745a6aa4f3e629e0006825",
+    "reload-prelude-witness.json": "5ff65283aa379173130f3f481adbca4849368c04d16e2e7131e782a352d19a2b",
+    "null-reset-guard-witness.json": "9256e42aab5f751f81f82d6703903b2ffb476ad3490756cdd3b682a19b849671",
+    "baseline/minimal-original.json": "120348ada3cf1235d7cad714fbc4c767e263f4b8c55b6c65cae026bdd8d1c879",
+    "baseline/minimal-rust.json": "180b8dec9ff2d3f7329425f19f828a38585c29145ed8f8473f576f53ebfdad52",
+    "baseline/core/src/playback/engine/lifecycle.rs": "4fa6f8ec63f48d044508602b43da21b007b75a3d2c4550448d0f71ce263fcda3",
+    "final-dotnet-build.log": "c6cde7cf6b0b269b4fc358c73cd693b5aeac141da59ccc69086d761c4330dcd7",
+    "recursive-dotnet-sdk9-build.log": "3d6301278b88927757d433aa3dc47738af268ae7d0f49aed5d4ffcb7110c5046",
+    "final-debug-build.log": "35b2ad665504d58710c87da870cc3641683322c0b25cc423f4700e1206e93abf",
+    "final-release-build.log": "a5dfd00d482cf604fbedfb0a57ba8c75eb8d994a7daaa80b0ec0d05e9ee4acf9",
+    "repo-debug-test.log": "e811ea40b98b08a87fb396a0bf3dd805d8c142411788b725c1f147625252b6fd",
+    "repo-release-test.log": "c6cf629ff065259b0bd1426d0bd5425b2517cad6f50c17ddcf69b6c4bea2fe6b",
+    "empty-alias-debug.log": "490e15fb36f6390fbfa3c6d6b0eb8777735bea54b7d64a7e9191d7a5d5d46cb7",
+    "empty-alias-release.log": "490e15fb36f6390fbfa3c6d6b0eb8777735bea54b7d64a7e9191d7a5d5d46cb7",
+    "target/debug/probe": "77b96349d7f00fb99bbc24735fca1f60963502403ce1b3131c624d0c43183853",
+    "target/release/probe": "2d08998e315a41c9e22037d16e0a7d4412ce32afc0c85e65dbb56914ced28030",
+    "target/debug/kind-equality": "8fd98276e0be4ef9039144c4df8719b508dff38c2de23e34d7f3a25368c1ee24",
+    "target/release/kind-equality": "d8744bc6c6283abb85a20ad6b007730e8f996acf385d2f02b17f0929d82b9794",
+    "final-recursive-original.jsonl": "4bfdabff7256c3ee05aeb4ace6fa6cfb9c84e6723dcc9d327d0cc034cf79a418",
+    "final-recursive-debug.jsonl": "8b0235a9afd1776530ab5df9e3d3a036c2b1f956a27f601ba26114fe36e75c4c",
+    "final-recursive-release.jsonl": "8b0235a9afd1776530ab5df9e3d3a036c2b1f956a27f601ba26114fe36e75c4c",
+    "final-empty-original.jsonl": "033014bb8929df269f80e2c7185b9fcf9fdd3cc38f963d74445d2b6f49c856b5",
+    "final-empty-debug.jsonl": "e958116a3ec93d3bb93440d05708d7762ea8113f78e288a819ebfec8e9aa467d",
+    "final-empty-release.jsonl": "e958116a3ec93d3bb93440d05708d7762ea8113f78e288a819ebfec8e9aa467d",
+    "final-null-guard-original.jsonl": "265019a623d82f4ffccbba9e2a878bd6e4494813a289e518aadd452398a456e0",
+    "final-null-guard-debug.jsonl": "ca6ffacf468ee80a5ede2d002af438c7ba2063a6874f42487b9f19c086f33bca",
+    "final-null-guard-release.jsonl": "ca6ffacf468ee80a5ede2d002af438c7ba2063a6874f42487b9f19c086f33bca",
+    "final-empty-null-guard-original.jsonl": "5a54fbd0a4d5d7b84ccfc373a3e197e512f8c91184e84d035ca6c17ef18c6cde",
+    "final-empty-null-guard-debug.jsonl": "c8078b7645743abd6c5daf4d3ff67d6b27ecfcb9475dd898d344d0e0ff6def56",
+    "final-empty-null-guard-release.jsonl": "c8078b7645743abd6c5daf4d3ff67d6b27ecfcb9475dd898d344d0e0ff6def56"
+  },
+  "preserved_identity_report": {
+    "path": "/tmp/mfp-media-identity-utf16-review/review.json",
+    "sha256": "e065770a0519c1c1df57b2a83dd3b83150f03cc11ddd638484054a260e6ace28",
+    "unchanged": true
+  },
+  "golden_fixture_sha256": "bc618e3a0477aea6e7e3e89928aa12c4314578c8f3bb703704ff053781fe8ba3",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "architecture": "x86_64",
+    "rust": "1.100.0, LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "rust_profiles": "copied production workspace default dev and release lto=thin debug=1",
+    "dotnet": "SDK9.0.100 root global.json, runtime9.0.0 --fx-version9.0.0 --roll-forward Disable, Release DebugType none/DebugSymbols false; default tiering; invariant culture",
+    "earlier_sdk10_crosscheck": "Initial harness build used SDK10 with net9 target/runtime9 before root-level pin was added. Final SDK9 rebuild produced byte-identical original observations; passing results and final source/binary hashes use SDK9.",
+    "original_boundary": "Actual verbatim-extracted lifecycle methods and synchronous ReloadAxes prelude, unchanged original resource classes and builder; only repository dispatch/tail and UI/Fody notification boundaries substituted.",
+    "rust_boundary": "Exact frozen production core implementation; external engine.rs adds one read-only internal-position getter for snapshots."
+  },
+  "independent_results": {
+    "debug": {
+      "recursive": {
+        "cases": 640,
+        "snapshots": 3840,
+        "mismatches": []
+      },
+      "empty": {
+        "cases": 640,
+        "snapshots": 3840,
+        "mismatches": []
+      },
+      "null-guard": {
+        "cases": 640,
+        "snapshots": 1280,
+        "mismatches": []
+      },
+      "empty-null-guard": {
+        "cases": 640,
+        "snapshots": 1280,
+        "mismatches": []
+      }
+    },
+    "release": {
+      "recursive": {
+        "cases": 640,
+        "snapshots": 3840,
+        "mismatches": []
+      },
+      "empty": {
+        "cases": 640,
+        "snapshots": 3840,
+        "mismatches": []
+      },
+      "null-guard": {
+        "cases": 640,
+        "snapshots": 1280,
+        "mismatches": []
+      },
+      "empty-null-guard": {
+        "cases": 640,
+        "snapshots": 1280,
+        "mismatches": []
+      }
+    }
+  },
+  "result_totals_per_profile": {
+    "scenarios": 2560,
+    "state_snapshots": 10240,
+    "unapproved_nan_normalization_or_tolerance": false
+  },
+  "equality_dispatch_results": {
+    "debug": {
+      "cases": 25,
+      "mismatches": []
+    },
+    "release": {
+      "cases": 25,
+      "mismatches": []
+    }
+  },
+  "repository_tests": {
+    "debug": "1 passed;0 failed",
+    "release": "1 passed;0 failed",
+    "exact_test": "playback::engine::media_lifecycle_tests::original_media_changes_preserve_identity_order_reentrancy_and_partial_failures",
+    "configs": 18,
+    "snapshots": 234
+  },
+  "coverage": [
+    "640 independent mode/config combinations, each run with3axes and0axes; ordinary six-operation sequence and null-resource failure/reset guard sequence.",
+    "Actual recursive observer media changes and resets; nested errors after inner completion; recursive reload changes/resets/errors; script reassignment and linked-resource forwarding during callbacks.",
+    "Both media/script sync switches, initial later-axis lock, observer failure at events1/2/3, reload toggles, context retention on value-equal resource, null-resource transitions and post-failure followups.",
+    "Ordered events and reload records; current metadata/context, bypass state, playing, both clock positions, duration/speed, loop endpoints, per-axis script name/kind/index/sync bits compared exactly after every operation.",
+    "25 ordinary ScriptResource/LinkedScriptResource dispatch pairs compare actual C# typed/object/operator/interface behavior with explicit Resource::clr_equals and Arc reference identity. Rust structural equality remains symmetric.",
+    "Shared-empty constructor checks cover String/&str/UTF16 factories, pointer sharing and equality/hash agreement; explicit Arc<str> allocation behavior is not inferred to match CLR interning."
+  ],
+  "resolved_findings": [
+    {
+      "title": "Forwarded linked resources lost runtime kind",
+      "original": "During L0 clear, observer copies existing R0-linked resource to L1 and locks it: both event and final state are Linked=true.",
+      "old_rust": "Both were Linked=false because link state lived only on axis.",
+      "resolution": "ResourceKind now follows the shared Resource; assignment/forwarding preserves it and link construction shallow-clones data with Linked kind."
+    },
+    {
+      "title": "Oracle erased synchronous reload reset",
+      "original": "ReloadAxes ResetSync(true,axes) occurs before repository dispatch. Nested observer media change can clear bypass and make this reset observable with media-sync disabled.",
+      "resolution": "Original prelude retained by extractor; core resets sync before callback and skips dispatch for empty axes. Independent witness context9/bypassfalse has .375 sync on all axes."
+    }
+  ],
+  "specific_partial_state_witness": "When a null-resource update observer throws, subsequent media_reset sees null and returns without repairing bypass/playing. Both original and Rust retain bypass=true/playing=true in the controlled witness; no finally-style cleanup was invented.",
+  "assessment": "No remaining concrete defect or serious readability/performance issue found within the reviewed serialized state-transition scope. Assignment is reference-based as in original IScriptResource==; CLR record Equals asymmetry is isolated in an explicit compatibility method.",
+  "limits": [
+    "No URI-builder correctness approval: fixed ordinary absolute paths were used only to obtain matching resolved metadata. Arbitrary URI/path/modifier semantics remain separate.",
+    "Repository search, lazy search-group consumption, asynchronous result application/cancellation/completion and scheduling are excluded.",
+    "Actual woven property notifications, binding/event-aggregator/thread-affinity and cross-thread synchronization behavior are excluded. Controlled ScriptChanged callbacks are not evidence for those layers.",
+    "ScriptResource CLR equality matrix checks runtime-kind dispatch with ordinary shared data; it does not establish the entire value domain or arbitrary custom plugin resource subclasses.",
+    "Original Windows and other CPU target execution remain unapproved by this Linux review.",
+    "No first milestone commit or whole-product parity approval is authorized."
+  ]
+}

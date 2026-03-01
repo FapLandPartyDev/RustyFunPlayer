@@ -1,0 +1,7 @@
+{"time": 148.105433988, "wall": 1795111520.0094526, "action": "mpv-fixture-seek", "seconds": 2}
+{"time": 162.788606288, "wall": 1795111534.69263, "action": "gui-seek-press", "mpv": 2.0, "x": 403, "y": 199}
+{"time": 176.207826607, "wall": 1795111548.1118357, "action": "gui-seek-press", "mpv": 2.0, "x": 396, "y": 199}
+{"time": 176.251757889, "wall": 1795111548.1557603, "action": "gui-seek-observed", "mpv": 20.345875}
+{"time": 189.203762122, "wall": 1795111561.1077788, "action": "stroke-toggle-press", "expected": false, "x": 40, "y": 563}
+{"time": 195.578931871, "wall": 1795111567.4829397, "action": "disable-applied", "request_id": 21}
+{"time": 195.908071189, "wall": 1795111567.8120737, "action": "mpv-fixture-seek", "seconds": 3}

@@ -1,0 +1,215 @@
+{
+  "scope": "Read-only full GPUI visual/feature parity challenge; native X11 render, independent mpv interactions and original WPF source comparison. No production edits or new agents.",
+  "verdict": "FAIL",
+  "feature_parity": "FAIL",
+  "visual_parity": "FAIL",
+  "baseline_commit_approval": "NOT APPROVED",
+  "baseline": "Public1.32.1 commit36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "captured_source": {
+    "app_sha256": "4099268574f679de4a75579db50eadedaf8b6ff961181dfe42ae7033f31e7733",
+    "current_app_sha256": "5524a4242a077fffcbe73bb8345e673503b554292de0db2f4262a3d10b4ecc5a",
+    "source_delta_during_review": "Only TitleBar logo/title grouped into one flex child; diff independently checked. Historical title alignment screenshot is retained. No updated render was performed; structural/workflow findings unaffected."
+  },
+  "narrow_passes": [
+    {
+      "check": "Locked debug mfp-ui build",
+      "result": "PASS",
+      "evidence": "build.log"
+    },
+    {
+      "check": "Official fresh native X11 smoke",
+      "result": "PASS",
+      "evidence": "smoke-result.json",
+      "limit": "Visible rendering, mpv connect/play/pause and lower slider seek only; not equivalence."
+    }
+  ],
+  "observed_interactions": {
+    "FrameExtents": [
+      1,
+      1,
+      20,
+      5
+    ],
+    "TimelineSeekBefore": 0.0,
+    "TimelineSeekAfter": 0.0,
+    "SliderSeekAfter": 14.999875,
+    "AppAliveAfterPicker": true,
+    "ConfiguredEndpoint": "/tmp/mfp-visual-review-ezheir5s/review.sock",
+    "RestartUsesSameXdgDirectories": true
+  },
+  "quantification": {
+    "original_xaml_files": 77,
+    "required_structural_nodes": 2289,
+    "manifest_implementation_mappings": 0,
+    "manifest_nodes_with_evidence": 0,
+    "declarative_interactive_control_tags": 345,
+    "action_binding_attributes": 162,
+    "tooltip_attributes": 101,
+    "control_tag_counts": {
+      "Button": 102,
+      "ComboBox": 49,
+      "TextBox": 25,
+      "CheckBox": 21,
+      "ToggleButton": 62,
+      "RangeSlider": 12,
+      "ListBox": 2,
+      "NumericUpDown": 44,
+      "Slider": 9,
+      "PasswordBox": 1,
+      "DataGrid": 1,
+      "MenuItem": 17
+    },
+    "baseline_requirements_marked_missing": 73,
+    "baseline_requirements_formally_accepted": 0,
+    "reachable_workflow_families": {
+      "media_sources": "1/12 partial (MPV only)",
+      "output_target_configuration": "0/8",
+      "motion_provider_editors": "0/4",
+      "script_repository_configuration": "0/3",
+      "settings_pages": "0/5",
+      "plugin_management": "absent",
+      "advanced_axis_controls": "absent"
+    },
+    "limits": "Structural nodes, tags and templates are not independent feature counts. No defensible completion percentage or image similarity score is claimed. Scoped core implementations/tests do exist despite absent application acceptance mappings."
+  },
+  "findings": [
+    {
+      "id": "GUI-001",
+      "priority": "P0",
+      "title": "GUI bypasses playback engine/output owner",
+      "source": [
+        "crates/rfp-ui/src/app.rs:55",
+        "crates/rfp-ui/src/app.rs:227",
+        "crates/rfp-adapters/src/playback.rs:287"
+      ],
+      "evidence": "Player holds an MpvSession, local scripts and cursor; there are no PlaybackOwner/PlaybackClient references in mfp-ui. New owner is adapter-only. There is no output target UI or GUI-configurable serial/TCode pipeline.",
+      "required": "Wire one authoritative engine/lifecycle owner to media, script resources, per-axis settings and outputs. Prove actual GUI-driven loaded-script motion against an independent emulator, including pause/seek/reload/disconnect/error/shutdown and ordering."
+    },
+    {
+      "id": "GUI-002",
+      "priority": "P0",
+      "title": "Most original workflows and configuration are unreachable",
+      "source": [
+        "crates/rfp-ui/src/app.rs:74",
+        "crates/rfp-ui/src/app.rs:353",
+        "crates/rfp-ui/src/app.rs:460",
+        "docs/UPSTREAM-INVENTORY.md:33"
+      ],
+      "evidence": "Fixed MPV tab, six fixed SR6 axis selectors and minimal script/play controls. No add/remove/reorder source/output tabs, alternative source configs, motion editors, repository/path-modifier manager, settings/device/theme/input/shortcut pages or plugin management/views. Per-axis range/offset/invert/bypass/link/provider/interpolation/speed/smart-limit/auto-home and Axis Values UI are absent. Drag/drop, heatmap context actions and application shortcut workflows are absent from current app source.",
+      "required": "Implement every original workflow, enable/visibility state, menu/dialog and configuration persistence/import/export; exercise real unchanged plugins including their UI compatibility boundary. Native adapter or core tests cannot substitute for UI integration."
+    },
+    {
+      "id": "GUI-003",
+      "priority": "P1",
+      "title": "Timeline canvas lacks original interaction behavior",
+      "source": [
+        "crates/rfp-ui/src/app/timeline.rs:68",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/KeyframesHeatmap.xaml.cs:256",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/Views/ScriptView.xaml:390",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/ScriptViewModel.cs:1046"
+      ],
+      "evidence": "Independent paused30s mpv: left canvas click left time-pos0.0; lower slider changed it to14.999875. Native canvas has no pointer/context/scroll handlers. Original heatmap publishes seek with valid duration/size even without loaded frames; original also supports hover script preview, wheel-selected preview axis and context settings. Right-click native canvas opened no menu.",
+      "artifacts": [
+        "interactions/timeline-click.png",
+        "interactions/timeline-right-click.png",
+        "interactions/observations.json"
+      ],
+      "required": "Restore original hit testing, seek mapping/drag semantics, tooltip preview, wheel behavior and every context setting; assert media command traces against the original."
+    },
+    {
+      "id": "GUI-004",
+      "priority": "P1",
+      "title": "Familiar toolbar buttons perform different actions",
+      "source": [
+        "crates/rfp-ui/src/app.rs:389",
+        "crates/rfp-ui/src/app.rs:520",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/Views/ScriptView.xaml:207",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/Views/MediaSourceView.xaml:104"
+      ],
+      "evidence": "Original main folder opens current media location; native same-position folder loads a script. Original source gear opens common media-source settings (including scan settings); native gear merely toggles endpoint, duplicating chevron. Original axis script menu is the script-load location.",
+      "required": "Restore original action locations, tooltips, conditions and effects. Modernization must not silently change learned controls."
+    },
+    {
+      "id": "GUI-005",
+      "priority": "P1",
+      "title": "Configuration is not persisted or device-driven",
+      "source": [
+        "crates/rfp-ui/src/app.rs:75",
+        "crates/rfp-ui/src/app.rs:103"
+      ],
+      "evidence": "Custom mpv endpoint disappeared on restart in same isolated XDG directories; screenshot shows /tmp/mpv.sock restored. UI uses hardcoded AxisId::SR6 and exposes no device profile/custom/disabled-axis configuration.",
+      "artifacts": [
+        "interactions/restart-endpoint.png",
+        "interactions/observations.json"
+      ],
+      "caution": "SR6 six IDs match pinned original default enabled axes. Reference PNG A1/A2 reflect a different configured/older state; this is not evidence that default physical mappings are wrong.",
+      "required": "Use persisted original-compatible settings and actual device profile/axis definitions; test restart, migration and configured reference state."
+    },
+    {
+      "id": "GUI-006",
+      "priority": "P1",
+      "title": "Rendered visual structure remains distinguishable",
+      "source": [
+        "crates/rfp-ui/src/main.rs:60",
+        "crates/rfp-ui/src/app.rs:478",
+        "crates/rfp-ui/src/app.rs:577",
+        "crates/rfp-ui/src/app/timeline.rs:71",
+        "reference/upstream/Source/MultiFunPlayer/RootView.xaml:66",
+        "reference/upstream/Source/MultiFunPlayer/UI/Controls/KeyframesHeatmap.xaml:35"
+      ],
+      "evidence": "Native capture has server WM titlebar plus internal GPUI titlebar (frame extents1,1,20,5), lacks original version/plugin/settings/help actions, many toolbar icons, axis status dots/per-axis control row/Axis Values/output cards and marker/chapter strip. Large lower blank area. Native canvas draws white background and colored bucket quads with2px cursor; original checkerboard, outlined polygon with gradient and4px edged scrubber differ. Original and native do share five heat colors, so palette approximation is not alleged.",
+      "artifacts": [
+        "interactions/desktop-connected.png",
+        "smoke/initial.png",
+        "snapshot/reference__upstream__screenshot.png"
+      ],
+      "historical_fixed_issue": "Captured title was pushed right/clipped. Parent subsequently grouped logo/title in source; not rerendered here, so this specific alignment issue is historical/pending confirmation. Server decorations provide window controls, so absence of all minimize/close affordances is NOT alleged.",
+      "required": "Reproduce original layout topology, state indicators, dimensions, iconography and visualization semantics in matched state captures; verify window decorations on supported Linux desktops, DPI and themes."
+    },
+    {
+      "id": "GUI-007",
+      "priority": "P1",
+      "title": "Real desktop file-open path remains unvalidated; error presentation clips",
+      "source": [
+        "crates/rfp-ui/src/app.rs:268",
+        "crates/rfp-ui/src/app.rs:278",
+        "crates/rfp-ui/src/app.rs:614"
+      ],
+      "evidence": "Actual Load script in isolated headless X11 session without D-Bus/desktop portal returned inline Cannot open file picker: ... ZBus Error ... . App stayed alive. Long inline error runs beyond right edge, with dismiss affordance not visible in client capture. GPUI uses ashpd portal.",
+      "artifacts": [
+        "interactions/load-script-result.png",
+        "interactions/desktop-file-picker.png"
+      ],
+      "limit": "This intentionally minimal environment lacks a desktop portal; not proof file picker fails on configured GNOME/KDE/NixOS. No loaded-script waveform screenshot was obtained, so no like-for-like waveform pixel claim.",
+      "required": "Validate normal file open/cancel/multiple allowed formats/error recovery on actual supported desktop/portal setups; supply packaging integration and readable recoverable errors."
+    },
+    {
+      "id": "GUI-008",
+      "priority": "P0 evidence gate",
+      "title": "Reference evidence cannot establish every-state visual equivalence",
+      "source": [
+        "reference/upstream/screenshot.png",
+        "parity/ui-manifest.json",
+        "parity/acceptance.json"
+      ],
+      "evidence": "Only reference screenshot is600x480 and identifiesv1.32.0.ed66f79, while source baseline1.32.1 is different. Loaded scripts/media/configuration/theme/DPI/capture inputs are unknown.77 original XAML files have no mapped implementation/evidence. Screenshot has configured source/output tabs and axes unlike native default.",
+      "required": "Capture untouched original on native Windows (no Wine) at pinned baseline with known deterministic media/scripts/configuration, font/DPI/theme/window geometry. Build a full screen/dialog/menu/control-state matrix and semantic action traces, then compare native port in identical states. Include error, disabled, hover, focus, keyboard, capture, plugin views and responsive/orientation states. Later Patreon delta requires its own documented evidence."
+    }
+  ],
+  "non_findings": [
+    "No slider feedback-loop bug: gpui-component SliderState.set_value does not emit Change.",
+    "No claimed wrong default axis IDs: native SR6 matches source default enabled profile.",
+    "No measured pixel equivalence percentage from unmatched state/version.",
+    "No GUI/whole-product acceptance inferred from math/parser/URI/native-adapter scoped passes."
+  ],
+  "acceptance_gate": [
+    "All baseline feature/workflow and visual evidence entries complete and independently reviewed.",
+    "Every GUI control/action/condition/persistence behavior covered against original native runtime; no missing item may pass.",
+    "GUI-driven media/script/engine/output/emulator end-to-end traces with reconnect/error/observer/lifecycle coverage.",
+    "Real unmodified plugin logic and required UI behavior proven; no stub or source import counted as compatibility.",
+    "Matched original/port visual state matrix across windows, menus, dialogs, hover/focus/disabled/error, DPI/themes and desktop backends.",
+    "Linux/NixOS native desktop packaging, file-picker/portal, input and output dependencies validated.",
+    "No first baseline commit approval until full acceptance; Patreon delta follows accepted baseline milestone."
+  ],
+  "evidence_integrity": "hashes.json binds frozen reviewed source, original reference, current source, binary, probes, logs and screenshots. environment.json records setup. Existing reports untouched. File with current source hash is not claimed identical to historical capture; only documented title flex grouping differs."
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "Native compact front-panel current media/script labels",
+  "binding": {
+    "ELF": "549d5d3276949b47ac8ce60d3d5930b5eaf894307e4d5992be92c465136e829e",
+    "launcher": "130abb42146c85a9e42c219b7d54b330bc983e7b02c8d4a5f3f862117fa2de71",
+    "source_media_card": "798b21d395d78ee063d19230dd1de7ba05f4dcce0ecae232a7675dcd2fd8c3d5"
+  },
+  "verdict": "Functional ordinary/update/ellipsis scope PASS; full-name tooltip access HOLD for overlong tooltip clipping. Matched original1.34.6 visual acceptance OPEN.",
+  "production_edits": false,
+  "runtime": "Owned native Linux Xvfb display162, isolated config, real mpv and PTY Serial, no guest; normal application exit0",
+  "source": "Both labels use authoritative current media ResourceInfo.name and selected-axis Resource.origin.name; absent names omitted; two rows fit existing36px toolbar; ellipsis, label roles, aria full names and tooltips present.",
+  "native_observations": [
+    "Parent idle/first/replacement screenshots show ordinary full names and stable600x480 overall layout for this source/output fixture.",
+    "Independent long-filename run shows ellipsis at right edge, both rows retained, real replacement reflected and disconnect clears both.",
+    "Playback controls remain visible and actual serial targets3200/6799 observed by bound fixture.",
+    "Independent complete raw/JSONL guard and unchanged pinned EroScripts SR6 emulator replay at original captured timing passed."
+  ],
+  "emulator": {
+    "result": "PASS",
+    "frames": 556,
+    "commands": 3336,
+    "original_timing": true,
+    "final": {
+      "L0": 0.6799,
+      "L1": 0.5,
+      "L2": 0.5,
+      "R0": 0.5,
+      "R1": 0.5,
+      "R2": 0.5
+    }
+  },
+  "finding": {
+    "id": "FRONT-MEDIA-001",
+    "severity": "Required fix for readable full filenames via pointer tooltip",
+    "witness": [
+      "native/media-tooltip.png",
+      "native/script-tooltip.png"
+    ],
+    "input": "Valid original filename with8 repetitions of long-media-name-, approximately140characters",
+    "actual": "Tooltip is a single unwrapped line extending beyond the600px client right edge. The end of the filename/extension is not readable, although the ARIA string preserves it.",
+    "source": "media_card.rs current_file uses unconstrained Tooltip::new(description).build; tooltip rendered as in-window overlay.",
+    "required": "Bound tooltip width to available window client and wrap even unbroken filename text; retain full accessible name and compact toolbar geometry."
+  },
+  "limits": [
+    "No matched authenticated private1.34.6 original runtime screenshot is available. This review checks the described feature and its native behavior, not exact private original typography.",
+    "No explicit AT runtime automation in this test; accessible properties verified in source.",
+    "No separately exercised selected-axis transition in this fixture; source selection reads current selected axis.",
+    "Device direct-close successor not yet built at time of this report; separate review follows."
+  ]
+}

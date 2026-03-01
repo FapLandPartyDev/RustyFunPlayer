@@ -1,0 +1,32 @@
+{
+  "duration-fixed": {
+    "raw_matches_timed_frames": true,
+    "native_serial_frames": 867,
+    "l0_range": [
+      3200,
+      6799
+    ],
+    "commands": [
+      "/command.html?wm_command=887",
+      "/command.html?wm_command=888",
+      "/command.html?wm_command=-1&position=00:00:21"
+    ]
+  },
+  "cancel-fixed": {
+    "raw_matches_timed_frames": true,
+    "native_serial_frames": 1484,
+    "l0_range": [
+      3200,
+      6799
+    ],
+    "commands": [
+      "/browser.html?path=Z%3A%5CRemote%5CSeries%5CMPC%20caf%C3%A9%20%2B%20%26%20%E6%97%A5%E6%9C%AC%E8%AA%9E.wav",
+      "/command.html?wm_command=-1&position=00:00:06",
+      "/command.html?wm_command=-1&position=00:00:07",
+      "/command.html?wm_command=887",
+      "/command.html?wm_command=888",
+      "/command.html?wm_command=-1&position=00:00:21",
+      "/command.html?wm_command=-1&position=00:00:25"
+    ]
+  }
+}

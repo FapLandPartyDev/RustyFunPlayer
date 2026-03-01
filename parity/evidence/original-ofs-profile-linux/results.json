@@ -1,0 +1,105 @@
+{
+  "wireSHA256": "e097408a189b326ba9d24bdb50438e730b9d676550e2938a872cf21d9960d9f3",
+  "recordedFrames": 1431,
+  "recordedCommands": 8586,
+  "l0Min": 3200,
+  "l0Max": 6799,
+  "medianFrameSpacingMs": 14.147088048048317,
+  "autoSkip": {
+    "seconds": 7,
+    "paintedEvidence": "imported-auto-skip.png"
+  },
+  "protocolSessions": 3,
+  "seeks": [
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 993048.7616232,
+      "paintedAt": 993049.094405717,
+      "serialSettledAt": 993050.944246508,
+      "phase": "",
+      "session": "imported",
+      "peerRequest": [
+        993048.843984495,
+        9.9654
+      ],
+      "peerAcknowledgment": [
+        993048.880924082,
+        9.965399742126465
+      ],
+      "settledFramesBeforeEvidence": 126
+    },
+    {
+      "seconds": 20,
+      "serialCode": 6799,
+      "requestedAt": 993051.144875579,
+      "paintedAt": 993051.598830399,
+      "serialSettledAt": 993053.722184743,
+      "phase": "",
+      "session": "imported",
+      "peerRequest": [
+        993051.210573583,
+        20.0346
+      ],
+      "peerAcknowledgment": [
+        993051.489214319,
+        20.03459930419922
+      ],
+      "settledFramesBeforeEvidence": 150
+    },
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 993054.054253193,
+      "paintedAt": 993054.49779748,
+      "serialSettledAt": 993056.573170052,
+      "phase": "-after-reconnect",
+      "session": "imported",
+      "peerRequest": [
+        993054.102876186,
+        9.9654
+      ],
+      "peerAcknowledgment": [
+        993054.388660029,
+        9.965399742126465
+      ],
+      "settledFramesBeforeEvidence": 146
+    },
+    {
+      "seconds": 20,
+      "serialCode": 6799,
+      "requestedAt": 993062.250717633,
+      "paintedAt": 993062.642275818,
+      "serialSettledAt": 993064.661515408,
+      "phase": "",
+      "session": "reopened",
+      "peerRequest": [
+        993062.363261147,
+        20.0346
+      ],
+      "peerAcknowledgment": [
+        993062.419745643,
+        20.03459930419922
+      ],
+      "settledFramesBeforeEvidence": 137
+    },
+    {
+      "seconds": 10,
+      "serialCode": 3200,
+      "requestedAt": 993065.649471492,
+      "paintedAt": 993066.107699254,
+      "serialSettledAt": 993068.205347351,
+      "phase": "",
+      "session": "reopened",
+      "peerRequest": [
+        993065.72252611,
+        9.9654
+      ],
+      "peerAcknowledgment": [
+        993066.004365896,
+        9.965399742126465
+      ],
+      "settledFramesBeforeEvidence": 147
+    }
+  ]
+}

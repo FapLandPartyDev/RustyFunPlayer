@@ -1,0 +1,239 @@
+{
+  "scope": "Research/design review for unchanged LocalScriptRepository EnumerateArchive boundary. Actual.NET9 ZIP+original FunscriptReader versus zip9.6.1 public read APIs and direct low-level inflate experiment. No production edits, no application ZIP dependency added, no subagents.",
+  "decision": "zip9.6.1 public configuration is NOT sufficient for exact original archive scanning. Recommend source-derived read-only central-directory/open logic plus separate compatibility-tested incremental decompressor/text/JSON ingestion boundary. No full ZIP implementation is approved yet.",
+  "full_repository_verdict": "OPEN / NOT ACCEPTED",
+  "full_product_verdict": "FAIL / NOT ACCEPTED",
+  "baseline_commit_approval": "NOT APPROVED",
+  "original_baseline": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94 public1.32.1",
+  "primary_sources": {
+    "ZipArchive": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.IO.Compression/src/System/IO/Compression/ZipArchive.cs",
+    "ZipArchiveEntry": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/libraries/System.IO.Compression/src/System/IO/Compression/ZipArchiveEntry.cs",
+    "runtime_zlib_build": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/native/external/zlib-ng.cmake",
+    "runtime_zlib_version": "https://raw.githubusercontent.com/dotnet/runtime/v9.0.0/src/native/external/zlib-ng/zlib.h.in",
+    "zip_crate": "Registry source zip9.6.1 captured by per-file hashes; Cargo.lock pins exact dependencies. docs.rs source pages unavailable through web tool; analysis used actual downloaded registry package.",
+    "deflate64_candidate": "https://docs.rs/deflate64/0.1.12/deflate64/struct.InflaterManaged.html"
+  },
+  "oracle": {
+    "archive_loop": "Exact unchanged EnumerateArchive body extracted from original LocalScriptRepository. Only static public accessibility added so private harness can invoke it; no selection/open/filter/reader/disposal logic changed. Noop logger.",
+    "reader": "Actual original FunscriptReader linked from SDK9 Release UpstreamOracle assembly. Actual DeviceAxis initialized through original default device using reflection. Reader source itself unchanged. Exact used assemblies archived as used-*.dll.",
+    "diagnostics": "Separately enumerate all entries for FullName/Name raw UTF16, metadata and full CopyTo errors; canonical OriginalResults/OriginalError come only from unchanged loop. Optional TraceStream diagnostic wrapper records actual reader requested bytes/returned count/errors for prefetch fixtures; unwrapped original result also recorded.",
+    "runtime": {
+      "Runtime": ".NET 9.0.0",
+      "Core": "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.Private.CoreLib.dll",
+      "Zip": "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/System.IO.Compression.dll",
+      "Reader": "/tmp/mfp-zip-research/dotnet/bin/Release/net9.0/UpstreamOracle.dll"
+    },
+    "build": "SDK9.0.100 via global.json; Release, DebugType none/DebugSymbols false; --fx-version9.0.0 --roll-forward Disable; Linuxx64, ICU72.1, default runtime switches.",
+    "setup_failures": "Initial scratch references to internal settings failed compilation, then reflection used property instead of field and failed initialization. Corrected before all recorded final runs. These were private harness setup errors; final696 inputs completed.",
+    "rust": "Rust1.100.0 LLVM23.1.5 Release; zip9.6.1 with default features off, deflate-flate2-zlib-rs +deflate64. Public read options ignore_crc32(true), ignore_encryption_flag(true), default header-consistency false; no source fork."
+  },
+  "actual_backend": {
+    "library": "/tmp/mfp-dotnet/shared/Microsoft.NETCore.App/9.0.0/libSystem.IO.Compression.Native.so",
+    "zlib_ng_version": "2.2.1",
+    "zlib_compat_version": "1.3.1.zlib-ng",
+    "linkage": "readelf DT_NEEDED only libc.so.6, no libz dependency; binary strings and official v9 header versions agree. Vendored zlib-ng compiled statically into native compression library.",
+    "official_build_options": [
+      "ZLIB_COMPAT=ON",
+      "Z_PREFIX=ON",
+      "BUILD_SHARED_LIBS=OFF",
+      "WITH_RVV=OFF",
+      "ZLIB_ENABLE_TESTS=OFF",
+      "ZLIBNG_ENABLE_TESTS=OFF"
+    ],
+    "original_policy": "Inflater uses raw DEFLATE windowBits=-15, NoFlush; DeflateStream input buffer8192; StreamReader byte requests1024 in observed script fixtures. Strict truncated-input validation defaults false via System.IO.Compression.UseStrictValidation AppContext switch. Original compressed methods also limit output to signed declared uncompressed size (-1 means unknown).",
+    "evidence": [
+      "native-linkage.txt",
+      "native-zlib-versions.txt",
+      "source/runtime-zlib-ng.cmake",
+      "source/runtime-src__native__external__zlib-ng__zlib.h.in"
+    ],
+    "guidance": "A host libz or arbitrary current zlib-ng version is not automatically the original backend. Low-level candidate error/output timing must be compared against these exact PAL exports; high-level wrapper strictness is a separate issue."
+  },
+  "coverage": {
+    "archive_fixtures": 696,
+    "native_archive_outcomes": {
+      "Complete": 678,
+      "InvalidDataException": 17,
+      "IOException": 1
+    },
+    "native_script_outcomes": {
+      "True": 671,
+      "False": 33
+    },
+    "byte_encoding_cases": "Every single byte0..255 as filename prefix under flags0 and EFS2048; additional malformed multibyte UTF8, BOM, NUL and supplementary examples.",
+    "other_categories": [
+      "central order/reordering and duplicate raw names",
+      "creator platforms0,3,10,19,255 and path separators/colon",
+      "UnicodePath overrides and malformed extras",
+      "CRC and stored/deflate/deflate64 size behavior",
+      "unsupported/encrypted/descriptor flags and compression methods",
+      "local header mismatches, corrupt offsets, overlapping data",
+      "ZIP64 entry/EOCD, negative values, count/size mismatch",
+      "missing paths and directory File.Exists gate",
+      "late-open versus late-script versus eager central failures",
+      "ASCII/UTF8-BOM/UTF16-BOM read-ahead with invalid compressed tail"
+    ]
+  },
+  "concrete_findings": [
+    {
+      "id": "ZIP-001",
+      "priority": "BLOCKING LIBRARY MISMATCH",
+      "topic": "Central duplicate names are lost by zip9.6.1",
+      "fixture": "duplicates.zip",
+      "original": "Entries contains all3 central records, including two movie.funscript members in order; original reader yields success, failure, success.",
+      "crate": "IndexMap keyed by raw filename overwrites first duplicate with last; by_index exposes only2 members and keeps bad3-byte duplicate payload.",
+      "source": "zip/src/read/zip_archive.rs read_metadata loop files.insert; public shared files keyed by raw filename. Config has no preserve-duplicates switch.",
+      "implication": "Can change first successful script and therefore motion; cannot fix through by_index/name_raw wrappers after metadata is built."
+    },
+    {
+      "id": "ZIP-002",
+      "priority": "BLOCKING LIBRARY MISMATCH",
+      "topic": "Filename encoding and UnicodePath metadata",
+      "fixtures": [
+        "encoding0-flags0.zip",
+        "unicode-path-override.zip",
+        "unicode-path-override-extension.zip"
+      ],
+      "original": "Default name decode is replacement UTF8 whether EFS set or clear; raw0x82 becomes U+FFFD. UnicodePath0x7075 is ignored; movie.txt remains nonmatching and is skipped.",
+      "crate": "No-EFS name uses CP437;0x82 becomes \u00e9. Valid UnicodePath overwrites even name_raw bytes and can change movie.txt to newname.funscript. No public parse configuration suppresses this.",
+      "implication": "Do not use crate decoded name or already-mutated name_raw as original central name. Stale .NET docs mention Encoding.Default; actual pinned DecodeEntryString code defaults Encoding.UTF8."
+    },
+    {
+      "id": "ZIP-003",
+      "priority": "BLOCKING LIBRARY MISMATCH",
+      "topic": "Additional validation and EOCD interpretation",
+      "fixtures": [
+        "extra-malformed1.zip",
+        "extra-malformed2.zip",
+        "disk1-matching.zip",
+        "eocd-count-zero.zip",
+        "prefix-unadjusted.zip"
+      ],
+      "original": "Malformed generic/Unicode extras can be ignored; nonzero disk1 is accepted when EOCD/member disks agree; reads consecutive central headers then checks total count; unadjusted prefixed archive fails.",
+      "crate": "Eager malformed extra validation rejects accepted archives; rejects matching disk1; count0 can become empty archive while original throws; automatic archive-offset recovery accepts prefixed offsets rejected by original.",
+      "configurable_subset": "ArchiveOffset::Known(0) can avoid auto-offset recovery, but does not repair duplicates/extra/disk/count semantics."
+    },
+    {
+      "id": "ZIP-004",
+      "priority": "REQUIRED STREAM SEMANTICS",
+      "topic": "CRC, encryption and size policy differ by method",
+      "fixtures": [
+        "crc-wrong.zip",
+        "flags1.zip",
+        "crypto-bytes.zip",
+        "usize-one.zip",
+        "method8-usize1.zip",
+        "method9-usize1.zip"
+      ],
+      "original": "No read CRC validation; encryption flag does not invoke decryption or blanket rejection. Flagged plaintext parses successfully; ciphertext-like bytes fail as a script and enumeration continues. Stored method reads declared compressed range irrespective of advertised uncompressed size; deflate/deflate64 cap output to declared uncompressed size.",
+      "crate_options": "ignore_crc32(true), ignore_encryption_flag(true), enforce_header_consistency(false) can remove some extra policy. Size overrides may help wrappers, but must be method-specific. Do not implement extra codecs merely because crate can decode them: original supports0,8,9 only."
+    },
+    {
+      "id": "ZIP-005",
+      "priority": "REQUIRED ERROR BOUNDARY",
+      "topic": "Open errors abort; read/parse errors become failed scripts",
+      "fixtures": [
+        "later-open-error.zip",
+        "later-script-error.zip",
+        "later-central-count-error.zip",
+        "skipped-method12.zip"
+      ],
+      "original": "Bad matching local offset/unsupported method throws at entry.Open outside FunscriptReader and aborts enumeration; corrupt deflate read inside original reader returns failed ScriptReaderResult and continues. Nonmatching unsupported members are never opened. Entire central directory loads before yielding first entry; later central error yields no scripts.",
+      "minimal_outcomes": {
+        "later-open-error": "[success], then InvalidDataException; next member never visited",
+        "later-script-error": "[success, failure, success], no archive error",
+        "later-central-count-error": "[] then InvalidDataException",
+        "missing-archive": "[] no error because File.Exists false"
+      },
+      "implication": "Do not eagerly open every member before extension filter or uniformly continue on every member error. Full SearchForScripts propagates archive/open errors and does not return partial selected scripts."
+    },
+    {
+      "id": "ZIP-006",
+      "priority": "BLOCKING NAIVE READ_TO_END DESIGN",
+      "topic": "Parser read-ahead makes later decompression errors observable selectively",
+      "fixtures": [
+        "valid-json-before-deflate-error.zip",
+        "prefetch-ascii-pad971.zip",
+        "prefetch-ascii-pad972.zip",
+        "prefetch-utf-8-pad1024.zip"
+      ],
+      "original": "Fully reading valid-json-before-deflate-error throws, but original reader parses first document successfully and never reaches corruption. Same valid document with shorter padding fails before parser sees it. ASCII53-byte document plus971spaces fails; plus972 succeeds. UTF8 BOM can force a second1024-byte request and fail where ASCII succeeds. UTF16 BOM has different thresholds.",
+      "evidence": "prefetch-evidence.json contains actual1024-byte requested/returned/error traces and unwrapped original results.",
+      "implication": "Both full read_to_end\u2192parse and catch-decompression-error\u2192parse-existing-prefix deviate. Incremental decoding plus actual original text/JSON read-ahead semantics need a separate source/oracle-driven boundary."
+    },
+    {
+      "id": "ZIP-007",
+      "priority": "REQUIRED MALFORMED INPUT SEMANTICS",
+      "topic": "Signed ZIP64 fields accepted differently",
+      "fixtures": [
+        "zip64-entry-valid.zip",
+        "zip64-entry-negative-usize.zip",
+        "zip64-entry-negative-csize.zip",
+        "zip64-entry-negative-offset.zip"
+      ],
+      "original": "ZIP64 values are read Int64. Stored uncompressed_size=-1 still parses. Compressed_size=-1 leads to read-time ArgumentOutOfRangeException caught as failed script. Local offset=-1 causes IOException at entry.Open and aborts.",
+      "implication": "Do not silently convert all metadata to unsigned or blanket reject every negative at central parse. Preserve signed values, source operation order, safe checked memory access and original failure class/timing."
+    },
+    {
+      "id": "ZIP-008",
+      "priority": "CROSS-PLATFORM POLICY",
+      "topic": "Entry.Name creator fallback differs by running platform",
+      "source": "Official ZipArchiveEntry.Unix.cs and Windows.cs plus GetFileName_Windows/GetFileName_Unix",
+      "native_linux": "Creator0 uses Windows splitting at backslash/slash/colon; every other creator uses Unix slash only.",
+      "native_windows_source": "Creator3 uses Unix slash only; every other creator uses Windows backslash/slash/colon.",
+      "implication": "Known0/3 creator rules are portable; unknown/other creator fallback must be explicit. For identical pinned WPF behavior, source-derived Windows fallback and Windows Path.GetExtension semantics need native Windows oracle confirmation; current Linux evidence does not waive that gate."
+    }
+  ],
+  "low_level_inflate_experiment": {
+    "cases": 240,
+    "differences": 0,
+    "expected": "Direct ctypes calls to actual native CompressionNative_InflateInit2_/Inflate/InflateEnd exports from pinned9.0.0 library, not a reimplemented inflater.",
+    "candidate": "flate2=1.1.11 low-level Decompress with zlib-rs=0.6.8; NoFlush,8192-byte staged input, declared output cap, non-strict EOF policy.",
+    "output_sizes": [
+      1,
+      16,
+      53,
+      1024,
+      4096
+    ],
+    "compared": "Exact returned output bytes/read boundaries or error outcome on crafted deflate examples. Actual full-stream or original reader observations remain separate oracle data.",
+    "result": "All240 traces exact. This establishes that our examples do not force native zlib fork; high-level zip/flate2 incomplete-stream checks cause some differences.",
+    "not_approved": "Not a broad inflater correctness/error-timing proof; no malformed-stream fuzz, genuine Deflate64 long-distance acceptance, cross-CPU or Windows backend approval.",
+    "artifacts": [
+      "direct_inflate.py",
+      "inflate-cases.jsonl",
+      "inflate-native.jsonl",
+      "inflate-zlib-rs.jsonl",
+      "inflate-differences.json",
+      "rust/src/bin/inflate.rs"
+    ]
+  },
+  "recommended_design": [
+    "Keep File.Exists discovery gate outside an already-open-archive reader; missing archive/directory yields no candidates, but a race/access failure after gate retains original open error semantics.",
+    "Implement a small source-derived read-only archive index: EOCD/ZIP64 lookup, all central headers in original order including duplicates, original count/disk rules and permissive Zip64 extra handling. Use seekable reader, real parsed record count and bounded field buffers; do not reserve attacker-advertised counts blindly. Do not add writers, extraction or name maps.",
+    "Store each central filename raw bytes plus replacement-UTF8 FullName, creator byte, signed sizes/offsets, disk, flags and compression method. Preserve caller archive source string. Compute entry.Name with explicit original host flavor and filter Path.GetExtension(FullName) ordinal-ignore-case before opening. Do not use path sanitization/extraction helpers, directory/symlink attribute rejection or UnicodePath override.",
+    "Open only matching entries. Mirror source check order: allowed method0/8/9, disk agreement, local offset/skip header, compressed-data bounds. Local header name/method/CRC equality and nonoverlap are not additional native checks. All memory access remains safe; retain original signed arithmetic/failure class rather than silently changing permissive malformed cases.",
+    "Expose lazy bounded member bytes. Stored range ignores uncompressed count. Deflate uses a low-level decoder with source-derived input/refill, output cap and non-strict EOF policy; current Rust candidate is promising but needs dedicated differential corpus. Deflate64 public low-level InflaterManaged is a candidate based on original.NET implementation; audit/test its actual errors and length cap independently before approval.",
+    "Add a separate incremental StreamReader/JsonTextReader compatibility boundary before using archive data in production. Reuse audited encoding/JSON primitives but preserve when bytes/chars are fetched and when errors become visible. Existing read_funscript(&str) over fully materialized decompressed data cannot establish exact archive behavior.",
+    "Collect successes locally and skip per-script failures; propagate archive/open errors with correct type/phase. Do not publish partial candidates to playback before complete repository search succeeds. Preserve duplicate ordering into already-reviewed selector.",
+    "Use original.NET fixtures as executable oracle for every stage. First implement structural index/open stage without claiming script streaming acceptance; add decoder and read-ahead stages only with their own exact traces."
+  ],
+  "acceptance_before_implementation_pass": [
+    "Native Windows original captures for FullName extension and creator-platform Name fallback.",
+    "Exact696 archive corpus results and metadata/name/order/error-phase checks; extend long malformed names/extras/ZIP64/EOCD/local offsets.",
+    "Dedicated low-level inflate oracle including malformed/truncated streams, varying chunk boundaries, declared sizes and genuine Deflate64 long-distance/length cases; cross-CPU traces.",
+    "Original reader read-ahead oracle over BOM/UTF8/UTF16/UTF32, long tokens, trailing JSON, malformed compression and parse errors; then end-to-end archive\u2192selector exact results.",
+    "No app dependency or product pass merely from using a maintained ZIP crate."
+  ],
+  "licensing": "Original.NET read helpers and zip9.6.1/deflate64 are MIT; flate2 dual MIT/Apache-2.0, zlib-rs Zlib, native zlib-ng Zlib. Keep required dependency/source notices; application source can remain MIT. No dependency was added to application.",
+  "limits": "Research only. None of the proposed new archive parser, incremental text/JSON IO bridge, decompressor or complete local repository search is implemented/accepted by this report. Existing full GUI/plugin/Linux/NixOS/Patreon parity remains FAIL.",
+  "environment": {
+    "system": "Linux",
+    "node": "aletheia",
+    "release": "6.18.57",
+    "version": "#1-NixOS SMP PREEMPT_DYNAMIC @1792058300",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "evidence_integrity": "hashes.json binds all generated archive files and the696-path input manifest (including missing/directory cases), generators, unchanged loop fragment, native and Rust probes/outputs, exact reader assemblies, runtime native library, primary runtime sources and candidate package files. Existing reports untouched."
+}

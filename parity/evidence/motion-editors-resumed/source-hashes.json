@@ -1,0 +1,10 @@
+{
+  "crates/mfp-adapters/src/playback.rs": "bda452445f25cbc1131e876c108a6f99f4e9aeaa94f5e36b2b15dadbd2699478",
+  "crates/mfp-core/src/playback/engine/axis_control.rs": "afe7b11b307a7c08718ecade760308bdec05b68f073276652b460f791d02657f",
+  "crates/mfp-ui/src/app.rs": "62144cf135532c735da666cf100920fa4ce9fd205d4e3845fffa95016a343a91",
+  "crates/mfp-ui/src/app/playback.rs": "b33342f1c0b78486574e068e978a89d2d0d0b1a3769a37861c63e5bcb43ae2c1",
+  "crates/mfp-ui/src/app/settings.rs": "f1b2bec709dbf90bb6bce0fe06af11494a508dbf5e7db11bd79f83fc9d9e11ec",
+  "crates/mfp-ui/src/app/motion.rs": "ae1fb94bfe624c5a8608d6bd2688ef4422f8036a616fc8119627de5c065859dc",
+  "crates/mfp-ui/src/app/widgets.rs": "8852ea927a466eb1f83e17c2787afa9bdd12f85441592b7bb4a17a1fe56feb82",
+  "crates/mfp-ui/src/main.rs": "9f2d9455ee24b18e42edd00bd8f729733de2be5b3b4d8fdd313b362be2a43c02"
+}

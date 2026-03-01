@@ -1,0 +1,2 @@
+vm-test-run-multifunplayer-native> machine # AssertionError: Timed out waiting for Plex account connected
+vm-test-run-multifunplayer-native> AssertionError: Native GPUI Plex account and Companion through serial TCode: exit 1

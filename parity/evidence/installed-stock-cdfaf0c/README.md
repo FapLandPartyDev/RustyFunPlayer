@@ -1,0 +1,7 @@
+# Installed NixOS provider-shortcut workflows
+
+All 194 package checks passed on the stock x86-64 package from `cdfaf0c`. An independent audit matched all 1,039 package inputs and verified the installed ELF, NAR and ordinary-user setup. The Smart Limit and common provider workflows passed in the initial guest. Their wire traces confirmed the target-only curve assignment, separate provider settings and reversed Square endpoints with real mpv and kernel Serial. [Package provenance](package-audit.json) · [Exact archive](independent.tar.gz)
+
+The first provider-specific run sampled expected settling motion before its steady Square cycle. The corrected fixture waits for the exact Square targets before beginning a second strict sample. It also waits for the typed filename to paint. The isolated retry used the same installed package and passed both file assignments, a guarded missing path, two Curve resets and persistence. The first failure and its diagnostic replay remain in the archive. [Initial failure analysis](specific-failure-analysis.json) · [Installed script-path dialog](script-path-ready.png) · [Verified retry](retry-results.json)
+
+The pinned SR6 emulator replayed all 251,802 commands from the passing workflows at their original timing and reached exact final targets on all six axes. This evidence covers the listed installed workflows. Matched Windows review, physical devices and newer revisions remain open.

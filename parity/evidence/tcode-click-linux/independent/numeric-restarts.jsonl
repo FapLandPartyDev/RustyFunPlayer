@@ -1,0 +1,8 @@
+{"ready": true}
+{"assert_trigger": {"kind": "button_click", "count": 3, "maximum_interval_ms": 317}}
+{"command": 1, "result": "PASS"}
+{"assert_trigger": {"kind": "button_click", "count": 17, "maximum_interval_ms": 2000000001}}
+{"command": 2, "result": "PASS"}
+{"assert_trigger": {"kind": "button_click", "count": 18, "maximum_interval_ms": 2000000002}}
+{"command": 3, "result": "PASS"}
+{"command": 4, "exit": true}

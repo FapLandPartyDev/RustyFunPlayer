@@ -1,0 +1,6 @@
+queue-first.png valid PNG (600, 408) 324ac3cc8e99381a2fec4fa5ce104e80792c6cd5bd844281a4b0da5d4bb31fab
+snackbar-last.png valid PNG (600, 408) b9bbf659d6b7bdefcf9540b05b3dac4156e981dc3344f2154f9d3eac67fabf3c
+snackbar.png valid PNG (600, 408) 20720df7b2dd35b7b71b8b54c8d250f3d92cd68d07aab1d4e62e560ca45cc772
+Visual inspection sees first-notification.funscript in queue-first.png and repeated-notification.funscript in snackbar-last.png.
+Fixture did not observe hover before the first five-second expiry. Two additional Xdnd transactions precede the hover motion.
+Snackbar display was observed. Later dialog, mode persistence and minimize tests were not reached in this run.

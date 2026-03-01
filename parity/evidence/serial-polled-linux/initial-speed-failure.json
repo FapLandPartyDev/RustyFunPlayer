@@ -1,0 +1,63 @@
+{
+  "live_step_moves": [
+    {
+      "code": 4320,
+      "interval_ms": 1000,
+      "observed_time": 847431.009269541
+    },
+    {
+      "code": 4919,
+      "interval_ms": 1000,
+      "observed_time": 847432.00795959
+    },
+    {
+      "code": 4321,
+      "interval_ms": 1000,
+      "observed_time": 847433.002515332
+    },
+    {
+      "code": 4919,
+      "interval_ms": 1000,
+      "observed_time": 847433.996656281
+    },
+    {
+      "code": 4317,
+      "interval_ms": 1000,
+      "observed_time": 847435.009795765
+    }
+  ],
+  "exceeded_configured_speed": [
+    {
+      "from": 4320,
+      "to": 4919,
+      "delta": 599,
+      "max_code_delta": 199.98000000000005
+    },
+    {
+      "from": 4919,
+      "to": 4321,
+      "delta": 598,
+      "max_code_delta": 199.98000000000005
+    },
+    {
+      "from": 4321,
+      "to": 4919,
+      "delta": 598,
+      "max_code_delta": 199.98000000000005
+    },
+    {
+      "from": 4919,
+      "to": 4317,
+      "delta": 602,
+      "max_code_delta": 199.98000000000005
+    }
+  ],
+  "output_connected_with_no_backlog": true,
+  "reconnect_emits_only_fresh_step": [
+    {
+      "code": 4579,
+      "interval_ms": 1000,
+      "observed_time": 847436.317333233
+    }
+  ]
+}

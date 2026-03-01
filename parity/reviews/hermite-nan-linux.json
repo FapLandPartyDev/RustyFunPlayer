@@ -1,0 +1,199 @@
+{
+  "scope_verdict": "PASS for reviewed production CubicHermite NaN-only replay against observed .NET9 x86_64 AVX FullOpts source operands",
+  "overall_verdict": "FAIL/pending: full kernel and cross-platform/UI/plugin acceptance are separate; latest script-scale changes were not reviewed here",
+  "reviewed_at_utc": "2026-11-17T09:33:10.775742+00:00",
+  "upstream_commit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "reviewed_source_sha256": {
+    "math.rs": "d35b247354d52e78286a6574c241ced8cc036b24ec0277a4bec115a645f3c062",
+    "math/nan.rs": "e8dd58ec0f62f49ed894e9094aaa1abdb9278049dbd35462b02c036b587a515c",
+    "original/MathUtils.cs": "aa30c767e098e17f05a68a0e37b560d8d6670f24987b06716efeb5350384f30b",
+    "original/KeyframeCollection.cs": "28c26086eb35826d2a408530a82da726244bb3f1474b4ca549f5c60d80609045"
+  },
+  "evidence_sha256": {
+    "global.json": "d7a77e83e8244006ad27bb7514a64fd3ef5b32d6cbc8dd0968336036e2f81340",
+    "generate.py": "b10b407a32b5ff330024340a1158ffb20d5b0ba06f7e6491c3719b7698d15bad",
+    "generate_finite.py": "bb796e2cb515370bf20e9e08acecf9348f2108e0da1e9121305bb1f796a90b71",
+    "cases.jsonl": "d32b94a53c2bb31298db59ba8c6aa22c3db3e393cfd7574b87c5019bcd372d64",
+    "finite-cases.jsonl": "019b075c7d89232bb95c2101dd966daa7b1e7853ce756dec2d4b3ee0d8427e67",
+    "minimal-cases.jsonl": "eda94b41d1c955f118dac99542cf2d5d06160ac24225ebca013c7189204fed3f",
+    "warmed-cases.jsonl": "bab078614a4d255875da144582213aa1a48c3acae462135a2e9280c90c2bfe6e",
+    "original.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "original-no-disasm.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "original-finite.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "original-minimal.txt": "5fdcba4c7cb5007736811c2b8dd9718693d3d4d792125fcadfbf301226cd483c",
+    "warmed-original.txt": "e41c7d1086d1af2dcbb99916b86a08bf498a25663526b099500f2d6fd63c82f2",
+    "original-jit.asm": "47d968c7b7188328d069a3bda0caf0096cfa00cd799e4765eb8bce053fe6786f",
+    "warmed-original-jit.asm": "e440c530a8c826f70f620ba4184c3bcbac5421f6cb8e358b68a0dfd551809770",
+    "rust-debug.txt": "9679b96cc96fa0fe0718ca6e3971a7fe38b74a93cba5fc3b02077233e17072bf",
+    "rust-release.txt": "b5020f194c562fc03d248e6d8bd5d1048bc31a99fc1dd014bd5baa8ce2f2c5e2",
+    "differences-debug.json": "558d72cf41898865ad24af4c1cec9a27bbe3cb23aaf13eceb3ac254c2a37698a",
+    "differences-release.json": "97d7ef47c6272bd0e0770eb2da4b9887d894d61a01ef9519c470a30c290fc0d5",
+    "shadow-debug.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "shadow-release.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "shadow-finite-debug.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "shadow-finite-release.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "shadow-results.json": "99fe39f7e44742b752b83fc5c50843d81c3365a67cbabde04ce44bd6876d6198",
+    "production-debug.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "production-release.txt": "4b40127e143df32caff76ac3083ac6562b309d5b4eec5ca41384c5690ad32bd2",
+    "production-finite-debug.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "production-finite-release.txt": "072b7d65584450aa74b4125fbdff8e41206ec2998f3f18f5206ad55a67fa31fe",
+    "production-minimal-debug.txt": "5fdcba4c7cb5007736811c2b8dd9718693d3d4d792125fcadfbf301226cd483c",
+    "production-minimal-release.txt": "5fdcba4c7cb5007736811c2b8dd9718693d3d4d792125fcadfbf301226cd483c",
+    "production-results.json": "f7d55d347a86d227b18dbfe9ac213754a3be28916bb1eb129706da51decc9c54",
+    "warm-results.json": "99209f5695019468a7d63f4682dc852599aa7b9d4e5f8da33cbc3f2b1cc93702",
+    "minimal-register-reconstruction.json": "a29a72edf61b942266d0f4e97f7a000e31b076897b707b0d5726eb7bb88a619a",
+    "math-before-model.rs": "5774ba8d4f541fe2147489b320bfe59380663096c91923d69c6a80ef9c6ee1e9",
+    "model-sources/math.rs": "6b72230c11c5f52f228d9fe207a29602fa89be5c96681d83bc31d045d5eeda79",
+    "model-sources/main.rs": "58a73f63c62dc7a029107b330123a501a03c75bd47c22d3b2de3cc91aba313f0",
+    "model-sources/shadow.rs": "bf5325333fecaa6c408dc612522fba90ab31eb8dd35112fb86c44fca75c197f9",
+    "model-debug-binary": "6ee4df3a18a7502abfe81f489ef07c40f5e3e3a74ef3dec107322b27ec50f37a",
+    "model-release-binary": "24405693ad9e305ce47559c7c456257312107b363f2030ee53d0320109a1b1f7",
+    "dotnet/Probe.csproj": "94ec5b7b8cc0de20f6f42279bbcc2099c84b5ec61b7c8c5dcc4ee19fbfaa33e9",
+    "dotnet/Program.cs": "e9de0355e9f653c419d026d1c181a1fb825a631f05681bb5ea90c3181aab8890",
+    "dotnet/Boundary.cs": "8038e6cb7d63b3c38eb2dbd6c39a5d416133525e6331ae33e1284d3d6c49c172",
+    "dotnet/bin/Release/net9.0/Probe.dll": "17bd705b8f9939699044d8fbf95ea37551ae05792d27b59e6f1350ea240cf88d",
+    "dotnet-build.log": "4a055c6afe256a93b47668b1d652944d948d04a302919f82639bbbc52911afc8",
+    "rust/Cargo.toml": "2409f65524f713ba72de43bc7e689cde334b7ee725ccca8224b3d95c25841905",
+    "rust/Cargo.lock": "acd90a1a2307e76c0c9cbf0e495befbc9926cd4d31b77905142feff4bbc80de4",
+    "rust/src/math.rs": "d35b247354d52e78286a6574c241ced8cc036b24ec0277a4bec115a645f3c062",
+    "rust/src/math/nan.rs": "e8dd58ec0f62f49ed894e9094aaa1abdb9278049dbd35462b02c036b587a515c",
+    "rust/src/main.rs": "f885e1ce63cbbcefd4f7d387cb710584b04cc8e2f2cf2094cf419905e689c16a",
+    "rust/target/debug/hermite-probe": "c19907563a76c3227ba1f7ef7b194731de2e61687f27ef4641c88b0bc64b1fe4",
+    "rust/target/release/hermite-probe": "693a9706d34135960f8020caee88848845c1f45c562a8ccae3f24961f1097d18",
+    "production-debug-build.log": "48ba4aba1daeabb57925333f38b0b998fe3e983f9b225f7f5841b5cf91b94672",
+    "production-release-build.log": "63d6225c4aa738eab96deb4c59d6b0b55c3230073e311847c12a53fb691b14e0",
+    "repo-debug-test.log": "8ec3774f4a64f3c5554d162607cc38f6aff6f2dbbf3ecde580654def8ce266b6",
+    "repo-release-test.log": "268a10bc0ffb71e55b29c46b9093ad286e0d12a572632e90f9b49c5dbeeeaedf"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.36",
+    "rust": "1.100.0; LLVM23.1.5; x86_64-unknown-linux-gnu",
+    "rust_profiles": "default debug; release lto=thin debug=1",
+    "dotnet": "SDK9.0.100 external global.json; runtime9.0.0 forced --fx-version9.0.0 --roll-forward Disable; Release DebugType none/DebugSymbols false; invariant culture",
+    "jit_flags": "Default tiering untouched. Disassembly-only observation used COMPlus_JitDisasm=MultiFunPlayer.Common.Interpolation:* and JitStdOutFile; an independent run without those observation flags matched every bit.",
+    "jit_provenance": "CubicHermite, Pchip, PchipSlopes, Makima, MakimaSlopes compile FullOpts under original AggressiveOptimization. Captured Pchip/Makima call CubicHermite out of line.",
+    "coreclr_sha256": "dbd7781460b20cf0717039466b5326bddeccd23dfb87944ed3f187afa9f406c9"
+  },
+  "direct_corpus": {
+    "cases": 19556,
+    "modes": [
+      "hermite",
+      "pchip",
+      "makima",
+      "linear"
+    ],
+    "schema": "mode,name,args; args are exact64bit IEEE strings in original C# method argument order",
+    "coverage": "single and paired markers across every argument; positive/negative quiet and signaling NaNs; infinity, signedzero, random mixtures",
+    "original_output_classes": {
+      "finite": 3243,
+      "nan": 15694,
+      "infinity": 558,
+      "zero": 61
+    },
+    "pre_fix_debug_nan_mismatches": {
+      "hermite": 234,
+      "pchip": 129,
+      "makima": 127
+    },
+    "pre_fix_release_nan_mismatches": {
+      "hermite": 0,
+      "pchip": 840,
+      "makima": 835
+    },
+    "non_nan_mismatches": 0
+  },
+  "production_results": {
+    "debug": {
+      "cases": {
+        "original_count": 19556,
+        "candidate_count": 19556,
+        "mismatches": []
+      },
+      "finite": {
+        "original_count": 40000,
+        "candidate_count": 40000,
+        "mismatches": []
+      },
+      "minimal": {
+        "original_count": 2,
+        "candidate_count": 2,
+        "mismatches": []
+      }
+    },
+    "release": {
+      "cases": {
+        "original_count": 19556,
+        "candidate_count": 19556,
+        "mismatches": []
+      },
+      "finite": {
+        "original_count": 40000,
+        "candidate_count": 40000,
+        "mismatches": []
+      },
+      "minimal": {
+        "original_count": 2,
+        "candidate_count": 2,
+        "mismatches": []
+      }
+    }
+  },
+  "original_stability": {
+    "count": 19556,
+    "first_after400finite_mismatches": 0,
+    "second_sameprocess_mismatches": 0
+  },
+  "original_operand_order": [
+    "d=x1-x0; dx=x-x0; t=dx/d; r=1-t",
+    "ds=d*s1; dsr=ds*r; twice=t+t; rf=3-twice; ry=rf*y1; ri=ry-dsr; tt=t*t; right=ri*tt",
+    "ls=s0*dx; lf=twice+1; ly=lf*y0; li=ls+ly; rr=r*r; left=li*rr",
+    "return right+left; each operation prioritizes the first encoded source NaN and quiets signaling bits. If neither operand is NaN, retain the real arithmetic result, including generated invalid NaNs."
+  ],
+  "minimal_examples": [
+    {
+      "mode": "hermite",
+      "input": "x0=0,y0=A,x1=+Infinity,y1=.8,s0=.1,s1=.3,x=.4; A=7ff8000000000042",
+      "original": "fff8000000000000",
+      "old_debug": "7ff8000000000042",
+      "why": "The right term computes negativeInfinity*positiveZero, generating canonical negative NaN. Final encoded right+left prioritizes it over left endpoint markerA."
+    },
+    {
+      "mode": "pchip",
+      "input": "(-1,.1),(A,.2),(1,B),(2,.9),x=.4; A=7ff8000000000042 B=fff8000000000100",
+      "original": "7ff8000000000042",
+      "old_release": "fff8000000000100",
+      "why": "Fraction-derived NaN reaches encoded right_factor*y1 before endpointB. Outlined original Hermite differs from LLVM-inlined Rust context."
+    }
+  ],
+  "assessment": [
+    "Both PCHIP and Makima reset non-finite slopes tozero; the payload-sensitive final interpolation is shared CubicHermite.",
+    "Production finite formula remains unchanged and only a NaN result invokes replay. Additional40000 finite/extrapolating interpolation cases matched exactly in both profiles.",
+    "Production math/nan.rs mirrors the independently validated source-operand model. It quiets selected operand payloads rather than substituting blanket canonical NaNs or broadening observed allowance sets.",
+    "Outlining alone is insufficient: it improved optimized inlined contexts but left direct debug Hermite mismatches. Explicit source priority is needed.",
+    "No concrete defect or serious readability/performance issue found within this replay implementation. Rare exceptional inputs bear replay cost; normal finite arithmetic retains its existing operation sequence.",
+    "Current repository math.rs differs from the external production probe copy only by the cfg(test) module declaration. New crate-private tests compare exact bits, and pass in debug/Release; their input objects and original output bits match this independent corpus exactly."
+  ],
+  "limits": [
+    "This is not an approval of latest whole-kernel math.rs/engine.rs changes. Prior candidate broad comparison still had18 unsupported cases per profile before parent latest script-scale adjustment; no unsupported NaN values are approved by this report.",
+    "Argument/register order is tied to observed .NET9 Linux x86_64 AVX FullOpts. Windows original ABI/JIT and other CPU target executions require their own source-hashed evidence.",
+    "Explicit floating-point exception-trapping environments and native FP status flags were not tested; observations cover returned bits and existing pure-kernel behavior.",
+    "Original AggressiveOptimization bodies were stable in tested cold/warmed runs; this is not an enumeration of all possible original compiler/runtime/CPU behavior.",
+    "Full application lifecycle, UI, plugins, adapters and overall Linux/NixOS completeness remain outside scope."
+  ],
+  "repository_snapshot_sha256": {
+    "crates/rfp-core/src/math.rs": "de288ccf422b047043c276c992deb89143bd9bdc71fb77c662a468657cef3126",
+    "crates/rfp-core/src/math/nan.rs": "e8dd58ec0f62f49ed894e9094aaa1abdb9278049dbd35462b02c036b587a515c",
+    "crates/rfp-core/src/math/tests.rs": "7c58f881a82d24069a1a21aa118e1c3378f0b7ab64cad810db65b6ac7d1b1b0d",
+    "tools/oracle/InterpolationFixtures.cs": "2a0370b3aa56645d1cf55385c9f22e59d22bd87dacda1193f3b9a16d1c165431",
+    "tools/oracle/interpolation_inputs.py": "7ae1d8d86382d01b31ea3b9b2226bd1f6f030c8ecb03ef9ab60e3e596628b596",
+    "parity/fixtures/interpolation-inputs.jsonl": "d32b94a53c2bb31298db59ba8c6aa22c3db3e393cfd7574b87c5019bcd372d64",
+    "parity/fixtures/upstream-interpolation.json": "8058e64e18de6376027abd6ffd73a10d8f8f219f16849dc77a656c8d4052cb72"
+  },
+  "repository_tests": {
+    "debug": "1 passed; 0 failed",
+    "release": "1 passed; 0 failed",
+    "exact_command": "cargo test --locked -p mfp-core [--release] --lib math::tests::marked_and_generated_nan_interpolation_matches_original_bits -- --exact",
+    "input_semantics_match_independent_corpus": true,
+    "original_output_bits_match_independent_dotnet_trace": true
+  }
+}

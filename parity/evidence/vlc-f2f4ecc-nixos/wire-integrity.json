@@ -1,0 +1,12 @@
+{
+  "frames": 3852,
+  "commands": 23112,
+  "raw_bytes": 231114,
+  "raw_matches_full_jsonl": true,
+  "all_frames_terminated": true,
+  "timestamps_monotonic": true,
+  "duration_seconds": 41.57914455200002,
+  "first_low3200_frame": 1868,
+  "first_later_high6799_frame": 2966,
+  "sha256": "e924996e6d0d6e3ccbae6a2fb8af14096b57ab7f4742ac6e2f57e49563125cf5"
+}

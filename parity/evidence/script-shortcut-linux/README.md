@@ -1,0 +1,15 @@
+# Native script-loading shortcut
+
+The shortcut editor offers `Axis::Script::Load` with an absolute script path. Single-axis scripts target the selected axis. Embedded axes target their configured device axes. The shortcut waits for the playback owner to apply the script before continuing with the next action. [Public feature notes](https://www.patreon.com/yoooi/posts/multifunplayer-122740969)
+
+The regression fixture uses GPUI, real mpv and a kernel Serial PTY. It verifies the configured path after restart, missing and empty files, an unsupported axis, a loaded locked axis and an initially empty locked linked axis. It checks the active filename, exact seek commands and bounded TCode motion. The locked batch exercises a writable axis ahead of a locked axis to detect partial application.
+
+Independent review reproduced several defects during development. An unsupported-only file cleared the active script and sent its chained seek. An already-loaded locked axis held its script while sending the chained seek. A later build allowed a linked source to fill an initially empty locked target before its own explicit script. The linked case exposed a distinct false success even after the original lock rejection was fixed. [Unsupported file capture](prior/unsupported-cleared.png) · [Already loaded lock](prior/loaded-lock.json) · [Linked lock](prior/linked-lock.json)
+
+Earlier builds also rejected a valid disabled numeric action with the same name, then used the path dialog for a registered C# numeric action with that name. Both issues have separate regression evidence. The first GUI runs exercised the earlier test's crop and single-connection capture failures. [Legacy profile](prior/legacy-profile.json) · [Earlier numeric dialog](prior/legacy-plugin-numeric-dialog.png) · [Wrong path dialog](prior/legacy-plugin-path-dialog.png) · [Initial paint failure](prior/filter-paint.log.gz) · [Capture restart failure](prior/capture-reopen.log.gz)
+
+The final reviewed executable has SHA256 `d1e46ba8cede0def1ae185b616a95dd2f8acb6160b230ec672e1b23c144f7d25`. On X11 the incompatible files and loaded lock preserved the existing script and stopped the following seek. The initially empty locked linked axis received its explicitly assigned script. L0 and L1 reached `3200` and `6799` respectively. An independent replay accepted 11,694 recorded commands through SR6 with all six final targets exact. [Script path editor](reviewed/script-path-configured.png) · [Wire audit](reviewed/wire-audit.json) · [SR6 transcript](reviewed/sr6.txt)
+
+The same build showed a byte-identical numeric dialog for the registered legacy C# action. The plugin received the exact bits of negative zero on the Serial gesture and the exact bits of `0.5` after the numeric edit. The edited setting persisted. Manual multi-file drop and native clipboard regressions passed on the same executable. [Numeric dialog](reviewed/legacy-numeric-dialog.png) · [Plugin receipt](reviewed/plugin-editor.json)
+
+The final build passed strict Clippy and 274 active workspace tests. The NixOS and Wayland runs for this milestone and interchange with the private final-version shortcut format remain open.

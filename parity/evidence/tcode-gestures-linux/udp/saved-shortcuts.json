@@ -1,0 +1,88 @@
+[
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "rising"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::rising",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "falling"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::falling",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "axis_threshold",
+      "threshold": 0.5,
+      "mode": "both"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::both",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "KNOB",
+    "trigger": {
+      "kind": "button_release"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::release",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "button": "MARK",
+    "trigger": {
+      "kind": "button_press"
+    },
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": [
+      {
+        "name": "TCodeProbe::barrier",
+        "value": null,
+        "enabled": true
+      }
+    ]
+  }
+]

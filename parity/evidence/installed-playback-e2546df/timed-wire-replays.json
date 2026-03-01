@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "elfSha256": "00dc1fb28b4c92e40032e73fef1cce0f75514b24e1b90cddba2b4322d1b0ffd2",
+  "firmware": "SR6",
+  "priorityPlaybackCommands": 370434,
+  "cases": {
+    "mpv": {
+      "frames": 34680,
+      "commands": 208080,
+      "captureSeconds": 383.57551080999997,
+      "rawBytesMatch": true,
+      "replay": "PASS independent SR6 emulator: 208080 serial commands; six axes reached exact targets",
+      "replayAtRecordedCadence": true,
+      "jsonlSha256": "84d60961be149fc03048ec5982bbfe51cc0598cabe40c16d9bc441eab036687d",
+      "rawSha256": "83b5681fe9b523c20757bf626f4f6b57cff24b18dbd391699083553a7c004f59"
+    },
+    "ofs": {
+      "frames": 27059,
+      "commands": 162354,
+      "captureSeconds": 455.10858609499996,
+      "rawSha256": "766a7e0c75c3dc7ae43a37d61717edf1c99c7e4f13e1035542e4c5b64413357c",
+      "rawBytesMatch": true,
+      "seeks": [
+        {
+          "phase": "imported",
+          "seconds": 10,
+          "code": 3200,
+          "longestConsecutiveFrames": 194
+        },
+        {
+          "phase": "imported",
+          "seconds": 20,
+          "code": 6799,
+          "longestConsecutiveFrames": 188
+        },
+        {
+          "phase": "imported",
+          "seconds": 10,
+          "code": 3200,
+          "longestConsecutiveFrames": 193
+        },
+        {
+          "phase": "reopened",
+          "seconds": 15,
+          "code": null
+        },
+        {
+          "phase": "reopened",
+          "seconds": 20,
+          "code": 6799,
+          "longestConsecutiveFrames": 191
+        },
+        {
+          "phase": "reopened",
+          "seconds": 10,
+          "code": 3200,
+          "longestConsecutiveFrames": 190
+        }
+      ],
+      "replay": "PASS independent SR6 emulator: 162354 serial commands; six axes reached exact targets",
+      "replayAtRecordedCadence": true,
+      "jsonlSha256": "2d5785a8aa6b77a2e575f07d7c401033043c1f1b1f884ef18ac7ce1c63790289"
+    },
+    "scan": {
+      "frames": 3277,
+      "commands": 19662,
+      "captureSeconds": 35.877047218999905,
+      "rawSha256": "cb8247570f2143cb732cb4c1e2920b03efc1035add809bc5089ec6d5f64f5bb0",
+      "rawBytesMatch": true,
+      "replay": "PASS independent SR6 emulator: 19662 serial commands; six axes reached exact targets",
+      "replayAtRecordedCadence": true,
+      "jsonlSha256": "de79277daab3a620936547ba9b9b9173f334985ecb0b51f44fe6e7c7ef128ae1"
+    }
+  }
+}

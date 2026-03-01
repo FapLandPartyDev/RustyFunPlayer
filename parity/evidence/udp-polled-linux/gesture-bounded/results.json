@@ -1,0 +1,9 @@
+[
+  {
+    "button": "UDP-REVIEW",
+    "name": null,
+    "enabled": true,
+    "handle_repeating": false,
+    "actions": []
+  }
+]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/source/tools/gui/smoke_window_location_x11.py", line 269, in <module>
+    exercise(options)
+    ~~~~~~~~^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/source/tools/gui/smoke_window_location_x11.py", line 199, in exercise
+    ui.wait(lambda: not can_resize(ui), "window manager disables interactive resizing by default")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/node/.t3/projects/multifunplayer-linux/.artifacts/window-resize.ZzGLl9uQ/source/tools/gui/smoke_x11.py", line 36, in wait_for
+    raise AssertionError(f"Timed out waiting for {description}")
+AssertionError: Timed out waiting for window manager disables interactive resizing by default

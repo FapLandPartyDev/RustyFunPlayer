@@ -1,0 +1,58 @@
+{
+  "source_commit_checked": "30d4129cf165d62583ef0d3afa8a706fdeb10682",
+  "original_reference_archive": "reference/windows-1.32.1/native-serial-outputs/mfp-1.32.1-serial-output-96dpi.tar.xz",
+  "original_reference_archive_sha256": "7db781325e05016d3ded365d5151cfd04c537861043ba5fd3a96e02b0302927e",
+  "original_reference_member": "output-serial-0-fields.png",
+  "original_reference_report_excerpt_sha256": "ad3298fde49cc25759f508ee57696302cea89fa4028dad1a42bc62a30d6b8f14",
+  "original_member_byte_matches_full_capture": true,
+  "viewport_pixels_lossless_and_write_timeout_row_complete": true,
+  "comparison": "pairs/serial-settings/windows-linux-retained-viewport.png",
+  "comparisonSha256": "24daf8878fc350d87e357f4351bf8a6266e80db4e9577d0c4e1ecd0d56ef3b19",
+  "completeFullCapturePair": "pairs/serial-settings/windows-linux.png",
+  "viewports": [
+    {
+      "platform": "windows",
+      "fullSource": "original-verified/serial-settings/client.png",
+      "fullSourceSha256": "cc2568d10a3728086991c14d3d9bc655b3e7338f47042d7fd76b8555a57121b2",
+      "fullSize": [
+        175,
+        318
+      ],
+      "sourceCropBounds": [
+        0,
+        6,
+        175,
+        249
+      ],
+      "viewport": "pairs/serial-settings/windows-retained-viewport.png",
+      "viewportSha256": "26b6e3122a0b0ea9ccc68218e212da80f9f64c254e131de3a7fec9560e3c2706",
+      "viewportSize": [
+        175,
+        243
+      ],
+      "includedWriteTimeoutUnderlineY": 248
+    },
+    {
+      "platform": "linux",
+      "fullSource": "serial/primary-advanced.png",
+      "fullSourceSha256": "0876d570af8de8b70659ae16081fc2ce6536ae42374943d45c8fef0cfad53a9e",
+      "fullSize": [
+        175,
+        276
+      ],
+      "sourceCropBounds": [
+        0,
+        0,
+        175,
+        243
+      ],
+      "viewport": "pairs/serial-settings/linux-retained-viewport.png",
+      "viewportSha256": "47b5746a05f2b6099b3d0291912e031c9a53cc410ad3092bc766da178d25d825",
+      "viewportSize": [
+        175,
+        243
+      ],
+      "includedWriteTimeoutUnderlineY": 238
+    }
+  ]
+}

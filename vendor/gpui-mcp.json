@@ -1,0 +1,16 @@
+{
+  "CorePatch": {
+    "File": "vendor/gpui-pre-mcp.patch",
+    "Sha256": "f67d4172064b68939d54a60a478a8174e3c2820230d79b9c877d0d022415b6c8"
+  },
+  "Renderer": {
+    "Crate": "gpui-pre-wgpu",
+    "Version": "0.3.12",
+    "Archive": "reference/vendor/gpui-pre-wgpu-0.3.12.crate",
+    "Sha256": "dc76608d385f6d0dcbad44504b1bf669dac3b7d7ffa2885acdb7c1c358caf852",
+    "Patch": {
+      "File": "vendor/gpui-pre-wgpu-snapshot.patch",
+      "Sha256": "be8c40fbafe09f244c745d89e0db2639154bc261273c7c1890bf903572c83fe7"
+    }
+  }
+}

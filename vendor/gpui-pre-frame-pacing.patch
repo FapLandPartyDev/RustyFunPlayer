@@ -1,0 +1,82 @@
+diff --git a/src/window.rs b/src/window.rs
+index bc6abf2..f5e91fc 100644
+--- a/src/window.rs
++++ b/src/window.rs
+@@ -1275,6 +1275,7 @@ pub struct Window {
+     pub(crate) appearance_observers: SingleSubscriberSet<AnyObserver>,
+     pub(crate) button_layout_observers: SingleSubscriberSet<AnyObserver>,
+     active: Rc<Cell<bool>>,
++    inactive_frame_interval: Rc<Cell<Option<Duration>>>,
+     visibility: WindowVisibility,
+     pub(crate) visibility_observers:
+         SingleSubscriberSet<Box<dyn FnMut(WindowVisibility, &mut Window, &mut App) -> bool>>,
+@@ -1717,6 +1718,7 @@ impl Window {
+         let text_system = Rc::new(WindowTextSystem::new(cx.text_system().clone()));
+         let invalidator = WindowInvalidator::new(handle.window_id());
+         let active = Rc::new(Cell::new(platform_window.is_active()));
++        let inactive_frame_interval = Rc::new(Cell::new(inactive_frame_interval));
+         let visibility = platform_window.visibility();
+         #[cfg(feature = "profiler")]
+         profiler::journal::record_window_visibility(handle.window_id(), visibility);
+@@ -1891,6 +1893,7 @@ impl Window {
+             let input_rate_tracker = input_rate_tracker.clone();
+             let mut deferred_force_render = false;
+             let mut frame_pacer = FramePacer::default();
++            let inactive_frame_interval = inactive_frame_interval.clone();
+             move |request_frame_options| {
+                 #[cfg(feature = "profiler")]
+                 let (_foreground_turn, window_id) = {
+@@ -1953,6 +1956,7 @@ impl Window {
+                     || needs_present.get()
+                     || high_rate_input;
+ 
++                let inactive_frame_interval = inactive_frame_interval.get();
+                 let should_throttle = !request_frame_options.require_presentation;
+                 let inactive_without_high_rate_input =
+                     should_throttle && !active.get() && !high_rate_input;
+@@ -2399,6 +2403,7 @@ impl Window {
+             appearance_observers: SingleSubscriberSet::new(),
+             button_layout_observers: SingleSubscriberSet::new(),
+             active,
++            inactive_frame_interval,
+             visibility,
+             visibility_observers: SingleSubscriberSet::new(),
+             hovered,
+@@ -3208,6 +3213,13 @@ impl Window {
+         self.active.get()
+     }
+ 
++    /// Changes the frame interval limit for an inactive window immediately.
++    /// Pass `None` to disable the inactive-window limit.
++    pub fn set_inactive_frame_interval(&mut self, interval: Option<Duration>) {
++        self.inactive_frame_interval.set(interval);
++        self.refresh();
++    }
++
+     /// Returns whether this window is considered to be the window
+     /// that currently owns the mouse cursor.
+     /// On mac, this is equivalent to `is_window_active`.
+@@ -4463,7 +4475,10 @@ impl Window {
+         result
+     }
+ 
+-    pub(crate) fn with_element_opacity<R>(
++    /// Multiplies the element opacity while running `f`. This method should only be
++    /// called during the prepaint or paint phase of element drawing.
++    // RustyFunPlayer maintenance: public, see `element_opacity`.
++    pub fn with_element_opacity<R>(
+         &mut self,
+         opacity: Option<f32>,
+         f: impl FnOnce(&mut Self) -> R,
+@@ -4555,8 +4570,10 @@ impl Window {
+ 
+     /// Obtain the current element opacity. This method should only be called during the
+     /// prepaint phase of element drawing.
++    // RustyFunPlayer maintenance: public, so an element drawn elsewhere can
++    // carry the opacity of the place it stands for.
+     #[inline]
+-    pub(crate) fn element_opacity(&self) -> f32 {
++    pub fn element_opacity(&self) -> f32 {
+         self.invalidator.debug_assert_paint_or_prepaint();
+         self.element_opacity
+     }

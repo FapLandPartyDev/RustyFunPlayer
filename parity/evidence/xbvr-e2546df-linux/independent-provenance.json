@@ -1,0 +1,123 @@
+{
+  "sourceCommit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "releaseSubject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "archive": "/tmp/mfp-x64-e2546df.Xkx5bJOm/vm/stage/multifunplayer-x86_64-unknown-linux-gnu.tar.gz",
+  "archiveSha256": "b591831d57c88bc5f704862753f9cbb55953dce946355d7575f88d6123980d82",
+  "liveElfSha256": "fa2a808104ff741d819a98f6e9fda9420d18d60978d7b2a5b3d53206e682792f",
+  "peerRelease": {
+    "version": "0.4.40",
+    "asset": "xbvr_0.4.40_Linux_x86_64.tar.gz",
+    "downloadUrl": "https://github.com/xbapps/xbvr/releases/download/0.4.40/xbvr_0.4.40_Linux_x86_64.tar.gz",
+    "assetDigest": "sha256:fd66c892d7f6bca917083ebf180bdda09ddc37e542bcf02d7c2a42b619d94b68",
+    "extractedPeerSha256": "c2f9668837d8b492d941527b91f16638e7cd944322e6fa0efc11c54003da0e34"
+  },
+  "inputs": {
+    "originalSeedSha256": "5c1d67d2ca7f268c4a43c57f407e6348aa5e02dfc0e1663e0cb093ef87aa27fc",
+    "restartSeedSha256": "34cd5063c8ee9fbc8a3f5e527aa6c5655bd51037fec07f4993d3c4d0ab048ca2",
+    "movieSha256": "b67bde1aa349859a9bdc6d35cf5f8c4cd4800cc734cbd47be863b1eabb154405",
+    "funscriptSha256": "c0c7a43446ef6dfb887f7e351f1f059abdb4fc332fbb6af40512e65934c60fbb"
+  },
+  "display": "X654 1280x1024 96 DPI",
+  "host": "native Linux x86_64, direct ELF in Ubuntu Noble PRoot",
+  "cases": {
+    "selected_only": {
+      "serverArgv": [
+        "/review/xbvr",
+        "--app_dir",
+        "/review/attempt-654/selected_only/server-state",
+        "--web_port",
+        "42807",
+        "--ws_addr",
+        "127.0.0.1:<separately chosen ephemeral port>"
+      ],
+      "playerArgv": [
+        "mpv",
+        "--no-config",
+        "--ytdl=no",
+        "--pause",
+        "--vo=null",
+        "--ao=null",
+        "--input-ipc-server=<private per-mode socket>",
+        "http://127.0.0.1:42807/api/dms/file/1"
+      ],
+      "desktopArgv": [
+        "/review/multifunplayer/multifunplayer"
+      ],
+      "desktopLaunches": 2,
+      "fixture": {
+        "videoId": 1,
+        "sceneId": 1,
+        "scriptId": 2,
+        "scriptSelected": true,
+        "mode": "selected_only",
+        "base": "http://127.0.0.1:42807"
+      }
+    },
+    "all_use_first": {
+      "serverArgv": [
+        "/review/xbvr",
+        "--app_dir",
+        "/review/attempt-654/all_use_first/server-state",
+        "--web_port",
+        "50895",
+        "--ws_addr",
+        "127.0.0.1:<separately chosen ephemeral port>"
+      ],
+      "playerArgv": [
+        "mpv",
+        "--no-config",
+        "--ytdl=no",
+        "--pause",
+        "--vo=null",
+        "--ao=null",
+        "--input-ipc-server=<private per-mode socket>",
+        "http://127.0.0.1:50895/api/dms/file/1"
+      ],
+      "desktopArgv": [
+        "/review/multifunplayer/multifunplayer"
+      ],
+      "desktopLaunches": 2,
+      "fixture": {
+        "videoId": 1,
+        "sceneId": 1,
+        "scriptId": 2,
+        "scriptSelected": false,
+        "mode": "all_use_first",
+        "base": "http://127.0.0.1:50895"
+      }
+    },
+    "current_file": {
+      "serverArgv": [
+        "/review/xbvr",
+        "--app_dir",
+        "/review/attempt-654/current_file/server-state",
+        "--web_port",
+        "34083",
+        "--ws_addr",
+        "127.0.0.1:<separately chosen ephemeral port>"
+      ],
+      "playerArgv": [
+        "mpv",
+        "--no-config",
+        "--ytdl=no",
+        "--pause",
+        "--vo=null",
+        "--ao=null",
+        "--input-ipc-server=<private per-mode socket>",
+        "http://127.0.0.1:34083/api/dms/file/1"
+      ],
+      "desktopArgv": [
+        "/review/multifunplayer/multifunplayer"
+      ],
+      "desktopLaunches": 2,
+      "fixture": {
+        "videoId": 1,
+        "sceneId": 1,
+        "scriptId": 2,
+        "scriptSelected": false,
+        "mode": "current_file",
+        "base": "http://127.0.0.1:34083"
+      }
+    }
+  }
+}

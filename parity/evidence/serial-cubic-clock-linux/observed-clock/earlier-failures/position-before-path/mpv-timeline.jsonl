@@ -1,0 +1,15 @@
+{"time": 854984.745172266, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 854984.745172266, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 854984.745172266, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 854984.745172266, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 854984.745172266, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 854984.745417202, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 854984.745417202, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 854984.745459247, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 854984.745486975, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 854984.745521686, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 854984.745554163, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 854984.745554163, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 854984.7455733, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000000"}}
+{"time": 854984.7455733, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-cubic-dxkg2gzm/cubic.wav"}}
+{"time": 854984.7455733, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}

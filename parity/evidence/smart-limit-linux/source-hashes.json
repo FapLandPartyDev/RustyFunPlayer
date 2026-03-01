@@ -1,0 +1,15 @@
+{
+  "assets/fonts/README.md": "e3f8ab67a920aff8be19171b004d6c8ebc3de6e1c3b8c811e0ec38215d0ec5c2",
+  "assets/fonts/smart-limit-output.svg": "d680ef9cccd74304b9620218ae56bd944e7e40c99631ce1cb5304685da014efe",
+  "assets/icons/chart-sankey-variant.svg": "d747a73a4bb1372bf2a8ba3bc3f14fb6a47eee3680e55c4f91af6d3243e489cd",
+  "assets/icons/provenance.json": "7a1f81ed74be8e155fe09c2c8087034fae97737bf8bdbb8f0e144c9b51655f49",
+  "crates/mfp-core/src/playback/engine.rs": "19c3ead8b3cba67d03d8e0cb7ba1b5b28a2e89eabd654177a89f4bd01e7b77ce",
+  "crates/mfp-core/src/playback/engine/axis_control.rs": "c12c32a1142a8332e2b40414b2c6ec46c4e6d052707ef7cc21619ca07c6c90f2",
+  "crates/mfp-core/src/playback/settings.rs": "e14065b39d96bc3d02e666926d863026f84fab0ca35be2ce8f95d42f5fb056c5",
+  "crates/mfp-ui/src/app/motion.rs": "69db5a2e3098c9effa89578d4e463246663ae7295edc55fffa0b939fc4270445",
+  "crates/mfp-ui/src/app/motion/smart_limit.rs": "4704c4643402ccad424688c7a21236716dc32e097ba5db442c7faf68096eb601",
+  "crates/mfp-ui/src/app/playback.rs": "29c809afb19649381ec7a6574868f81f5bd1635cb913d0bfc44c6ac528c1927a",
+  "crates/mfp-ui/src/app/settings.rs": "2612a132f865428925aecaf4a1a523e47db17c016087f1911c5c248197506eb0",
+  "crates/mfp-ui/src/assets.rs": "affafa2f2b47de814c02604e4d64c432533e719344266187f70935e8f2350c7e",
+  "tools/gui/serial_probe.py": "54f1dd8916e712a3c9d814d40a8bbfb9bfdf07ce61b576740dc9401c8aae3396"
+}

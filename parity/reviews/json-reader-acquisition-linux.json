@@ -1,0 +1,341 @@
+{
+  "Review": "Generic and typed JSON.NET13.0.3 streaming-reader composition",
+  "Verdict": "SCOPED PASS for the tested immediate-stop-on-IOException generic/typed acquisition and supplied DateParser boundary; FAIL for unrestricted generic post-I/O retry. Default date implementation, exact messages, configured serializer/resources and full product remain unapproved.",
+  "ReadOnly": {
+    "ProductionFilesEdited": false,
+    "RootOracleBuilt": false,
+    "SubagentsUsed": false,
+    "PrivateHarnessDirectory": "/tmp/mfp-generic-json-reader-review"
+  },
+  "Environment": {
+    "NativeRuntime": "Microsoft.NETCore.App9.0.0, explicitly --fx-version9.0.0 --roll-forwardDisable",
+    "Sdk": "9.0.100, global.json rollForward disable",
+    "NativeBuild": "Release; DebugType none; DebugSymbols false; normal default tiering",
+    "JsonMetadata": {
+      "Runtime": "9.0.0",
+      "Json": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed",
+      "Product": "13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef",
+      "Timezone": "UTC",
+      "TZ": "UTC"
+    },
+    "Rust": "rustc1.100.0 (0ef1bc386059596dada8fb65b50425aab2ea637a), LLVM23.1.5, x86_64-unknown-linux-gnu",
+    "RustProfiles": [
+      "dev unoptimized+debuginfo",
+      "release opt-level3,thinLTO,debug1"
+    ],
+    "NativeLibraries": "ICU72.1 from /tmp/mfp-native/root/usr/lib/x86_64-linux-gnu",
+    "Platform": "Linux-6.18.57-x86_64-with-glibc2.36"
+  },
+  "SourceHashes": {
+    "crates/rfp-core/Cargo.toml": "38162726ff1cbd030cc183e9d0f0194927952247bc19d61d229edfcb6c4926d7",
+    "Cargo.lock": "52be6876d388e5aaa90763c6acc936ca9e56ddf09dbb9a835d943c5a97d738b5",
+    "rust-toolchain.toml": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d",
+    "crates/rfp-core/src/script/json_reader.rs": "4ff3c3496412637e290b75ad8727a5e8263c8f9550f7d1f6d17cd147f9ac4fab",
+    "crates/rfp-core/src/script/json_reader/values.rs": "8932bee09c8a99e5d9136adba66aab81cafd06ef993dfde234e257d2ef8a23f8",
+    "crates/rfp-core/src/script/json_reader/typed.rs": "9c2df3a05fb50ef030320e8f8e2bef1a919201b061ef20947aec69dd20610a56",
+    "crates/rfp-core/src/script/json_buffer.rs": "d5369920703557e7d6cf2fd28ec14dee8a0b809e4ea38894f26dd51fd550f01e",
+    "crates/rfp-core/src/script/json_state.rs": "4e5a378bd843986b19f32fe2e536f97ffb0cdde70133c1ceb3acee993a0df585",
+    "crates/rfp-core/src/script/json_string.rs": "28eb3cd5b362b6dd3bceceaf53de7ba095a10aa55cf4b578e14eac8d4dd010e1",
+    "crates/rfp-core/src/script/json_number.rs": "d900f98abdff09f1f0dc31961306bcdfa69771f08af41244a2323f661597fbbd",
+    "crates/rfp-core/src/script/json_lex.rs": "4a1fe05d029468c751b927c572d6119d20bcc24fde74c873e251dd664ff3e94f",
+    "crates/rfp-core/src/script/text_reader.rs": "aa5ba8f7cc8569dff7323ca96efee9a1fbb99f15f97349b8645a25094d2c463e",
+    "crates/rfp-core/src/script/text_reader/decoder.rs": "375d6c5ba895d6822aa1f663c38208a76244d1b7630abe7804ef4a9971b5be5c",
+    "crates/rfp-core/src/number.rs": "0356f089aed9f350b7bc7b9bb1473d477d4b44a6eac34ba917cf17af12d02e18",
+    "crates/rfp-core/src/text.rs": "29d442384874832d2c188846599219e9ceb7bb01a4d46ce78880928439383cdc"
+  },
+  "OriginalSourceReferences": {
+    "JsonReader.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/JsonReader.cs",
+      "Sha256": "eda80d41e20e057cd0ac63c60ceb42697185217681b44fe26d09e0657b2a6672"
+    },
+    "JsonTextReader.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/JsonTextReader.cs",
+      "Sha256": "a90a4b5899e60963dabfcfabe225a7ff23c6b46e310cf18a5afe7f4ac1b4f0a0"
+    },
+    "Utilities/ConvertUtils.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/ConvertUtils.cs",
+      "Sha256": "c218a880f8450becccf0d0a9a6ac72d61e62896821ac0758d55f5355757a9645"
+    },
+    "Utilities/DateTimeUtils.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/DateTimeUtils.cs",
+      "Sha256": "50ac164a240b692bbea1eec080fe08aba3a7bf1e89734feae6dfeb60a5eac3b6"
+    },
+    "Utilities/DateTimeParser.cs": {
+      "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/0a2e291c0d9c0c7675d445703e51750363a549ef/Src/Newtonsoft.Json/Utilities/DateTimeParser.cs",
+      "Sha256": "86af1cf8a1fe84c6c0b4001d074db60cd948bd69a087012acd2f4a11c6a51fd0"
+    }
+  },
+  "Corpus": {
+    "main": {
+      "Cases": 6666,
+      "ReaderCalls": 61707,
+      "ErrorEvents": 25335
+    },
+    "date-policy": {
+      "Cases": 78,
+      "ReaderCalls": 336,
+      "ErrorEvents": 36
+    },
+    "date-reference-position": {
+      "Cases": 240,
+      "ReaderCalls": 720,
+      "ErrorEvents": 0
+    },
+    "constructor-recovery": {
+      "Cases": 28,
+      "ReaderCalls": 336,
+      "ErrorEvents": 147
+    },
+    "constructor-mixed-mode": {
+      "Cases": 168,
+      "ReaderCalls": 1428,
+      "ErrorEvents": 634
+    }
+  },
+  "TotalScopedCasesPerProfile": 7180,
+  "TotalScopedReaderCallsPerProfile": 64527,
+  "TotalScopedErrorEventsPerProfile": 26152,
+  "Results": {
+    "main": {
+      "debug": {
+        "Cases": 6666,
+        "DifferenceCases": 0,
+        "DifferentFields": {},
+        "DifferencesCaptured": 0,
+        "Operations": {
+          "G": 28595,
+          "D": 16613,
+          "S": 16499
+        },
+        "Errors": 25335
+      },
+      "release": {
+        "Cases": 6666,
+        "DifferenceCases": 0,
+        "DifferentFields": {},
+        "DifferencesCaptured": 0,
+        "Operations": {
+          "G": 28595,
+          "D": 16613,
+          "S": 16499
+        },
+        "Errors": 25335
+      }
+    },
+    "callbacks": {
+      "synthetic-debug": {
+        "Cases": 78,
+        "Differences": 0,
+        "CallbackCalls": 58
+      },
+      "synthetic-release": {
+        "Cases": 78,
+        "Differences": 0,
+        "CallbackCalls": 58
+      },
+      "date-position-debug": {
+        "Cases": 240,
+        "Differences": 0,
+        "CallbackCalls": 240
+      },
+      "date-position-release": {
+        "Cases": 240,
+        "Differences": 0,
+        "CallbackCalls": 240
+      }
+    },
+    "constructor": {
+      "constructor-retry-debug": {
+        "Cases": 28,
+        "Differences": 0
+      },
+      "constructor-retry-release": {
+        "Cases": 28,
+        "Differences": 0
+      },
+      "constructor-modes-debug": {
+        "Cases": 168,
+        "Differences": 0
+      },
+      "constructor-modes-release": {
+        "Cases": 168,
+        "Differences": 0
+      }
+    },
+    "postInputErrorRetry": {
+      "debug": {
+        "Cases": 8,
+        "DifferenceCases": 4,
+        "Ids": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "Calls": 80
+      },
+      "release": {
+        "Cases": 8,
+        "DifferenceCases": 4,
+        "Ids": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "Calls": 80
+      }
+    }
+  },
+  "Compared": [
+    "returned generic bool/typed Double exact bits/typed String rawUTF16",
+    "published token and value type; Int64/BigInteger spelling; primitive float bits including signedzero andNaN",
+    "reader state,depth,pathUTF16,quote,container,index,exceededdepth",
+    "cursor,usedbuffer,activeUTF16buffer,lineStart,lineNumber,EOF,capacity after operations",
+    "error category mapping and captured path/line/column",
+    "ordered char-read and byte-read requests/results/errors, exact consumed counts",
+    "supplied DateParser call order,rawUTF16text,absolute reference start; callback date token or typed exception retention"
+  ],
+  "NotCompared": [
+    "exact native diagnostic message text and inner exception object graph",
+    "lazy allocation before first read; unused physical buffer tail except focused post-IO controls",
+    "native default DateTime algorithm, culture/timezone or DateTimeOffset options",
+    "configured JsonSerializer, trace writer, converter/error-handler recovery and resource construction",
+    "CLR object/exception bridge,disposal,GUI/plugin/application integration"
+  ],
+  "Findings": [
+    {
+      "Id": "JSON-IO-RETRY",
+      "Status": "RETAINED FAIL",
+      "Path": "crates/rfp-core/src/script/json_reader.rs:207; script/json_buffer.rs current active-slice contract",
+      "Reproduction": "UTF8BOM + {\"a\":1} +4096spaces, byte source throws once on second read, then call Read again. Original first IOException leaves charsUsed0 but partial stale characters in physical buffer. Following calls expose StartObject,PropertyName,Integer without updating charsUsed; candidate ignores stale tail and rereads.",
+      "Evidence": "partial-input-replay-{cases,native,debug,release}.jsonl and *-differences.json",
+      "DifferenceCasesPerProfile": 4,
+      "CasesPerProfile": 8,
+      "ApplicationBoundary": "Caller explicitly stops permanently on first IOException. This avoids exercising the quirk; it does not make generic post-I/O retry equivalent."
+    },
+    {
+      "Id": "JSON-CONSTRUCTOR-STATE",
+      "Status": "FIXED AND RECHECKED",
+      "Path": "crates/rfp-core/src/script/json_reader/values.rs:71 and:88",
+      "Reproduction": "new X(]true) versus new X([)true): a failed close changes container while reader state remains ConstructorStart or ArrayStart. Original trailing ) acceptance uses state, not container.",
+      "InitialDifferenceCases": 21,
+      "InitialCases": 28,
+      "InitialEvidence": "constructor-retry-debug.jsonl retained unchanged",
+      "CorrectedEvidence": "constructor-fixed-comparison.json:28generic and168mixed-mode/chunk cases,zero both profiles"
+    },
+    {
+      "Id": "JSON-INTEGER-CLASS",
+      "Status": "FIXED AND RECHECKED",
+      "Path": "crates/rfp-core/src/script/json_reader/values.rs convert_number/small_integer",
+      "Reproduction": "- plus20zeros publishes Integer BigInteger0, not Int64; - plus380zeros exceeds original spelling380 limit.",
+      "SourceRule": "Int64TryParse counts digit length >19 as overflow after validating all digits; invalid outranks overflow; original spelling cap before BigInteger construction.",
+      "Evidence": "main numeric-classification612cases plus quick native witnesses"
+    },
+    {
+      "Id": "JSON-DATE-ERROR",
+      "Status": "BOUNDARY FIXED AND RECHECKED; DEFAULT ALGORITHM OPEN",
+      "Path": "crates/rfp-core/src/script/json_reader.rs DateParser; json_reader/values.rs quoted",
+      "Reproduction": "Microsoft millis outside valid DateTime range can throw ArgumentOutOfRangeException after post-value state change while retaining previous token/value/QuoteChar.",
+      "Evidence": "synthetic callback policies reproduce native observed outputs and errors;78cases,58callback calls/profile"
+    },
+    {
+      "Id": "JSON-DATE-REFERENCE",
+      "Status": "BOUNDARY FIXED AND RECHECKED; DEFAULT ALGORITHM OPEN",
+      "Path": "crates/rfp-core/src/script/json_string.rs read_reference; json_reader/values.rs quoted",
+      "Reproduction": "\"/Date(0+00xx)/\" root remainsString; preceding one space can becomeDate; escaped leading slash remainsString. Original offset parser mixes StringReference absolute start with relative length. Buffer shifting/chunking matters.",
+      "Evidence": "240native default-date position controls replayed through supplied date policy; exact raw text+absolute start and token state,zero both profiles"
+    }
+  ],
+  "MaintainabilityAssessment": "No additional serious complexity/readability defect demonstrated within the reviewed composition after fixes. Generic Int64 hot path avoids unnecessary token String allocation. Explicit date/error boundaries and split typed/value helpers make required source order visible. Unsupported native date/default serializer/diagnostic semantics remain explicit, not silently approximated.",
+  "Replay": "REPLAY.md",
+  "FinalPathRefactorRecheck": {
+    "ChangedSources": {
+      "crates/rfp-core/src/script/json_state.rs": {
+        "Previous": "35cdf2928b7d4842fe20bca702956c9497d9682129c27ffbf8605cf0f9232163",
+        "Current": "4e5a378bd843986b19f32fe2e536f97ffb0cdde70133c1ceb3acee993a0df585"
+      }
+    },
+    "Results": {
+      "constructor-retry-debug": {
+        "Cases": 28,
+        "Differences": 0,
+        "Calls": 336
+      },
+      "constructor-retry-release": {
+        "Cases": 28,
+        "Differences": 0,
+        "Calls": 336
+      },
+      "constructor-modes-debug": {
+        "Cases": 168,
+        "Differences": 0,
+        "Calls": 1428
+      },
+      "constructor-modes-release": {
+        "Cases": 168,
+        "Differences": 0,
+        "Calls": 1428
+      },
+      "partial-input-replay-debug": {
+        "Cases": 8,
+        "Differences": 4,
+        "Calls": 80
+      },
+      "partial-input-replay-release": {
+        "Cases": 8,
+        "Differences": 4,
+        "Calls": 80
+      }
+    },
+    "Main": {
+      "debug": {
+        "Cases": 6666,
+        "DifferenceCases": 0,
+        "DifferentFields": {},
+        "DifferencesCaptured": 0,
+        "Operations": {
+          "G": 28595,
+          "D": 16613,
+          "S": 16499
+        },
+        "Errors": 25335
+      },
+      "release": {
+        "Cases": 6666,
+        "DifferenceCases": 0,
+        "DifferentFields": {},
+        "DifferencesCaptured": 0,
+        "Operations": {
+          "G": 28595,
+          "D": 16613,
+          "S": 16499
+        },
+        "Errors": 25335
+      }
+    },
+    "Callbacks": {
+      "synthetic-debug": {
+        "Cases": 78,
+        "Differences": 0,
+        "CallbackCalls": 58
+      },
+      "synthetic-release": {
+        "Cases": 78,
+        "Differences": 0,
+        "CallbackCalls": 58
+      },
+      "date-position-debug": {
+        "Cases": 240,
+        "Differences": 0,
+        "CallbackCalls": 240
+      },
+      "date-position-release": {
+        "Cases": 240,
+        "Differences": 0,
+        "CallbackCalls": 240
+      }
+    }
+  },
+  "ReadOnlyProvenance": "No production files were edited; no repository oracle or archived prior-review project was built or edited; no agents were spawned. Only this private project and generated evidence were written."
+}

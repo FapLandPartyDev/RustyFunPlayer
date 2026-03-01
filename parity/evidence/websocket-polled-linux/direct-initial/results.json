@@ -1,0 +1,13 @@
+{
+  "mode": "direct",
+  "first_marker_dummy_bytes": 0,
+  "released_after_seconds": 0.06632068299222738,
+  "empty_pongs_drained": 0,
+  "stream_eof": false,
+  "motion": [
+    "L06799I2000\n",
+    "L03200I2000\n"
+  ],
+  "partial_remaining": "",
+  "exit": 0
+}

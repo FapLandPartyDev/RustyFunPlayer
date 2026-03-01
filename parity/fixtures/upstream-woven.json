@@ -1,0 +1,935 @@
+{
+  "Runtime": "9.0.0",
+  "Weaver": "PropertyChanged.Fody 4.1.0 / Fody 6.9.3",
+  "Scope": "Original provider source; INotifyPropertyChanged-compatible Screen boundary; no WPF visual lifecycle",
+  "Cases": [
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fd3333333333334",
+          "Time": "3fc999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 9
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 9
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "3fe0000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fc999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 7
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 7
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 7
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 7
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "3ff0000000000000",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fc999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "0000000000000000",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 9
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "8000000000000000",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "0000000000000000",
+          "Pending": false,
+          "SyncRequests": 9
+        }
+      ]
+    },
+    {
+      "Steps": [
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 4
+        },
+        {
+          "Operation": "points",
+          "Input": null,
+          "Error": null,
+          "Value": "0000000000000000",
+          "Time": "0000000000000000",
+          "Pending": true,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 5
+        },
+        {
+          "Operation": "looping",
+          "Input": false,
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": false,
+          "SyncRequests": 6
+        },
+        {
+          "Operation": "duration",
+          "Input": "fff8000000000000",
+          "Error": null,
+          "Value": "fff8000000000000",
+          "Time": "3fb999999999999a",
+          "Pending": true,
+          "SyncRequests": 8
+        },
+        {
+          "Operation": "update",
+          "Input": "3fb999999999999a",
+          "Error": null,
+          "Value": "3fb999999999999a",
+          "Time": "3fc999999999999a",
+          "Pending": false,
+          "SyncRequests": 8
+        }
+      ]
+    }
+  ]
+}

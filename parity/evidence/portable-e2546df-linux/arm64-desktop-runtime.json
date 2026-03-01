@@ -1,0 +1,17 @@
+{
+  "driver_exit": 0,
+  "guest_archive_sha256": "c51724f23a5b9d3042ba48d00081b876faa2de6a77525e71f0cca12d1d236776",
+  "original_evidence_verified": true,
+  "case_started": true,
+  "desktop_case_passed": true,
+  "shutdown_timeout_observed": false,
+  "lifecycle_start_values": [
+    12,
+    13,
+    0
+  ],
+  "transient_start_values": [
+    0,
+    1
+  ]
+}

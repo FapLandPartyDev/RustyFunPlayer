@@ -1,0 +1,16 @@
+name: Native build dependencies
+description: Install the Linux GUI and serial development libraries used by tests and delivery.
+runs:
+  using: composite
+  steps:
+    - name: Install Linux libraries and integration peer
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y \
+          pkg-config libfontconfig-dev libfreetype-dev libxkbcommon-x11-dev \
+          libwayland-dev libxcb1-dev libxcb-xkb-dev libxcb-shape0-dev \
+          libxcb-xfixes0-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
+          libvulkan-dev libudev-dev libasound2-dev mpv \
+          mesa-vulkan-drivers xvfb xauth openbox python3-xlib python3-pil

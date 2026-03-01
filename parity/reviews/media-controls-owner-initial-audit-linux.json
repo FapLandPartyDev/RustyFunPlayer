@@ -1,0 +1,51 @@
+{
+  "combined_verdict": "FAIL",
+  "canonical_control_calculations": "PASS",
+  "owner_frozen_verdict": "FAIL",
+  "raw_chapter_construction": "FAIL",
+  "product_verdict": "FAIL",
+  "commit_approved": false,
+  "controls_sha256": "90455f2fa6e5c5fe481e438438c5e8ac17df70b57330aacfffa8187b3de5f5dd",
+  "owner_sha256": "9acf0bd33f696ae8f1b68cda9cf174d103b54ae13497f2470b5fd44b26419700",
+  "sequences_per_profile": 31745,
+  "steps_per_profile": 562168,
+  "calculations": {
+    "debug": {
+      "sequences": 23553,
+      "steps": 365560,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 23553,
+      "steps": 365560,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "callbacks": {
+    "debug": {
+      "sequences": 8192,
+      "steps": 196608,
+      "differences": 0,
+      "examples": []
+    },
+    "release": {
+      "sequences": 8192,
+      "steps": 196608,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "owner_defects": [
+    "over-budget command starvation",
+    "public watch read guard stalls motion",
+    "same-owner callback queue/wait deadlock",
+    "terminal cause only observed on owner join"
+  ],
+  "reproduced_profiles": [
+    "debug",
+    "thin-LTO Release"
+  ],
+  "new_parent_fixes": "Not reviewed by this frozen report"
+}

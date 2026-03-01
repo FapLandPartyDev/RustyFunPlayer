@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-18T15:53:41.313698+00:00",
+  "sources": {
+    "crates/mfp-core/src/script/matching.rs": "822a248faeeb10a94980823f5bd52f414e31621879569d04635a16d72944c7ef",
+    "crates/mfp-adapters/src/script_directory.rs": "e08e9c250484749144779de8efc23cb3e9d3bebeca97c238c8057c401eb55e5b",
+    "crates/mfp-core/src/script/repository.rs": "a06b1b1a4cd31497ea538ba305fac9e9e06dfb64d3d95b6a48cf790d981fee4f"
+  },
+  "independent_probe_binary_sha256": "cf0217074f9005c4a5523b6487e4411cdcc12caf62ff8543e100a60546a2723e"
+}

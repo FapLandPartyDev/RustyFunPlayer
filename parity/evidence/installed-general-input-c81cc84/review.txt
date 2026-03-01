@@ -1,0 +1,14 @@
+PNG files CRC verified 33 {'native-error-display': 16, 'native-general-orientation': 7, 'native-keyboard-x11': 1, 'native-logging': 6, 'native-mouse-x11': 3}
+layout horizontal-mpv-and-l0.png (1200, 410)
+layout horizontal.png (1200, 316)
+layout vertical.png (600, 408)
+layout settings-vertical.png (500, 275)
+layout settings-horizontal.png (500, 275)
+layout playback/horizontal-playing.png (1200, 316)
+orientation successive exact L0 plateaus [(3200, 2228, 192, 2743), (6799, 217, 2944, 3160)]
+actual mpv native seeks 5 and 15 seconds. Horizontal playing capture shows both MPV and Serial connected.
+logging verified UTC records, UI+JSON options, one real malformed script at Error, persisted live Off and no further Info outputs
+error witness shows earlier notification during hover, distinct queued-while-minimizing restored details, reuse of dialog, and persisted None settings
+mouse first exact signed axes and wheel records ['[MouseAxis:MouseWheel:3FE199999999999A:0000000000000000:True]', '[MouseAxis:MouseHorizontalWheel:3FD999999999999A:0000000000000000:True]', '[MouseAxis:X:3FD0000000000000:0000000000000000:False]', '[MouseAxis:Y:BFD0000000000000:0000000000000000:False]'] log SHA256 59228ee9501a1d3e2f264a6cd74f673ebef580f23dd006bf2e8e769fb9df7ce4
+mouse restarted exact signed axes and wheel records ['[MouseAxis:MouseWheel:3FE4000000000000:0000000000000000:True]', '[MouseAxis:MouseHorizontalWheel:3FD999999999999A:0000000000000000:True]', '[MouseAxis:X:3FD0000000000000:0000000000000000:False]', '[MouseAxis:Y:BFD0000000000000:0000000000000000:False]'] log SHA256 e5d36ad0467562deb87405a0e6c53faee95c0afee69840b7896b2fcef2c1f171
+keyboard retained exact C# global input prefix. Capture selector/persistence and second session not reached.

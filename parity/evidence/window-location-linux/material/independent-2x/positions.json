@@ -1,0 +1,21 @@
+{
+  "initial": [
+    340.0,
+    314.5
+  ],
+  "saved": [
+    60.5,
+    93.5
+  ],
+  "first_settings": {
+    "remember": true,
+    "origin": [
+      60.5,
+      93.5
+    ]
+  },
+  "disabled_settings": {
+    "remember": false,
+    "origin": null
+  }
+}

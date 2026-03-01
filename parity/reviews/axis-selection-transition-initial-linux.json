@@ -1,0 +1,203 @@
+{
+  "scope": "Read-only adversarial selection-transition review, initial concrete Rust candidate versus original TabControl.xaml and pinned WPFv9 input/easing source. Independent native high-rateLinux captures. No original runtime matched-animation frames.",
+  "verdict": "FAIL: interrupted held-mouse release undoes newer keyboard selection. Several source/observedLinux transition properties match; no full transition/product approval.",
+  "production_edits": false,
+  "root_oracle_builds": false,
+  "subagents": false,
+  "frozen": {
+    "binary": "2fa545087ad0a201fb0d15c273c7c2273719a75fbf24a4bc3e0a8aa3a5c25fc9",
+    "axis_source": "0982fb0bbf823383fa47e03bbf582b1020d1296d1f351ae978ac46a0fd6bfc2e",
+    "app_source": "d7dcb93cd98d022b215cfb8b606b23e97433b622e8a1d048cad470aa27dda862",
+    "original_xaml": "7082bf8e40b3c846f893ee61fb7d31fd13f9bc9d9c697c81e96e4060752737ed"
+  },
+  "environment": {
+    "native": "Owned Xvfb:214 through pinned proot+xkbcomp, Openbox, Mesa25llvmpipe, minimal fontconfig,600x480client. GPUI debug binary copied before capture.",
+    "time": "Host Python perf_counter timestamps surround X11 reads and event server-sync; actual Rust Instant start/paint/presentation timestamps are not exposed. No host-time claim is originalWPF animation-clock proof.",
+    "reference": "Untouched MFP1.32.1 Themes/TabControl.xaml and official WPFv9 source. No new Windows UI execution."
+  },
+  "findings": [
+    {
+      "id": "mouse-release-reselects-old-tab",
+      "severity": "high",
+      "status": "FAIL",
+      "source": "snapshot/app.rs on_mouse_down and unconditional on_click both call select_axis. Same-index timestamp guard cannot protect a release after selection changes elsewhere.",
+      "minimal_native_events": [
+        {
+          "ms": 0.2,
+          "event": "MouseDownL1, hold button"
+        },
+        {
+          "ms": 60.1,
+          "event": "Right selectsL2"
+        },
+        {
+          "ms": 140.1,
+          "event": "MouseUp over originalL1"
+        }
+      ],
+      "actual": "Final selectedL1; L2 transition is interrupted and L1 transition restarts on release.",
+      "expected_source_contract": "TabItem selects/focuses on MouseLeftButtonDown and focus arrival; no MouseLeftButtonUp selection override in TabItem, TabControl or Selector. Release should not undo newerL2 selection.",
+      "evidence": "native/held-keyboard-interrupt/final.png, underline-frames.png and frames.json.",
+      "fix_guidance": "Root should exclude Mouse ClickEvent from redundant click selection while preserving existing nonmouse activation until separately reviewed. ClickEvent also has Touch: Keyboard-only filtering would introduce another regression."
+    }
+  ],
+  "observed_checks": {
+    "frames": 867,
+    "scenarios": 6,
+    "frame_read_interval": "Approximately4ms median; application paints fewer unique widths (roughly60Hz), captured repeated frames are retained.",
+    "center": "Every observed active underline has exact alpha-centroid at tab center under default96DPI colors. Fractional widths appear; no layout-width quantization steps substituted for path paint.",
+    "curve": "Interior unique-width observations are consistent with200ms sine-ease shape after unknown input/render/presentation offset; curve inferred starts/widths/rawRGB strips retained. This is not rawDoubleAnimation-value or original timing equivalence.",
+    "background": "No selected background appears in sampled transition frames before final tint. First tint approximately222\u2013240ms after host input for ordinary clicks, including unknown event/render latency. Source complete predicate is exactDuration>=200ms; native data does not establish original wall-clock deadline parity.",
+    "release": "Normal60ms release and350ms held release keep original animation; no same-index restart.",
+    "reclick": "Second down/up of same tab at80/100ms does not restart transition.",
+    "interruptions": "Separate clickL1\u2192L2 and keyboardRight\u2192Right abandon old underline and endL2. HeldMouse+Right+release case fails as above.",
+    "geometry": "Existing settled46\u00d736tab and2px underline preserved at captured96DPI; no dimensions moved during animation.",
+    "liveness": "All six scenarios ran sequentially, native window remained responsive and final capture succeeded. Render code requests animation frames only while incomplete; no source-level endless animation request found."
+  },
+  "stats": {
+    "short-click": {
+      "frames": 145,
+      "median_capture_interval_ms": 3.999434062279761,
+      "final_axes": [
+        1
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 11.626907317641468,
+        "median": 12.01536380444827,
+        "maximum": 16.27899222388581,
+        "unique_interior_width_frames": 5
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 96.06505301780999,
+      "first_tinted_background_sample_ms": 240.06729701068252,
+      "last_pre_tint_sample_ms": 236.07575602363795,
+      "unique_widths": 9
+    },
+    "held-click": {
+      "frames": 145,
+      "median_capture_interval_ms": 3.9995384868234396,
+      "final_axes": [
+        1
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 11.138709947050259,
+        "median": 13.794995079873718,
+        "maximum": 14.725774750911597,
+        "unique_interior_width_frames": 8
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 15.276196994818747,
+      "first_tinted_background_sample_ms": 221.89118899405003,
+      "last_pre_tint_sample_ms": 219.39755009952933,
+      "unique_widths": 14
+    },
+    "same-tab-reclick": {
+      "frames": 145,
+      "median_capture_interval_ms": 4.000132030341774,
+      "final_axes": [
+        1
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 10.771763825926016,
+        "median": 14.556733113989559,
+        "maximum": 18.391223674041186,
+        "unique_interior_width_frames": 8
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 20.27011092286557,
+      "first_tinted_background_sample_ms": 225.14100896660239,
+      "last_pre_tint_sample_ms": 221.08898393344134,
+      "unique_widths": 14
+    },
+    "rapid-other-tab": {
+      "frames": 144,
+      "median_capture_interval_ms": 3.999363980256021,
+      "final_axes": [
+        2
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 92.8870612678336,
+        "median": 95.5184480305112,
+        "maximum": 98.05925521380917,
+        "unique_interior_width_frames": 8
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 100.38450302090496,
+      "first_tinted_background_sample_ms": 304.5944150071591,
+      "last_pre_tint_sample_ms": 301.28802405670285,
+      "unique_widths": 14
+    },
+    "held-keyboard-interrupt": {
+      "frames": 144,
+      "median_capture_interval_ms": 3.9960109861567616,
+      "final_axes": [
+        1
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 77.38771085156966,
+        "median": 79.17603171353971,
+        "maximum": 81.40392901245826,
+        "unique_interior_width_frames": 3
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 94.00415502022952,
+      "first_tinted_background_sample_ms": null,
+      "last_pre_tint_sample_ms": null,
+      "unique_widths": 5
+    },
+    "keyboard-interrupt": {
+      "frames": 144,
+      "median_capture_interval_ms": 3.999713924713433,
+      "final_axes": [
+        2
+      ],
+      "curve_inferred_start_ms_200ms_sine": {
+        "minimum": 89.47957227998135,
+        "median": 94.06869492337603,
+        "maximum": 95.12987173242212,
+        "unique_interior_width_frames": 8
+      },
+      "center_error_pixels": {
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "first_visible_sample_ms": 96.06742800679058,
+      "first_tinted_background_sample_ms": 308.0733169335872,
+      "last_pre_tint_sample_ms": 304.0715790120885,
+      "unique_widths": 14
+    }
+  },
+  "original_source_contract": {
+    "storyboard": "Selected ScaleX From0To1 Duration.2s SineEaseEaseOut around RenderTransformOrigin.5,.5; OpacityTo.12 atBeginTime.2 Duration0. Unselected ScaleXTo0/OpacityTo0 Duration0; border hidden when unselected.",
+    "easing": "WPF SineEase.EaseInCore=1-Math.Sin(Math.PI*.5*(1-t)); base EaseOut=1-EaseInCore(1-t). Candidate direct sin(t*pi/2) is mathematically same curve but different floating expression order and f32 geometry; exact raw source value/clock identity not established.",
+    "selection": "MouseDown\u2192SetFocus\u2192PreviewGotKeyboardFocus selection; AccessKey callsSetFocus. No TabItem Space/Enter key selection override. Focused tabs are already selected.",
+    "automation": "TabItem peer uses inherited SelectorItemAutomationPeer SelectionItem.Select, which changes selector selection; TabControl.OnSelectionChanged focuses new tab only when keyboard focus was already within. Current unconditional focus in select_axis is not complete nativeUIA semantics.",
+    "touch": "GPUI ClickEvent has Mouse/Keyboard/Touch; current touch-down/promotion order versus original remains unverified."
+  },
+  "open_limits": [
+    "First-load selected storyboard: None\u2192settled intentionally bypasses animation; original startup initialOpacity/base/clock state not captured and not approved",
+    "Original runtime matched high-rate curve/timing/background-handoff captures unavailable",
+    "Raw double easing values/clock tick quantization versus f32 monotonicInstant not proven",
+    "Theme-dependent TemplateBinding colors remain outside fixed defaultpalette evidence",
+    "Fractional DPI and render/border snapping not exercised; incomplete path literal2logical thickness versus settled styledborder may need device-space parity validation",
+    "GPU/DirectWrite AA/raster and font/absolute-layout differences remain open",
+    "Full keyboard/menu/touch/accessibility bridge and disabled/reconfigured axes not approved",
+    "Full GUI, plugin, Linux/NixOS port and first commit remainFAIL"
+  ],
+  "hash_manifest_sha256": "7de58c139cc9b20560475a29eecb337f03f570b18448a1e0e2014284ad3f971c"
+}

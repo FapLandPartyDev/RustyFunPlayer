@@ -1,0 +1,16 @@
+{
+  "peer": "OFS v3.2.0@5b0c699",
+  "last_rates": [
+    1.25,
+    1.7000000476837158,
+    1.9500000476837158
+  ],
+  "external_commanded_speed": 1.7,
+  "peer_final_playing": false,
+  "raw_matches_timed_frames": true,
+  "serial_frames": 748,
+  "l0_range": [
+    3200,
+    6799
+  ]
+}

@@ -1,0 +1,11 @@
+# Native X11 mouse shortcuts
+
+The X11 Shortcut editor captures buttons, wheel and motion gestures. The Input tab exposes the original mouse and wheel zones and maximum update rate. The integrated ELF `c43ee565` uses real XInput events to dispatch typed gestures to the existing native C# shortcut runner. [Runtime hashes](candidate/runtime.sha256) · [Native fixture](../../../tools/gui/smoke_mouse_x11.py)
+
+Independent review captured and assigned a side button and relative wheel gesture with a separate X11 client owning focus. The C# action received the exact 0.05 sample and zero elapsed time. Both assignments restored after a normal restart. Opening Settings retired an armed Hold and its release. Fresh press, release and Hold worked afterward. [Capture receipt](independent/capture-receipt.json) · [Captured gestures](independent/mouse-capture-menu.png) · [Restored bindings](independent/saved-shortcuts.json)
+
+Independent review changed the vertical wheel zone from 20 to 8 with twelve visible decrements. After restart the native absolute wheel sample changed from 0.55 to 0.625 exactly. Horizontal scroll and signed X/Y motion stayed consistent. The maintained fixture also passed a typed edit, paint and restart. [Independent settings receipt](independent/wheel-preferences.json) · [Zone at 8](independent/wheel-zone-8.png) · [Typed edit and restart](candidate/typed-edit-restart.json)
+
+The first integrated fixture sent keystrokes before the input showed focus and allowed caret paint to stand in for an edited value. Its logging check also clicked both options before confirming either had painted. The initial screenshots and failures are retained. Updated tests waited for focus and paint and passed on the same executable. The same build passed the keyboard, error, logging and real mpv-to-Serial drag-and-drop workflows. [First runs](first-fixture/) · [Rust tests](candidate/rust-tests.log.gz) · [mpv and Serial](candidate/integrated-drop.txt)
+
+This checkpoint covers X11 with virtual core pointer input, legacy wheel events, mouse-zone settings and portable C# dispatch. Physical smooth scrolling and hotplug, Wayland, gamepad, whole Input visuals and installed NixOS on this revision remain open.

@@ -1,0 +1,11 @@
+--- tools/emulator/verify.ts	2026-11-19 08:05:39.732625093 +0000
++++ .artifacts/nixos-indexed-serial-review.BOT1sdWA/verify-legacy-short-stream.ts	2026-11-20 15:11:35.112823559 +0000
+@@ -88,7 +88,7 @@
+     emulator.write(packet.data);
+   }
+   if (!live) assert.equal(commands, 180, 'Expected thirty frames on six axes');
+-  else assert(commands > 30, 'Expected multiple actual desktop motion frames');
++  else assert(commands >= 30, 'Expected multiple actual desktop motion frames');
+   assert.deepEqual([...expected.keys()].sort(), axes, 'Every configured axis must be exercised');
+   const settledAt = Math.max(performance.now() + 500, ...completion.values()) + 100;
+   while (performance.now() < settledAt) {

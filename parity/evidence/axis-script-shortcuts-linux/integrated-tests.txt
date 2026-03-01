@@ -1,0 +1,3 @@
+Workspace tests: 280 passed, 0 failed, 16 opt-in cases ignored
+PASS targeted script Clear and Reload through real mpv and Serial
+Strict workspace Clippy, Rust formatting, Ruff, actionlint and nixfmt passed.

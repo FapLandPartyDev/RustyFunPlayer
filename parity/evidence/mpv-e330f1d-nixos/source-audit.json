@@ -1,0 +1,15 @@
+{
+  "revision": "e330f1d76c78616ada2fbcc18dc5cbe62da863d3",
+  "git_archive_files": 1808,
+  "snapshot_files": 1808,
+  "snapshot_errors": [],
+  "package_selected_files": 877,
+  "package_source_files": 877,
+  "package_source_errors": [],
+  "driver_files": [
+    "tools/gui/smoke_x11.py",
+    "tools/gui/mpv.py",
+    "tools/gui/serial_probe.py"
+  ],
+  "driver_errors": []
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Independent bounded assigned/available actions split successor native review",
+  "verdict": "SCOPED PASS: ACTION-SPLIT-001 closed for tested compact layout, bounds, keyboard and real action/output regression. Full final-version visual/release/platform approval remains OPEN.",
+  "binding": {
+    "app": {
+      "action-split-bounded-app": {
+        "sha256": "d649a6fc0b51d15d99e1aecb4cbe5c1d1f23b334a9c18d421c6b16f81ec75b6a",
+        "bytes": 112554856
+      },
+      "action-split-bounded-launcher": {
+        "sha256": "4d972d5e99518f5bf30e8c6f280621652498d1e9c745ad4ba2ada2e6c24a703e",
+        "bytes": 4757
+      }
+    },
+    "managed_dll_hashes": {
+      "Mfp.PluginHost.dll": "6fa1d0a806aea3c6279e28aca4ab0e878ba9858cc1bb84858f0c2b0bef8872a2",
+      "Microsoft.CodeAnalysis.CSharp.dll": "36f5ac8da30a6107f53a2ca6509b61e284c08eb59aa1b22956d4e200e4514aa5",
+      "Mfp.PluginHost.deps.json": "2fca2d557d6c685b388ea311be93111b2278ecdc8135b70fd2edb1b812c0df2a",
+      "Mfp.PluginHost.runtimeconfig.json": "3c2d4cd37230e3f8b964d0913b8a32aff6d3965777ba6a493c4314ef8d1734fb",
+      "Microsoft.CodeAnalysis.dll": "10f489db67b8ac7489e58d392166c928302ba5698506dd652311da5d89f0a0f8",
+      "NLog.dll": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860",
+      "Newtonsoft.Json.dll": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    "fixture_sha256": "7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45",
+    "runtime": "/nix/store/1bjmccx5a8m2nmqg9kl6c5yx99i0nr4w-dotnet-runtime-10.0.15/bin/dotnet",
+    "managed": "/nix/store/l2nywv5s02mpawfr05rmwkqr48bg9hii-mfp-plugin-host-0.1.0/lib/mfp-plugin-host/Mfp.PluginHost.dll"
+  },
+  "source_editor_sha256": "9272ae3823f557650c2fd98f666690589dc9fb7617c3a6b0265226cc8457f74b",
+  "driver_sha256": "789884d3699e8733fb3012cd5dd407d0d9cf08768ffd3a862242b5e9bf9c0738",
+  "production_edits_by_reviewer": false,
+  "native_run": "Independently reran latest copied driver on owned X172/Xvfb/Openbox, isolated temporary settings, real local mpv and PTY, exact provided native.NET10.0.15 host with unchanged external SimplePlugin fixture. No builds/VM/physical devices. Both application sessions exit0; owned processes joined and X172 stopped.",
+  "layout_and_keyboard": {
+    "geometry": "geometry-proof.json",
+    "budget": "104px combined list space, minimum24px each, default52px each,6px divider; maximum assigned80px. Settings dialog fixed590x496 and nonresizable in this scope.",
+    "bounds": "Actual divider at428px maximum and372px minimum; assigned label center357 and available target473/417 remain inside client. Independent screenshots show all assigned row controls and available assign button fully visible.",
+    "keys": "Native driver passed pointer clamping\u00b128px, Home equal split, Down+8px and Up-8px return; source clamps every resize to24..80. Focus obtained by pointer; Tab-only reachability not separately exercised.",
+    "accessibility": "Source sets Role::Splitter, descriptive aria_label and tab_stop. No AT runtime/range-value semantics acceptance."
+  },
+  "real_workflow": [
+    "Native serial capture RESET binding, assign unchanged C# HelloWorld::ResetAfter::Set and configure stored numeric6.25.",
+    "Replace native gesture with REBOUND; original gesture no longer acts. Actual mpv receives one zero seek when correct action fires, then native Serial reaches L03200.",
+    "Disable action, normal close/restart; no action on settings load/disabled trigger; re-enable action and actual mpv\u2192Serial output recurs.",
+    "Saved first-session binding exactly REBOUND/numeric6.25/enabledfalse. Driver independently asserts re-enabledtrue saved after second session. Raw primary final settings file is temporary; its guard result and screenshots are retained."
+  ],
+  "mpv_raw_checks": {
+    "gui-wire.jsonl": {
+      "complete_newline": true,
+      "time_pos_controls": [
+        [
+          "set_property",
+          "time-pos",
+          "0.0000"
+        ]
+      ]
+    },
+    "gui-restarted-wire.jsonl": {
+      "complete_newline": true,
+      "time_pos_controls": [
+        [
+          "set_property",
+          "time-pos",
+          "0.0000"
+        ]
+      ]
+    }
+  },
+  "serial_wire": {
+    "frames": 4651,
+    "seconds": 47.426237900042906,
+    "raw_equals_JSONL": true,
+    "finite_monotonic": true
+  },
+  "independent_SR6_replay": {
+    "result": "PASS",
+    "frames": 4651,
+    "commands": 27906,
+    "original_timing": true,
+    "final": {
+      "L0": 0.32,
+      "L1": 0.5,
+      "L2": 0.5,
+      "R0": 0.4997,
+      "R1": 0.5002,
+      "R2": 0.5002
+    }
+  },
+  "emulator": "Unchanged pinned EroScripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353, archive+41file integrity checks. Node24.22.2; all47.426237900seconds original timing preserved,4-digit I commands only.",
+  "historical_evidence": "Old c3e4c941 clipping HOLD retained unchanged in old-HOLD-report.json and original review archive. Parent bounded-build.log includes initial PIL getcolors cap TypeError in test only; current copied driver uses full crop pixel count and independent native run passes.",
+  "original_reference_limit": "Authenticated1.32.1Settings screenshot/manifest retained; empty bindings and collapsed Actions provide frame/group context only and have no final-only splitter. No authenticated1.34.6matched view or original split defaults/limits/keyboard/persistence proof available.",
+  "limitations": [
+    "One original numeric action fixture; no full plugin API/views or all action value kinds acceptance.",
+    "Only compact590x496 light-theme layout and native host Linux/X11DPI1 tested here; no installed NixOS/other OS receipt.",
+    "Long action names, multiple scrolling rows, dark styling and screenreader interactions not separately exercised.",
+    "Split position is editor-local and resets when editor recreated; no saved-ratio claim.",
+    "Full Shortcut UI and whole application visual/function/release parity stay open."
+  ]
+}

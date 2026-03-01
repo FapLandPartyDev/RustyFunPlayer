@@ -1,0 +1,98 @@
+{
+  "scope": "Initial resizable assigned/available actions split milestone, exact old frozen ELF",
+  "verdict": "HOLD: maximum split clips available action row outside compact window; independent serial regression replay PASS",
+  "binding": {
+    "action-split-final-app": {
+      "sha256": "c3e4c941537c25a3afa0b089a65d4b9a2382a28c9bebf410358772fb3c7e0e5a",
+      "bytes": 112554856
+    },
+    "action-split-final-launcher": {
+      "sha256": "29e953a5421de15c7b9815fc9a1c782bf3807240eb414d47f57d3ec752389ab0",
+      "bytes": 4755
+    }
+  },
+  "production_edits_by_reviewer": false,
+  "independent_work": "Source inspected before patch, frozen native receipt/captures analyzed, raw/JSONL validated and all captured commands independently replayed in pinned SR6 emulator. No extra GUI/VM/build launched because the captured clipping failure is concrete and parent confirmed it.",
+  "finding": {
+    "id": "ACTION-SPLIT-001",
+    "severity": "BLOCKING for usable minimum bounds",
+    "actual": "Maximum assigned-list split puts filter near bottom and the first available-action row center beyond496px client height, so it cannot be read/activated while at that bound. Declared24px minimum is allocated outside visible window. Minimum split shows the action row.",
+    "evidence": [
+      "native/actions-divider-maximum.png",
+      "native/actions-divider-minimum.png",
+      "geometry-proof.json"
+    ],
+    "test_gap": "Old native smoke checks pointer clamping at default\u00b144 and Home/Up/Down divider movement but does not require both actual action rows to stay in viewport at both bounds.",
+    "requirement": "Budget the real compact viewport, keep usable assigned and available minimum rows visible, and add native visibility/click checks at both extremes. Parent is producing a successor; this report does not credit that new code."
+  },
+  "geometry": {
+    "actions-divider-maximum": {
+      "size": [
+        590,
+        496
+      ],
+      "divider_rows": [
+        457,
+        458,
+        459,
+        460,
+        461,
+        462
+      ],
+      "divider_center": 460,
+      "old_driver_first_result_target_center_y": 505,
+      "result_target_inside_client": false
+    },
+    "actions-divider-minimum": {
+      "size": [
+        590,
+        496
+      ],
+      "divider_rows": [
+        369,
+        370,
+        371,
+        372,
+        373,
+        374
+      ],
+      "divider_center": 372,
+      "old_driver_first_result_target_center_y": 417,
+      "result_target_inside_client": true
+    }
+  },
+  "keyboard_and_drag_scope": "Observed old source supported pointer drag,8px Up/Down, Home equal split, clamp24..112/default68 in a136px combined budget. Producer native workflow completed those divider assertions and later assigned/configured/replaced/re-enabled real action. Independent native keyboard execution was not rerun. Semantic separator role/value metadata was absent in the old read; successor adds role, uncredited here.",
+  "regression_evidence": {
+    "producer_log": "workflow-first.log",
+    "producer_actual": "Real mpv, native serial gesture capture/replacement, unchanged external C# ResetAfter numeric action, disabled action after restart and re-enable path were reported passing; copied saved bindings and mpv raw command streams corroborate target scope.",
+    "external_plugin_pin": "Producer driver asserts SimplePlugin fixture SHA7900991e3179e37e522a913dd8afba3b28f0a28cd244e4ae0fb30c85ef482e45. Exact helper assembly/plugin temporary file not separately retained in this old run; no broader plugin compatibility inference.",
+    "independent_emulator": {
+      "result": "PASS",
+      "frames": 4453,
+      "commands": 26718,
+      "original_timing": true,
+      "final": {
+        "L0": 0.32,
+        "L1": 0.5,
+        "L2": 0.5,
+        "R0": 0.4993,
+        "R1": 0.4981,
+        "R2": 0.4989
+      }
+    },
+    "raw_JSONL": "Exact reconstruction matched all native serial bytes; finite monotonic original timestamps; all frames replayed over45.32421074609738seconds.",
+    "emulator": "Unchanged EroScripts/osr-emu15a0c58793ebecba599a2c2cd9e2a12166ce6353; upstream archive SHA and41 installed file hashes checked. Node actualv24.22.2; original timing preserved."
+  },
+  "source_provenance_limit": "Full old source/driver were not archived before parent changed worktree. Earlier direct read observations of136px budget/\u00b144px assertions are retained as excerpts, without a full-source hash claim. Copied editor/driver are explicitly under post-fix-source-not-tested (104px/new visibility assertions); they are not bound to old ELF. Parent confirmed no immutable full pre-fix source exists. Runtime ELF and native captures remain authoritative.",
+  "original_reference": {
+    "folder": "original-1.32.1-settings-shortcut",
+    "product": "Authenticated MFP1.32.1/commit36c08fbb99ac9398a63ff1cca1bbf68cd2228a94, originalWPF/.NET9.0.0 per manifest",
+    "comparison": "Original Settings title/tab/capture/list/actions grouping provides context; capture has empty bindings and collapsed Actions, so cannot support direct comparison against native selected/expanded split. Original1.32.1source lacks this final-only splitter.",
+    "final_only_limit": "No authenticated1.34.6runtime screenshot/behavior for split defaults, limits, keyboard or persistence; native sizes are implementation choices, not proven original equivalence."
+  },
+  "other_limits": [
+    "No whole Shortcut UI visual parity claim; current capture/control layout differs from original context.",
+    "Split height is local editor state and not saved/reopened persistently; no final-version persistence contract was available.",
+    "No installed NixOS/other-platform or full release approval."
+  ]
+}

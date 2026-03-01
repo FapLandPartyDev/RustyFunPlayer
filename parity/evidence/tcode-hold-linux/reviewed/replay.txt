@@ -1,0 +1,10 @@
+{
+  "minimum_seconds": 0.575,
+  "normal_hold_elapsed_seconds": 0.581966090016067,
+  "disconnected_seconds": 0.05123540398199111,
+  "no_action_through_seconds": 0.975,
+  "reconnect_hold_elapsed_seconds": 1.112775841029361,
+  "restart_hold_elapsed_seconds": 0.6128070439444855,
+  "closed_pty_sessions": 3
+}
+PASS native GPUI Hold, exact numeric settings and restart, cancelled press after disconnect, reconnected live hold

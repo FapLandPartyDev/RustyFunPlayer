@@ -1,0 +1,5 @@
+{
+  "expected_hex": "-0x1.9999999999999p-3",
+  "actual_hex": "-0x1.9999999999999p-3",
+  "equal": true
+}

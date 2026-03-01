@@ -1,0 +1,29 @@
+{
+  "invalid-binding-syntax": [
+    "UTF8_STRING"
+  ],
+  "action-vector-as-binding": [
+    "UTF8_STRING"
+  ],
+  "invalid-nested-binding": [
+    "UTF8_STRING"
+  ],
+  "valid-external-binding": [
+    "UTF8_STRING"
+  ],
+  "binding-as-action-vector": [
+    "UTF8_STRING"
+  ],
+  "malformed-action-vector": [
+    "UTF8_STRING"
+  ],
+  "valid-then-invalid-action": [
+    "UTF8_STRING"
+  ],
+  "out-of-range-number": [
+    "UTF8_STRING"
+  ],
+  "valid-external-action-vector": [
+    "UTF8_STRING"
+  ]
+}

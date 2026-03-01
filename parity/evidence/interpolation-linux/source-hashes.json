@@ -1,0 +1,12 @@
+{
+  "assets/icons/chart-bell-curve.svg": "0dfa0bfa040ee3266db2a25194b2a77bf25f61d4e1e7c88e827eef465c8487b1",
+  "assets/icons/provenance.json": "864923868a6f67ed3a2cd2460f657eece734c00d9c6c2768157022fd6bf3e58d",
+  "crates/mfp-core/src/math.rs": "f2d2137a838ef9b0f64c158a4f5d2eee5616c1661c2d6f55dc737cc7b3773c7a",
+  "crates/mfp-ui/src/app/motion.rs": "0519a1fa5eeb5aaec509e45aa5e13697119850969a37fc58e81d5d899a9dc855",
+  "crates/mfp-ui/src/app/motion/interpolation.rs": "3071e8f72d2bf180af75430dbb640e69ec395ec7cef2656abde2c509e8b8cd84",
+  "crates/mfp-ui/src/app/motion/selection.rs": "d7f1aa2e94f8dc2ee33b95ab1888d63e81b0ed6da4e5b41bcb87849a0bb2089e",
+  "crates/mfp-ui/src/app/motion/smart_limit.rs": "068b4d298444d2952e39800fa205799ef19590b4d53b41822181657f1fcc178f",
+  "crates/mfp-ui/src/app/settings.rs": "1b64ad24664c8e9c5ce21836cb0f4e2b5f667eebb7da67ebffb6282d2ca9e74f",
+  "crates/mfp-ui/src/assets.rs": "662d588066d1d6d6bb8e4fb0f469a06798d1ba1d5dee6e21a6f3c50ec6b22bed",
+  "tools/gui/serial_probe.py": "9b511980007762145731b9688563794d642583996242fe0d294a32fe9162aad1"
+}

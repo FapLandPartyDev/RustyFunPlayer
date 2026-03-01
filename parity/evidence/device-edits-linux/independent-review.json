@@ -1,0 +1,64 @@
+{
+  "scope": "Independent native successor recheck for DEVICE-CRUD-001, genuine edits plus unchanged exact defaults",
+  "verdict": "SCOPED PASS: recorded direct-close/export/clone loss defects fixed; prior failing evidence remains historical",
+  "binding": {
+    "device-app": "b5179d4aace7d40798f588d3058553d38af71e4c3d136c154493ca13efed77c8",
+    "device-launcher": "797475f2731778a1e4b91522f4ac3c4e9db67bfab9e6c98a9bdc0eea205f2f39"
+  },
+  "checks": {
+    "immediate_step_and_export": true,
+    "directclose_stepper_saved": true,
+    "unchanged_double_bits": "3fd5555555555555",
+    "unchanged_padded_name": " Seed stroke ",
+    "plain_text_directclose": "Closed without Enter",
+    "default_and_stepper_directclose": {
+      "default": 0.25,
+      "precision": 5
+    },
+    "export_pending_text_axis_name": {
+      "Name": "CRUD seed",
+      "Axes": [
+        {
+          "Name": "R0",
+          "FriendlyName": "Clone captured",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.25,
+          "Enabled": true
+        }
+      ],
+      "OutputPrecision": 5
+    },
+    "clone_and_restart": {
+      "Name": "Cloned pending",
+      "Axes": [
+        {
+          "Name": "R0",
+          "FriendlyName": "Clone captured",
+          "FunscriptNames": [
+            "seed"
+          ],
+          "DefaultValue": 0.25,
+          "Enabled": true
+        }
+      ],
+      "OutputPrecision": 5
+    }
+  },
+  "runtime": "Owned Linux Xvfb161/Openbox, isolated config, native GPUI; no VM/heavy build",
+  "normal_exits": 5,
+  "production_edits_by_reviewer": false,
+  "source_change": "InputState observers track changed text, including silent numeric steps. Initial cached rendered values suppress unchanged focus notifications; observed source has no unconditional percent-to-float rewrite.",
+  "evidence": "Actual X11 clipboard export bytes, actual saved settings JSON after every normal close, screenshots and exact action commands retained. Original failing report /tmp/mfp-device-crud-review-9yn4mvtg/report.json retained unchanged.",
+  "limitations": [
+    "No matched original Device settings runtime visual claim.",
+    "This successor tests the targeted persistence paths and does not repeat all prior alias/axis/clipboard CRUD scenarios; the earlier positive native receipts retain their exact predecessor binding.",
+    "Current precision values3/4/5 exercised in model and save; current corrected executable not independently driven through physical Serial or a new installed NixOS guest here. Prior three-digit Serial proof remains separately scoped.",
+    "No complete malformed-input/error-recovery/import or all-preset combinations claim."
+  ],
+  "source_hashes": {
+    "device_editor.rs": "cfbcb01a4822fa73ba048febd95294d99c07ae18edc9acf7c79f271c8dc2da0e",
+    "device_catalog.rs": "c3ae2217c84202989d13845e9b1dfb3619a1f9b37ddaa70f7c6fd67576fd8dce"
+  }
+}

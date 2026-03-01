@@ -1,0 +1,96 @@
+{
+  "scope": "Independent native dark-preset/Lab Theme successor review",
+  "binding": {
+    "subject": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/theme-dark-native.ndlc3VlC",
+    "artifacts": {
+      "theme-app": {
+        "sha256": "da31d7130840bb7f4dfec6641bcefd8ed9802d5c9ebb6171aff1872a823ff922",
+        "bytes": 112339408
+      },
+      "theme-launcher": {
+        "sha256": "95938cdd125e2bc65cb0494727dc96176d8ec6488c12ebccb918517ae82e45bb",
+        "bytes": 4747
+      }
+    }
+  },
+  "verdict": "HOLD: main/theme controls functional and readable; existing Device settings warning/alias text becomes unreadable in dark",
+  "production_edits_by_reviewer": false,
+  "native": "Owned Xvfb163, isolated config, real local mpv+PTY Serial, five normal app exits/restarts; processes stopped. No VM/external services.",
+  "passing_checks": [
+    "Default light remains600x480 with white output body/f5f5f5 toolbar/fafafa workspace.",
+    "Main dark now has212121 toolbar,424242 output card,303030 workspace and readable foreground. Initial THEME-001 component-init blocker is fixed.",
+    "Actual loaded dark heatmap/curve/hover preview stay visible and compact.",
+    "Hue bar now below SV, matching pinned original default. Mouse+keyboard SV and hue alter swatches and saved primary.",
+    "Custom switch and primary/accent propagation observed; color choice/contrastHigh+Low and Home ratio1 persist across normal close/restart.",
+    "Reset and next restart restore exact default light primary/dark/adjustments/contrast/ratio.",
+    "General Settings native dark labels readable."
+  ],
+  "saved_states": {
+    "settings-1.json": {
+      "primary": 7440274,
+      "dark": true,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-3.json": {
+      "primary": 2994362,
+      "dark": true,
+      "adjust_colors": true,
+      "contrast": "high",
+      "contrast_ratio": 8.200001
+    },
+    "settings-4.json": {
+      "primary": 2994362,
+      "dark": true,
+      "adjust_colors": true,
+      "contrast": "low",
+      "contrast_ratio": 1.0
+    },
+    "settings-5.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-6.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    }
+  },
+  "pixel_checks": "pixel-checks.json",
+  "remaining_findings": [
+    {
+      "id": "THEME-006",
+      "severity": "BLOCKING for usable dark Device Settings",
+      "issue": "Warning/restart text and funscript alias chip text inherit f1f1f1 on fixed light backgrounds.",
+      "actual": "Native dark-device-settings.png shows nearly white text onffecb3 warning andeceff1 chips; aliases become effectively unreadable. Pixel colors retained.",
+      "evidence": "out/dark-device-settings.png",
+      "source": "device_editor.rs fixed warning background and alias-chip background do not choose contrasting ink.",
+      "requirement": "Choose explicit dark/light semantic surface+foreground pairs, including warning, aliases, unavailable/error messages; verify native dark text is legible while light rendering remains preserved."
+    },
+    {
+      "id": "THEME-007",
+      "severity": "Remaining original dark palette gap",
+      "issue": "Axis Status::color still uses black-alpha1f and light-mode008c1a/f00018 in dark. Original dark disabled/success/error colors are60FFFFFF/6ecc52/ff4f52; inactive indicator dots nearly disappear.",
+      "source": "axis.rs Status::color; original Color.Dark.xaml"
+    }
+  ],
+  "prior_findings": {
+    "THEME-001": "Native fixed",
+    "THEME-002": "Source now ports pinned CIELAB coefficients/steps; source-inspected, exhaustive numeric equivalence not independently proven",
+    "THEME-003": "Native fixed: hue at bottom",
+    "THEME-004": "Shared switch/checkbox accents improved; not a complete all-controls audit",
+    "THEME-005": "Native fixed: unoccluded toolbar212121"
+  },
+  "limitations": [
+    "No matched authenticated original Theme runtime screenshot; full visual acceptance stays open.",
+    "No installed NixOS/other OS result from this scope.",
+    "No all-popups/all-colors or exhaustive Lab/contrast differential claim; source archive/patch preserved for exact subject.",
+    "Captured real Serial trace is ancillary to color review; no new physical-device/emulator acceptance."
+  ]
+}

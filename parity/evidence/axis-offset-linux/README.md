@@ -1,0 +1,9 @@
+# Native TCode Axis Offset
+
+Axis Offset supports Absolute and AbsoluteJoystick, with adjustable Speed and Invert. A nonzero input repeats the original relative offset every 100 ms. Neutral input, opening Settings, or disconnecting the owning transport ends the repeat. Managed actions receive the exact binary64 values.
+
+Independent review passed on application ELF `9fe8a39aeeb811c36b8f7a671f081d5485413de6cb9e667d948d34c84115027f` and helper assembly `c7b1811f41ef02bd0bbeeeb40f7d45a27561f6b9d1aa14571d634e1082751d72`. Actual Serial tests exercised typed action filtering, the defaults, both modes, the speed entry and steppers, the 100% clamp, Invert, both Settings close routes, cancellation and persistence across restart. [Independent report](reviewed/report.json) · [Default](reviewed/offset-default-settings.png) · [Edited](reviewed/offset-absolute-speed12_5-invert.png) · [Restored](reviewed/restored-final12_5.png)
+
+The initial build clipped the bottom of the options card. The successor shows the full border at the standard 590 × 496 Settings size. Review recorded three minor differences from the reference: 13 px bottom clearance versus 20 px, 13 px labels in a fixed column versus 12 px with natural spacing, and an editable fractional percentage display. [Initial report](initial/report.json) · [Clipped card](initial/offset-default-settings.png)
+
+Maintained Serial and UDP tests passed repeat timing, neutral and disconnect cancellation, and exact typed data with Click, Hold and Drive on the successor. The unchanged SR6 emulator replayed 17,130 Serial commands at the captured timing and reached all six exact final targets. Full matched Shortcut visuals, installed NixOS for Axis Offset, and release acceptance remain open. [Serial](native/serial.txt) · [UDP](native/udp.txt) · [Live emulator replay](native/sr6-replay.txt)

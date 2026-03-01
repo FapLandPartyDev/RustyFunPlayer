@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <RollForward>Disable</RollForward>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="WovenDeviceBoundary.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/MediaResourceInfo.cs" Link="Upstream/MediaResourceInfo.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/MediaResourceInfoBuilder.cs" Link="Upstream/MediaResourceInfoBuilder.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/MediaSource/MediaResource/Modifier/IMediaPathModifier.cs" Link="Upstream/IMediaPathModifier.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/DeviceSettings.cs" Link="Upstream/DeviceSettings.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Keyframe.cs" Link="Upstream/Keyframe.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/KeyframeCollection.cs" Link="Upstream/KeyframeCollection.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs" Link="Upstream/MathUtils.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/IDeviceAxisValueProvider.cs" Link="Upstream/IDeviceAxisValueProvider.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/DeviceAxis.cs" Link="Upstream/DeviceAxis.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Utils/DeviceAxisUtils.cs" Link="Upstream/DeviceAxisUtils.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Utils/IOUtils.cs" Link="Upstream/IOUtils.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/MotionProvider/IMotionProvider.cs" Link="Upstream/IMotionProvider.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Script/*.cs" Link="Upstream/Script/%(Filename)%(Extension)"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Settings/Converters/DeviceAxisConverter.cs" Link="Upstream/DeviceAxisConverter.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Settings/GlobalJsonConverterAttribute.cs" Link="Upstream/GlobalJsonConverterAttribute.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/SplittingStringBuffer.cs" Link="Upstream/Common/SplittingStringBuffer.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/IInputGesture.cs" Link="Upstream/Input/IInputGesture.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/IInputGestureDescriptor.cs" Link="Upstream/Input/IInputGestureDescriptor.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/IInputProcessor.cs" Link="Upstream/Input/IInputProcessor.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeInputProcessor.cs" Link="Upstream/Input/TCode/TCodeInputProcessor.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeAxisGesture.cs" Link="Upstream/Input/TCode/TCodeAxisGesture.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Input/TCode/TCodeButtonGesture.cs" Link="Upstream/Input/TCode/TCodeButtonGesture.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/OutputTarget/DeviceAxisSettings.cs" Link="Upstream/OutputTarget/DeviceAxisSettings.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/OutputTarget/IUpdateContext.cs" Link="Upstream/OutputTarget/IUpdateContext.cs"/>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
+    <PackageReference Include="NLog" Version="5.5.1"/>
+  </ItemGroup>
+</Project>

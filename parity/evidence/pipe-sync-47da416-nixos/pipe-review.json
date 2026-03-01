@@ -1,0 +1,105 @@
+{
+  "scope": "Read-only independent audit of ONE already-completed Pipe subtest in parent-owned installed native NixOS guest; reviewer launched noVM",
+  "verdict": "PASS scoped installed native Pipe workflow; aggregate guest IN_PROGRESS at report snapshot",
+  "origin": {
+    "frozen": "/tmp/mfp-navigation-pipe-nixos.qqywGoel",
+    "guest_artifacts": "/home/node/.nix-portable/nix/var/nix/builds/nix-1189981-3188034523/shared-xchg/native-pipe/mfp-pipe-smoke"
+  },
+  "source_binding": {
+    "manifest_files": 2291,
+    "manifest_differences": [
+      "nix/integration-test.nix"
+    ],
+    "application_ref": "47da41679eb3d9a293671d54bb579c45207ee150",
+    "application_files": 913,
+    "application_differences": [
+      "assets/icons/README.md"
+    ]
+  },
+  "source_interpretation": "All2291manifest entries match except selected nix/integration-test.nix. Of913 application/native/vendor/assets/license/Cargo files against47da416, only assets/icons/README.md differs: missing later3line provenance paragraph. All executable code/assets match47da416. Frozen navigation test is older and differs from maintained47da416; saved exactdiff, no aggregate/navigation approval.",
+  "package": {
+    "path": "/home/node/.nix-portable/nix/store/m6xn1f6im1sgpyd6qjd9qal8gykas7k1-source",
+    "files": 931,
+    "differences": []
+  },
+  "boot_binding": {
+    "vm": "/home/node/.nix-portable/nix/store/4a5iikisabnm28v20v8kk7vz36fjs7rj-nixos-vm",
+    "system": "/home/node/.nix-portable/nix/store/jbg9grg95wgh324drvz774zw0fa638sv-nixos-system-machine-test",
+    "installed": "/home/node/.nix-portable/nix/store/9qzlq4bak2iqq5mfiikqxv4ihg5v9cis-multifunplayer-0.1.0/bin/multifunplayer",
+    "wrapper_sha256": "4cc55f890bf52116a6e5e745b3f75884d561912d4d8147c7a59da78e3340e46f",
+    "elf_sha256": "92b64b3e8a792ea704f0466fe2c40176d8230b1be3c7b8f237817c95e8a5eab9",
+    "start_script_sha256": "f1a3c8cd88c5e852e2c0e0c45bb5f0db8bc10ee317dfc8dfc039fab153968fdb"
+  },
+  "installed_fixture_binding": {
+    "files": 17,
+    "differences": [],
+    "detail": "independent-binding.json"
+  },
+  "runtime": {
+    "UID": 1000,
+    "runuser_pid": 944,
+    "guest_session_kernel_seconds": [
+      44.357941,
+      184.928897
+    ],
+    "driver_subtest_started": 216.17,
+    "driver_subtest_completed": 357.16,
+    "duration_seconds": 140.99,
+    "package_is_ELF": true,
+    "graphics": "native LinuxGPUI with Nix-provided Xvfb+Mesa lavapipe; noWine"
+  },
+  "capture": {
+    "frames": 4065,
+    "commands": 24390,
+    "payload_bytes": 243900,
+    "payload_sha256": "d94e8814c450138c47c5beb5e11c5c5b384c1285a00a3f294f42f400709a5561",
+    "raw_transport_recorded_separately": false,
+    "first_time": 118.848772385,
+    "last_time": 184.124852438,
+    "seconds": 65.276080053,
+    "target_subsequence": [
+      3200,
+      6799,
+      3200,
+      6799,
+      3200,
+      5000
+    ]
+  },
+  "independent_replay": {
+    "result": "PASS independent SR6 emulator: 24390 serial commands; six axes reached exact targets",
+    "timing": "full original monotonic arrival gaps;65.276080053s, not accelerated",
+    "tool": "unmodified tools/emulator/verify.ts; @eroscripts/osr-emu pinned15a0c58793ebecba599a2c2cd9e2a12166ce6353",
+    "log": "emulator-pipe.log"
+  },
+  "functional_witness": [
+    "GUI edits pipe_name to mfp-fixture and connects nativePipe worker to independent read-only PythonUnix peer at CoreFxPipe_mfp-fixture",
+    "Actual pausedMPV position queries separately confirm20\u21925\u219220\u21925seconds; fresh capture indices require new6799/3200 outputs",
+    "All4065frames strictASCII complete newline, exactordered6axes, sameperframeI duration\u226514ms; L0 stays2000..7999 configured20%..80%",
+    "Exacttarget subsequence3200\u21926799\u21923200\u21926799\u21923200\u21925000 independently recovered; fullpayload hashd94e8814c450138c47c5beb5e11c5c5b384c1285a00a3f294f42f400709a5561",
+    "GUI reconnect plus forcedpeer close reaches2sessions, postreconnectseek5 produces3200; normalappclose exit0 and naturalpeerEOF checked",
+    "Savedselected_output pipe, pipe_name mfp-fixture, auto_connect true, unrelatedTCPdefaults asserted fromactualsettings file",
+    "Freshapp restart reaches3rdsession withoutretargeting; savedPipe connects whileMPV isDisconnected; observeddefault5000; secondnormalclose exit0 andEOF checked"
+  ],
+  "visual_observation": {
+    "pipe-connected.png": "MPVConnected; pipefixture.funscript; PipeConnected; disabledmfp-fixturefield; narrowedL0range",
+    "pipe-restarted.png": "MPVDisconnected/noresource; PipeConnected withretainedmfp-fixturename"
+  },
+  "logs": {
+    "app_and_restarted": "no-XInput-pointer warning only",
+    "mpv": "paused0\u21925\u219220\u219220\u21925\u219220\u21925; one IPCBrokenpipe log, test continues andexactpositions/outputs succeed; finalQuit"
+  },
+  "aggregate_snapshot": "Lastcopiedparentlog atreport still NativeGPUI sync reasons/mediaoffset running (runuser1799). No navigationresult or finalbuilderexit inthisreceipt. If laternavigationfixture fails, thisscopedPipePASSdoesnotchangeaggregatefailure.",
+  "preserved_failures": [
+    "Prior24c6ddbPipeFAILand278frame socketcapacitydiagnosis remainuntouched in/tmp/mfp-24c6ddb-focused-nixos-4nqohhqs",
+    "Frozenoldernavigationfixture exactdiff frommaintained47da416 retained, notretagged"
+  ],
+  "limits": [
+    "PythonUnix peer uses.NETstyleUnixpipename; notactual.NETserverprocess inthisguest",
+    "OnlydecodedJSONLpayloadsaved; derived243900bytes are notaseparaterawsocketcapture; sourcehelperasserts naturalsessionEOFhasnopendingpartialline",
+    "No per-sessionID/rawsettingsdump inartifact; reconnect/sessioncounts andsettingsverifiedbysuccessfulunchangedfrozenfixture; actualrestart screenshot+defaultoutput independentlyinspectable",
+    "NormalPythonrequired; helperassertchecksnotvalidunder-O (storedNixinvocationdoesnotuse-O)",
+    "Nophysicalhardware/Windows/macOS/fullproduct/visualparity/releaseapproval",
+    "Subsequentworkspacechangesoutside47da416unreviewed"
+  ]
+}

@@ -1,0 +1,16 @@
+[ERROR gpui_linux::linux::x11::client] Found no xinput mouse pointers.
+Info desktop fixture start 12
+Info desktop fixture start 13
+Info desktop fixture start 0
+Info transient fixture start 0
+Info transient fixture closing
+Info transient fixture start 1
+Info transient fixture closing
+Desktop plugin startup, manual recompile, automatic add/change/remove and shutdown settings pass
+PASS native X11 GPUI smoke: rendering, connect, play, pause, heatmap, file drop, grouped scripts and marker seeks
+PASS native GPUI OFS source: original peer, exact PTY seeks, play/pause and settings
+==> .artifacts/plugin-lifecycle/watcher-mpv-emulator.log <==
+PASS independent SR6 emulator: 35425 serial commands; six axes reached exact targets
+
+==> .artifacts/plugin-lifecycle/watcher-ofs-emulator.log <==
+PASS independent SR6 emulator: 8598 serial commands; six axes reached exact targets

@@ -1,0 +1,54 @@
+{
+  "common": {
+    "blendPercent": 50,
+    "gapFill": true,
+    "paused": true,
+    "scriptless": false,
+    "movingAxis": null,
+    "patternGlyphsPreserved": true,
+    "clearedR1SelectionPreserved": true
+  },
+  "bypassSwitches": {
+    "bypass-all.png": [
+      true,
+      true,
+      true
+    ],
+    "bypass-none.png": [
+      false,
+      false,
+      false
+    ],
+    "bypass-restart.png": [
+      false,
+      true,
+      true
+    ]
+  },
+  "mpc": {
+    "mpc-reopened.png": {
+      "cursorSeconds": 21,
+      "cursorColumns": [
+        414,
+        417
+      ],
+      "replacementChapter": "19\u201323 seconds"
+    },
+    "mpc-restored.png": {
+      "cursorSeconds": 21,
+      "cursorColumns": [
+        414,
+        417
+      ],
+      "replacementChapter": "19\u201323 seconds"
+    }
+  },
+  "marker": {
+    "paintedChapterFieldInk": 83,
+    "cursorSeconds": 3,
+    "cursorColumns": [
+      67,
+      70
+    ]
+  }
+}

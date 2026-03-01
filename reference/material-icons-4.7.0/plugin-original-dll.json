@@ -1,0 +1,28 @@
+{
+  "scope": "Plugins status glyphs from the original assembly factory",
+  "OriginalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "runtime": ".NET 10.0.15",
+  "observation": [
+    {
+      "Requested": "Wrench",
+      "EnumValue": 7203,
+      "Path": "M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z",
+      "Canonical": "Wrench",
+      "PathSHA256": "b72a5d0bab405db5651aedef08d6e5d0f634a27a618612e99092f97c9a441500"
+    },
+    {
+      "Requested": "ExclamationBold",
+      "EnumValue": 2658,
+      "Path": "M10 3H14V14H10V3M10 21V17H14V21H10Z",
+      "Canonical": "ExclamationThick",
+      "PathSHA256": "6684129a2a39cfaf60612ef9e18c6f3499fed3dba639068d9b99c7f72f9f9c5c"
+    },
+    {
+      "Requested": "Replay",
+      "EnumValue": 5511,
+      "Path": "M12,5V1L7,6L12,11V7A6,6 0 0,1 18,13A6,6 0 0,1 12,19A6,6 0 0,1 6,13H4A8,8 0 0,0 12,21A8,8 0 0,0 20,13A8,8 0 0,0 12,5Z",
+      "Canonical": "Replay",
+      "PathSHA256": "88bfa6d976a10e43e6ed3f1c7da6f1b43811a9d590e221a6d9e959c4f9fdc1a3"
+    }
+  ]
+}

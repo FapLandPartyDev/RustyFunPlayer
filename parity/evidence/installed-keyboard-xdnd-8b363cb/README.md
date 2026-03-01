@@ -1,0 +1,11 @@
+# Installed NixOS keyboard and drag-and-drop at 8b363cb
+
+NixOS registered and ran the exact `8b363cb` package as UID 1000. Independent review matched the Rust, C# and GUI fixture inputs to Git. [Package and test provenance](source.txt) · [Guest log](guest.log.gz)
+
+Global X11 actions dispatched through the native C# helper while another X11 client had focus. The two sessions agreed on action order, distinct left and right Control, release and XKB repeat. Restart restored the captured Right Ctrl+F8 binding. [Keyboard checks](keyboard/review.txt) · [Captured label](keyboard/keyboard-captured-menu.png) · [Saved bindings](keyboard/saved-shortcuts.json)
+
+The native GPUI batch drop assigned three axes while real mpv was paused at eight seconds. A single drop then changed only the selected stroke axis. Independent SR6 replay accepted all 16,188 recorded TCode commands at their original timing. [Drag-and-drop checks](xdnd/review.txt) · [Replay](xdnd/replay.txt) · [Recorded frames](xdnd/serial-wire.jsonl.gz)
+
+The first aggregate reported a replacement snackbar before its test established timely hover. The adjusted guest fixture passed the hover and duplicate-queue checks and later timed out waiting for the queued message after restoring from minimize. The full error workflow and aggregate remain open. [First error failure](errors-first/review.txt) · [First queued message](errors-first/queue-first.png) · [Retimed guest log](errors-retimed/guest.log.gz) · [Before minimize](errors-retimed/before-minimize.png)
+
+The next fixture completed the queued read only after the window manager confirmed minimization, then verified native activation after restoration. It passed on the same packaged binary on the host and in the installed guest. Independent review verified all three modes, hover, duplicates, the queued filename after restoration, Show details, dialog reuse and restart. Nix registered the focused result and the guest cleaned up normally. [Host retest](errors-retimed/host-minimize.txt) · [Installed provenance](errors-restored/source.txt) · [Independent installed review](errors-restored/review.txt) · [Installed restored details](errors-restored/restored-details.png) · [Installed lifecycle](errors-restored/guest.log.gz)

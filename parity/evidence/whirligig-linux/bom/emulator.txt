@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /tmp/mfp-whirligig-endpoint-review-lvk5s8xk/bom-complete/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 7776 serial commands; six axes reached exact targets

@@ -1,0 +1,147 @@
+{
+  "archive": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/release-review-e2546df/aarch64/multifunplayer-aarch64-unknown-linux-gnu.tar.gz",
+  "archive_sha256": "ad1a4543aec4618b62371348c9d6caa08e43e86b1847e02882eff2f0835e2bb1",
+  "arm64_runtime": "pending",
+  "bundle_manifest_sha256": "f3b04c49074b285a178aa35e0ab0975f97ecb9bad631fb5332ca9b176c7a2178",
+  "cargo_bom_packages": 566,
+  "cargo_compiler_artifact_freshness": {
+    "recompiled": 25,
+    "reused": 682
+  },
+  "cargo_crate_archives_verified": 550,
+  "cargo_distinct_notice_files": 1008,
+  "cargo_notice_byte_origins": {
+    "exact Git file": 26,
+    "locked crates.io archive": 959,
+    "retained supplemental": 42
+  },
+  "cargo_notice_entries": 1027,
+  "cargo_supplemental_reviews": [
+    "accesskit",
+    "accesskit_consumer",
+    "gilrs",
+    "gilrs-core",
+    "harfrust",
+    "lyon",
+    "lyon_algorithms",
+    "lyon_geom",
+    "lyon_path",
+    "lyon_tessellation",
+    "mac",
+    "pathfinder_geometry",
+    "pathfinder_simd",
+    "profiling",
+    "profiling-procmacros",
+    "rust-i18n-macro",
+    "rust-i18n-support",
+    "seahash",
+    "spirv",
+    "svg_fmt",
+    "taffy",
+    "xim-ctext",
+    "xim-parser",
+    "zune-inflate"
+  ],
+  "changed_bundle_members": [
+    "multifunplayer",
+    "multifunplayer-source.tar.gz"
+  ],
+  "compiler": "\nString dump of section '.comment':\n  [     0]  GCC: (Debian 12.2.0-14) 12.2.0\n  [    1f]  rustc version 1.100.0 (0ef1bc386 2026-11-09)\n  [    4c]  clang version 23.1.0git\n\n",
+  "dotnet_runtime_files": 193,
+  "dotnet_tar_sha512": "e2e8b907d9eb6c239cccf5c1fe67fd9a72c56fddccedca9ba41c8a53ff034293b335fdd9f7ab504f09bf7b3f165e0d14e34fc9ea1f06cc0e86d0dfb06d274b6a",
+  "elf_required_glibc_ceiling": {
+    "dotnet-dotnet": "GLIBC_2.17",
+    "dotnet-host-fxr-10.0.15-libhostfxr.so": "GLIBC_2.17",
+    "dotnet-shared-Microsoft.NETCore.App-10.0.15-libcoreclr.so": "GLIBC_2.27",
+    "dotnet-shared-Microsoft.NETCore.App-10.0.15-libhostpolicy.so": "GLIBC_2.17",
+    "multifunplayer": "GLIBC_2.39"
+  },
+  "elf_sha256": {
+    "dotnet-dotnet": "3e0024310c5c159060c3822cc3e7363823a0a5157b35a3cc82e21b461310eb8f",
+    "dotnet-host-fxr-10.0.15-libhostfxr.so": "d0ff546b6729851d758f8d58be7f33ae79c57aedb6a99f1c48585f81c96aa962",
+    "dotnet-shared-Microsoft.NETCore.App-10.0.15-libcoreclr.so": "4e15e86e5478de62779a7ccd9546665230aaa1d41ce91cfcbd4ab026df1fa754",
+    "dotnet-shared-Microsoft.NETCore.App-10.0.15-libhostpolicy.so": "05797028f22d2a23249e5ee60246ca70d998498e672694913b78696a13acbd1e",
+    "multifunplayer": "213baf35b64de147c5a5c48258b368a558d3bcf3e6b724853bd14d8ea99ea9df"
+  },
+  "exact_reused_bundle_members": 1262,
+  "nuget_locked_and_runtime_contents": {
+    "Microsoft.CodeAnalysis.Analyzers/3.11.0": "locked analyzer only; no runtime library",
+    "Microsoft.CodeAnalysis.CSharp/5.0.0": {
+      "Microsoft.CodeAnalysis.CSharp.dll": "36f5ac8da30a6107f53a2ca6509b61e284c08eb59aa1b22956d4e200e4514aa5",
+      "cs/Microsoft.CodeAnalysis.CSharp.resources.dll": "1b7a95334e0457ed334646cb62e1287b88e908e50a5ccdce60891613fff7295c",
+      "de/Microsoft.CodeAnalysis.CSharp.resources.dll": "74ee2d88897be211e89ad4cd11a145a973bd4af0e74877b5a64f8d227e0ba409",
+      "es/Microsoft.CodeAnalysis.CSharp.resources.dll": "719bc0f799e12704498649267e473166f91015b629f4116474091f8ee9253e4d",
+      "fr/Microsoft.CodeAnalysis.CSharp.resources.dll": "463e22ba0fdfee0025d6fb00314a0a7cf8a47d6b6689d88e0429686025a8f53c",
+      "it/Microsoft.CodeAnalysis.CSharp.resources.dll": "a853f3e433c9892150c47ad5bbedd46d3acb755bbc20ed58796b9e3e75aa9250",
+      "ja/Microsoft.CodeAnalysis.CSharp.resources.dll": "4d2baad888d7da2f20d528d27f6b56286961a6caa294a3d3927f834a3459f71d",
+      "ko/Microsoft.CodeAnalysis.CSharp.resources.dll": "6a2e477c2a8604157f2c9f8e3756a98ab07995c0e6fcfe22f2e7bf6679f30389",
+      "pl/Microsoft.CodeAnalysis.CSharp.resources.dll": "39b5e1471817790a31ec4038639188f7b89fd6713ea19c88472bdcf4fa56f795",
+      "pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll": "0188246fa239eadad25885093f21c20df4a775f794fc34468430729974a8c1ec",
+      "ru/Microsoft.CodeAnalysis.CSharp.resources.dll": "d0b7b57bb90a4aed649f10c30fcdae5c9efb8280447287a76a3d64eb0db13e41",
+      "tr/Microsoft.CodeAnalysis.CSharp.resources.dll": "09ff456d47d79b6f1a7ee5512662a490afdaa05c60eb8190a7dcd76ae050dc0e",
+      "zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll": "fe526a7cdfb9a06e2c679a67bc07f1f4f4f1afcb4ac2d176f38ea2fc4b11bfbe",
+      "zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll": "515e77ddebd633c7f79dfae31c8d5b343ed278832119357bdc3228c726c3e48d"
+    },
+    "Microsoft.CodeAnalysis.Common/5.0.0": {
+      "Microsoft.CodeAnalysis.dll": "10f489db67b8ac7489e58d392166c928302ba5698506dd652311da5d89f0a0f8",
+      "cs/Microsoft.CodeAnalysis.resources.dll": "b6f9770c7c83160b27d96e41486da99ed43deb71bbfb8d15bd70f25dc452c1ab",
+      "de/Microsoft.CodeAnalysis.resources.dll": "cd62a1bfe99811c971bec1328a548dbc5f24e3bc9cd27f9715373c1e52abf32f",
+      "es/Microsoft.CodeAnalysis.resources.dll": "4c741b47fa2becf2f1283e96ec6f76d958f1defc2868d93c2c011cafcbc9f9f4",
+      "fr/Microsoft.CodeAnalysis.resources.dll": "80f5a07838b046388fda788223279c1c6638eccf9610fe80a598bb17f3b20f22",
+      "it/Microsoft.CodeAnalysis.resources.dll": "321a24f5ac605314380585f4991db0d99bcac59ec976be896a589fe842fef7a0",
+      "ja/Microsoft.CodeAnalysis.resources.dll": "f66432a517a834ca169317c170d32a610094c3ebc0c2b1f59d0087b33e2d36ad",
+      "ko/Microsoft.CodeAnalysis.resources.dll": "1033d3d5d10557f7070430be5643dc89620d84cbeac2112cfb8c4a1d1580845f",
+      "pl/Microsoft.CodeAnalysis.resources.dll": "f8779e45b1f699fe722898b1865377bedaf5a433c1aab6298af5b3edf067e88f",
+      "pt-BR/Microsoft.CodeAnalysis.resources.dll": "8ffdb0eff7c2de635a38f0093da5e95f52ca905ec2080cab4efac42585dd0143",
+      "ru/Microsoft.CodeAnalysis.resources.dll": "5153d18368224e120d2415262c49302100bb76ef7aff8aa686300d4225766c67",
+      "tr/Microsoft.CodeAnalysis.resources.dll": "5fde98451be8b9d11efa9aa0783c64dcfba6c552f405d03b82a575ceff631027",
+      "zh-Hans/Microsoft.CodeAnalysis.resources.dll": "2b8460e62d86c91cce2182c31b59dc3cef9cf8ac7face19ae0592516c3227897",
+      "zh-Hant/Microsoft.CodeAnalysis.resources.dll": "e1b882a624fc2fef8fc63a2dd0a61e19543f6c2974b0ae5f1a8e580c0a490aed"
+    },
+    "NLog/5.5.1": {
+      "NLog.dll": "0b96c27373786d9ae27e2a26e00d890adff5adfc4d3f0ee0bd1ae2a958292860"
+    },
+    "Newtonsoft.Json/13.0.4": {
+      "Newtonsoft.Json.dll": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    }
+  },
+  "plugin_helper_sha256": "e03dc7ef24dda6301aca1e2b7393f98d0d2439b3223958fd3c698693c58fea1e",
+  "previous_archive_sha256": "f83cbe7bcd97782acdae8f85c105cd9f94542369875e1ca6616adb61d68c8601",
+  "previous_source_commit": "09fcd1efa2125a25b7064088e55c9f0d8f02e08d",
+  "runtimeconfig": {
+    "configProperties": {
+      "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+      "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+    },
+    "framework": {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.15"
+    },
+    "rollForward": "LatestPatch",
+    "tfm": "net10.0"
+  },
+  "scope": "static archive review",
+  "shipped_cargo_bom_sha256": "62d3eca898fa10ab8a1edc88844f96cccd78b5197db17a574d283be14d141d46",
+  "source_archive_byte_identical_to_x86_64": true,
+  "source_archive_sha256": "c39f9adcc125b182bc54dd531768482b37454d712d3cff7e0030adf0f5e42b4d",
+  "source_commit": "e2546df31525a14e9d2e6ca16960a9d1f98b77f0",
+  "source_manifest_sha256": "870bd20ba0fc8a1c18280684610ca3db7cd328e51efbbf609c57420de136d482",
+  "source_subject": "9298083ee60d99ad71e1689329e2492f7a8fc1a9a97795775982ac8db8889c34",
+  "unchanged_reuse_source_inputs": [
+    "native/plugin-host",
+    "tools/plugin_host",
+    "licenses",
+    "LICENSE.md",
+    "Cargo.lock",
+    "vendor/cargo-notices",
+    "tools/parity/cargo_notices.py",
+    "assets/fonts/LICENSE.txt",
+    "vendor/gpui-pre-linux/LICENSE-APACHE"
+  ],
+  "verdict": "PASS",
+  "verified_compiled_Cargo_artifact_receipts": 707,
+  "verified_distribution_members": 1264,
+  "verified_git_archive_paths": 7496,
+  "verified_source_archive_members": 4128,
+  "x86_64_archive_sha256": "b591831d57c88bc5f704862753f9cbb55953dce946355d7575f88d6123980d82"
+}

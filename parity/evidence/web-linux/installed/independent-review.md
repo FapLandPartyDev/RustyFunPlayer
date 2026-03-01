@@ -1,0 +1,11 @@
+# Installed NixOS Web playback review
+
+**PASS for the installed x86-64 NixOS Chromium, GPUI and Serial workflow in this guest.**
+
+The booted log records a local Nix store image, the guest system's closure registration, and the normal test user opening the session as UID 1000. The registered system-path `ymahkwrzani9dgydys7cgb66x4sa6s7d-system-path` links its installed executable to the `c6bsyagzjh9dxs38klrnxdk8qmzafipq-multifunplayer-0.1.0` package. The resolved ELF SHA-256 is `fb6462a20c8cae463f9d7628a3dedd4b6286b711e08e1b2702501125e56bf140`, which matches the earlier host witness. The generated driver calls the installed binary with the prebuilt clip and no Chromium override. The standard packaged Chromium 157 launcher and the application retain normal sandbox flags. The diagnostic launcher in the guest closure was unused by the driver.
+
+The fixture is VP8/Opus WebM, measured independently at 120.008 seconds. The saved browser observations show the initial media paused at 2 seconds on `127.0.0.1`, the GPUI seek to 19.932124 seconds, Play at 19.995924 seconds, and explicit Pause at 46.633027 seconds, over 73 seconds before EOF. The subsequent Play changed host to `localhost`, where the replacement video settled paused at 2 seconds. The guest runner required normal desktop shutdown and PTY closure.
+
+The 7,976 captured frames reconstruct 478,680 raw bytes exactly. The L0 values 3200, 6799 and 4400 first appear at frames 638, 1487 and 7680. The capture spans 92.225707726 seconds. The independently pinned SR6 emulator replayed the full stream at original timestamps, accepted 47,856 commands and reached exact final targets on all six axes. [Independent observations](independent-observations.json) · [SR6 terminal](replay.log) · [Boot and guest workflow](nixos.log.gz)
+
+The explicit-pause capture shows the first script and the Play control. The initial and replacement screenshots show a connected desktop and Serial, but the script name and curve had not yet painted in those images. The replacement workflow is evidenced by the browser and exact PTY output. This checkpoint covers the local-store-image and 120-second synthetic fixture only. Matched original visuals, physical devices, forced renderer stalls, and other stores, browsers and platforms remain open. Earlier failed guest launches remain preserved separately.

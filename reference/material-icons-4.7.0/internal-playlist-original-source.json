@@ -1,0 +1,80 @@
+{
+  "scope": "Pinned MaterialDesignThemes 4.7.0 source geometry and public artwork authors",
+  "sourceFactorySHA256": "53e74a1ce0b3bff5839eb3c87ed33bee9afe0d06ee3e36a627d238e83913ca6f",
+  "sourceEnumSHA256": "a56a327ec684e09d5fa48bc3e75e601395bf6a868bf884d84f66d5962594b88f",
+  "sourceCommit": "11b6757ab0d8a385b150544030cccee74a56599d",
+  "observed": [
+    {
+      "Group": "internal-playlist",
+      "Requested": "ShuffleVariant",
+      "EnumValue": 5875,
+      "Path": "M17,3L22.25,7.5L17,12L22.25,16.5L17,21V18H14.26L11.44,15.18L13.56,13.06L15.5,15H17V12L17,9H15.5L6.5,18H2V15H5.26L14.26,6H17V3M2,6H6.5L9.32,8.82L7.2,10.94L5.26,9H2V6Z",
+      "Canonical": "ShuffleVariant",
+      "PathSHA256": "70d127e0acd30c833ad42f0fdacfedd1ad4f6cc4179665849086848fc5f063bf",
+      "Author": "Simran"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "InboxArrowDown",
+      "EnumValue": 3881,
+      "Path": "M16,10H14V7H10V10H8L12,14M19,15H15A3,3 0 0,1 12,18A3,3 0 0,1 9,15H5V5H19M19,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z",
+      "Canonical": "InboxArrowDown",
+      "PathSHA256": "b4b4624bb24f8b76780db199a0f47e7dd0cb9773a97db03f6e170fad61fa674d",
+      "Author": "Google"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "SkipNext",
+      "EnumValue": 5948,
+      "Path": "M16,18H18V6H16M6,18L14.5,12L6,6V18Z",
+      "Canonical": "SkipNext",
+      "PathSHA256": "81bff6d05647560167f565916d325dd20e3de9d193cce0ba4e19e14887e2a7cc",
+      "Author": "Google"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "SkipPrevious",
+      "EnumValue": 5952,
+      "Path": "M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z",
+      "Canonical": "SkipPrevious",
+      "PathSHA256": "29ee8fafdf5e820879f74ebee5ec1a8632c5214ec56230adc7c3edcf629ac3e9",
+      "Author": "Google"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "Broom",
+      "EnumValue": 1169,
+      "Path": "M19.36,2.72L20.78,4.14L15.06,9.85C16.13,11.39 16.28,13.24 15.38,14.44L9.06,8.12C10.26,7.22 12.11,7.37 13.65,8.44L19.36,2.72M5.93,17.57C3.92,15.56 2.69,13.16 2.35,10.92L7.23,8.83L14.67,16.27L12.58,21.15C10.34,20.81 7.94,19.58 5.93,17.57Z",
+      "Canonical": "Broom",
+      "PathSHA256": "b59c88f1ee832f10ad1316f1d9e572c53ddd3e73ca8ceb941b62479200fac7e5",
+      "Author": "Austin Andrews"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "TrashCanOutline",
+      "EnumValue": 6715,
+      "Path": "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z",
+      "Canonical": "TrashCanOutline",
+      "PathSHA256": "3aea284409e4ec43b5571d13f72f2debb2b858d77000908d455cef7b43754de3",
+      "Author": "GreenTurtwig"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "Refresh",
+      "EnumValue": 5450,
+      "Path": "M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z",
+      "Canonical": "Refresh",
+      "PathSHA256": "5ca53023e69dc96149d0996569f2fbbe7017ffa127bcce7e5a54c03d0a0f2d17",
+      "Author": "Google"
+    },
+    {
+      "Group": "internal-playlist",
+      "Requested": "FileMultipleOutline",
+      "EnumValue": 2849,
+      "Path": "M16 0H8C6.9 0 6 .9 6 2V18C6 19.1 6.9 20 8 20H20C21.1 20 22 19.1 22 18V6L16 0M20 18H8V2H15V7H20V18M4 4V22H20V24H4C2.9 24 2 23.1 2 22V4H4Z",
+      "Canonical": "FileMultipleOutline",
+      "PathSHA256": "13b8fe7aad8d61d311c974f9c350029db5c7a6dd8792970381bdc9f7f916f5b2",
+      "Author": "Terren"
+    }
+  ]
+}

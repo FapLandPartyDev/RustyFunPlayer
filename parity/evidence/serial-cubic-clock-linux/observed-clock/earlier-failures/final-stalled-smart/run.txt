@@ -1,0 +1,1 @@
+{"first_frame": "L05023I250\n", "expected_source_input_axis_at_0_26": 0.0, "test_frame_during_estimated_clock_disagreement": "L04400I250\n", "test_frame_after_genuine_seek_to_same_limited_segment": "L03800I250\n", "all_frames": ["D1\n", "L05023I250\n", "L04400I250\n", "L03800I1000\n", "L03800I250\n"]}

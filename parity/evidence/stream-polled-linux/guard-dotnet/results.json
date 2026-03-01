@@ -1,0 +1,15 @@
+{
+  "runtime": ".NET 10.0.15",
+  "sessions": [
+    [
+      "L06799I2050\n"
+    ],
+    [
+      "L03200I2050\n",
+      "L06799I2050\n"
+    ]
+  ],
+  "read_only": true,
+  "reconnect_quiet_until_seek": true,
+  "removal_clean_eof": true
+}

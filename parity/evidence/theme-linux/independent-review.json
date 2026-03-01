@@ -1,0 +1,77 @@
+{
+  "scope": "Final focused native Theme successor: readable Device warning/aliases, axis status indicators, light-layout and immediate Reset",
+  "verdict": "SCOPED PASS for targeted fixes and reset/light regression. One initial native-window startup timeout remains unexplained and is retained; no full startup reliability/release/visual parity approval.",
+  "binding": {
+    "subject": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/theme-device-native.wFWWmoys",
+    "artifacts": {
+      "theme-app": {
+        "sha256": "a3b85829b6a1c93ccb2933f447cee10f6b1251624bfd1ae9eca2a465c211fef7",
+        "bytes": 112335816
+      },
+      "theme-launcher": {
+        "sha256": "6aa02d0c02c385050ff18050536cde3c13c2951b987f5fd3170371939f03c9f4",
+        "bytes": 4749
+      }
+    },
+    "scope_diff": "Source patch delta independently compared to da31d713: axis status color mapping, Device warning/alias background tones, Shortcut row backgrounds only. Three theme module hashes identical."
+  },
+  "production_edits_by_reviewer": false,
+  "native": "Owned Xvfb163/Openbox and isolated profile, real local mpv+PTY Serial; successful retry and two subsequent restarts each exited0; no VM/heavy build/external services.",
+  "findings_closed": [
+    {
+      "id": "THEME-006",
+      "proof": "Native Device warning text now readable on514014, aliases readable on575757; both retained after dark restart. Pixel contrast for f1f1f1 ink approximately8.88:1 and6.40:1 respectively. Default light ffecb3/eceff1 surfaces preserved."
+    },
+    {
+      "id": "THEME-007",
+      "proof": "Native inactive axis dots now visible gray, enabled dots bright green. Frozen patch maps disabled to60FFFFFF, success6ecc52 and errorff4f52 in dark; light mappings unchanged. Red/error path source-verified, not individually activated in this native test."
+    }
+  ],
+  "regression_checks": [
+    "Initial default light main remains600x480/f5f5f5 toolbar/fafafa workspace; native Device light warning and aliases remain readable.",
+    "Dark loaded main remains600x480 with212121 toolbar/303030 workspace; curve/hover and current filenames remain visible.",
+    "Theme reset immediately repaints light main and light Device, restores every saved default, and remains default after native restart.",
+    "Exact three theme-module source hashes match da31d713; prior picker/hue/contrast/control and persistence receipts reused for this focused color-only delta.",
+    "Shortcut row backgrounds changed to semantic dark/selected colors in frozen patch; actual populated Shortcut rows not separately exercised here."
+  ],
+  "prior_receipts": [
+    "/tmp/mfp-theme-review-_ajxu_uo/report.json (historical first failure)",
+    "/tmp/mfp-theme-dark-review-hjp7r0su/report.json (historical successor failure plus passing picker/contrast/persistence)"
+  ],
+  "actual_saved_states": {
+    "settings-1.json": {
+      "primary": 7440274,
+      "dark": true,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-2.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    },
+    "settings-3.json": {
+      "primary": 7440274,
+      "dark": false,
+      "adjust_colors": false,
+      "contrast": "medium",
+      "contrast_ratio": 4.5
+    }
+  },
+  "pixel_evidence": "pixel-checks.json",
+  "startup_failure": {
+    "attempt": "initial-startup-failure",
+    "actual": "First attempt timed out40s waiting for native app window before any interaction; app log only normal XInput warning. Its owned stack cleaned up. Cause unclassified.",
+    "retry": "Same immutable ELF and dependencies, fresh isolated config, private copied helpers, timeout raised90s and root window observations added. Native window actually appeared at1second, Settings by3seconds; no timing threshold was needed to obtain success.",
+    "limit": "No claim this explains or fixes the first timeout; preserved as a remaining startup reliability observation."
+  },
+  "limitations": [
+    "No authenticated original Theme runtime screenshot/pixel parity claim and no all-application Theme acceptance.",
+    "No new installed NixOS/macOS/Windows or physical-device result.",
+    "No exhaustive CIELAB/contrast numeric differential; reused source-inspected original-derived implementation and control tests.",
+    "Remaining untested popups/error states and exact semantic styling outside these focused defects remain open."
+  ]
+}

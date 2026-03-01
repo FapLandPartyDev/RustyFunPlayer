@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "subject": "Windows reference capture final source/managed/provenance/wrapper recheck",
+  "verdict": "PASS_SCOPED_SOURCE_AND_REACHABLE_MANAGED_CHECKS",
+  "native_windows_runtime": "NOT_EXECUTED_BY_THIS_REVIEW",
+  "native_windows_capture_images": 0,
+  "visual_parity": "NOT_EVALUATED_NOT_PASSED",
+  "product_verdict": "FAIL",
+  "first_commit_approved": false,
+  "reviewer_production_edits": false,
+  "source_hashes": {
+    "global.json": "04d20cb75e9c4955787486dc9208fbbce63fc26fc043f42553ee61f0f389cc5a",
+    "Provenance.cs": "09f71037cac5fc6be06fbfbfb018e7dba5c236267fda1f55e007c32b113bb7dd",
+    "capture.ps1": "6b6e9b4cf9bd35e0f2c6529ac09af0ba07ef20b4db49eeac54d3fa81d5a1142f",
+    "StateEvidence.cs": "f863f24d721ca73ed92c7a8ab1de455978f40f75b9799845f05fa44141b9fd31",
+    "WindowReference.csproj": "00cd64e78ce6b5141a415634bdbfb774f2d5f29983dcc99b08792dcec64812e7",
+    "packages.lock.json": "04311f831d71befedc72f7080c39274d1aef5b49e440bc372977161f1800496d",
+    "Program.cs": "02460ffa9b87f88ae3486824d6bec9ab11e14163800554a4097bbefbb1dd60f0",
+    "README.md": "7934a74c059dc9c54a84b6bc393fd0382755798bb51be540e3483c5be74d7fb5",
+    "DoubleBitsConverter.cs": "24585855a67469d0b1d1ed380d9dbf1b2f9848fb60ca47549582cad2fcce6e3c",
+    "Native.cs": "622ba1d3af75b7228483e2fcef16c18bb9fc52a637a2f760fcb029a29c7f445e"
+  },
+  "initial_report": {
+    "path": "/tmp/mfp-window-reference-review-cmcs2auo/report.json",
+    "sha256": "b503ee86e6690e3a8543176f80fac71828455aee6852660342c716660d66e99a",
+    "preserved": true
+  },
+  "build": {
+    "sdk": "9.0.100",
+    "private_locked_build": "PASS",
+    "format_verify": "PASS",
+    "execution_host": "Linux x86_64 / actual.NET9.0.0",
+    "powershell": "checksum-verified portable7.5.0 Linux; fake capture children only"
+  },
+  "managed_results": {
+    "double_patterns": 24585,
+    "double_contexts": 3,
+    "double_values": 73755,
+    "double_differences": 0,
+    "utf16_cases": 79875,
+    "utf16_differences": 0,
+    "all_u16_serialized_exactly": true,
+    "approved_archive_members": 22,
+    "provenance_rejection_controls": 4,
+    "state_positive_controls": 1,
+    "state_negative_controls": 8,
+    "descriptor_edit_race_fixed": true
+  },
+  "wrapper_results": [
+    {
+      "Mode": "success",
+      "ExitCode": 0,
+      "Seconds": 1.347896468010731,
+      "FailureMarker": false,
+      "Manifest": true,
+      "ChildAlive": false,
+      "TargetAlive": true,
+      "RepeatExit": 1,
+      "RepeatPreserved": true
+    },
+    {
+      "Mode": "failure",
+      "ExitCode": 1,
+      "Seconds": 1.3299728570273146,
+      "FailureMarker": true,
+      "Manifest": true,
+      "ChildAlive": false,
+      "TargetAlive": true,
+      "FailureRecord": {
+        "Error": "Capture failed with exit code 7; see /tmp/mfp-window-reference-recheck-p2c11_yq/final-wrapper-probes/failure/output with spaces.stderr.txt",
+        "State": "review-state",
+        "CapturedUtc": "2026-11-17T22:30:18.5620426+00:00"
+      }
+    },
+    {
+      "Mode": "missing",
+      "ExitCode": 1,
+      "Seconds": 1.3355611260049045,
+      "FailureMarker": true,
+      "Manifest": false,
+      "ChildAlive": false,
+      "TargetAlive": true,
+      "FailureRecord": {
+        "CapturedUtc": "2026-11-17T22:30:19.8985297+00:00",
+        "State": "review-state",
+        "Error": "Capture manifest missing"
+      }
+    },
+    {
+      "Mode": "timeout",
+      "ExitCode": 1,
+      "Seconds": 2.3187047379324213,
+      "FailureMarker": true,
+      "Manifest": false,
+      "ChildAlive": false,
+      "TargetAlive": true,
+      "FailureRecord": {
+        "State": "review-state",
+        "Error": "Capture timed out after 1 seconds",
+        "CapturedUtc": "2026-11-17T22:30:22.2157534+00:00"
+      }
+    },
+    {
+      "Mode": "missing-tool",
+      "ExitCode": 1,
+      "Seconds": 0.5015712899621576,
+      "FailureMarker": true,
+      "Manifest": false,
+      "ChildAlive": false,
+      "TargetAlive": true,
+      "FailureRecord": {
+        "Error": "An error occurred trying to start process '/tmp/mfp-window-reference-recheck-p2c11_yq/final-wrapper-probes/not found' with working directory '/home/node/.t3/projects/multifunplayer-linux'. No such file or directory",
+        "State": "review-state",
+        "CapturedUtc": "2026-11-17T22:30:23.6070674+00:00"
+      }
+    }
+  ],
+  "wrapper_concurrency": {
+    "Processes": [
+      {
+        "Role": "a",
+        "ExitCode": 0,
+        "StartedChild": true
+      },
+      {
+        "Role": "b",
+        "ExitCode": 1,
+        "StartedChild": false
+      }
+    ],
+    "Manifest": {
+      "FakeOnly": true,
+      "State": "review-a"
+    },
+    "FailureMarker": false,
+    "PersistentLock": true,
+    "Stdout": "stdout from review-a\n",
+    "Stderr": "stderr from review-a\n",
+    "TargetAlive": true
+  },
+  "initial_finding_disposition": {
+    "WREF-001": {
+      "status": "RESOLVED_FOR_DECLARED_SCOPE",
+      "result": "Approved archive digest and every installed member are checked; separate capture-tool assembly/runtime and target loaded-coreclr metadata are recorded. Actual target Process.Modules/coreclr.dll discovery remains unexecuted on Windows.",
+      "managed": "22 approved members matched; altered DLL, missing member, wrong archive and wrong entry point rejected."
+    },
+    "WREF-002": {
+      "status": "MANAGED_PASS",
+      "result": "DoubleBitsConverter retains raw IEEE754 bits and human-readable invariant text; actual compiled helper Write matches24,585 patterns in three contexts,73,755 values total including NaN payloads/infinities/subnormals/signed zero; nullable null preserved."
+    },
+    "WREF-003": {
+      "status": "WRAPPER_PASS_LINUX_CONTROLS_NATIVE_PENDING",
+      "result": "Unchanged wrapper parses/runs on portable PowerShell7.5.0 Linux. Fake child success, nonzero exit with manifest, missing manifest, failed start and timeout all behave correctly. Timeout terminates only capture child; a separate target process stays alive. Actual PrintWindow/UIA stalls on Windows are not tested."
+    },
+    "WREF-004": {
+      "status": "RESOLVED",
+      "result": "README changes directory before build; private source snapshots build and format with SDK9.0.100. Generated runtimeconfig pins Core and WindowsDesktop9.0.0 with roll-forward disabled."
+    },
+    "WREF-005": {
+      "status": "RESOLVED_FOR_DECLARED_SCOPE",
+      "result": "Explicit same-PID HWND selection and top-level-window inventory support separate surfaces. README clearly limits one selected window/realized RawView subtree and requires separate states; no automatic full-UI inventory claim."
+    },
+    "WREF-006": {
+      "status": "SOURCE_GUARDS_CORRECTED_NATIVE_PENDING",
+      "result": "Post-checks now include WindowRect,ClientRect,ClientToScreen origin,PID owner,DPI,visibility/restored state,process exit and freshly reacquired AutomationElement runtime ID. Same-object cached-ID check was ineffective and is preserved as a historical finding. HWND/runtime IDs can recycle and checks do not establish an atomic image/tree snapshot."
+    },
+    "WREF-007": {
+      "status": "SOURCE_AND_WRAPPER_OWNERSHIP_PASS_NATIVE_PENDING",
+      "result": "Native exclusive leaf CreateDirectory prevents reused PNG directories; final manifest follows successful DPI restoration. Wrapper additionally reserves a persistent sibling lock via CreateNew before redirects and creates failure records exclusively. Forced simultaneous preflight starts exactly one child, preserves winning logs, and prevents the loser from invalidating/overwriting winner evidence. Windows filesystem/PInvoke execution remains pending."
+    },
+    "WREF-008": {
+      "status": "MANAGED_STATE_BINDING_PASS",
+      "result": "Required descriptor binds config/fixture/plugin hashes and nonempty steps, rejects relative file/working-directory paths, and stores exact parsed descriptor bytes+SHA. A deterministic edit-during-fixture-hash experiment now retains ALPHA bytes/hash after the path changes to BETA. All interaction/working-directory/live-state claims remain caller-declared and require review."
+    },
+    "WREF-009": {
+      "status": "MANAGED_UTF16_PASS",
+      "result": "Name/AutomationId/ClassName/HelpText and ValuePattern text have companion raw UTF16 arrays; ValueIsReadOnly is recorded. Units method passes79,875 cases including every u16 and malformed/supplementary sequences; dense65536-unit output survives JSON exactly. Standard JSON text remains presentation data; use companion arrays for exact string comparisons."
+    }
+  },
+  "additional_findings_resolved": [
+    {
+      "id": "RECHECK-001",
+      "finding": "Rechecking GetRuntimeId on the same AutomationElement only compared its cached ID.",
+      "fix": "Reacquire FromHandle(window) for the after-check; source-backed against actual WPF9 AutomationElement.GetRuntimeId."
+    },
+    {
+      "id": "RECHECK-002",
+      "finding": "ClientToScreen origin was not rechecked despite unchanged outer/local client dimensions.",
+      "fix": "Re-run ClientToScreen and compare the origin."
+    },
+    {
+      "id": "RECHECK-003",
+      "finding": "State descriptor was parsed then reopened for Source hash; deterministic test returned ALPHA fields with BETA hash.",
+      "fix": "Hash and base64-preserve the exact parsed byte array. Nonempty steps and absolute paths enforced."
+    },
+    {
+      "id": "RECHECK-004",
+      "finding": "Concurrent wrappers could overwrite stdout/stderr and add a losing failure marker while winner returned0.",
+      "fix": "CreateNew name lease before redirects, exclusive failure record, final failure-marker check; forced concurrent-start controls pass."
+    }
+  ],
+  "metadata_adequacy": "Adequate to collect hash-bound, unreviewed candidate reference artifacts under the documented workflow. It does not attest live state, guarantee a stable/nonblank raster, prove tree completeness or establish original/port state equivalence without native execution and manual review.",
+  "limits": [
+    "No Win32 capture, HWND ownership/creation, UIA traversal, loaded Windows CLR inspection, WPF ProgressBar provider transport or DPI/raster behavior was executed here. Managed reflection calls execute only portable helper methods.",
+    "PowerShell tests use actual unchanged wrapper logic on Linux with fake child processes; fake manifests are labeled FakeOnly and are not Windows GUI evidence. Windows PowerShell/native process behavior still requires actual VM tests.",
+    "Runtime IDs/HWNDs can recycle; sequential property/tree reads are not atomic. RawView contains realized elements only and rejects cross-process elements. Selected-window capture omits other surfaces unless separately captured.",
+    "State source bytes/file hashes and declared steps do not prove active configuration, working directory, plugins or process memory. Approved installed files and loaded-coreclr disk metadata are file provenance, not memory attestation.",
+    "PrintWindow may return blank/stale/transparent content despite success. Actual captures require visible-application comparison, geometry/DPI verification and quality review.",
+    "No Linux/NixOS port, feature parity, visual parity, plugin compatibility or first-commit approval is granted. Overall product remains FAIL."
+  ],
+  "required_native_followup": [
+    "Verify exact approved MFP1.32.1 files and loaded.NET9.0.0 in the Windows guest, then capture actual expanded progress-bar/main-window state.",
+    "Inspect selected dialogs/popups and inventory scope, multiple DPI/client sizes, movement/recreation/visibility transitions and UIA provider errors.",
+    "Exercise real hung/stalled target capture, startup/timeout/failure cleanup and simultaneous output names on Windows.",
+    "Review nonblank/current/opaque PNG surfaces against the visible application and confirm UIA bounds/client-coordinate mapping.",
+    "Independently match original/port configuration,fixtures,plugins,device,pause time,theme,font/layout and expanded controls; compare every required workflow without treating this tool result as product acceptance."
+  ],
+  "source_change_provenance": "Parent explicitly authored the guard,descriptor,wrapper-lock and final UTF16 additions during review. Pre-fix snapshots/results remain preserved. Reviewer made no production edits. The final source hashes were checked against production and private snapshots before report publication.",
+  "sources": {
+    "AutomationElement_cached_ID": "https://raw.githubusercontent.com/dotnet/wpf/v9.0.0/src/Microsoft.DotNet.Wpf/src/UIAutomation/UIAutomationClient/System/Windows/Automation/AutomationElement.cs",
+    "ProgressBar_NaN": "https://raw.githubusercontent.com/dotnet/wpf/v9.0.0/src/Microsoft.DotNet.Wpf/src/PresentationFramework/System/Windows/Automation/Peers/ProgressBarAutomationPeer.cs",
+    "PowerShell_release": "https://github.com/PowerShell/PowerShell/releases/tag/v7.5.0",
+    "PrintWindow": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-printwindow"
+  },
+  "evidence_manifest_sha256": "b2492a9cd6f49e20f77c2d7d6809d3d6c927b31828305626cc846c2da37b3253"
+}

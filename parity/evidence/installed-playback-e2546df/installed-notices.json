@@ -1,0 +1,8 @@
+{
+  "package": "/nix/store/5f6sj61qv8rffqar35nhwvdmn9bqpcgv-multifunplayer-0.1.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "includedPackages": 569,
+  "noticeReferencesVerified": 1033,
+  "bomSha256": "2c3c81095903b3c4db048bbd96959ff4118da02dd2abf97a4d988fe069237558",
+  "byteIdenticalToPortableX86Bom": true
+}

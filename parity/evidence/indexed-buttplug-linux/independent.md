@@ -1,0 +1,16 @@
+# Independent indexed Buttplug.io review
+
+**Scoped pass on `d057bb0f91ac5bc82b040ea5839438414c7c49cc67ddfef14037a1046547de44`.** The executable and launcher matched the supplied SHA-256 receipts. The five modified production files matched the frozen source receipt based on `76cee97`. The authentic Intiface Engine 5.0.4 executable matched `9e07a0b34fe8390afe23a5e1188b64177726d2603e3cc66fe5df2c37b546d8df`.
+
+The independent X11 run used Xvfb at 96 DPI, Openbox, real paused mpv, a published Intiface Engine listening on loopback and its emulated TCode device. A second independently owned loopback WebSocket deliberately withheld its Buttplug `ServerInfo` response. No hardware was used.
+
+- The selected Buttplug/0 sent a real protocol `RequestServerInfo`. The sibling Buttplug/1 stayed visibly connected while the pending tab closed. Its pending socket closed in 126 ms. The emulated sibling carried a fresh real mpv seek to `L0649` after the removal.
+- A pointer add appended a fresh index 0 after the live index 1. The new tab showed its default address and empty map. Editing the native endpoint to the test peer established a complete `ServerInfo` and `DeviceList` handshake while the sibling remained connected. A fresh sibling seek reached `L0350` within the declared four-unit observation tolerance around 349. The other checked endpoints were exact at 349, 649 and 649. Captured samples remained within the configured sibling range.
+- Disconnecting the replacement left the sibling connected. A new connection in the reused slot stalled on another withheld reply. Native window close drained the pending socket and the live sibling and exited normally in 76 ms. The saved profile confirmed chronological tab order `[1, 0]`, selected index 0, the new endpoint and empty map for index 0 and the original endpoint and mapping for index 1.
+- Source review traced guarded index and endpoint-entity ownership for slider, map, scan and toolbar callbacks. The shared disconnect path marks the target invisible and retired, increments its generation and joins its session. Reuse waits until it is out of the busy state and preserves only its generation and bounded DNS connector. The live sibling keeps its independent configuration, feedback, worker and shutdown handle. The setup `select` can cancel before protocol negotiation, and window shutdown drains every indexed handle.
+
+Earlier traces remain in the archive. The first exploratory run missed the endpoint field by one pixel in its border locator. The second reached the fresh complete handshake but observed a final emitted 352 while demanding an exact 349 during the existing timed transition. The strict completed fixture uses exact 349 and 649 witnesses plus the small tolerance for that specific rejoin trajectory.
+
+Paired Windows visuals, installed NixOS and physical equipment were outside this review. Original dynamically registered output connection shortcuts remain open. See `reference/upstream/Source/MultiFunPlayer/UI/Controls/ViewModels/OutputTargetViewModel.cs` at lines 212–235. Stale widget guards were checked in source. Pending socket removal and index reuse were exercised live.
+
+The passing command used display `:431`, the pinned launcher, `pending.py` with `--endpoint-y 76` and `run-fresh-linear.sh`. Logs, process output, original payloads and GUI captures are under `third/`.

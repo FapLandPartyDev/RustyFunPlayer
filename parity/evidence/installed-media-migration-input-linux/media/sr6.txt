@@ -1,0 +1,5 @@
+
+> verify
+> tsx verify.ts /tmp/mfp-release-input-audit-obxk37ol/native-media-shortcuts/mfp-media-shortcuts/serial-wire.jsonl --live
+
+PASS independent SR6 emulator: 58644 serial commands; six axes reached exact targets

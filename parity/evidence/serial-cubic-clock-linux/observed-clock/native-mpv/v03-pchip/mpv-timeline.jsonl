@@ -1,0 +1,137 @@
+{"time": 856178.77083856, "direction": "to_mpv", "data": {"command": ["observe_property_string", 1, "pause"]}}
+{"time": 856178.77083856, "direction": "to_mpv", "data": {"command": ["observe_property_string", 2, "duration"]}}
+{"time": 856178.77083856, "direction": "to_mpv", "data": {"command": ["observe_property_string", 3, "time-pos"]}}
+{"time": 856178.77083856, "direction": "to_mpv", "data": {"command": ["observe_property_string", 4, "path"]}}
+{"time": 856178.77083856, "direction": "to_mpv", "data": {"command": ["observe_property_string", 5, "speed"]}}
+{"time": 856178.771099211, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.771099211, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.771133504, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.771161231, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.77118407, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.77122388, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 856178.77122388, "direction": "from_mpv", "data": {"event": "property-change", "id": 2, "name": "duration", "data": "30.000000"}}
+{"time": 856178.77122388, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000000"}}
+{"time": 856178.77122388, "direction": "from_mpv", "data": {"event": "property-change", "id": 4, "name": "path", "data": "/tmp/mfp-cubic-3gh06oy7/cubic.wav"}}
+{"time": 856178.771243435, "direction": "from_mpv", "data": {"event": "property-change", "id": 5, "name": "speed", "data": "1.000000"}}
+{"time": 856178.913569972, "direction": "to_mpv", "data": {"command": ["set_property", "pause", "no"]}}
+{"time": 856178.913857652, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856178.9144335, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "no"}}
+{"time": 856178.9144335, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.000046"}}
+{"time": 856179.016735236, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.101107"}}
+{"time": 856179.06637877, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.152264"}}
+{"time": 856179.164066173, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.249737"}}
+{"time": 856179.267379503, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.353269"}}
+{"time": 856179.317515773, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.403380"}}
+{"time": 856179.409805774, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.495244"}}
+{"time": 856179.505948896, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.591760"}}
+{"time": 856179.559822142, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.645659"}}
+{"time": 856179.652550751, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.737811"}}
+{"time": 856179.704247785, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.790112"}}
+{"time": 856179.798341669, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.884103"}}
+{"time": 856179.902228193, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "0.988098"}}
+{"time": 856179.992478942, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.078218"}}
+{"time": 856180.042430969, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.128305"}}
+{"time": 856180.137670404, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.223452"}}
+{"time": 856180.234566355, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.320330"}}
+{"time": 856180.284602402, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.370434"}}
+{"time": 856180.379519167, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.465326"}}
+{"time": 856180.526366587, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.612125"}}
+{"time": 856180.576523111, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.662218"}}
+{"time": 856180.719452875, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.805129"}}
+{"time": 856180.776562816, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.862427"}}
+{"time": 856180.914182688, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "1.998960"}}
+{"time": 856181.012218185, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.097603"}}
+{"time": 856181.156784839, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.242532"}}
+{"time": 856182.273024588, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.752000"}}
+{"time": 856182.369909644, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.848732"}}
+{"time": 856182.465966791, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "2.945140"}}
+{"time": 856182.522614866, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.001904"}}
+{"time": 856182.572783893, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.052015"}}
+{"time": 856182.661431344, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.140474"}}
+{"time": 856183.388482034, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.648000"}}
+{"time": 856183.442068298, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.701822"}}
+{"time": 856183.585939953, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.847276"}}
+{"time": 856183.636083347, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "3.897395"}}
+{"time": 856183.780036507, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.041436"}}
+{"time": 856183.876528422, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.138033"}}
+{"time": 856183.926571942, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.188144"}}
+{"time": 856183.976623494, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.238245"}}
+{"time": 856184.071203829, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.332088"}}
+{"time": 856184.167077082, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.428456"}}
+{"time": 856184.223135898, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.484633"}}
+{"time": 856184.273554611, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.534748"}}
+{"time": 856184.36153514, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.623038"}}
+{"time": 856184.458361878, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.719814"}}
+{"time": 856184.514368243, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.775944"}}
+{"time": 856184.603435167, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.864807"}}
+{"time": 856184.653283897, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "4.914903"}}
+{"time": 856184.79708983, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.057696"}}
+{"time": 856184.893723944, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.155147"}}
+{"time": 856184.943747838, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.205264"}}
+{"time": 856184.994274526, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.255384"}}
+{"time": 856185.088922538, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.349815"}}
+{"time": 856185.185390567, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.446802"}}
+{"time": 856185.240541505, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.502068"}}
+{"time": 856185.380768795, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.642183"}}
+{"time": 856185.478244367, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.739126"}}
+{"time": 856185.528067535, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.789233"}}
+{"time": 856185.624714639, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.886060"}}
+{"time": 856185.728019029, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "5.989524"}}
+{"time": 856185.77845171, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.039640"}}
+{"time": 856185.866946905, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.127859"}}
+{"time": 856185.919620752, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.180838"}}
+{"time": 856186.01631025, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.277578"}}
+{"time": 856186.068474597, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.329911"}}
+{"time": 856186.1186145, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.380020"}}
+{"time": 856186.211825509, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.473068"}}
+{"time": 856186.310073535, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.571214"}}
+{"time": 856186.364892024, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.625029"}}
+{"time": 856186.456483044, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.716528"}}
+{"time": 856186.578998849, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.767084"}}
+{"time": 856186.579951776, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.841523"}}
+{"time": 856186.657685062, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.918773"}}
+{"time": 856186.707368965, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "6.968871"}}
+{"time": 856186.851772118, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.112840"}}
+{"time": 856186.9018236, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.162935"}}
+{"time": 856187.044920565, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.306254"}}
+{"time": 856187.141927776, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.403054"}}
+{"time": 856187.191829167, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.453122"}}
+{"time": 856187.241666723, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.503224"}}
+{"time": 856187.334810194, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.596064"}}
+{"time": 856187.431552912, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.692539"}}
+{"time": 856187.490206435, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.751761"}}
+{"time": 856187.54037637, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.801868"}}
+{"time": 856187.675317097, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "7.936552"}}
+{"time": 856187.773027268, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.034158"}}
+{"time": 856187.822762365, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.084256"}}
+{"time": 856187.873267822, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.134754"}}
+{"time": 856187.965973243, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.227218"}}
+{"time": 856188.062676361, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.323850"}}
+{"time": 856188.125698511, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.382116"}}
+{"time": 856188.260763557, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.522032"}}
+{"time": 856188.310614313, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.572118"}}
+{"time": 856188.453842092, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.715184"}}
+{"time": 856188.551171066, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.811978"}}
+{"time": 856188.600658502, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.862081"}}
+{"time": 856188.659525603, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.920532"}}
+{"time": 856188.709525192, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "8.970940"}}
+{"time": 856188.808961164, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.070313"}}
+{"time": 856188.905593531, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.166890"}}
+{"time": 856188.955500929, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.216980"}}
+{"time": 856189.006653892, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.267924"}}
+{"time": 856189.056715012, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.318203"}}
+{"time": 856189.155058932, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.414738"}}
+{"time": 856189.250188784, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.511420"}}
+{"time": 856189.305241385, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.566593"}}
+{"time": 856189.39490951, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.656258"}}
+{"time": 856189.541258327, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.802514"}}
+{"time": 856189.591100213, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.852610"}}
+{"time": 856189.7347138, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "9.995759"}}
+{"time": 856189.831201524, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "10.092506"}}
+{"time": 856189.882887523, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "10.143892"}}
+{"time": 856189.932475742, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "10.194003"}}
+{"time": 856189.989772441, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "10.250721"}}
+{"time": 856190.00716817, "direction": "to_mpv", "data": {"command": ["set_property", "pause", "yes"]}}
+{"time": 856190.007698411, "direction": "from_mpv", "data": {"request_id": 0, "error": "success"}}
+{"time": 856190.007698411, "direction": "from_mpv", "data": {"event": "property-change", "id": 1, "name": "pause", "data": "yes"}}
+{"time": 856190.185688035, "direction": "from_mpv", "data": {"event": "property-change", "id": 3, "name": "time-pos", "data": "10.269035"}}

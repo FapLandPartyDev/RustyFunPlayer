@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "verdict": "PASS_TARGETED_EDI004_VISIBILITY_RETENTION_RECHECK",
+  "scope": "Native X11 minimized queue retention, restored message identity/copy, actual Dismiss and fresh expiry on exacta740. Prior ordinary error workflow receipts retained separately, not retagged to this ELF.",
+  "binding": {
+    "application": "/home/node/.t3/projects/multifunplayer-linux/.artifacts/error-presentation.mJIEZO74/visibility-app",
+    "sha256": "a740b69fba33e89bcad6a17ed111ce9e7a05cf6718bd1727fa129767aa4f5aca",
+    "size": 114450688,
+    "launcher_sha256": "dd672bd2b6be83e02e6c611badae902f570f7e27a517ea53521a7cf4bd11c41f",
+    "source_sha256": {
+      "crates__mfp-ui__src__app.rs": "2d77d81870dded2f17e14063185c18dc019dbcfc5f32fa8cc4bba085f57a89de",
+      "crates__mfp-ui__src__app__errors.rs": "af4e5c49d5d71237c1b67f02f11ea42c53bd63d6279b3b85b5e8088078b14d00",
+      "crates__mfp-ui__src__app__settings.rs": "2062fb1a563c657d6b0e67495bd3af5b9c74e76589a29fc54a14da64053934b1",
+      "crates__mfp-ui__src__app__shortcuts__editor.rs": "fed692c0554931f96f6842f384ec772c91c54f6ae7040f4c50a29f2baeec9e14",
+      "vendor__gpui-component__src__root.rs": "9c03de9e6017f40eb00f99fc40c95c33e234e9e6fa734deae870a8ac5b60ed91",
+      "vendor__gpui-base__src__dialog.rs": "950592bd13881d5540885528eb6aa197cf39adcb245109b102ba6abb683e30f1",
+      "crates__mfp-ui__src__app__ofs.rs": "ee62bafad9aa968cee93352b35ad29b30c1a51eb2acd9393c6e2dfa9d2436b30",
+      "crates__mfp-ui__src__app__output.rs": "f74a1053d151adf6f4f24bd35c4834ba2a413835111959926cbe0fdb4770c20f",
+      "crates__mfp-ui__src__app__media_path.rs": "1a343383db86ff26b640eaf44890793ca721a68fb81dd4a9eae6fe309423b5c3",
+      "crates__mfp-ui__src__app__repository.rs": "67116438c7804a91f0379a3b765b2c77e4575df1aa20c253788246ff3aede738",
+      "crates__mfp-ui__src__app__output__handy.rs": "010f36ad08df937070e7b0ac20d5928e9916473e6465ae2b2f534ba43924e3e3",
+      "crates__mfp-ui__src__app__motion.rs": "4da174b3101774be66b0a29d33096f01a8bf4809f213d7a4743c9fc9283e2885",
+      "crates__mfp-ui__src__app__output__network.rs": "98735a7adb78fd2b4cd8d0c9af3f6e7409336ecc9995bd3feeef242aa4dd030b",
+      "crates__mfp-ui__src__app__output__buttplug.rs": "b0a032e2caa9dfc076a11e00619c57a69bead8da4c8239bf2b89ca068c87a025",
+      "crates__mfp-ui__src__app__vlc.rs": "f3d0a8c08de55836b3c9517be951df3b0001f4c3acb815b87d675ec898732611",
+      "crates__mfp-ui__src__app__web_source.rs": "abd6c638263e81c2b454f9df2ade9ed696cb30f5c9e9518584ac8bdf4bdadc43",
+      "crates__mfp-ui__src__app__internal.rs": "4d8394157ff23feea939c94476553afa8e0499fe08b3c6c78c7fd6e575323709",
+      "crates__mfp-ui__src__app__media_server.rs": "b5c40bb984123ac06399dfc609acf2c1cc18084eac579e0527316218d7e31164"
+    }
+  },
+  "runtime": {
+    "display": ":173",
+    "screen": [
+      1280,
+      1024
+    ],
+    "dpi": 96,
+    "window_manager": "Openbox3.6.1",
+    "renderer": "Mesa26.3.0 lavapipe",
+    "guarded_normal_exit_code": 0,
+    "x173_cleaned_up": true
+  },
+  "closed_finding": {
+    "id": "EDI-004",
+    "result": "RESOLVED in tested X11 flow",
+    "reproduction": "Show first error, queue different second error, actual WM_CHANGE_STATE Iconic for11.000s, map back Normal and activate for keyboard. Queued notification appears0.209s after restore. Show and Ctrl+A/C yield complete second-queued.funscript error; first-visible.funscript does not return. Actual Dismiss restores exact initial workspace. A fresh error then remains visible5.042s before normal expiry.",
+    "evidence": [
+      "verify_restore_guarded.py",
+      "restore-guarded-runtime.log",
+      "restored-verified/before-minimize.png",
+      "restored-verified/after-restore.png",
+      "restored-verified/restored-details.png",
+      "restored-verified/restored-details-selected.png",
+      "restored-verified/restored-details.txt",
+      "restored-verified/after-dismiss.png",
+      "restored-verified/fresh-snackbar.png",
+      "restored-verified/after-fresh-expiry.png"
+    ],
+    "measurements": {
+      "candidate": "a740b69fba33e89bcad6a17ed111ce9e7a05cf6718bd1727fa129767aa4f5aca",
+      "hidden_seconds_before_restore_request": 11.000076900003478,
+      "restore_to_notification_seconds": 0.20928388205356896,
+      "restored_details": "Cannot load script /tmp/mfp-error-visible-review-h42px0o_/second-queued.funscript: invalid funscript: expected ':' at byte 10",
+      "one_dismiss_workspace": true,
+      "fresh_visible_seconds": 5.042391037917696,
+      "fresh_drop_to_expiry_seconds": 5.129913795972243,
+      "PASS": true
+    }
+  },
+  "source_review": [
+    "Only app.rs and errors.rs differ from the frozen5958 source subset; exact diffs retained. Details viewer/owner state and all other captured error-report call sites are unchanged.",
+    "Expiry removes the active message without starting the next. New Snackbar starts only from visible render; visibility observer notifies Player when queued messages remain. This prevents pending hidden entries from consuming lifetimes.",
+    "Immediate Errors.report deque admission remains in place. Details owner matching, duplicate retention, hover/leave timing and scoped modal replacement remain as independently reviewed on5958. This targeted test re-executes Show/copy/Dismiss and timer paths on currenta740."
+  ],
+  "producer_regressions": {
+    "classification": "Producer evidence, not independent execution on this ELF",
+    "logs": [
+      "visibility-error.log",
+      "visibility-compact.log",
+      "visibility-drop.log",
+      "visibility-build.log",
+      "visibility-clippy.log"
+    ],
+    "results": "All copied logs terminalPASS/build success; cover maintained full errors, compact geometry and real multi-drop/mpv/serial workflow."
+  },
+  "preserved_probe_failure": {
+    "path": "attempt1/",
+    "details": "First probe visibly restored correct second-file details, but an immediate Ctrl+A/C after programmatic map returned no Clipboard property. It lacked explicit restored-window activation and separate key/paint waits. Guarded retry added both using normal Controls activation pattern and succeeded; cause of the unguarded failure is not isolated. No application source change was made.",
+    "evidence": [
+      "attempt1/verify_restore.py",
+      "attempt1/restore-runtime.log",
+      "attempt1/restore/after-restore.png",
+      "attempt1/restore/restored-details.png"
+    ]
+  },
+  "historical_receipts": [
+    {
+      "elf": "ce46439fd44fbdb441fdcf2d777c28b9d28b1f88866e492ab2ebcfaad00cd464",
+      "verdict": "HOLD EDI001/002/003",
+      "report_sha256": "e29ce1918ce7a3c88f299844e1dcf1a4980233ea8cf17ca3a1a388b666d01f95",
+      "archive_sha256": "fccc2eb23ba4354063a2f275ce255e93623b2d607fd2dbe7c86c0b615058d9e5",
+      "copy": "historical/ce464-report.json"
+    },
+    {
+      "elf": "5958c6022605e43c31c5633a51adf7dc4b663a9cdae6deedc2761e14d687f29b",
+      "verdict": "Prior three findings fixed, HOLD EDI004",
+      "report_sha256": "39834371675ea270a95dab27eba930a9c795bcb0f910af91f3066a93e6bd964d",
+      "archive_sha256": "f3df95c6a1276c3e7cab7a0f3a9ed34a5f0667006c4394f0a3de1fdaa07a55e2",
+      "copy": "historical/5958-report.json"
+    }
+  ],
+  "explicit_open_scope": [
+    "Replacement of unrelated non-error modals remains untested/open. This is not full original RootDialog host semantics approval.",
+    "Full General dialog dimensions, picker styling, logging controls and matched Windows Snackbar/Details visuals remain open.",
+    "No installed NixOS, other platform/compositor, HiDPI, arbitrary minimize/hover/close combination, startup reliability or all error-routing approval.",
+    "No protocol/emulator/physical output change verification in this UI-only scope. Full product, plugin and release acceptance remain open."
+  ],
+  "reproduction": "bash .artifacts/recovery-tools/gui-x11-run.sh 173 /tmp/mfp-error-visible-review-h42px0o_/verify_restore_guarded.py (fresh private profile/output path if rerunning); source and actual messages included.",
+  "constraints": {
+    "production_edits": false,
+    "heavy_builds": false,
+    "guest_runs": false,
+    "subagents": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "OriginalDLLSHA256": "117099a3319c9fb0e368e2dbc931a2c0a78c95544b51917c8dfb698f466dc49b",
+  "Icons": [
+    {
+      "Requested": "Input",
+      "EnumValue": 3879,
+      "Path": "M14,12L10,8V11H2V13H10V16M20,18V6C20,4.89 19.1,4 18,4H6A2,2 0 0,0 4,6V9H6V6H18V18H6V15H4V18A2,2 0 0,0 6,20H18A2,2 0 0,0 20,18Z"
+    },
+    {
+      "Requested": "Delete",
+      "EnumValue": 2329,
+      "Path": "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"
+    },
+    {
+      "Requested": "ArrowUp",
+      "EnumValue": 598,
+      "Path": "M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z"
+    },
+    {
+      "Requested": "ArrowDown",
+      "EnumValue": 496,
+      "Path": "M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z"
+    }
+  ]
+}

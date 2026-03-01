@@ -1,0 +1,3 @@
+/tmp/mfp-serial-first-byte-review.5CYnVc/first-serial-fields-paced.py:90: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return tuple(max(point)<128 for point in crop.getdata())
+{"mode": "range", "frames_released_after_pressure": [], "all_frames": ["D1\n", "L03500I2000\n"], "passed": true, "release_seconds": 0.1107692620716989, "axis_settings": {"enabled": true, "minimum": 0.3, "maximum": 0.55}}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <RollForward>Disable</RollForward><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+    <FodyGenerateXsd>false</FodyGenerateXsd>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../oracle/ReferenceDependencies.cs" Link="Boundary/ReferenceDependencies.cs"/>
+    <Compile Include="../oracle/MotionBaseSource.cs" Link="Upstream/MotionBaseSource.cs"/>
+    <Compile Include="../oracle/MotionSource.cs" Link="Upstream/MotionSource.cs"/>
+    <Compile Include="../oracle/BoundaryTypes.cs" Link="BoundaryTypes.cs"/>
+    <Compile Include="../oracle/WovenDeviceBoundary.cs" Link="WovenDeviceBoundary.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Keyframe.cs" Link="Upstream/Keyframe.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/KeyframeCollection.cs" Link="Upstream/KeyframeCollection.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/Utils/MathUtils.cs" Link="Upstream/MathUtils.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Common/DeviceAxis.cs" Link="Upstream/DeviceAxis.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/MotionProvider/IMotionProvider.cs" Link="Upstream/IMotionProvider.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Script/*.cs" Link="Upstream/Script/%(Filename)%(Extension)" Exclude="../../reference/upstream/Source/MultiFunPlayer/Script/IScriptWriter.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Settings/Converters/DeviceAxisConverter.cs" Link="Upstream/DeviceAxisConverter.cs"/>
+    <Compile Include="../../reference/upstream/Source/MultiFunPlayer/Settings/GlobalJsonConverterAttribute.cs" Link="Upstream/GlobalJsonConverterAttribute.cs"/>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
+    <PackageReference Include="NLog" Version="5.5.1"/>
+    <PackageReference Include="Fody" Version="6.9.3" PrivateAssets="all"/>
+    <PackageReference Include="PropertyChanged.Fody" Version="4.1.0" PrivateAssets="all"/>
+  </ItemGroup>
+</Project>

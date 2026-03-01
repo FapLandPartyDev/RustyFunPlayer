@@ -1,0 +1,10 @@
+{
+  "commit": "6b03410",
+  "package": "/home/node/.nix-portable/nix/store/hv52z7qbm72qw9hy5jpgr1203avxdkqv-multifunplayer-0.1.0",
+  "binarySha256": "f52d372411c5f466ce81c91ca5e7abe95070ad7ffc70032addbfc2c4ab18f46b",
+  "nativeRuntime": "/nix/store/1fwvrhh51pp47fhywcvzj2diji1dwgqf-vm-test-run-multifunplayer-native",
+  "status": "pass",
+  "sourceRustDifferencesFromCommittedCheckpoint": [],
+  "script": "actual GPUI/MPV/script/PTy playback, inversion, limits, disconnect/reconnect, close and settings restart",
+  "seconds": 1195.02
+}

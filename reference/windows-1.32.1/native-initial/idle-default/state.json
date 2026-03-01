@@ -1,0 +1,20 @@
+{
+  "Description": "Default idle at natural 600x408, 96 DPI; original TCode-0.3 preset and light theme",
+  "DeclaredWorkingDirectory": "C:\\MFPReference\\app",
+  "InitialConfiguration": {
+    "Path": "C:\\MFPReference\\capture-b8d1047b\\evidence\\initial-MultiFunPlayer.config.json",
+    "Sha256": "57d994bde43b8e4c6b28d5c1162fde6aec39fddccb6e8014f2213c368fda47a6"
+  },
+  "Fixtures": [],
+  "Plugins": [],
+  "Steps": [
+    "Launch unchanged MFP1.32.1 with original saved configuration; first-launch popup was dismissed in prior provisioning; TCode-0.3, light theme, no loaded media, plugins or connections",
+    "No UI changes after launch"
+  ],
+  "Source": {
+    "Path": "C:\\MFPReference\\capture-b8d1047b\\evidence\\idle-default.input.json",
+    "Sha256": "e85a159ecb7bbb22077d95ac96eff36bd7d197e95721556dacce1f671e97f84e",
+    "BytesBase64": "ew0KICAgICJXb3JraW5nRGlyZWN0b3J5IjogICJDOlxcTUZQUmVmZXJlbmNlXFxhcHAiLA0KICAgICJEZXNjcmlwdGlvbiI6ICAiRGVmYXVsdCBpZGxlIGF0IG5hdHVyYWwgNjAweDQwOCwgOTYgRFBJOyBvcmlnaW5hbCBUQ29kZS0wLjMgcHJlc2V0IGFuZCBsaWdodCB0aGVtZSIsDQogICAgIlN0ZXBzIjogIFsNCiAgICAgICAgICAgICAgICAgICJMYXVuY2ggdW5jaGFuZ2VkIE1GUDEuMzIuMSB3aXRoIG9yaWdpbmFsIHNhdmVkIGNvbmZpZ3VyYXRpb247IGZpcnN0LWxhdW5jaCBwb3B1cCB3YXMgZGlzbWlzc2VkIGluIHByaW9yIHByb3Zpc2lvbmluZzsgVENvZGUtMC4zLCBsaWdodCB0aGVtZSwgbm8gbG9hZGVkIG1lZGlhLCBwbHVnaW5zIG9yIGNvbm5lY3Rpb25zIiwNCiAgICAgICAgICAgICAgICAgICJObyBVSSBjaGFuZ2VzIGFmdGVyIGxhdW5jaCINCiAgICAgICAgICAgICAgXSwNCiAgICAiUGx1Z2lucyI6ICBbDQoNCiAgICAgICAgICAgICAgICBdLA0KICAgICJJbml0aWFsQ29uZmlndXJhdGlvbiI6ICAiQzpcXE1GUFJlZmVyZW5jZVxcY2FwdHVyZS1iOGQxMDQ3YlxcZXZpZGVuY2VcXGluaXRpYWwtTXVsdGlGdW5QbGF5ZXIuY29uZmlnLmpzb24iLA0KICAgICJGaXh0dXJlcyI6ICBbDQoNCiAgICAgICAgICAgICAgICAgXQ0KfQ=="
+  },
+  "Verification": "Caller-declared interaction/working-directory state; file hashes alone do not prove loaded process state"
+}

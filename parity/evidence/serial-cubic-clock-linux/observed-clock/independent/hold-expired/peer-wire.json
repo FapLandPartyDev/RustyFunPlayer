@@ -1,0 +1,104 @@
+{
+  "commands": [
+    {
+      "at": 856132.323654072,
+      "request": {
+        "command": [
+          "observe_property_string",
+          1,
+          "pause"
+        ]
+      }
+    },
+    {
+      "at": 856132.323734111,
+      "request": {
+        "command": [
+          "observe_property_string",
+          2,
+          "duration"
+        ]
+      }
+    },
+    {
+      "at": 856132.323754854,
+      "request": {
+        "command": [
+          "observe_property_string",
+          3,
+          "time-pos"
+        ]
+      }
+    },
+    {
+      "at": 856132.323764423,
+      "request": {
+        "command": [
+          "observe_property_string",
+          4,
+          "path"
+        ]
+      }
+    },
+    {
+      "at": 856132.323773083,
+      "request": {
+        "command": [
+          "observe_property_string",
+          5,
+          "speed"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "at": 856132.660802545,
+      "response": {
+        "event": "property-change",
+        "name": "pause",
+        "data": "yes"
+      }
+    },
+    {
+      "at": 856132.660807714,
+      "response": {
+        "event": "property-change",
+        "name": "path",
+        "data": "/tmp/mfp-polled-stalled-th74an5x/lagged-media.wav"
+      }
+    },
+    {
+      "at": 856132.660810088,
+      "response": {
+        "event": "property-change",
+        "name": "duration",
+        "data": 30.0
+      }
+    },
+    {
+      "at": 856132.660812463,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.0
+      }
+    },
+    {
+      "at": 856133.104081502,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 0.26
+      }
+    },
+    {
+      "at": 856133.706152497,
+      "response": {
+        "event": "property-change",
+        "name": "time-pos",
+        "data": 4.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Tooling only; UI evidence is decoded instead of trusting PNG filenames/headers.
+Pillow==13.0.0

@@ -1,0 +1,22 @@
+{
+  "diagnosticCaseExit": 1,
+  "firstFallbackPaintSeconds": 7.9681657084741175,
+  "firstFallbackExactL06799Seconds": 16.357763268474116,
+  "firstSocketCalls": 183,
+  "firstSocketSpanSeconds": 0.5015413969999969,
+  "firstLastSocketReturnToFailureLogSeconds": 2.2238480795258795,
+  "redPaintToRetryFirstConnectSeconds": 7.766333989000003,
+  "retrySocketCalls": 184,
+  "retrySocketSpanSeconds": 0.49915869200000884,
+  "retryLastSocketReturnToFailureLogSeconds": 2.1743372508613277,
+  "redPaintToRetryFailureLogSeconds": 10.43982993186134,
+  "retryFailureLogToSecondInternalPaintSeconds": 2.9529328341386645,
+  "socketErrno": "ENOENT",
+  "wireFrames": 4400,
+  "wireCommands": 26400,
+  "wireRawSha256": "3d65f913ec056d60b7d89ff06a23d046379982ec7cfabcfd42c132399eea5126",
+  "wireBytesMatch": true,
+  "wireFramesDuringRedPaintToRetryLog": 996,
+  "wireMedianGapDuringRedPaintToRetryLogSeconds": 0.010419200999990608,
+  "wireMaxGapDuringRedPaintToRetryLogSeconds": 0.014645158000007541
+}

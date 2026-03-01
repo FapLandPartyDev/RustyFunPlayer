@@ -1,0 +1,57 @@
+{
+  "Scope": "Read-only visual/feature planning review of verified original idle,MPV-expanded,L0-expanded against frozen GPUI source",
+  "Verdict": "FAIL: visual/functionality gaps; no full baseline or first-commit approval",
+  "ProductionEdits": false,
+  "RootOracleBuilds": false,
+  "NativeRustRenderPerformed": false,
+  "Subagents": false,
+  "ImplementationSnapshot": {
+    "crates/rfp-ui/src/app.rs": "8f3f4b54daec218ac2fcd641d437d385aedbd918e26270331ccd9fc16e642374",
+    "crates/rfp-ui/src/app/timeline.rs": "9905ba28f384f004aaef9cd2783d3ed097608ada034c96f53aba635ed843ec62",
+    "crates/rfp-ui/src/main.rs": "ce4f44dcaea3a17bb5e4b78c0b9b9d7e4b2eaaa105fb50efe93b1f6be713a7a4"
+  },
+  "UpstreamCommit": "36c08fbb99ac9398a63ff1cca1bbf68cd2228a94",
+  "ReferenceSizes": {
+    "Idle": [
+      600,
+      408
+    ],
+    "MpvExpanded": [
+      600,
+      545
+    ],
+    "L0ExpandedWithMpvCollapsed": [
+      600,
+      538
+    ]
+  },
+  "DimensionsAuthority": "Idle UIAutomation raw-double exact local bounds at96DPI; expanded content heights inferred from verified image dimensions plus source layout, no fabricated automation coordinates",
+  "ReferenceConfiguration": "TCode-0.3; light; no source/output items,media,scripts,plugins; expansion/inversion caveats retained in original summary",
+  "ControlInventory": {
+    "InspectedFiles": 5,
+    "ExtractedInteractiveElements": 99,
+    "EntireManifestViews": 77,
+    "EntireManifestNodes": 2289,
+    "MappedNodes": 0,
+    "NodesWithEvidence": 0
+  },
+  "Report": "/tmp/mfp-gui-native-reference-review/REVIEW.md",
+  "StructuredSourceControls": "/tmp/mfp-gui-native-reference-review/upstream-controls.json",
+  "OriginalIdleLocalBounds": "/tmp/mfp-gui-native-reference-review/idle-automation-local.json",
+  "PixelMetadata": "/tmp/mfp-gui-native-reference-review/reference-pixels.json",
+  "RootConcurrentUpdate": "Root reports AxisControl commands/settings snapshots added. No independent approval of that change here; initial owner API finding is historical, separate narrow review requested. No UI changes reported before this review finalized.",
+  "Unresolved": [
+    "Full GUI feature and visual parity",
+    "Correct empty-source/output/window sizing",
+    "Main toolbar callback/guard parity",
+    "MPV launch/configuration/autoconnect/autostart",
+    "Complete axis/values/settings workflows and original event side effects",
+    "Repositories/path modifiers/plugins/output presentation and interactions",
+    "Matching native rendering/external interaction evidence for complete UI inventory",
+    "NixOS/Linux end-to-end product acceptance"
+  ],
+  "EvidenceManifest": {
+    "Path": "/tmp/mfp-gui-native-reference-review/hashes.json",
+    "Sha256": "c446e158b2035981cdd156733e88474350c260a0e21ca4c9fd619e55008ab9ca"
+  }
+}

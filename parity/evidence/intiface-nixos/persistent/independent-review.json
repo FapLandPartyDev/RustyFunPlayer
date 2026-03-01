@@ -1,0 +1,269 @@
+{
+  "schema": "mfp-independent-installed-intiface-persistent-polled-review-v1",
+  "scope": "Completed installed34d6a23 Intiface persistent/rotation and Polled guest receipts; read-only source/timing diagnosis and proposed targeted retest",
+  "verdict": {
+    "persistent_scalar_rotation_restart_stop": "SCOPED PASS",
+    "Polled_disabled_silence": "FAIL preserved; causal ordering unresolved",
+    "earlier_mapping_heatmap_seek": "FAIL remains open",
+    "definite_product_bug": "NOT ESTABLISHED by retained trace",
+    "full_visual_device_platform_release_parity": "NOT APPROVED"
+  },
+  "binding": {
+    "commit": "34d6a23ad2b8f358f3a20c04b386bf2131c0849a",
+    "package": "/nix/store/q57bpjyab7w6dwal3jhnxqb49q6ibk5d-multifunplayer-0.1.0",
+    "ELF_SHA256": "16915151cf8c44d72f8643c118f23fbf96cffe9f75a654730978c6daf536cca0",
+    "package_files": 974,
+    "installed_GUI_source": "/nix/store/jgibnrm3ild55daprrmh7j0qz3r045fr-source",
+    "GUI_files": 28,
+    "receipt": "binding.json",
+    "guest": "Same booted NixOS native x86_64 package and UID1000 run as mapping diagnosis; no Wine."
+  },
+  "persistent": {
+    "guest_log": "PASS130.92s; normal exit/restart checks required by exact installed fixture",
+    "packets": 22,
+    "types": {
+      "scalar": 9,
+      "rotate": 9,
+      "scalar_stop": 2,
+      "rotate_stop": 2
+    },
+    "byte_guard": "Every motion packet17bytes, terminatorEC, valid modulo256 checksum and seven identical payloadpairs. Exact6byte zero stop forms. Hex is authoritative; human wire string is UTF8-lossy for binary.",
+    "initial_final": {
+      "scalar_speed": 83,
+      "rotate_direction_hex": "29",
+      "rotate_speed": 90
+    },
+    "post_seek_and_restart": {
+      "scalar_speed": 174,
+      "rotate_direction_hex": "2a",
+      "rotate_speed": 92
+    },
+    "stop": "Two separate scalarF0/rotateA0 zero-packet pairs, one at each normal sessionclose. Capture ends on secondpair.",
+    "saved": "Exact fixedL0/Vibrate0 and fixedL0/Rotate0 Motorbunny mappings, range.2..8, retained; reopened screenshot and rawpackets show restored output.",
+    "mpv": "Captured actualmpv status advances from0 to~20s; GUIafterseek frame can still show oldscrubber, reopened frame showsnewposition.",
+    "limit": "Actual Intiface Engine plus controlled websocket Motorbunny protocolpeer. Validates native protocol translation and stop bytes, not physical motors or firmware timing. SR6 cannot interpret these binary Motorbunny packets; no SR6replayclaim."
+  },
+  "Polled": {
+    "guest_log": "FAIL84.25s: disabled polled axis still emitted motion",
+    "packets": [
+      {
+        "time": 681.678873587,
+        "wire": "L0319I10000\n"
+      },
+      {
+        "time": 701.730540766,
+        "wire": "L0679I15000\n"
+      },
+      {
+        "time": 715.249818773,
+        "wire": "L0319I10000\n"
+      }
+    ],
+    "gaps_seconds": [
+      20.051667178999992,
+      13.519278007000025
+    ],
+    "mpv_log": "Paused0\u21922\u2192~20\u21923; initial and high expectedPolled targets occurred beforefailure.",
+    "unreached": [
+      "re-enable no-stale check",
+      "fresh12s\u2192679/5000 check",
+      "persistence/restart/normalclose checks"
+    ],
+    "missing_observations": [
+      "No actualbutton-callback/settings-publication timestamp",
+      "No appliedsettingsversion/acknowledgment",
+      "No app\u2192Intiface command transcript arounddisable",
+      "No timestampedposition/checkbox samples"
+    ]
+  },
+  "harness_observation": {
+    "predicate": "stroke_enabled counts primaryRGB113/135/146 in15\u00d711rect and returns count>=30; disabled means merely NOT that condition.",
+    "pixels": {
+      "buttplug-after-seek.png": {
+        "dimensions": [
+          600,
+          752
+        ],
+        "button_y": 563,
+        "primary_count": 87,
+        "harness_enabled": true,
+        "common_RGB_counts": [
+          [
+            [
+              113,
+              135,
+              146
+            ],
+            87
+          ],
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            11
+          ],
+          [
+            [
+              113,
+              194,
+              230
+            ],
+            8
+          ],
+          [
+            [
+              223,
+              196,
+              149
+            ],
+            8
+          ],
+          [
+            [
+              251,
+              252,
+              250
+            ],
+            2
+          ],
+          [
+            [
+              113,
+              138,
+              182
+            ],
+            2
+          ],
+          [
+            [
+              220,
+              246,
+              255
+            ],
+            2
+          ],
+          [
+            [
+              127,
+              135,
+              146
+            ],
+            2
+          ]
+        ],
+        "declared_disabled_BG_count": 0
+      },
+      "last.png": {
+        "dimensions": [
+          600,
+          752
+        ],
+        "button_y": 563,
+        "primary_count": 0,
+        "harness_enabled": false,
+        "common_RGB_counts": [
+          [
+            [
+              255,
+              255,
+              255
+            ],
+            87
+          ],
+          [
+            [
+              10,
+              10,
+              10
+            ],
+            11
+          ],
+          [
+            [
+              255,
+              195,
+              131
+            ],
+            8
+          ],
+          [
+            [
+              128,
+              193,
+              252
+            ],
+            8
+          ],
+          [
+            [
+              255,
+              252,
+              217
+            ],
+            2
+          ],
+          [
+            [
+              243,
+              255,
+              255
+            ],
+            2
+          ],
+          [
+            [
+              10,
+              27,
+              120
+            ],
+            2
+          ],
+          [
+            [
+              205,
+              255,
+              255
+            ],
+            2
+          ]
+        ],
+        "declared_disabled_BG_count": 0
+      }
+    },
+    "qualification": "Lastpicture lacks primarycolor but is whiteRGB255 and dark10text, not source-declared offBG228/text52. Button Text variant hover/active styles can also override colors; frame is not a semantic settings acknowledgment. This corrects earlier preliminary wording that finalpicture proved a true disabledstate.",
+    "timing": "The fixture moves pointeraway then accepts anynonprimarypaint, immediately countsframes and requests3s. Its1.2s and.55s sleeps do not prove two completedsourcepolls or workeradoption under emulatedCPU/renderload.",
+    "snapshot_lag": "Failureimage still has scrubber near20s while finalmpvstatus is3s, consistent with asynchronous presentation; does not by itself identify which subsystem was late."
+  },
+  "frozen_settings_path": {
+    "UI": "on_click toggles settings.axes[L0].enabled, synchronously session.set_motion(send_replace), then cx.notify. motion() preservesenabled/ranges.",
+    "worker": "watch receiver has no explicit appliedgenerationack. Before sampling/sending Polled, has_changed must befalse; map_axis rejectsdisabled. Settingsbranch adoptslatestsettings, discards pendingevents, then stop_unmapped awaitsStopDevice acknowledgment for previouslyactive destinations.",
+    "transport": "send_current_frame recheckscurrent beforequeue/firstTCPbyte; once bytesstart, a frame cannot be retracted. A previouslyadmittedframe can appear later at server/device.",
+    "consequence": "If callbackhadcompleted andsettings remainedpending, newPolled sendshouldberejected. Existingdata cannotplace319admissionrelative tocallback/adoption; no definitiveguardviolation demonstrated.",
+    "additional_risk": "AfterUIreenable butbeforeworkeradoption, a newlypublishedsourceevent can be discarded by unconditionaldiscard_pending. This is a source-derived schedule risk requiringcontrolledregression; it is not established as cause of currentextracommand and was not reached by failedfixture."
+  },
+  "targeted_retest_review": {
+    "status": "APPROPRIATE with explicit causal boundaries; no productionfix inferred solelyfromcurrentfailure",
+    "requirements": [
+      "Retain exactpackage and nativeIntiface peer; focusPolled only. Preserve rawcommands, control timestamps and before/after screenshots.",
+      "Confirm offpointer semanticdisabledpaint across settledframes, but do not use color as workerack.",
+      "Capture app\u2192Intiface WebSocket commands/responses. For alreadyactiveL0, require settingsadoption reflected byStopDeviceCmd and itsOk before triggering new3s observation; a sender-only generationincrement is insufficient.",
+      "Check no NEW LinearCmd admitted afterdisabledadoption for a freshpostboundarysourceevent. Distinguish an earlier in-flight command arrivinglate at hardwarepeer from a newlyadmittedcommand.",
+      "Forreenable, establish workeradoption before fresh12s event, then requireexact679/5000. Retain strictno-stalereplay observation. A fixed.55s delay is not an acknowledgment.",
+      "If appliedgeneration instrumentation is chosen, publish it only after workeradoption/pendingdiscard/requiredstopack, and bind it to actualsettingssnapshot; do not label watchpublication as applied.",
+      "Add a controlled schedule regression for settingspublished\u2192newPolledevent\u2192lateworkeradoption, coveringdisable andreenable separately. Do not waive or normalize away an observedfailure."
+    ]
+  },
+  "preserved_mapping": "mapping-diagnosis.json retains earlier independentmappingFAIL; currentreport doesnotretag it.",
+  "commands": [
+    "python3 check.py:PASS all22rawpackets andsavedsettings",
+    "Pinned NixPython/Pillow privatepixels.py: measuredexactRGBcounts; initialgenericbandlocator failedStopIteration and was replaced with directsameimageL0patchmeasurement, no native/prodchange."
+  ],
+  "limits": [
+    "Both guestaggregate andPolled component remainFAIL; earlier mappingfailure remainsopen.",
+    "No nativehardware, matchedWindowsUI, motoraccuracy/load/otherplatform or releaseapproval.",
+    "Read-only production; copied completedartifacts andprivatechecks only. No builds, sourcechanges, guestactions or retests byreviewer."
+  ],
+  "reviewed_at_UTC": "2026-11-19T17:29:49.130559+00:00"
+}

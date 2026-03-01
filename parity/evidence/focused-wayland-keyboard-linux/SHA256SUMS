@@ -1,0 +1,9 @@
+a1222aa83e682785c317009d11ebbc918ce02be1a2eb2aba2c7673d2686fc659  ./README.md
+000c3c798abf8fea70dc06d7ee62c41a8c24ca6e665501b711520091a313401e  ./independent-evidence.tar.gz
+518ef97a13d2dfbb7f61b82f0442ef05ecffa3104d7afb630a839810701937fa  ./integrated-app.sha256
+c4248b064cfb00c9117b2bf474b40adc7abe1c722b4adf477019e5679d5bbc97  ./integrated-dispatch.json
+71c721a10383f2c5c7c8c8c58fcf17a0d99802d1b93e46fa3df1f25ea1fb577c  ./integrated-settings.json
+20391c890a21cbf84535e076edfa738bc03d2a28a20884418b9092ac1ded7f06  ./integrated-wayland.log
+d5bbb1f7e417e40cef2c4a1f10626e4fff996c6a2bbabb856fb1416d793a4171  ./integrated-x11.log
+dde82df9927210dd33adb6a97d136e7a88c8cb9ed477dac6406a4d36551d5c3d  ./review.json
+aebfe5ba8132f0b3b528ab41dcdbbcd86b52057e0092a026f392f66acbb29cef  ./shortcut-settings-restart.png
