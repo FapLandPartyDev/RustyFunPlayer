@@ -1,5 +1,11 @@
 # What's New
 
+## v0.1.3
+
+### Fixed
+
+- **Settings** — In Classic and Mixer, the title bar stays compact when you resize the window, leaving more room for settings.
+
 ## v0.1.2
 
 ### New

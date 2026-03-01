@@ -129,7 +129,6 @@ pub(in crate::app) fn frame(
             style.background(),
             div()
                 .flex()
-                .flex_1()
                 .items_center()
                 .gap(px(12.0))
                 .h(px(44.0))

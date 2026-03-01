@@ -128,7 +128,7 @@ let
   ];
   commonArgs = {
     pname = "rustyfunplayer-unwrapped";
-    version = "0.1.2";
+    version = "0.1.3";
     inherit src;
     strictDeps = true;
     nativeBuildInputs = [

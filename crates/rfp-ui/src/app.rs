@@ -129,7 +129,9 @@ pub(crate) fn window_header(
             .h(height)
             .border_b_0()
             .bg(background)
-            .child(header)
+            // Grow across the macOS title bar only. In the window column this
+            // would split the height between the header and the page.
+            .child(header.flex_1())
             .into_any_element()
     } else {
         let _ = (height, background.into());

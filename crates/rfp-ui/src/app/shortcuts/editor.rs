@@ -790,7 +790,6 @@ impl Render for ShortcutEditor {
                 palette.mid,
                 div()
                     .flex()
-                    .flex_1()
                     .h(px(34.0))
                     .flex_shrink_0()
                     .items_center()
