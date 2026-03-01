@@ -1,5 +1,11 @@
 # What's New
 
+## v0.1.4
+
+### Fixed
+
+- **PlayHound** — Live motion, including Intense, continues without resyncing between updates over plain or extended OFS.
+
 ## v0.1.3
 
 ### Fixed

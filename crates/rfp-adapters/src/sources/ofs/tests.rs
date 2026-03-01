@@ -532,6 +532,51 @@ fn appends_decode_their_valid_actions_in_order() {
 }
 
 #[test]
+fn playhound_live_snapshots_continue_until_reset_or_video() -> Result<(), Box<dyn std::error::Error>>
+{
+    use crate::playback::PlaybackAction;
+    let [_, device] = rfp_core::device::presets();
+    let definitions = device.active_axes()?;
+    let bridge = OfsPlayback::new(
+        DEFAULT_ENDPOINT,
+        definitions.iter().map(|(id, axis)| (*id, *axis)),
+    );
+    let snapshot = |at| {
+        bridge.action(
+            OfsEvent::Script {
+                name: "playhound.funscript".into(),
+                contents: serde_json::from_value(json!({"actions": [{"at": 0, "pos": 0}, {"at": 100, "pos": 100}, {"at": at, "pos": 0}]}))?,
+            },
+            false,
+        )
+    };
+    for end in [OfsEvent::Reset, OfsEvent::Path("playhound.mp4".into())] {
+        bridge.action(OfsEvent::Path("playhound".into()), false)?;
+        for at in [150, 400] {
+            assert!(matches!(
+                snapshot(at)?,
+                Some(PlaybackAction::ExtendScripts(_))
+            ));
+        }
+        assert!(matches!(
+            bridge.action(
+                OfsEvent::RemoveScript {
+                    name: "playhound.funscript".into()
+                },
+                false
+            )?,
+            Some(PlaybackAction::ChangeScripts(_))
+        ));
+        bridge.action(end, false)?;
+        assert!(matches!(
+            snapshot(650)?,
+            Some(PlaybackAction::ChangeScripts(_))
+        ));
+    }
+    Ok(())
+}
+
+#[test]
 fn appends_extend_the_live_script_and_changes_replace_it() -> Result<(), Box<dyn std::error::Error>>
 {
     use crate::playback::PlaybackAction;

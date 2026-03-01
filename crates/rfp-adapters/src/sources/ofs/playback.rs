@@ -5,7 +5,7 @@ use std::{
     io,
     sync::{
         Arc, Mutex, PoisonError,
-        atomic::{AtomicU64, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
     },
 };
 
@@ -38,6 +38,7 @@ pub struct OfsPlayback {
     /// The last reported media position in seconds, as `f64` bits, behind
     /// which long live scripts drop their actions.
     position: AtomicU64,
+    playhound_live: AtomicBool,
 }
 
 impl OfsPlayback {
@@ -75,6 +76,7 @@ impl OfsPlayback {
             extensions,
             live: Mutex::default(),
             position: AtomicU64::new(0.0_f64.to_bits()),
+            playhound_live: AtomicBool::new(false),
         }
     }
 
@@ -84,13 +86,20 @@ impl OfsPlayback {
         let update = match event {
             OfsEvent::Reset => {
                 self.live().clear();
+                self.playhound_live.store(false, Ordering::Relaxed);
                 MediaUpdate::Reset
             }
-            OfsEvent::Path(path) => MediaUpdate::Resource {
-                resource: resolve_resource(path.into(), &[], |_| PathFlavor::native())?,
-                reload_scripts: false,
-                item_revision: None,
-            },
+            OfsEvent::Path(path) => {
+                // PlayHound uses this synthetic path only for generated motion.
+                // Plain OFS sends the growing script as complete snapshots.
+                self.playhound_live
+                    .store(path == "playhound", Ordering::Relaxed);
+                MediaUpdate::Resource {
+                    resource: resolve_resource(path.into(), &[], |_| PathFlavor::native())?,
+                    reload_scripts: false,
+                    item_revision: None,
+                }
+            }
             OfsEvent::Playing(playing) => MediaUpdate::Playing(playing),
             OfsEvent::Duration(time) => MediaUpdate::Duration(time),
             OfsEvent::Position(time) => {
@@ -158,6 +167,16 @@ impl OfsPlayback {
             Some(resource) => self.live().insert(key, resource.clone()),
             None => self.live().remove(&key),
         };
+        if self.playhound_live.load(Ordering::Relaxed)
+            && let Some(script) = resource
+        {
+            return Ok(Some(PlaybackAction::ExtendScripts(
+                targets
+                    .into_iter()
+                    .map(|axis| (axis, script.clone()))
+                    .collect(),
+            )));
+        }
         let assignments = targets
             .into_iter()
             .map(|axis| (axis, resource.clone()))

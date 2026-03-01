@@ -356,6 +356,7 @@ impl Engine {
             }
             axis.state.index = INVALID_INDEX;
         }
+        axis.live_script = continuation;
         axis.script = script.clone();
         axis.script_revision += 1;
         let revision = axis.script_revision;
@@ -376,7 +377,7 @@ impl Engine {
             let axis = &self.axes[index];
             if axis.id != id && axis.settings.link_axis == Some(id) {
                 let target = axis.id;
-                self.refresh_link_as(target, continued_index.is_some(), observer)?;
+                self.refresh_link_as(target, continuation, observer)?;
             }
         }
         Ok(())
@@ -693,6 +694,37 @@ mod continuation_tests {
             ))),
             ..Resource::default()
         })
+    }
+
+    #[test]
+    fn live_batches_resume_without_end_sync() -> Result<(), Box<dyn Error>> {
+        let id = AxisId::STROKE;
+        let mut engine = Engine::new([(id, 0.5)])?;
+        let mut providers = crate::playback::providers::ProviderBank::new([(id, 0)])?;
+        let mut notify = |_: &mut Engine, _: ScriptChange| Ok::<_, Infallible>(());
+        engine.playing = true;
+        engine.reset_media_clock(0.0);
+        let mut frames = vec![(0.0, 0.0), (0.05, 1.0)];
+        engine.extend_script(id, live(&frames), &mut notify)?;
+        engine.reset_sync(false, None)?;
+        for batch in 1..=4 {
+            engine.tick(0.05, &mut providers)?;
+            assert_eq!(engine.axis(id).ok_or("missing axis")?.state.sync_time, 0.0);
+            let at = f64::from(batch) * 0.1;
+            frames.extend([(at, 0.0), (at + 0.05, 1.0)]);
+            engine.extend_script(id, live(&frames), &mut notify)?;
+            engine.tick(0.05, &mut providers)?;
+            let state = engine.axis(id).ok_or("missing axis")?.state();
+            assert!(state.value < 0.01);
+            assert_eq!(state.sync_time, 0.0);
+        }
+
+        // Replacing the stream with a file restores normal end synchronization.
+        engine.set_script(id, Some(live(&frames)), &mut notify)?;
+        engine.reset_sync(false, None)?;
+        engine.tick(0.06, &mut providers)?;
+        assert!(engine.axis(id).ok_or("missing axis")?.state.sync_time > 0.0);
+        Ok(())
     }
 
     #[test]

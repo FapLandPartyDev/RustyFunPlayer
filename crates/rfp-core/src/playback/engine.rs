@@ -89,6 +89,7 @@ pub struct Axis {
     pub(crate) state: AxisState,
     pub script: Option<Arc<Resource>>,
     script_revision: u64,
+    live_script: bool,
     pub external_transition: Transition,
     context: UpdateContext,
     join: Join,
@@ -181,6 +182,7 @@ impl Engine {
                 state: AxisState::default(),
                 script: None,
                 script_revision: 0,
+                live_script: false,
                 external_transition: Transition::default(),
                 context: UpdateContext::default(),
                 join: Join::None,
@@ -547,7 +549,11 @@ impl Axis {
         if frame(frames, context.index).is_none() || frame(frames, next).is_none() {
             if tick.sync.on_script_end && i64::from(next) >= frames.len() as i64 {
                 context.index = AFTER_SCRIPT_INDEX;
-                tick.reset_sync(&mut self.state, SyncReason::ScriptEnd);
+                // A live batch can run out before the next one arrives.
+                // Its last frame is not an end-of-script transition.
+                if !self.live_script {
+                    tick.reset_sync(&mut self.state, SyncReason::ScriptEnd);
+                }
             }
             return false;
         }
