@@ -1141,7 +1141,14 @@ impl Player {
         let (clicked, pressed, edited, acted) =
             (tile.clone(), tile.clone(), tile.clone(), tile.clone());
         let own_focus = focus.clone();
-        let container = style.container(1);
+        // The game EDI plays stands out from the rest of the library.
+        let selected =
+            matches!(tile, Tile::Game(id) if self.edi.active_game_id() == Some(id.as_str()));
+        let container = if selected {
+            scheme.secondary_container.hsla()
+        } else {
+            style.container(1)
+        };
         let ink = scheme.on_surface_variant.hsla();
         let lifted = cx.has_active_drag() && self.modern.dragging.as_ref() == Some(tile);
         let preview = TilePreview {
@@ -1173,6 +1180,7 @@ impl Player {
                 .track_focus(&focus)
                 .role(gpui::Role::ListItem)
                 .aria_label(tr().msg_ui_tile_aria(name.clone(), summary.status()))
+                .when(selected, |tile| tile.aria_selected(true))
                 .flex()
                 .flex_col()
                 .gap(px(8.0))
@@ -1189,7 +1197,7 @@ impl Player {
                 .rounded(shape::MEDIUM)
                 .bg(container)
                 .border_2()
-                .border_color(if editing {
+                .border_color(if editing || selected {
                     scheme.primary.hsla()
                 } else {
                     scheme.outline_variant.hsla().opacity(0.5)

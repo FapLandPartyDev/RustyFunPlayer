@@ -39,7 +39,7 @@ use crate::app::{
     motion::MotionSetting,
     plugins,
     settings::{OutputId, SourceId},
-    shortcuts,
+    shortcuts, widgets,
 };
 use crate::i18n::tr;
 
@@ -514,7 +514,20 @@ impl Player {
                     .flex_1()
                     .min_h_0()
                     .child(self.rail(window, cx))
-                    .child(body)
+                    .child(
+                        // The scrollbar sits in the page's right padding.
+                        div()
+                            .relative()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .flex()
+                            .child(body)
+                            .child(widgets::overflow_scrollbar(
+                                &self.modern.page_scroll,
+                                scheme.on_surface_variant.hsla().opacity(0.5),
+                            )),
+                    )
                     .children(sheet),
             )
             .children(overlay)

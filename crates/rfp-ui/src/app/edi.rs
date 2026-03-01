@@ -33,7 +33,7 @@ use super::{
     settings::{RangeProfile, SourceId, SourceKind},
     task_result,
     theme::{Palette, colors},
-    widgets::{all_small_caps, field_label, toolbar_button},
+    widgets::{all_small_caps, field_label, overflow_scrollbar, toolbar_button},
 };
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -87,6 +87,8 @@ pub(super) struct EdiPanel {
     proton_tools: Option<Vec<ProtonTool>>,
     editor: Option<GameEditor>,
     adding: bool,
+    /// The game list's scroll, which its scrollbar follows.
+    list_scroll: gpui::ScrollHandle,
 }
 
 impl std::fmt::Debug for EdiPanel {
@@ -165,6 +167,7 @@ impl EdiPanel {
             proton_tools: None,
             editor: None,
             adding: false,
+            list_scroll: gpui::ScrollHandle::new(),
         }
     }
 
@@ -1048,11 +1051,18 @@ impl Player {
                     .flex()
                     .items_center()
                     .gap(px(10.0))
-                    .px(px(12.0))
+                    .pl(px(9.0))
+                    .pr(px(12.0))
                     .py(px(6.0))
                     .cursor_pointer()
-                    .when(selected, |row| row.bg(palette.toolbar()))
-                    .hover(|row| row.bg(palette.toolbar()))
+                    // The played game is marked like the selected source tab:
+                    // an accent edge and a faint accent fill.
+                    .border_l_3()
+                    .border_color(gpui::transparent_black())
+                    .when(selected, |row| {
+                        row.border_color(palette.mid).bg(palette.mid.opacity(0.12))
+                    })
+                    .when(!selected, |row| row.hover(|row| row.bg(palette.toolbar())))
                     .on_click(cx.listener(move |this, _, window, cx| {
                         this.select_edi_game(id.clone(), window, cx);
                     }))
@@ -1236,7 +1246,15 @@ impl Player {
                         ),
                     ),
             )
-            .child(list)
+            .child(
+                div()
+                    .relative()
+                    .child(list.track_scroll(&self.edi.list_scroll))
+                    .child(overflow_scrollbar(
+                        &self.edi.list_scroll,
+                        palette.tone(0xc5c5c5, 0x777777).into(),
+                    )),
+            )
             .child(drop_hint)
             .child(
                 div()

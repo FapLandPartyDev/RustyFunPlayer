@@ -11,6 +11,7 @@ use gpui_base::{Checkbox, CheckboxState, Switch, SwitchThumb, SwitchTrack, motio
 use gpui_component::{
     FocusableExt, Icon, IconName, Sizable,
     button::{Button, ButtonVariants},
+    scroll::{Scrollbar, ScrollbarMode},
     tooltip::Tooltip,
 };
 
@@ -25,6 +26,26 @@ pub(super) mod number;
 pub(super) mod range;
 pub(super) mod repeat;
 pub(super) mod timing;
+
+/// The width of [`overflow_scrollbar`]'s thumb.
+pub(super) const OVERFLOW_SCROLLBAR_WIDTH: f32 = 8.0;
+
+/// A vertical scrollbar laid over the scroll area tracked by `scroll`. It
+/// shows while the content overflows and hides when everything fits. Put it
+/// beside the scroll area in a `relative` parent of the same size.
+pub(super) fn overflow_scrollbar(scroll: &gpui::ScrollHandle, thumb: Hsla) -> gpui::Div {
+    let width = px(OVERFLOW_SCROLLBAR_WIDTH);
+    div().absolute().inset_0().child(
+        Scrollbar::vertical(scroll)
+            .viewport_from_layout()
+            .mode(ScrollbarMode::Always)
+            .styles(move |styles| {
+                styles
+                    .track(|track| track.width(width).bg(gpui::transparent_black()))
+                    .thumb(|bar| bar.width(width).inset(px(2.0)).radius(width).bg(thumb))
+            }),
+    )
+}
 
 pub(super) fn toolbar_button(id: impl Into<ElementId>, icon: Icon, icon_pixels: f32) -> Button {
     // gpui-component 0.10 derives an icon's size as 3/4 of a custom button
