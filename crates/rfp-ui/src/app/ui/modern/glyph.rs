@@ -54,9 +54,10 @@ impl Glyph {
     }
 }
 
-/// Which way a glyph points, eased between frames so a change of direction
-/// swings the arrow around instead of flipping it, and speed noise near a
-/// stroke's turning point cannot make it flicker.
+/// Which way a glyph points. Ring arrows ease between frames so a change of
+/// direction moves the head across instead of flipping it; straight arrows
+/// flip at once. A still axis keeps its last direction, so speed noise near
+/// a stroke's turning point cannot make either flicker.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(in crate::app::ui) struct Heading {
     /// How far the arrow has turned from pointing toward 1 (0) to pointing
@@ -380,10 +381,8 @@ fn paint(frame: Frame, bounds: Bounds<Pixels>, window: &mut Window) {
                 Direction::Lateral => 0.9,
             };
             let center = scale(unit, (frame.value - 0.5) * travel);
-            // Turning around, the arrow swings through a side axis instead
-            // of shrinking through zero length.
-            let (sin, cos) = (backward * std::f32::consts::PI).sin_cos();
-            let pointing = add(scale(unit, cos), scale(basis(unit).0, sin));
+            // Straight arrows flip at once when the direction changes.
+            let pointing = scale(unit, 1.0 - 2.0 * frame.heading.target);
             // A shadow line along the axis shows the whole travel.
             if direction != Direction::Vertical {
                 line(
@@ -400,6 +399,13 @@ fn paint(frame: Frame, bounds: Bounds<Pixels>, window: &mut Window) {
         }
         Glyph::Rotation(direction) => {
             let axis = direction.unit();
+            // Twist turns the ring the other way round its axis; reversing
+            // the axis keeps the ring's faces wound toward the viewer.
+            let spin = if direction == Direction::Vertical {
+                scale(axis, -1.0)
+            } else {
+                axis
+            };
             line(
                 &[camera.at(scale(axis, -1.0)), camera.at(scale(axis, 1.0))],
                 1.5,
@@ -407,7 +413,7 @@ fn paint(frame: Frame, bounds: Bounds<Pixels>, window: &mut Window) {
                 window,
             );
             let angle = (frame.value - 0.5) * std::f32::consts::PI * 1.5;
-            ring_arrow(&camera, axis, angle, backward, color, &mut faces);
+            ring_arrow(&camera, spin, angle, backward, color, &mut faces);
         }
     }
     faces.sort_by(|a, b| b.0.total_cmp(&a.0));

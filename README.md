@@ -36,7 +36,15 @@ The desktop needs a working Vulkan driver. For installation, serial device permi
 
 ### AppImage
 
-On other distributions, download the AppImage for your architecture from the [releases page](https://github.com/FapLandPartyDev/RustyFunPlayer/releases), make it executable with `chmod +x`, and run it. It also needs a working Vulkan driver. By default, the AppImage contacts GitHub at startup to check for a newer release. **Settings → Updates** can turn off the startup check or switch to pre-releases. **Update now** downloads only the changed parts when it can, checks the release's signature, replaces the AppImage and restarts it. The Nix package never updates itself.
+On other distributions, download the AppImage for your architecture from the [releases page](https://github.com/FapLandPartyDev/RustyFunPlayer/releases), make it executable with `chmod +x`, and run it. It also needs a working Vulkan driver.
+
+#### Minimum requirements
+
+- An x86_64 Linux desktop with Wayland or X11.
+- glibc 2.35 or newer; check yours with `ldd --version`. The AppImage was tested on Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 41 and 43, openSUSE Tumbleweed and Arch Linux.
+- A Vulkan driver for your GPU: `mesa-vulkan-drivers` on Ubuntu, Mint, Debian and Fedora, `vulkan-radeon` or `vulkan-intel` on Arch, or the NVIDIA driver.
+
+By default, the AppImage contacts GitHub at startup to check for a newer release. **Settings → Updates** can turn off the startup check or switch to pre-releases. **Update now** downloads only the changed parts when it can, checks the release's signature, replaces the AppImage and restarts it. The Nix package never updates itself.
 
 Connect a media source and a device output in the app, then load the matching funscripts. Configure your device's travel limits before playback. Integration-specific setup lives in the guides linked above.
 

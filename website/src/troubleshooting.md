@@ -9,6 +9,7 @@ RustyFunPlayer draws with Vulkan.
 - Check that `vulkaninfo --summary` lists your GPU. Install your distribution's Vulkan driver (`mesa-vulkan-drivers`, `vulkan-radeon`, `vulkan-intel`, or the NVIDIA driver).
 - On non-NixOS systems running the Nix package, use [nixGL](https://github.com/nix-community/nixGL) or the AppImage.
 - Run from a terminal to see the error: `rustyfunplayer` or `~/Applications/RustyFunPlayer.AppImage`.
+- ``version `GLIBC_2.35' not found``: your distribution is older than the [minimum requirements](getting-started/install.md#minimum-requirements). Upgrade to a newer release of your distribution.
 
 ## The device does not move
 

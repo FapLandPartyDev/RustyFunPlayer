@@ -2,6 +2,17 @@
 
 RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working **Vulkan** driver.
 
+## Minimum requirements
+
+| | Needed |
+| --- | --- |
+| CPU | x86_64 |
+| Desktop | Wayland or X11 |
+| C library (AppImage) | glibc 2.35 or newer; check with `ldd --version` |
+| Graphics | A Vulkan driver: `mesa-vulkan-drivers` on Ubuntu, Mint, Debian and Fedora, `vulkan-radeon` or `vulkan-intel` on Arch, or the NVIDIA driver |
+
+The AppImage was tested on Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 41 and 43, openSUSE Tumbleweed and Arch Linux. Releases with an older glibc, such as Ubuntu 20.04 or Debian 11, are not supported.
+
 ## Recommended: step-by-step installation
 
 Follow the steps below for an AppImage, or use the [NixOS](#nixos-flake) / [Home Manager](#home-manager-flake) modules for a declarative install. These are the recommended installation methods: they let you review each step and configure device access.
