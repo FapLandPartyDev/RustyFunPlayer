@@ -1,0 +1,93 @@
+name: macOS release
+
+# Builds the macOS disk images for a published release on GitHub's Macs
+# and attaches them to the release, where Casks/rustyfunplayer.rb expects
+# them. The Linux assets are built elsewhere; this workflow only adds the
+# Mac ones.
+#
+# Secrets:
+#   MACOS_CODESIGN_P12       base64 of the self-signed identity's .p12
+#                            (tools/macos/signing_identity.sh)
+#   MACOS_CODESIGN_PASSWORD  its password
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build, such as v0.1.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    # GitHub's Apple Silicon Macs build both architectures; the Intel
+    # build is a cross build, so only the native one is started.
+    runs-on: macos-15
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            native: true
+          - target: x86_64-apple-darwin
+            native: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        with:
+          global-json-file: native/plugin-host/global.json
+      - name: Import the signing identity
+        env:
+          MACOS_CODESIGN_P12: ${{ secrets.MACOS_CODESIGN_P12 }}
+          MACOS_CODESIGN_PASSWORD: ${{ secrets.MACOS_CODESIGN_PASSWORD }}
+        run: |
+          identity=$(bash tools/macos/ci_keychain.sh "$RUNNER_TEMP/release.keychain-db")
+          echo "RFP_CODESIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+      - name: Build the app and disk image
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+        run: python3 tools/macos/bundle.py --target "${{ matrix.target }}"
+      - name: Check the signature
+        run: |
+          app=.artifacts/macos/RustyFunPlayer.app
+          codesign --verify --deep --strict "$app"
+          # A certificate requirement keeps macOS permissions across updates;
+          # an ad hoc signature would name only this build's hash.
+          codesign --display --requirements - "$app" 2>&1 | tee requirement.txt
+          grep -q 'certificate leaf' requirement.txt
+          lipo -archs "$app/Contents/MacOS/rustyfunplayer"
+      - name: Start the native build
+        if: matrix.native
+        run: .artifacts/macos/RustyFunPlayer.app/Contents/MacOS/rustyfunplayer --internal-list-serial-ports
+      - name: Attach the disk image to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          architecture=${{ matrix.target }}
+          gh release upload "$TAG" ".artifacts/macos/RustyFunPlayer-${architecture%%-*}.dmg" \
+            --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Remove the keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/release.keychain-db" || true

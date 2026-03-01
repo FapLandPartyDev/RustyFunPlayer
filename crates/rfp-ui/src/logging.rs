@@ -260,7 +260,7 @@ pub(crate) fn start(settings_path: &Path, portable: bool, preferences: Preferenc
 
 fn log_directory(settings_path: &Path, portable: bool) -> PathBuf {
     let parent = settings_path.parent().unwrap_or_else(|| Path::new("."));
-    if !portable && cfg!(target_os = "linux") {
+    if !portable && cfg!(any(target_os = "linux", target_os = "macos")) {
         let absolute_env = |name| {
             env::var_os(name)
                 .map(PathBuf::from)

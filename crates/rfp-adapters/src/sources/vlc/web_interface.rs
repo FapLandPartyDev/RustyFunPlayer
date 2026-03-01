@@ -3,12 +3,9 @@
 //! every request with 403 while no password is set, so a VLC without one
 //! cannot be followed.
 
-use std::{
-    os::unix::fs::MetadataExt,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
-use crate::sources::edi::detect::LaunchProcess;
+use crate::sources::edi::processes::{self, Processes};
 
 /// The password a VLC started with `arguments`, its program name left out,
 /// gives its web interface. `variable` reads VLC's environment and
@@ -35,26 +32,24 @@ pub fn password(
 /// The password of the running VLC `pid`, when it still runs as the process
 /// started at `start` and belongs to this user, whose files it reads.
 pub fn running_password(pid: u32, start: u64) -> Option<String> {
-    let process = PathBuf::from(format!("/proc/{pid}"));
-    let own = std::fs::metadata("/proc/self").ok()?.uid();
-    if std::fs::metadata(&process).ok()?.uid() != own
-        || LaunchProcess::read(&process, pid).start != start
-    {
+    let processes = processes::native();
+    let own = processes.user()?;
+    if processes.owner(pid)? != own || processes.launch(pid).start != start {
         return None;
     }
-    process_password(&process)
+    process_password(&*processes, pid)
 }
 
-/// The password of the VLC whose `/proc` folder is `process`.
-pub fn process_password(process: &Path) -> Option<String> {
-    let command = std::fs::read(process.join("cmdline")).ok()?;
+/// The password of the running VLC `pid`.
+pub fn process_password(processes: &dyn Processes, pid: u32) -> Option<String> {
+    let command = processes.command_line(pid)?;
     let arguments: Vec<String> = command
         .split(|byte| *byte == 0)
         .skip(1)
         .filter(|argument| !argument.is_empty())
         .map(|argument| String::from_utf8_lossy(argument).into_owned())
         .collect();
-    let environment = std::fs::read(process.join("environ")).unwrap_or_default();
+    let environment = processes.environment(pid).unwrap_or_default();
     let variable = |name: &str| {
         environment.split(|byte| *byte == 0).find_map(|pair| {
             let pair = String::from_utf8_lossy(pair);
@@ -62,7 +57,7 @@ pub fn process_password(process: &Path) -> Option<String> {
             (key == name).then(|| value.to_owned())
         })
     };
-    let folder = std::fs::read_link(process.join("cwd")).unwrap_or_default();
+    let folder = processes.cwd(pid).unwrap_or_default();
     password(&arguments, variable, |path| folder.join(path))
 }
 
@@ -108,12 +103,20 @@ fn flag(arguments: &[String], name: &str) -> bool {
 
 /// VLC's own configuration file: `vlc/vlcrc` in the user's configuration
 /// folder. Flatpak points the folder into the app's data.
+#[cfg(not(target_os = "macos"))]
 fn default_config(variable: impl Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let folder = variable("XDG_CONFIG_HOME")
         .filter(|folder| Path::new(folder).is_absolute())
         .map(PathBuf::from)
         .or_else(|| variable("HOME").map(|home| Path::new(&home).join(".config")))?;
     Some(folder.join("vlc").join("vlcrc"))
+}
+
+/// VLC's own configuration file on macOS, in its preferences folder.
+#[cfg(target_os = "macos")]
+fn default_config(variable: impl Fn(&str) -> Option<String>) -> Option<PathBuf> {
+    let home = variable("HOME").filter(|home| Path::new(home).is_absolute())?;
+    Some(Path::new(&home).join("Library/Preferences/org.videolan.vlc/vlcrc"))
 }
 
 /// The value VLC saved for `key`. Options at their default are saved as
@@ -157,6 +160,7 @@ mod tests {
         }
     }
 
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn the_configuration_file_is_found_as_vlc_finds_it() -> std::io::Result<()> {
         let home = tempfile::tempdir()?;
@@ -207,6 +211,20 @@ mod tests {
             _ => None,
         };
         assert_eq!(password(&[], variable, same), None);
+        Ok(())
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn the_configuration_file_is_found_in_the_preferences_on_macos() -> std::io::Result<()> {
+        let home = tempfile::tempdir()?;
+        let config = home.path().join("Library/Preferences/org.videolan.vlc");
+        std::fs::create_dir_all(&config)?;
+        std::fs::write(config.join("vlcrc"), "[lua]\nhttp-password=secret\n")?;
+        let home_path = home.path().to_string_lossy().into_owned();
+        let variable = |name: &str| (name == "HOME").then(|| home_path.clone());
+        let same = |path: &Path| path.to_path_buf();
+        assert_eq!(password(&[], variable, same).as_deref(), Some("secret"));
         Ok(())
     }
 }

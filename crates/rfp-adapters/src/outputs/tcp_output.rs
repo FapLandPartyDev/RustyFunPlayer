@@ -103,7 +103,9 @@ impl TcpOutputConnection {
         {
             use rustix::event::{PollFd, PollFlags, Timespec, poll};
 
-            let mut fds = [PollFd::new(&self.stream, PollFlags::empty())];
+            // macOS reports hangup only for a requested filter; OUT matches
+            // Linux, where HUP needs no request. IN would flag a half close.
+            let mut fds = [PollFd::new(&self.stream, PollFlags::OUT)];
             let timeout = Timespec {
                 tv_sec: 0,
                 tv_nsec: 0,

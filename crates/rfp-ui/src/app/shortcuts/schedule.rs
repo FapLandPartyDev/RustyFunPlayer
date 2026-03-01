@@ -173,7 +173,7 @@ impl PendingButton {
     pub(super) fn observe_source(&mut self, owner: InputOwner) {
         let (id, generation) = match owner {
             InputOwner::Output(id, generation) => (id, generation),
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             InputOwner::Keyboard
             | InputOwner::WaylandGlobal
             | InputOwner::Mouse

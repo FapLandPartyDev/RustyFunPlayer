@@ -17,13 +17,15 @@ use crate::{
     sources::media::{MediaEvent, MediaEvents},
 };
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub mod detect;
 pub mod gallery;
 pub mod game;
 pub mod icon;
 pub mod launch;
 mod player;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub mod processes;
 mod server;
 pub mod steam;
 mod vdf;

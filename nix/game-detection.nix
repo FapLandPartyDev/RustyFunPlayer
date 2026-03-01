@@ -3,6 +3,18 @@
 { config, lib, ... }:
 let
   cfg = config.programs.rustyfunplayer;
+  # macOS installs the app bundle from its disk image, outside Nix.
+  detector =
+    if cfg.finalPackage != null then
+      "${toString cfg.finalPackage}/bin/rustyfunplayer-detect"
+    else
+      "/Applications/RustyFunPlayer.app/Contents/MacOS/rustyfunplayer-detect";
+  arguments = [
+    detector
+    "--notify"
+    "--edi-port"
+    (toString ediPort)
+  ];
   # Games call EDI on the port the app's settings choose; the app reads 0
   # as its default.
   chosenPort = lib.attrByPath [ "edi" "port" ] 5000 (
@@ -28,8 +40,16 @@ in
       readOnly = true;
       description = "The detector command line of the user service.";
     };
+    arguments = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      internal = true;
+      readOnly = true;
+      description = "The detector command line of the user service, as a list for launchd.";
+    };
   };
 
-  config.programs.rustyfunplayer.gameDetection.service.execStart =
-    "${toString cfg.finalPackage}/bin/rustyfunplayer-detect --notify --edi-port ${toString ediPort}";
+  config.programs.rustyfunplayer.gameDetection.service = {
+    execStart = lib.concatStringsSep " " arguments;
+    inherit arguments;
+  };
 }

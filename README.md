@@ -2,7 +2,7 @@
 
 # RustyFunPlayer
 
-A native Linux desktop app for synchronizing multi-axis funscripts with videos and games. Built with Rust and GPUI, with NixOS and Home Manager support.
+A native Linux desktop app, with experimental and untested macOS support, for synchronizing multi-axis funscripts with videos and games. Built with Rust and GPUI, with NixOS and Home Manager support.
 
 This is an independent, unofficial rewrite of [MultiFunPlayer](https://github.com/Yoooi0/MultiFunPlayer). It is not affiliated with or supported by its author, Yoooi. Please report RustyFunPlayer issues in this repository. On Windows, use the original MultiFunPlayer and consider [supporting its author](https://patreon.com/Yoooi).
 
@@ -11,6 +11,8 @@ This is an independent, unofficial rewrite of [MultiFunPlayer](https://github.co
 ## Testing status
 
 Bugs may remain. I have mostly verified OSR device playback connected to FapLand, EDI, IVE and the web. These workflows are the most likely to work in practice. The rest has local tests, but has not had extensive real-world usage testing.
+
+macOS support is untested on real Macs. It builds, and its test suite passes in a macOS virtual machine, but nobody has used it on Mac hardware yet.
 
 The documentation was generated with AI assistance and has been thoroughly proofread, but errors or omissions may remain.
 
@@ -33,6 +35,27 @@ nix run
 ```
 
 The desktop needs a working Vulkan driver. For installation, serial device permissions, and Wayland/Hyprland setup, see the [NixOS and Home Manager guide](docs/NIXOS.md).
+
+### macOS (experimental, untested)
+
+macOS support is **experimental and untested on real Macs**. I do not own a Mac: the macOS build has only been checked in a macOS virtual machine, so expect bugs and please report them. It targets macOS 11 or later, on Apple silicon and Intel Macs.
+
+1. Install [Homebrew](https://brew.sh) if you do not have it yet. Open **Terminal**, run the command below and follow its instructions. At the end it prints two or three commands that put `brew` on your PATH; run them too.
+
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+2. Add this repository as a Homebrew tap and install the app from its cask:
+
+   ```sh
+   brew tap faplandpartydev/rustyfunplayer https://github.com/FapLandPartyDev/RustyFunPlayer
+   brew install --cask faplandpartydev/rustyfunplayer/rustyfunplayer
+   ```
+
+3. Start **RustyFunPlayer** from Applications or Launchpad.
+
+Update with `brew update && brew upgrade --cask rustyfunplayer`. See the [macOS guide](docs/MACOS.md) for permissions, devices, uninstalling and building from source.
 
 ### AppImage
 
@@ -90,7 +113,7 @@ RustyFunPlayer covers most Linux-capable sources, outputs and motion features fr
 
 | | MultiFunPlayer 1.32.1 | RustyFunPlayer |
 |---|:---:|:---:|
-| Runs on | Windows; Linux through Wine | Native Linux, x86-64 and ARM64 |
+| Runs on | Windows; Linux through Wine | Native Linux, x86-64 and ARM64; macOS experimental and untested |
 | Display | WPF through Wine and Xwayland | Native Wayland and X11 |
 | [NixOS and Home Manager modules](docs/NIXOS.md) with declarative settings | — | ✓ |
 | AppImage that updates itself, downloading only what changed | Update notice | ✓ |

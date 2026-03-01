@@ -5,11 +5,19 @@
 //! most other panels host. Activating it toggles a popover with the mixer's
 //! channel strips, transport, output connections and a stop action; the
 //! menu offers the same actions for panels that only open menus.
+//!
+//! On macOS the icon is a status item in the menu bar instead: a click
+//! toggles the same popover right under it, and a secondary click opens a
+//! menu with the same actions.
 
+#[cfg(target_os = "linux")]
 mod item;
+#[cfg(any(target_os = "macos", test))]
+mod menu_bar;
+#[cfg(target_os = "linux")]
 mod place;
-
-use std::sync::Arc;
+#[cfg(target_os = "macos")]
+mod status_item;
 
 use gpui::{
     AnyElement, AnyWindowHandle, App, AppContext, Bounds, Context, Div, DragMoveEvent, ElementId,
@@ -35,7 +43,10 @@ use super::{
 };
 use crate::app::{Connection, ConnectionCommand, Player, display_text};
 use crate::i18n::tr;
-use item::{Icons, TrayEvent};
+#[cfg(target_os = "linux")]
+use item::Backend;
+#[cfg(target_os = "macos")]
+use status_item::Backend;
 
 const WIDTH: f32 = 476.0;
 const HEIGHT: f32 = 620.0;
@@ -83,24 +94,60 @@ impl Shell for TrayShell {
     }
 }
 
-/// The running icon service and the open popover.
+/// What the user asked for through the icon.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum TrayEvent {
+    /// Toggle the popover; the position is where the panel was clicked, when
+    /// the panel reports one.
+    Controls(Option<(i32, i32)>),
+    OpenWindow,
+    StopAll,
+}
+
+/// A menu entry: its ID, label in the current language, and event.
+type Entry = (i32, fn() -> String, Option<TrayEvent>);
+
+/// Entries of the icon's menu; an entry without an event is a separator.
+const ENTRIES: [Entry; 4] = [
+    (
+        1,
+        || tr().msg_ui_tray_show_mixer(),
+        Some(TrayEvent::Controls(None)),
+    ),
+    (
+        2,
+        || tr().msg_ui_tray_open_window(),
+        Some(TrayEvent::OpenWindow),
+    ),
+    (3, String::new, None),
+    (4, || tr().msg_ui_tray_stop_all(), Some(TrayEvent::StopAll)),
+];
+
+/// The event of the menu entry with this ID.
+#[cfg(target_os = "macos")]
+fn entry_event(id: i32) -> Option<TrayEvent> {
+    ENTRIES
+        .iter()
+        .find(|entry| entry.0 == id)
+        .and_then(|entry| entry.2)
+}
+
+/// The running icon, which removes itself when dropped, and the open popover.
 pub(in crate::app) struct Tray {
-    service: tokio::task::JoinHandle<()>,
-    icons: Option<Arc<Icons>>,
+    #[cfg_attr(
+        target_os = "linux",
+        allow(dead_code, reason = "the status notifier item lives until dropped")
+    )]
+    backend: Backend,
     _events: Task<()>,
     popover: Option<AnyWindowHandle>,
+    /// When the popover last closed. A click on the status item takes focus
+    /// from the popover and closes it first, and must not reopen it.
+    #[cfg(target_os = "macos")]
+    closed_at: Option<std::time::Instant>,
 }
 
 impl Global for Tray {}
-
-impl Drop for Tray {
-    fn drop(&mut self) {
-        self.service.abort();
-        if let Some(icons) = &self.icons {
-            icons.remove();
-        }
-    }
-}
 
 impl Tray {
     /// Starts or stops the icon to match the setting.
@@ -114,22 +161,7 @@ impl Tray {
         match (enabled, cx.has_global::<Self>()) {
             (true, false) => {
                 let (send, mut receive) = mpsc::unbounded_channel();
-                let icons = match Icons::create() {
-                    Ok(icons) => Some(Arc::new(icons)),
-                    Err(error) => {
-                        log::warn!("Cannot write the tray icon: {error}");
-                        None
-                    }
-                };
-                let served = icons.clone();
-                let service = runtime.spawn(async move {
-                    let Some(icons) = served else {
-                        return;
-                    };
-                    if let Err(error) = item::serve(send, icons).await {
-                        log::warn!("Cannot show the tray icon: {error}");
-                    }
-                });
+                let backend = Backend::start(send, runtime);
                 let events = cx.spawn(async move |cx| {
                     while let Some(event) = receive.recv().await {
                         let player = player.clone();
@@ -137,10 +169,11 @@ impl Tray {
                     }
                 });
                 cx.set_global(Self {
-                    service,
-                    icons,
+                    backend,
                     _events: events,
                     popover: None,
+                    #[cfg(target_os = "macos")]
+                    closed_at: None,
                 });
             }
             (false, true) => Self::stop(cx),
@@ -185,6 +218,15 @@ fn handle(event: TrayEvent, player: WeakEntity<Player>, main: AnyWindowHandle, c
 }
 
 fn toggle(player: WeakEntity<Player>, main: AnyWindowHandle, at: Option<(i32, i32)>, cx: &mut App) {
+    #[cfg(target_os = "macos")]
+    if cx
+        .try_global::<Tray>()
+        .and_then(|tray| tray.closed_at)
+        .is_some_and(|closed| closed.elapsed() < std::time::Duration::from_millis(400))
+    {
+        cx.global_mut::<Tray>().closed_at = None;
+        return;
+    }
     if let Some(popover) = cx.try_global::<Tray>().and_then(|tray| tray.popover)
         && popover
             .update(cx, |_, window, _| window.remove_window())
@@ -205,6 +247,7 @@ fn toggle(player: WeakEntity<Player>, main: AnyWindowHandle, at: Option<(i32, i3
 
 /// The pointer relative to its display, from the panel's report or the
 /// compositor.
+#[cfg(target_os = "linux")]
 fn pointer(
     at: Option<(i32, i32)>,
     wayland: bool,
@@ -238,6 +281,62 @@ fn pointer(
     None
 }
 
+/// Opens the popover right under the status item, inside its display's
+/// edges; without the item's position, at the primary display's top right.
+#[cfg(target_os = "macos")]
+fn open(
+    player: WeakEntity<Player>,
+    main: AnyWindowHandle,
+    _: Option<(i32, i32)>,
+    cx: &mut App,
+) -> Result<AnyWindowHandle, String> {
+    let build = move |window: &mut Window, cx: &mut App| {
+        let popover = cx.new(|cx| Popover::new(player.clone(), main, window, cx));
+        cx.new(|cx| Root::new(popover, window, cx))
+    };
+    let displays: Vec<_> = cx.displays().iter().map(|display| display.id()).collect();
+    let anchored = cx
+        .try_global::<Tray>()
+        .and_then(|tray| tray.backend.popover_origin(&displays, (WIDTH, HEIGHT)));
+    let (display_id, origin) = match anchored {
+        Some((display, (x, y))) => (Some(display), point(px(x), px(y))),
+        None => {
+            let display = cx.primary_display();
+            let origin = display.as_ref().map_or(point(px(0.0), px(0.0)), |display| {
+                let bounds = display.bounds();
+                point(
+                    bounds.right() - px(WIDTH + menu_bar::INSET),
+                    bounds.top() + px(menu_bar::FALLBACK_TOP),
+                )
+            });
+            (display.map(|display| display.id()), origin)
+        }
+    };
+    let handle = cx
+        .open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(Bounds::new(
+                    origin,
+                    size(px(WIDTH), px(HEIGHT)),
+                ))),
+                kind: WindowKind::PopUp,
+                titlebar: None,
+                is_movable: false,
+                is_resizable: false,
+                is_minimizable: false,
+                display_id,
+                // The popover draws its own rounded container.
+                window_background: gpui::WindowBackgroundAppearance::Transparent,
+                app_id: Some(crate::APP_ID.into()),
+                ..WindowOptions::default()
+            },
+            build,
+        )
+        .map_err(|error| error.to_string())?;
+    Ok(handle.into())
+}
+
+#[cfg(target_os = "linux")]
 fn open(
     player: WeakEntity<Player>,
     main: AnyWindowHandle,
@@ -972,7 +1071,12 @@ impl Render for Popover {
 
 fn close(window: &mut Window, cx: &mut App) {
     if cx.has_global::<Tray>() {
-        cx.global_mut::<Tray>().popover = None;
+        let tray = cx.global_mut::<Tray>();
+        tray.popover = None;
+        #[cfg(target_os = "macos")]
+        {
+            tray.closed_at = Some(std::time::Instant::now());
+        }
     }
     window.remove_window();
 }

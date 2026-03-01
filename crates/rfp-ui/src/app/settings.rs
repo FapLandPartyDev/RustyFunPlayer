@@ -32,7 +32,7 @@ pub(super) const SETTINGS_SCHEMA: u32 = 20261124;
 #[serde(default)]
 pub struct DesktopSettings {
     pub schema: u32,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(crate) mcp_enabled: bool,
     pub(crate) logging: crate::logging::Preferences,
     /// The interface language: `system`, or a translated language such as
@@ -167,7 +167,7 @@ impl Default for DesktopSettings {
     fn default() -> Self {
         Self {
             schema: SETTINGS_SCHEMA,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             mcp_enabled: true,
             logging: Default::default(),
             language: Default::default(),
@@ -491,7 +491,8 @@ impl<'de> Deserialize<'de> for RangeProfile {
 }
 
 impl SourceKind {
-    pub(super) const ALL: [Self; 16 + cfg!(unix) as usize + cfg!(target_os = "linux") as usize] = [
+    pub(super) const ALL: [Self;
+        16 + cfg!(unix) as usize + cfg!(any(target_os = "linux", target_os = "macos")) as usize] = [
         Self::Mpv,
         Self::Ofs,
         Self::Vlc,
@@ -510,7 +511,7 @@ impl SourceKind {
         Self::HereSphere,
         Self::Ive,
         Self::IntifaceRelay,
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         Self::VirtualSerial,
         Self::TcodeNetwork,
     ];

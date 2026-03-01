@@ -339,3 +339,26 @@ ui-theme-adjustments-label = Color adjustments:
 ui-theme-contrast-label = Contrast:
 ui-theme-contrast-ratio = Contrast ratio
 ui-theme-contrast-ratio-label = Contrast ratio:
+
+## First start page
+
+ui-welcome-kicker = Welcome
+ui-welcome-heading = Choose your layout
+ui-welcome-intro = Both layouts offer the same features. You can switch at any time in the settings.
+ui-welcome-preview-vertical = Vertical
+ui-welcome-preview-horizontal = Horizontal
+ui-welcome-classic-tagline = The original MultiFunPlayer layout
+ui-welcome-classic-point-panels = Stacked panels for source, media, axes and outputs
+ui-welcome-classic-point-window = Compact window that fits its content, vertical or horizontal
+ui-welcome-classic-point-axes = Axes as tabs with a toolbar each; values in a collapsible list
+ui-welcome-classic-point-settings = Settings expand inside each panel
+ui-welcome-classic-point-theme = Light theme with one accent color
+ui-welcome-use-classic = Use Classic
+ui-welcome-mixer-tagline = A console built around your axes
+ui-welcome-mixer-point-window = Wide window that resizes freely
+ui-welcome-mixer-point-transport = Transport and heatmap always visible at the top
+ui-welcome-mixer-point-strips = One channel strip per axis with range fader, live position and speed
+ui-welcome-mixer-point-device = 3D view of the device's motion
+ui-welcome-mixer-point-pages = Side navigation for the Mixer, Source and Outputs pages; settings open in a side sheet
+ui-welcome-mixer-point-theme = Material You colors from one seed color, dark by default
+ui-welcome-use-mixer = Use Mixer

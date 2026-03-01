@@ -234,3 +234,10 @@ compat-update-upgrade = Update through your package manager or the release page 
 # $current (String) - Installed semantic version.
 compat-update-current = Version { $current } is up to date for your selected update channel.
 compat-update-failed = Could not check published releases. Check your internet connection and refresh to try again.
+compat-macos-serial-step = macOS opens USB serial devices for every user. Unplug the device and plug it in again, then check that no other app holds it open.
+compat-macos-input-ready = Keyboard and mouse through Input Monitoring
+compat-macos-input-blocked = Input Monitoring is not allowed
+compat-macos-location-title = App location
+compat-macos-location-impact = macOS runs the app from a temporary read-only copy and forgets its permissions after it quits.
+compat-macos-location-step = Drag RustyFunPlayer into the Applications folder and open it from there.
+compat-macos-location-unbundled = Not in an app bundle

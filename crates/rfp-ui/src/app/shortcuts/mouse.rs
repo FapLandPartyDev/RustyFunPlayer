@@ -51,7 +51,7 @@ impl Preferences {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 mod position {
     use super::{super::GestureValue, Preferences};
     use std::time::{Duration, Instant};
@@ -194,23 +194,25 @@ mod position {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 use position::Position;
 #[cfg(target_os = "linux")]
 pub(super) mod wayland;
 
-#[cfg(target_os = "linux")]
-mod x11 {
+/// Raw pointer input from X11 or Quartz, whichever window is focused.
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod raw {
     use std::time::Instant;
 
     use tokio::runtime::Handle;
     use tokio_util::task::AbortOnDropHandle;
 
     use super::Position;
-    use crate::app::{
-        shortcuts::{GestureValue, InputGesture, InputOwner, ShortcutInput},
-        x11::pointer::{Pointer, PointerEvent},
-    };
+    #[cfg(target_os = "macos")]
+    use crate::app::macos::input::{Pointer, PointerEvent};
+    use crate::app::shortcuts::{GestureValue, InputGesture, InputOwner, ShortcutInput};
+    #[cfg(target_os = "linux")]
+    use crate::app::x11::pointer::{Pointer, PointerEvent};
 
     pub(in crate::app::shortcuts) fn monitor(
         input: &ShortcutInput,
@@ -275,5 +277,5 @@ mod x11 {
     }
 }
 
-#[cfg(target_os = "linux")]
-pub(super) use x11::monitor;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub(super) use raw::monitor;

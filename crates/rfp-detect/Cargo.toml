@@ -14,7 +14,7 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
-rfp-adapters = { path = "../rfp-adapters", version = "=0.1.0" }
+rfp-adapters = { path = "../rfp-adapters", version = "=0.1.1" }
 serde_json.workspace = true
 rustix = { workspace = true, features = ["event", "process"] }
 tokio = { workspace = true, features = ["signal"] }

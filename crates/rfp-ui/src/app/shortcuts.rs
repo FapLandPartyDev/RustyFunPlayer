@@ -39,11 +39,11 @@ pub(super) mod gamepad;
 mod gesture;
 mod hold;
 mod input_editor;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 mod keyboard;
 mod keys;
 mod legacy;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) mod mcp;
 pub(super) mod mouse;
 mod native;
@@ -94,7 +94,7 @@ pub(super) struct Shortcuts {
     timed_buttons: BTreeMap<usize, PendingButton>,
     axis_offsets: BTreeMap<usize, OffsetRepeat>,
     _runner: Task<()>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     _keyboard: Option<tokio_util::task::AbortOnDropHandle<()>>,
     #[cfg(target_os = "linux")]
     _wayland_keyboard: Option<gpui_linux::FocusedKeyboardObserver>,
@@ -104,11 +104,11 @@ pub(super) struct Shortcuts {
     wayland_global_status: wayland_global::Status,
     #[cfg(target_os = "linux")]
     _wayland_global_updates: Option<Task<()>>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     _mouse: Option<tokio_util::task::AbortOnDropHandle<()>>,
     #[cfg(target_os = "linux")]
     pub(super) focused_mouse: Option<mouse::wayland::FocusedMouse>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     _gamepad: gamepad::Monitor,
 }
 
@@ -331,8 +331,14 @@ impl Shortcuts {
                 }
             }
         });
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         input.mouse_preferences.send_replace(settings.mouse);
+        // Quartz reads every keyboard and pointer, whichever app is focused.
+        #[cfg(target_os = "macos")]
+        let (keyboard, mouse) = (
+            Some(keyboard::monitor(&input, runtime)),
+            Some(mouse::monitor(&input, runtime)),
+        );
         #[cfg(target_os = "linux")]
         let (keyboard, mouse) = super::x11::window_id(window).map_or((None, None), |_| {
             (
@@ -366,12 +372,12 @@ impl Shortcuts {
                 });
                 (Some(monitor), Some(task))
             });
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         let gamepad = {
             input.gamepad_preferences.send_replace(settings.gamepad);
             gamepad::monitor(&input, runtime)
         };
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let _ = runtime;
         let state = Self {
             settings,
@@ -390,7 +396,7 @@ impl Shortcuts {
             timed_buttons: BTreeMap::new(),
             axis_offsets: BTreeMap::new(),
             _runner: runner,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             _keyboard: keyboard,
             #[cfg(target_os = "linux")]
             _wayland_keyboard: wayland_keyboard,
@@ -400,11 +406,11 @@ impl Shortcuts {
             wayland_global_status: wayland_global::Status::Idle,
             #[cfg(target_os = "linux")]
             _wayland_global_updates: wayland_global_updates,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             _mouse: mouse,
             #[cfg(target_os = "linux")]
             focused_mouse,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             _gamepad: gamepad,
         };
         state.refresh_desktop_input();
@@ -415,7 +421,7 @@ impl Shortcuts {
         if !self.input.accepts(&event) {
             return Ok(());
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if self.input_logging(event.owner.kind()) {
             log::trace!(
                 target: "rustyfunplayer::input",
@@ -425,7 +431,7 @@ impl Shortcuts {
                 event.value
             );
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if matches!(event.value, GestureValue::SourceDisconnected) {
             match event.owner {
                 InputOwner::Gamepad(slot) => {
@@ -435,7 +441,7 @@ impl Shortcuts {
             }
             return Ok(());
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if matches!(event.value, GestureValue::ButtonCanceled) {
             // Replacing a chord retires its unfinished actions without
             // reporting a button release that the user never made.
@@ -584,7 +590,7 @@ impl Shortcuts {
     fn editor_changed(&mut self) {
         self.timed_buttons.clear();
         self.axis_offsets.clear();
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             self.retire_desktop_input(InputKind::Keyboard, None);
             self.retire_desktop_input(InputKind::WaylandGlobal, None);
@@ -595,7 +601,7 @@ impl Shortcuts {
         self.refresh_desktop_input();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn retire_desktop_input(&mut self, kind: InputKind, gamepad_slot: Option<u8>) {
         for (index, binding) in self.settings.buttons.iter_mut().enumerate() {
             if binding.input_kind == kind
@@ -615,7 +621,7 @@ impl Shortcuts {
     }
 
     fn refresh_mouse_preferences(&self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         self.input.mouse_preferences.send_if_modified(|current| {
             if *current == self.settings.mouse {
                 return false;
@@ -626,7 +632,7 @@ impl Shortcuts {
     }
 
     fn refresh_gamepad_preferences(&self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         self.input.gamepad_preferences.send_if_modified(|current| {
             if *current == self.settings.gamepad {
                 return false;
@@ -636,7 +642,7 @@ impl Shortcuts {
         });
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn input_logging(&self, kind: InputKind) -> bool {
         match kind {
             InputKind::Keyboard | InputKind::WaylandGlobal | InputKind::Mouse => {
@@ -648,8 +654,9 @@ impl Shortcuts {
     }
 
     fn refresh_desktop_input(&self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
+            #[cfg(target_os = "linux")]
             if self.editor.is_none() {
                 self.register_wayland_shortcuts(false);
             }

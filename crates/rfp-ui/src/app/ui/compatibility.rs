@@ -149,6 +149,7 @@ impl CompatibilityPanel {
     fn add_menu_entry(&mut self, _: &std::path::Path, _: &mut Context<Self>) {}
 }
 
+#[cfg(target_os = "linux")]
 fn capitalized(text: &str) -> String {
     let mut chars = text.chars();
     chars.next().map_or_else(String::new, |first| {

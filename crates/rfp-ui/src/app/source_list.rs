@@ -128,7 +128,7 @@ impl InstanceSettings {
         primaries.into_iter().chain(instances).collect()
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) const fn visible(&self) -> bool {
         match self {
             Self::Ofs(settings) => settings.visible,
@@ -140,7 +140,7 @@ impl InstanceSettings {
 
     /// Whether the panel of `source` would refuse the endpoint in these
     /// settings.
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) fn invalid_endpoint(&self, source: SourceId) -> bool {
         match self {
             Self::Ofs(settings) => {
@@ -158,7 +158,7 @@ impl InstanceSettings {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// The settings as saved, for comparing them.
     pub(super) fn to_value(&self) -> serde_json::Value {
         match self {
@@ -450,7 +450,7 @@ impl Player {
         self.source_icons.remove(&source);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Why the settings of `source` cannot change now, if they cannot.
     pub(super) fn source_settings_locked(&self, source: SourceId) -> Option<String> {
         if self.connection.busy() {
@@ -460,7 +460,7 @@ impl Player {
             .then(|| format!("Disconnect source {} first", source.key()))
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Applies saved settings to `source` as its fields and shortcuts would,
     /// and lists or removes it to match their visibility. `None` removes an
     /// added source. A source must be disconnected; see
@@ -513,7 +513,7 @@ impl Player {
         cx.notify();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn apply_source_settings(
         &mut self,
         source: SourceId,

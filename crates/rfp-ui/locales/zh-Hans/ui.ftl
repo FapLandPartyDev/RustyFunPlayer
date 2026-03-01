@@ -280,3 +280,26 @@ ui-theme-adjustments-label = 颜色调整：
 ui-theme-contrast-label = 对比度：
 ui-theme-contrast-ratio = 对比度比值
 ui-theme-contrast-ratio-label = 对比度比值：
+
+## First start page
+
+ui-welcome-kicker = 欢迎
+ui-welcome-heading = 选择界面布局
+ui-welcome-intro = 两种布局功能相同，之后可随时在设置中切换。
+ui-welcome-preview-vertical = 竖向
+ui-welcome-preview-horizontal = 横向
+ui-welcome-classic-tagline = MultiFunPlayer 的原始布局
+ui-welcome-classic-point-panels = 来源、媒体、轴和输出面板依次堆叠
+ui-welcome-classic-point-window = 紧凑窗口随内容调整大小，可竖向或横向
+ui-welcome-classic-point-axes = 各轴以标签页呈现，各带工具栏；数值位于可折叠列表中
+ui-welcome-classic-point-settings = 设置在各面板内展开
+ui-welcome-classic-point-theme = 浅色主题，一种强调色
+ui-welcome-use-classic = 使用经典布局
+ui-welcome-mixer-tagline = 围绕各轴打造的控制台
+ui-welcome-mixer-point-window = 宽窗口，可自由调整大小
+ui-welcome-mixer-point-transport = 播放控制和热图始终显示在顶部
+ui-welcome-mixer-point-strips = 每个轴一条通道：范围推子、实时位置和速度
+ui-welcome-mixer-point-device = 设备运动的 3D 视图
+ui-welcome-mixer-point-pages = 侧边导航切换混合器、来源和输出页面；设置在侧边面板中打开
+ui-welcome-mixer-point-theme = 由一种种子色生成的 Material You 配色，默认深色
+ui-welcome-use-mixer = 使用混合器布局

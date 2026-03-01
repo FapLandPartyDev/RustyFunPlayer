@@ -3,15 +3,18 @@
 //! the bridge moved.
 
 use std::{
+    collections::HashSet,
     ffi::OsString,
-    fs,
     os::unix::{ffi::OsStringExt, process::CommandExt},
-    path::{Path, PathBuf},
+    path::PathBuf,
     process::{Command, Stdio},
     time::{Duration, Instant},
 };
 
-use rfp_adapters::sources::ive::companion::PROGRAM;
+use rfp_adapters::sources::{
+    edi::processes::{self, Processes},
+    ive::companion::PROGRAM,
+};
 
 /// How long a Companion gets to exit before it is killed.
 const EXIT: Duration = Duration::from_secs(5);
@@ -51,23 +54,34 @@ pub struct Running {
 
 /// The Companions running now.
 pub fn running() -> Vec<Running> {
-    let Ok(entries) = fs::read_dir("/proc") else {
-        return Vec::new();
-    };
-    entries
-        .flatten()
-        .filter_map(|entry| entry.file_name().to_str()?.parse::<u32>().ok())
-        .filter_map(read)
+    let processes = processes::native();
+    processes
+        .pids()
+        .into_iter()
+        .filter_map(|pid| read(&*processes, pid))
         .collect()
 }
 
-fn read(pid: u32) -> Option<Running> {
-    let folder = PathBuf::from(format!("/proc/{pid}"));
-    if fs::read_to_string(folder.join("comm")).ok()?.trim_end() != PROGRAM {
+/// Whether a process runs the Companion, by its command name; on macOS also
+/// by the program in its app bundle.
+fn is_companion(processes: &dyn Processes, pid: u32) -> bool {
+    if processes.command_name(pid) == PROGRAM {
+        return true;
+    }
+    cfg!(target_os = "macos")
+        && processes.executable(pid).is_some_and(|exe| {
+            exe.file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| name.eq_ignore_ascii_case("IVE Companion"))
+        })
+}
+
+fn read(processes: &dyn Processes, pid: u32) -> Option<Running> {
+    if !is_companion(processes, pid) {
         return None;
     }
-    let mut args = fs::read(folder.join("cmdline"))
-        .ok()?
+    let mut args = processes
+        .command_line(pid)?
         .split(|byte| *byte == 0)
         .map(|arg| OsString::from_vec(arg.to_vec()))
         .collect::<Vec<_>>();
@@ -75,7 +89,8 @@ fn read(pid: u32) -> Option<Running> {
         args.pop();
     }
     let args = args.split_off(1.min(args.len()));
-    let environment: Vec<(OsString, OsString)> = fs::read(folder.join("environ"))
+    let environment: Vec<(OsString, OsString)> = processes
+        .environment(pid)
         .unwrap_or_default()
         .split(|byte| *byte == 0)
         .filter_map(|pair| {
@@ -92,12 +107,12 @@ fn read(pid: u32) -> Option<Running> {
             .find(|(key, _)| key == name)
             .map(|(_, value)| value.clone())
     };
-    let (launch, sandboxed) = match fs::read_to_string(folder.join("root/.flatpak-info")) {
-        Ok(info) => (flatpak(&info, args)?, true),
-        Err(_) => {
+    let (launch, sandboxed) = match processes.flatpak_info(pid) {
+        Some(info) => (flatpak(&info, args)?, true),
+        None => {
             // An AppImage runs from a mount that goes away when it exits.
             let program = variable("APPIMAGE").map(PathBuf::from).or_else(|| {
-                let exe = fs::read_link(folder.join("exe")).ok()?;
+                let exe = processes.executable(pid)?;
                 let exe = exe.to_string_lossy();
                 Some(PathBuf::from(
                     exe.strip_suffix(" (deleted)").unwrap_or(&exe),
@@ -147,22 +162,53 @@ fn flatpak(info: &str, args: Vec<OsString>) -> Option<Launch> {
 
 /// Whether a program listens on `port` of this machine.
 pub fn listening(port: u16) -> bool {
-    ["/proc/net/tcp", "/proc/net/tcp6"]
-        .iter()
-        .any(|table| fs::read_to_string(table).is_ok_and(|table| listens(&table, port)))
+    listening_ports().contains(&port)
 }
 
-fn listens(table: &str, port: u16) -> bool {
-    table.lines().skip(1).any(|line| {
+/// The ports programs listen on, on any address of this machine.
+#[cfg(not(target_os = "macos"))]
+pub fn listening_ports() -> HashSet<u16> {
+    ["/proc/net/tcp", "/proc/net/tcp6"]
+        .iter()
+        .filter_map(|table| std::fs::read_to_string(table).ok())
+        .flat_map(|table| listening_in(&table).collect::<Vec<_>>())
+        .collect()
+}
+
+/// The ports this user's programs listen on, on any address of this Mac;
+/// macOS shows other users' sockets only to root.
+#[cfg(target_os = "macos")]
+pub fn listening_ports() -> HashSet<u16> {
+    let processes = processes::native();
+    processes::own_processes(&*processes)
+        .into_iter()
+        .flat_map(|pid| processes.tcp_listeners(pid))
+        .map(|address| address.port())
+        .collect()
+}
+
+/// The ports listening in a table like `/proc/net/tcp`.
+#[cfg_attr(
+    target_os = "macos",
+    allow(dead_code, reason = "Linux tables, kept for tests")
+)]
+fn listening_in(table: &str) -> impl Iterator<Item = u16> + '_ {
+    table.lines().skip(1).filter_map(|line| {
         let mut fields = line.split_whitespace();
         let local = fields.nth(1);
         let state = fields.nth(1);
-        state == Some("0A")
-            && local
-                .and_then(|local| local.rsplit_once(':'))
-                .and_then(|(_, hex)| u16::from_str_radix(hex, 16).ok())
-                == Some(port)
+        if state != Some("0A") {
+            return None;
+        }
+        local
+            .and_then(|local| local.rsplit_once(':'))
+            .and_then(|(_, hex)| u16::from_str_radix(hex, 16).ok())
     })
+}
+
+#[cfg(test)]
+fn listens(table: &str, port: u16) -> bool {
+    listening_in(table).any(|listening| listening == port)
 }
 
 impl Running {
@@ -174,7 +220,7 @@ impl Running {
         else {
             return;
         };
-        let alive = || Path::new(&format!("/proc/{}", self.pid)).exists();
+        let alive = || processes::alive(self.pid);
         let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
         let deadline = Instant::now() + EXIT;
         while alive() && Instant::now() < deadline {

@@ -617,7 +617,7 @@ impl Player {
         Some(id)
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Rebuilds the idle network output from `settings`.
     pub(super) fn replace_network(
         &mut self,

@@ -88,11 +88,17 @@ impl SettingsFile {
             let config_dirs = env::var_os("XDG_CONFIG_DIRS");
             self.load_managed_from(config_dirs.as_deref())
         }
-        #[cfg(not(target_os = "linux"))]
+        // Home Manager writes the user's managed profile beside the
+        // settings; an administrator's applies to everyone.
+        #[cfg(target_os = "macos")]
+        {
+            self.load_managed_from(Some(std::ffi::OsStr::new("/Library/Application Support")))
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         Ok(None)
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn load_managed_from<T: DeserializeOwned>(
         &self,
         config_dirs: Option<&std::ffi::OsStr>,

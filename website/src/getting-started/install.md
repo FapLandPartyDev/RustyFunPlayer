@@ -1,6 +1,6 @@
 # Install
 
-RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working **Vulkan** driver.
+RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working **Vulkan** driver, or macOS 11 or later. macOS support is experimental and untested on real Macs; on a Mac, skip to [macOS](#macos-experimental-untested).
 
 ## Minimum requirements
 
@@ -54,6 +54,37 @@ sed -e "s|^Exec=.*|Exec=\"$app\"|" -e "/^Exec=/a TryExec=$app" squashfs-root/$id
 cp squashfs-root/$id.svg "$icons/"
 cd - && rm -r "$tmp"
 ```
+
+## macOS (experimental, untested)
+
+> **Untested on real Macs.** I do not own a Mac. The macOS build has only been checked in a macOS virtual machine, so expect bugs, especially with real hardware, and please report them.
+
+The repository is a [Homebrew](https://brew.sh) tap, so Homebrew installs RustyFunPlayer straight from it.
+
+1. Install Homebrew if you do not have it yet. Open **Terminal** (Applications → Utilities), run this command and follow its instructions:
+
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+   It may ask for your password and install the Xcode command line tools. At the end it prints commands under **Next steps** that put `brew` on your PATH; run them, then check with `brew --version`.
+
+2. Add the tap and install the app:
+
+   ```sh
+   brew tap faplandpartydev/rustyfunplayer https://github.com/FapLandPartyDev/RustyFunPlayer
+   brew install --cask faplandpartydev/rustyfunplayer/rustyfunplayer
+   ```
+
+   The tap clones the whole repository, a few hundred MB. Homebrew warns that the cask has no checksum; that is expected.
+
+3. Start **RustyFunPlayer** from Applications or Launchpad.
+
+Update with `brew update && brew upgrade --cask rustyfunplayer`; `brew uninstall --zap --cask rustyfunplayer` also removes the settings in `~/Library/Application Support/RustyFunPlayer`.
+
+Without Homebrew, download `RustyFunPlayer-aarch64.dmg` (Apple silicon) or `RustyFunPlayer-x86_64.dmg` (Intel) from the [releases page](https://github.com/FapLandPartyDev/RustyFunPlayer/releases), drag the app into **Applications**, and on the first launch allow it under **System Settings → Privacy & Security → Open Anyway**, because it has no Apple Developer ID.
+
+macOS asks for **Input Monitoring** when you first capture a keyboard or mouse shortcut, and for **Local Network** access when Funlink looks for apps and devices on your network. USB serial devices appear as `/dev/cu.*` and need no extra permission. The [macOS guide](https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/MACOS.md) covers devices, the menu bar item and Home Manager on macOS.
 
 ## NixOS (flake)
 

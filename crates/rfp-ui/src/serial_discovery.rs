@@ -275,7 +275,7 @@ mod tests {
         Ok(())
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     #[tokio::test]
     async fn cancelled_discovery_reaps_the_process_before_completing()
     -> Result<(), Box<dyn std::error::Error>> {

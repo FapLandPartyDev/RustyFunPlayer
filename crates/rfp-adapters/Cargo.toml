@@ -10,7 +10,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-rfp-core = { path = "../rfp-core", version = "=0.1.0" }
+rfp-core = { path = "../rfp-core", version = "=0.1.1" }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
@@ -47,8 +47,12 @@ rustix = { workspace = true, features = ["event"] }
 # Lists the IPv4 interfaces to join the Funlink multicast groups on.
 nix = { version = "0.31", default-features = false, features = ["net"] }
 
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
 rustix = { workspace = true, features = ["process", "termios", "pty"] }
+
+# Reads processes through libproc and sysctl, which rustix does not cover.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2.191"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_System_Pipes"] }

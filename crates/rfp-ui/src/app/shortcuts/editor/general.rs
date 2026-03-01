@@ -218,7 +218,7 @@ impl ShortcutEditor {
         .tooltip(move |window, cx| Tooltip::new(description()).build(window, cx))
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) fn mcp_control(&self, cx: &Context<Self>) -> impl IntoElement {
         let editor = cx.entity().downgrade();
         let player = self.player.clone();

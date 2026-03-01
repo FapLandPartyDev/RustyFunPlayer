@@ -11,13 +11,6 @@
 use std::{
     collections::{HashMap, HashSet},
     fs,
-    os::{
-        linux::net::SocketAddrExt,
-        unix::{
-            fs::MetadataExt,
-            net::{SocketAddr, UnixListener},
-        },
-    },
     path::{Path, PathBuf},
     process::{Command, ExitCode, Stdio},
     time::{Duration, Instant},
@@ -32,6 +25,7 @@ use rfp_adapters::{
                 still_running,
             },
             game::EdiGame,
+            processes,
             steam::Steam,
         },
         funlink::{
@@ -54,7 +48,6 @@ mod mpv;
 mod offers;
 mod ofs;
 mod pages;
-mod procfs;
 
 const SCAN_INTERVAL: Duration = Duration::from_secs(2);
 /// Announcement rounds without any hub before the notification.
@@ -182,8 +175,7 @@ fn main() -> ExitCode {
     // One detector per user. The one RustyFunPlayer starts gives way to a
     // running service; the service waits for RustyFunPlayer's to exit, so
     // detection continues after the app closes.
-    let uid = fs::metadata("/proc/self").map_or(0, |meta| meta.uid());
-    let name = format!("rustyfunplayer-detect-{uid}");
+    let name = rfp_adapters::detector_instance::detector_name();
     let mut waiting = false;
     let _lock = loop {
         match lock(&name) {
@@ -262,41 +254,28 @@ impl ExitWatch {
     }
 
     fn watch(&self, process: &LaunchProcess, key: (u32, u64)) {
-        use rustix::process::{Pid, PidfdFlags, pidfd_open};
-        let Some(pid) = i32::try_from(process.pid).ok().and_then(Pid::from_raw) else {
-            return;
-        };
-        let Ok(descriptor) = pidfd_open(pid, PidfdFlags::empty()) else {
+        let Some(exit) = processes::ExitWatch::open(process.pid) else {
             return;
         };
         // The PID may name a newer process by now; its exit stays unknown.
-        let current =
-            LaunchProcess::read(Path::new(&format!("/proc/{}", process.pid)), process.pid);
+        let current = processes::native().launch(process.pid);
         if current.start != process.start {
             return;
         }
         let sender = self.sender.clone();
-        // A process descriptor becomes readable when the process exits. Each
-        // watch waits on its own thread; a launch has few processes.
+        // Each watch waits on its own thread; a launch has few processes.
         std::thread::spawn(move || {
-            use rustix::event::{PollFd, PollFlags, poll};
-            let mut descriptors = [PollFd::new(&descriptor, PollFlags::IN)];
-            loop {
-                match poll(&mut descriptors, None) {
-                    Ok(_) => break,
-                    Err(rustix::io::Errno::INTR) => {}
-                    // The exit stays unknown.
-                    Err(_) => return,
-                }
+            if exit.wait() {
+                let _ = sender.send((key, live_processes()));
             }
-            let _ = sender.send((key, live_processes()));
         });
     }
 }
 
 /// Holds the per-user detector lock until dropped.
-fn lock(name: &str) -> std::io::Result<UnixListener> {
-    UnixListener::bind_addr(&SocketAddr::from_abstract_name(name)?)
+fn lock(name: &str) -> std::io::Result<rfp_adapters::detector_instance::Instance> {
+    rfp_adapters::detector_instance::claim(name)?
+        .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::AddrInUse))
 }
 
 /// A game being announced.
@@ -334,10 +313,7 @@ async fn run(options: Options) {
     let mut terminate =
         tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).ok();
     loop {
-        if options
-            .parent
-            .is_some_and(|pid| !Path::new(&format!("/proc/{pid}")).exists())
-        {
+        if options.parent.is_some_and(|pid| !processes::alive(pid)) {
             break;
         }
         if steam_read.elapsed() > Duration::from_secs(60) {
@@ -707,10 +683,11 @@ struct Launches {
 
 impl Launches {
     fn load() -> Self {
-        Self::at(
-            std::env::var_os("XDG_RUNTIME_DIR")
-                .map(|directory| PathBuf::from(directory).join("rustyfunplayer-detect.json")),
-        )
+        let folder = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
+        // macOS gives each user a private temporary folder instead.
+        #[cfg(target_os = "macos")]
+        let folder = folder.or_else(|| Some(rfp_adapters::detector_instance::private_temp_dir()));
+        Self::at(folder.map(|directory| directory.join("rustyfunplayer-detect.json")))
     }
 
     fn at(path: Option<PathBuf>) -> Self {
@@ -806,6 +783,7 @@ fn announcement(
 }
 
 /// Offers to open RustyFunPlayer; waits for the click on its own thread.
+#[cfg(not(target_os = "macos"))]
 fn notify(title: String, body: &'static str) {
     std::thread::spawn(move || {
         let output = Command::new("notify-send")
@@ -839,6 +817,43 @@ fn notify(title: String, body: &'static str) {
             if let Err(error) = command.stdin(Stdio::null()).spawn() {
                 eprintln!("cannot open RustyFunPlayer: {error}");
             }
+        }
+    });
+}
+
+/// Offers to open RustyFunPlayer in a dialog, since a notification from a
+/// script cannot open the app; waits for the answer on its own thread.
+#[cfg(target_os = "macos")]
+fn notify(title: String, body: &'static str) {
+    std::thread::spawn(move || {
+        const OPEN: &str = "Open RustyFunPlayer";
+        let answer = pages::dialog(&title, body, &["Not now", OPEN], "Not now", OPEN);
+        if answer.as_deref() != Some(OPEN) {
+            return;
+        }
+        let mut command = match std::env::var_os("RFP_EXECUTABLE") {
+            Some(program) => Command::new(program),
+            None => {
+                // The app bundle the detector ships in, else the installed app.
+                let bundle = std::env::current_exe().ok().and_then(|exe| {
+                    exe.ancestors()
+                        .find(|folder| {
+                            folder
+                                .extension()
+                                .is_some_and(|extension| extension == "app")
+                        })
+                        .map(Path::to_path_buf)
+                });
+                let mut command = Command::new("/usr/bin/open");
+                match bundle {
+                    Some(bundle) => command.arg(bundle),
+                    None => command.args(["-b", "io.github.faplandpartydev.RustyFunPlayer"]),
+                };
+                command
+            }
+        };
+        if let Err(error) = command.stdin(Stdio::null()).spawn() {
+            eprintln!("cannot open RustyFunPlayer: {error}");
         }
     });
 }

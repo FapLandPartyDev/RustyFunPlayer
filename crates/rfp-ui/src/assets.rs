@@ -390,7 +390,7 @@ pub fn fonts() -> Vec<Cow<'static, [u8]>> {
 /// The application icon rendered at `size` pixels, with straight alpha. X11
 /// window managers and status notifier hosts take pixels rather than an icon
 /// name; Wayland compositors find the installed icon through the app ID.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub fn app_icon(size: u32) -> Option<image::RgbaImage> {
     use resvg::{tiny_skia, usvg};
 

@@ -134,7 +134,10 @@ impl BlockingSerialConnection {
     /// Keep this health check distinct from the historical ReadExisting count
     /// contract, whose negative Unix result is retained by component fixtures.
     pub fn check_connected(&self) -> Result<(), SerialError> {
-        self.port.bytes_to_read().map(|_| ()).map_err(Into::into)
+        self.port.bytes_to_read()?;
+        #[cfg(unix)]
+        check_hangup(&self.port)?;
+        Ok(())
     }
 
     pub(crate) fn estimated_wire_delay(&self, bytes: u32) -> f64 {
@@ -320,6 +323,38 @@ impl BlockingSerialConnection {
         }
         self.usable = true;
         Ok(true)
+    }
+}
+
+/// Linux fails the count query on a hung-up tty. macOS still answers it, for
+/// example after a pseudo-terminal's master closes, and reports the hangup
+/// only through a poll that requests a filter. OUT also flags HUP on Linux.
+#[cfg(unix)]
+#[allow(
+    unsafe_code,
+    reason = "the serial port exposes only its raw descriptor"
+)]
+fn check_hangup(port: &NativePort) -> Result<(), SerialError> {
+    use rustix::event::{PollFd, PollFlags, Timespec, poll};
+    use std::os::fd::{AsRawFd, BorrowedFd};
+
+    // SAFETY: the port owns this descriptor and outlives the borrow, which
+    // ends with this synchronous poll.
+    let fd = unsafe { BorrowedFd::borrow_raw(port.as_raw_fd()) };
+    let mut fds = [PollFd::from_borrowed_fd(fd, PollFlags::OUT)];
+    let timeout = Timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    match poll(&mut fds, Some(&timeout)) {
+        Ok(_) if fds[0].revents().intersects(PollFlags::HUP | PollFlags::ERR) => {
+            Err(SerialError::Io(io::Error::new(
+                io::ErrorKind::BrokenPipe,
+                "the serial device hung up",
+            )))
+        }
+        Ok(_) | Err(rustix::io::Errno::INTR) => Ok(()),
+        Err(error) => Err(SerialError::Io(error.into())),
     }
 }
 

@@ -50,7 +50,7 @@ impl Preferences {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 mod input {
     use std::{
         collections::BTreeSet,
@@ -484,5 +484,5 @@ mod input {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(super) use input::{Monitor, monitor};

@@ -291,14 +291,14 @@ impl LiveOutput {
         self.status = OutputWorkerStatus::Disconnected;
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn idle(&self) -> bool {
         self.connection == Connection::Disconnected
             && self.worker.is_none()
             && self.connect_attempt.is_none()
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Takes over the state of the idle output this one replaces. A removed
     /// output's slot passes on only its generation, as when adding an output.
     fn carry_from(&mut self, previous: &mut Self) {
@@ -310,7 +310,7 @@ impl LiveOutput {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 /// Saved settings of one output that can be rebuilt from them.
 pub(super) enum OutputSettings {
     Serial(SerialSettings),
@@ -319,7 +319,7 @@ pub(super) enum OutputSettings {
     Buttplug(ButtplugSettings),
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 impl OutputSettings {
     /// Every primary output and saved instance of these kinds, with its
     /// settings.
@@ -531,7 +531,7 @@ impl Player {
         cx.notify();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Why output `id` cannot be rebuilt from new settings now, if it cannot.
     pub(super) fn output_settings_locked(&self, id: OutputId) -> Option<String> {
         let output = self.output_entry(id)?;
@@ -539,7 +539,7 @@ impl Player {
             .then(|| format!("Disconnect output {} first", super::ofs::output_key(id)))
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Rebuilds output `id` from saved settings and lists it, or removes it
     /// when the settings are hidden or `None`. A rebuilt output must be idle;
     /// see [`Self::output_settings_locked`].

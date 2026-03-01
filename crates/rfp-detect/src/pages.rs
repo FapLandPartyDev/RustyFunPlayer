@@ -194,6 +194,7 @@ fn site(origin: &str) -> &str {
 }
 
 /// Asks with a desktop notification and waits for its answer.
+#[cfg(not(target_os = "macos"))]
 fn notify(origin: &str) -> Option<bool> {
     let output = Command::new("notify-send")
         .args([
@@ -219,6 +220,71 @@ fn notify(origin: &str) -> Option<bool> {
         "block" => Some(false),
         _ => None,
     }
+}
+
+/// Asks in a dialog and waits for its answer; macOS notifications from a
+/// script have no buttons.
+#[cfg(target_os = "macos")]
+fn notify(origin: &str) -> Option<bool> {
+    const ALLOW: &str = "Allow";
+    const BLOCK: &str = "Block this site";
+    const LATER: &str = "Not now";
+    let answer = dialog(
+        &format!("{} wants to use the IVE bridge", site(origin)),
+        "It could see which videos IVE plays. Allow it only if you trust it.",
+        &[BLOCK, LATER, ALLOW],
+        LATER,
+        LATER,
+    );
+    match answer.as_deref() {
+        Some(ALLOW) => Some(true),
+        Some(BLOCK) => Some(false),
+        _ => None,
+    }
+}
+
+/// How long a dialog waits for an answer.
+#[cfg(target_os = "macos")]
+const DIALOG_TIMEOUT: &str = "120";
+
+/// Shows a dialog with `buttons` and returns the one clicked; `None` when it
+/// was cancelled with `cancel`, went unanswered or could not be shown. The
+/// texts reach AppleScript as arguments, so a page's name cannot run as
+/// script.
+#[cfg(target_os = "macos")]
+pub fn dialog(
+    title: &str,
+    message: &str,
+    buttons: &[&str],
+    cancel: &str,
+    default: &str,
+) -> Option<String> {
+    const SCRIPT: [&str; 5] = [
+        "on run argv",
+        "set answer to display dialog (item 2 of argv) with title (item 1 of argv) \
+         buttons (items 6 thru -1 of argv) default button (item 4 of argv) \
+         cancel button (item 3 of argv) giving up after ((item 5 of argv) as integer) \
+         with icon note",
+        "if gave up of answer then return \"\"",
+        "return button returned of answer",
+        "end run",
+    ];
+    let output = Command::new("/usr/bin/osascript")
+        .args(SCRIPT.iter().flat_map(|line| ["-e", line]))
+        .args([title, message, cancel, default, DIALOG_TIMEOUT])
+        .args(buttons)
+        .stdin(Stdio::null())
+        .stderr(Stdio::null())
+        .output();
+    let output = match output {
+        Ok(output) => output,
+        Err(error) => {
+            eprintln!("cannot ask with a dialog: {error}");
+            return None;
+        }
+    };
+    let answer = String::from_utf8_lossy(&output.stdout).trim().to_owned();
+    (output.status.success() && !answer.is_empty()).then_some(answer)
 }
 
 #[cfg(test)]

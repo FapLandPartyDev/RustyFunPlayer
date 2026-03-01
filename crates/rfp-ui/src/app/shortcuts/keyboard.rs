@@ -1,21 +1,26 @@
+#[cfg(target_os = "linux")]
+use std::cell::RefCell;
 use std::{
-    cell::RefCell,
     collections::{BTreeMap, BTreeSet},
     future::pending,
     io,
     time::{Duration, Instant},
 };
 
+#[cfg(target_os = "linux")]
 use gpui::Window;
+#[cfg(target_os = "linux")]
 use gpui_linux::{FocusedKeyboardEvent, FocusedKeyboardObserver, observe_focused_wayland_keyboard};
+#[cfg(target_os = "linux")]
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use tokio::{runtime::Handle, sync::watch};
 use tokio_util::task::AbortOnDropHandle;
 
-use super::{
-    super::x11::keyboard::{KeyEvent, Keyboard, KeyboardEvent},
-    GestureValue, InputGesture, InputOwner, ShortcutInput,
-};
+#[cfg(target_os = "macos")]
+use super::super::macos::input::{KeyEvent, Keyboard, KeyboardEvent};
+#[cfg(target_os = "linux")]
+use super::super::x11::keyboard::{KeyEvent, Keyboard, KeyboardEvent};
+use super::{GestureValue, InputGesture, InputOwner, ShortcutInput};
 
 type Chord = BTreeSet<u32>;
 const UNKNOWN_DEVICE: u16 = 0;
@@ -105,6 +110,7 @@ fn chord_name(chord: &Chord) -> String {
         .join(",")
 }
 
+#[cfg(target_os = "linux")]
 pub(super) fn observe_wayland(
     input: &ShortcutInput,
     window: &Window,
@@ -124,6 +130,7 @@ pub(super) fn observe_wayland(
     }))
 }
 
+#[cfg(target_os = "linux")]
 struct FocusedKeyboard {
     input: ShortcutInput,
     epoch: Option<u64>,
@@ -131,6 +138,7 @@ struct FocusedKeyboard {
     chords: Chords,
 }
 
+#[cfg(target_os = "linux")]
 impl FocusedKeyboard {
     fn receive(&mut self, event: FocusedKeyboardEvent) {
         let epoch = *self.input.keyboard_activity.borrow();

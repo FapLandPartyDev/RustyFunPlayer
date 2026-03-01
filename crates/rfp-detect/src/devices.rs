@@ -6,8 +6,9 @@
 
 use std::{os::unix::fs::MetadataExt, path::Path};
 
+#[cfg(target_os = "linux")]
+use rfp_adapters::inputs::usb_gadget;
 use rfp_adapters::{
-    inputs::usb_gadget,
     outputs::serial::{self, SerialDevice, SerialPortType},
     sources::funlink::{self, Announcement, Service, TCODE_SERIAL_PROTOCOL},
 };
@@ -33,6 +34,7 @@ fn announcement(device: &SerialDevice) -> Option<Announcement> {
         return None;
     };
     // RustyFunPlayer's own virtual device for other programs.
+    #[cfg(target_os = "linux")]
     if usb.manufacturer.as_deref().map(str::trim) == Some(usb_gadget::MANUFACTURER) {
         return None;
     }
@@ -122,6 +124,7 @@ mod tests {
 
     #[test]
     fn our_own_device_and_other_ports_are_not_offered() {
+        #[cfg(target_os = "linux")]
         assert_eq!(announcement(&device(usb_gadget::MANUFACTURER, None)), None);
         let builtin = SerialDevice {
             path: PathBuf::from("/dev/ttyS0"),

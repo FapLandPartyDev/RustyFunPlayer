@@ -11,19 +11,20 @@ use std::{
 };
 
 use rfp_adapters::sources::{
-    edi::detect::{LaunchProcess, windows_to_host},
+    edi::{
+        detect::{LaunchProcess, windows_to_host},
+        processes::{self, Processes},
+    },
     funlink::{Announcement, OFS_PROTOCOL, Service},
     ofs::state,
 };
 
-use crate::{companion, offers, procfs};
+use crate::{companion, offers};
 
 /// The Funlink ID of a detected OpenFunscripter.
 pub const ID: &str = "openfunscripter";
 /// The path of OpenFunscripter's WebSocket API.
 const PATH: &str = "/ofs";
-/// A TCP socket in the listening state, in `/proc/net/tcp`.
-const LISTEN: &str = "0A";
 /// OpenFunscripter's own default port.
 const DEFAULT_PORT: u16 = 8080;
 /// How far above a taken port a free one is looked for.
@@ -39,49 +40,47 @@ pub struct Running {
     pub state: Option<PathBuf>,
 }
 
-/// Finds OpenFunscripter among the user's processes below `proc`. A process
-/// counts by the name it runs under, natively or under Wine.
-pub fn find(proc: &Path) -> Vec<Running> {
-    procfs::own_processes(proc)
+/// Finds OpenFunscripter among the user's processes. A process counts by the
+/// name it runs under, natively or under Wine.
+pub fn find(processes: &dyn Processes) -> Vec<Running> {
+    processes::own_processes(processes)
         .into_iter()
-        .filter(|(_, directory)| is_ofs(directory))
-        .map(|(pid, directory)| Running {
-            process: LaunchProcess::read(&directory, pid),
-            endpoint: listening_port(&directory).map(|port| format!("ws://{port}{PATH}")),
-            state: state_path(&directory),
+        .filter(|pid| is_ofs(processes, *pid))
+        .map(|pid| Running {
+            process: processes.launch(pid),
+            endpoint: listening_port(processes, pid).map(|port| format!("ws://{port}{PATH}")),
+            state: state_path(processes, pid),
         })
         .collect()
 }
 
 /// Whether the process runs OpenFunscripter: its command name, its program,
 /// or the program Wine runs.
-fn is_ofs(process: &Path) -> bool {
+fn is_ofs(processes: &dyn Processes, pid: u32) -> bool {
     let named = |name: &str| {
         name.to_ascii_lowercase()
             .trim_end_matches(".exe")
             .starts_with("openfunscripter")
     };
-    named(&procfs::command_name(process))
-        || std::fs::read_link(process.join("exe"))
-            .ok()
+    named(&processes.command_name(pid))
+        || processes
+            .executable(pid)
             .as_deref()
             .and_then(Path::file_name)
             .and_then(|name| name.to_str())
             .is_some_and(named)
-        || procfs::first_argument(process).is_some_and(|first| named(procfs::base_name(&first)))
+        || processes::first_argument(processes, pid)
+            .is_some_and(|first| named(processes::base_name(&first)))
 }
 
 /// Where the OpenFunscripter in `process` keeps its state: in its data
 /// folder, or under Wine in its user's `AppData\Roaming`.
-fn state_path(process: &Path) -> Option<PathBuf> {
-    let environment = procfs::environment(process);
-    let windows = procfs::first_argument(process)
+fn state_path(processes: &dyn Processes, pid: u32) -> Option<PathBuf> {
+    let environment = processes::environment(processes, pid);
+    let windows = processes::first_argument(processes, pid)
         .is_some_and(|first| first.contains('\\') || first.to_ascii_lowercase().ends_with(".exe"));
     if !windows {
-        return state::native_path(
-            environment.get("XDG_DATA_HOME").map(std::ffi::OsStr::new),
-            environment.get("HOME").map(std::ffi::OsStr::new),
-        );
+        return native_state(&environment);
     }
     // Wine names the Windows user after the Unix one, Proton steamuser.
     let users = environment.get("USER").map(String::as_str).into_iter();
@@ -94,71 +93,35 @@ fn state_path(process: &Path) -> Option<PathBuf> {
     })
 }
 
+/// Where a native OpenFunscripter with this environment keeps its state.
+#[cfg(not(target_os = "macos"))]
+fn native_state(environment: &std::collections::HashMap<String, String>) -> Option<PathBuf> {
+    state::native_path(
+        environment.get("XDG_DATA_HOME").map(std::ffi::OsStr::new),
+        environment.get("HOME").map(std::ffi::OsStr::new),
+    )
+}
+
+/// Where a native OpenFunscripter with this environment keeps its state:
+/// SDL's preference folder, in Application Support.
+#[cfg(target_os = "macos")]
+fn native_state(environment: &std::collections::HashMap<String, String>) -> Option<PathBuf> {
+    let home = environment
+        .get("HOME")
+        .map(PathBuf::from)
+        .filter(|home| home.is_absolute())?;
+    Some(state::roaming_path(
+        &home.join("Library/Application Support"),
+    ))
+}
+
 /// The lowest port the process listens on that loopback reaches, as a host
 /// and port for its endpoint.
-fn listening_port(process: &Path) -> Option<String> {
-    listening_ports(process)
+fn listening_port(processes: &dyn Processes, pid: u32) -> Option<String> {
+    processes::listening_ports(processes, pid)
         .into_iter()
         .next()
         .map(|(_, address)| address)
-}
-
-/// The ports the process listens on that loopback reaches, lowest first,
-/// each with a host and port for an endpoint.
-pub fn listening_ports(process: &Path) -> Vec<(u16, String)> {
-    let sockets = procfs::socket_inodes(process);
-    if sockets.is_empty() {
-        return Vec::new();
-    }
-    // The process's own network namespace.
-    let table = |name: &str| std::fs::read_to_string(process.join("net").join(name)).ok();
-    let mut ports: Vec<(u16, String)> = Vec::new();
-    for (name, v6) in [("tcp", false), ("tcp6", true)] {
-        let Some(table) = table(name) else {
-            continue;
-        };
-        ports.extend(table.lines().skip(1).filter_map(|line| {
-            let fields: Vec<&str> = line.split_whitespace().collect();
-            let inode: u64 = fields.get(9)?.parse().ok()?;
-            if fields.get(3) != Some(&LISTEN) || !sockets.contains(&inode) {
-                return None;
-            }
-            let (address, port) = fields.get(1)?.split_once(':')?;
-            let port = u16::from_str_radix(port, 16).ok()?;
-            let host = loopback_host(address, v6)?;
-            Some((port, format!("{host}:{port}")))
-        }));
-    }
-    ports.sort();
-    ports.dedup();
-    ports
-}
-
-/// The loopback host that reaches a socket bound to `address`, as the kernel
-/// lists it: hexadecimal words in the host's byte order. A socket bound to
-/// another address cannot be reached on loopback.
-fn loopback_host(address: &str, v6: bool) -> Option<&'static str> {
-    let words: Vec<u32> = (0..address.len() / 8)
-        .map(|word| u32::from_str_radix(address.get(word * 8..word * 8 + 8)?, 16).ok())
-        .collect::<Option<_>>()?;
-    let bytes: Vec<u8> = words.iter().flat_map(|word| word.to_ne_bytes()).collect();
-    match (v6, bytes.as_slice()) {
-        (false, [0, 0, 0, 0] | [127, ..]) => Some("127.0.0.1"),
-        (true, bytes) if bytes.len() == 16 => {
-            let ip = std::net::Ipv6Addr::from(<[u8; 16]>::try_from(bytes).ok()?);
-            if ip.is_loopback() {
-                Some("[::1]")
-            } else if ip.is_unspecified() || ip.to_ipv4_mapped().is_some_and(|ip| ip.is_loopback())
-            {
-                // An unspecified IPv6 socket also takes IPv4 unless it is
-                // limited to IPv6, which Linux does not do by default.
-                Some("127.0.0.1")
-            } else {
-                None
-            }
-        }
-        _ => None,
-    }
 }
 
 /// Turns the WebSocket API on in the state at `path`, on its port, or the
@@ -180,7 +143,7 @@ fn enable_api(path: &Path, listening: &dyn Fn(u16) -> bool) -> std::io::Result<O
 /// Detected OpenFunscripters.
 #[derive(Debug)]
 pub struct Ofs {
-    proc: PathBuf,
+    processes: Box<dyn Processes>,
     /// The states of OpenFunscripters seen running without their API, to
     /// turn it on once they close.
     closed_without_api: BTreeSet<PathBuf>,
@@ -188,12 +151,12 @@ pub struct Ofs {
 
 impl Ofs {
     pub fn new() -> Self {
-        Self::with_proc(PathBuf::from("/proc"))
+        Self::with_processes(processes::native())
     }
 
-    fn with_proc(proc: PathBuf) -> Self {
+    fn with_processes(processes: Box<dyn Processes>) -> Self {
         Self {
-            proc,
+            processes,
             closed_without_api: BTreeSet::new(),
         }
     }
@@ -202,7 +165,7 @@ impl Ofs {
     /// `enable_api`, an OpenFunscripter that ran without it gets it turned
     /// on once none runs, since it writes its state when it closes.
     pub fn scan(&mut self, enable_api: bool) -> Option<Announcement> {
-        let running = find(&self.proc);
+        let running = find(&*self.processes);
         if !enable_api {
             self.closed_without_api.clear();
         }
@@ -220,8 +183,14 @@ impl Ofs {
             }
         }
         if running.is_empty() {
-            for path in std::mem::take(&mut self.closed_without_api) {
-                match self::enable_api(&path, &companion::listening) {
+            let closed = std::mem::take(&mut self.closed_without_api);
+            let taken = if closed.is_empty() {
+                std::collections::HashSet::new()
+            } else {
+                companion::listening_ports()
+            };
+            for path in closed {
+                match self::enable_api(&path, &|port| taken.contains(&port)) {
                     Ok(Some(port)) => eprintln!(
                         "turned on OpenFunscripter's WebSocket API on port {port} for its next start"
                     ),
@@ -259,7 +228,16 @@ fn announcement(running: &Running, endpoint: &str) -> Announcement {
 mod tests {
     use std::{fs, os::unix::fs::symlink};
 
+    use rfp_adapters::sources::edi::processes::ProcDir;
+
     use super::*;
+
+    /// A TCP socket in the listening state, in `/proc/net/tcp`.
+    const LISTEN: &str = "0A";
+
+    fn with_proc(proc: &Path) -> Ofs {
+        Ofs::with_processes(Box::new(ProcDir::new(proc)))
+    }
 
     /// A process below `proc` named `comm`, holding the sockets `inodes`,
     /// whose network namespace lists `tcp` and `tcp6`.
@@ -321,7 +299,7 @@ mod tests {
             &row("00000000:0050", LISTEN, 99),
             "",
         )?;
-        let announcement = Ofs::with_proc(proc.path().into())
+        let announcement = with_proc(proc.path())
             .scan(false)
             .ok_or_else(|| std::io::Error::other("not found"))?;
         assert_eq!(announcement.validate(), Ok(()));
@@ -341,7 +319,7 @@ mod tests {
         // Listening on another machine's address only.
         let tcp = row("0A00A8C0:1F90", LISTEN, 11);
         process(proc.path(), 4100, "OpenFunscripter", &[11, 12], &tcp, "")?;
-        assert_eq!(Ofs::with_proc(proc.path().into()).scan(false), None);
+        assert_eq!(with_proc(proc.path()).scan(false), None);
         Ok(())
     }
 
@@ -355,7 +333,7 @@ mod tests {
             proc.path().join("5100/cmdline"),
             b"Z:\\opt\\OFS\\OpenFunscripter.exe\0--verbose\0",
         )?;
-        let announcement = Ofs::with_proc(proc.path().into())
+        let announcement = with_proc(proc.path())
             .scan(false)
             .ok_or_else(|| std::io::Error::other("not found"))?;
         assert_eq!(
@@ -375,8 +353,13 @@ mod tests {
             proc.path().join("4100/environ"),
             format!("HOME={}\0", home.path().display()),
         )?;
-        let path = home.path().join(".local/share/OFS/OFS3_data/state.ofs");
-        let mut ofs = Ofs::with_proc(proc.path().into());
+        let data = if cfg!(target_os = "macos") {
+            "Library/Application Support"
+        } else {
+            ".local/share"
+        };
+        let path = home.path().join(data).join("OFS/OFS3_data/state.ofs");
+        let mut ofs = with_proc(proc.path());
         assert_eq!(ofs.scan(true), None);
         // It writes its state when it closes; only then is it changed.
         assert!(!path.exists());
@@ -411,9 +394,10 @@ mod tests {
     fn windows_builds_keep_their_state_in_the_prefix() -> std::io::Result<()> {
         let proc = tempfile::tempdir()?;
         let prefix = tempfile::tempdir()?;
-        let roaming = prefix
-            .path()
-            .join("drive_c/users/steamuser/AppData/Roaming");
+        // macOS reaches its temporary folder through the /var link, and the
+        // prefix resolves its dosdevices link.
+        let roaming =
+            fs::canonicalize(prefix.path())?.join("drive_c/users/steamuser/AppData/Roaming");
         fs::create_dir_all(&roaming)?;
         fs::create_dir_all(prefix.path().join("dosdevices"))?;
         symlink(
@@ -430,33 +414,11 @@ mod tests {
             proc.path().join("5100/environ"),
             format!("WINEPREFIX={}\0USER=me\0", prefix.path().display()),
         )?;
-        let found = find(proc.path());
+        let found = find(&ProcDir::new(proc.path()));
         assert_eq!(
             found[0].state.as_deref(),
             Some(roaming.join("OFS/OFS3_data/state.ofs").as_path())
         );
         Ok(())
-    }
-
-    #[test]
-    fn loopback_hosts_follow_the_bound_address() {
-        let word = |bytes: [u8; 4]| format!("{:08X}", u32::from_ne_bytes(bytes));
-        assert_eq!(loopback_host(&word([0, 0, 0, 0]), false), Some("127.0.0.1"));
-        assert_eq!(
-            loopback_host(&word([127, 0, 0, 1]), false),
-            Some("127.0.0.1")
-        );
-        assert_eq!(loopback_host(&word([192, 168, 0, 10]), false), None);
-        let loopback = [0, 0, 0, 1].map(|last| word([0, 0, 0, last])).concat();
-        assert_eq!(loopback_host(&loopback, true), Some("[::1]"));
-        let mapped = word([0, 0, 0xff, 0xff]);
-        let mapped = format!(
-            "{}{}{mapped}{}",
-            word([0; 4]),
-            word([0; 4]),
-            word([127, 0, 0, 1])
-        );
-        assert_eq!(loopback_host(&mapped, true), Some("127.0.0.1"));
-        assert_eq!(loopback_host("zz", false), None);
     }
 }

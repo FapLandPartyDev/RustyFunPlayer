@@ -300,6 +300,13 @@ mod tests {
         peer.send(b"SR6 Beta1\r\n")?;
         assert_eq!(expect_command(&peer, &mut session, &state)?, "D2\n");
         peer.send(b"L0 0 9999 Stroke\r\nR0 1000 9000 Twist\r\n")?;
+        // macOS delivers loopback datagrams asynchronously, so the listing
+        // may still be in flight; a pause must not race it.
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while state.device.borrow().ranges.len() < 2 && Instant::now() < deadline {
+            session.update(0.01, &state)?;
+            std::thread::sleep(Duration::from_millis(1));
+        }
         state.playing.set(false);
         assert_eq!(expect_command(&peer, &mut session, &state)?, "DSTOP\n");
         let device = state.device.borrow().clone();

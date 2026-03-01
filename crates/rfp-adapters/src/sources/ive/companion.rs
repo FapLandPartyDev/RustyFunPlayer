@@ -17,6 +17,9 @@ use super::EXTENSION_PORT;
 pub const APP_ID: &str = "io.iveplay.companion";
 /// The Companion's program, as its packages install it.
 pub const PROGRAM: &str = "ive-companion";
+/// The Companion's app bundles on macOS.
+#[cfg(any(target_os = "macos", test))]
+const APP_BUNDLES: [&str; 2] = ["IVE Companion.app", "ive-companion.app"];
 const PORT_KEY: &str = "wsPort";
 
 /// Where one build of the Companion keeps its settings, and the paths whose
@@ -47,6 +50,7 @@ struct Moved {
 impl Handoff {
     /// The Flatpak and the native packages (deb, rpm and AppImage) of the
     /// user running this.
+    #[cfg(not(target_os = "macos"))]
     pub fn user() -> Self {
         let home = std::env::var_os("HOME").map(PathBuf::from);
         let base = |variable: &str, fallback: &str| {
@@ -68,6 +72,43 @@ impl Handoff {
         )
     }
 
+    /// The app of the user running this, which keeps its settings in the
+    /// user's Application Support folder.
+    #[cfg(target_os = "macos")]
+    pub fn user() -> Self {
+        let home = std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .filter(|path| path.is_absolute());
+        Self::mac_at(home.as_deref(), Path::new("/"))
+    }
+
+    #[cfg(any(target_os = "macos", test))]
+    fn mac_at(home: Option<&Path>, root: &Path) -> Self {
+        let Some(home) = home else {
+            return Self {
+                builds: Vec::new(),
+                record: None,
+            };
+        };
+        let support = home.join("Library/Application Support");
+        let folder = support.join(APP_ID);
+        let mut marks = vec![folder.clone()];
+        for applications in [root.join("Applications"), home.join("Applications")] {
+            marks.extend(APP_BUNDLES.iter().map(|bundle| applications.join(bundle)));
+        }
+        Self {
+            builds: vec![Build {
+                config: folder.join("config.json"),
+                marks,
+            }],
+            record: Some(support.join("RustyFunPlayer").join("ive-companion.json")),
+        }
+    }
+
+    #[cfg_attr(
+        target_os = "macos",
+        allow(dead_code, reason = "Linux layouts, kept for tests")
+    )]
     fn at(
         home: Option<&Path>,
         config: Option<&Path>,
@@ -271,12 +312,15 @@ pub struct Choice {
 }
 
 impl Choice {
-    /// The file in the user's runtime folder.
+    /// The file in the user's runtime folder, on macOS the user's private
+    /// temporary folder.
     pub fn path() -> Option<PathBuf> {
-        std::env::var_os("XDG_RUNTIME_DIR")
+        let folder = std::env::var_os("XDG_RUNTIME_DIR")
             .map(PathBuf::from)
-            .filter(|path| path.is_absolute())
-            .map(|folder| folder.join("rustyfunplayer-ive.json"))
+            .filter(|path| path.is_absolute());
+        #[cfg(target_os = "macos")]
+        let folder = folder.or_else(|| Some(crate::detector_instance::private_temp_dir()));
+        folder.map(|folder| folder.join("rustyfunplayer-ive.json"))
     }
 
     pub fn save(&self, path: &Path) -> io::Result<()> {
@@ -286,9 +330,19 @@ impl Choice {
     /// The choice of an app that still runs.
     pub fn load(path: &Path) -> Option<bool> {
         let choice: Self = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
-        Path::new(&format!("/proc/{}", choice.pid))
-            .exists()
-            .then_some(choice.enabled)
+        running(choice.pid).then_some(choice.enabled)
+    }
+}
+
+/// Whether the process `pid` runs.
+fn running(pid: u32) -> bool {
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    {
+        crate::sources::edi::processes::alive(pid)
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    {
+        Path::new(&format!("/proc/{pid}")).exists()
     }
 }
 
@@ -386,6 +440,21 @@ mod tests {
         fs::write(&config, "{")?;
         assert!(!handoff.adopt(47269, 47279));
         assert_eq!(fs::read_to_string(&config)?, "{");
+        fs::remove_dir_all(root)
+    }
+
+    #[test]
+    fn the_mac_app_keeps_its_settings_in_application_support() -> io::Result<()> {
+        let root = folder("mac");
+        let home = root.join("Users/me");
+        let handoff = Handoff::mac_at(Some(&home), &root);
+        assert!(!handoff.installed());
+        fs::create_dir_all(root.join("Applications/IVE Companion.app"))?;
+        assert_eq!(
+            handoff.configs(),
+            [home.join("Library/Application Support/io.iveplay.companion/config.json")]
+        );
+        assert!(Handoff::mac_at(None, &root).configs().is_empty());
         fs::remove_dir_all(root)
     }
 

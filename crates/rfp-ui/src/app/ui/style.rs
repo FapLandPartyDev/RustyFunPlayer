@@ -16,22 +16,57 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum InterfaceStyle {
-    /// The layout of the original application.
+    /// No layout chosen yet: the first start asks for one. Hidden from every
+    /// picker; it otherwise behaves like the classic layout.
     #[default]
+    #[serde(rename = "none")]
+    Unset,
+    /// The layout of the original application.
     Classic,
     /// A Material 3 mixer console.
     Modern,
 }
 
 impl InterfaceStyle {
+    /// The selectable layouts.
     pub(crate) const ALL: [Self; 2] = [Self::Classic, Self::Modern];
+
+    /// The environment variable that chooses the layout of a profile that
+    /// has none, as the Nix package does, so the first start skips the choice.
+    pub(crate) const DEFAULT_VARIABLE: &str = "RFP_DEFAULT_INTERFACE_STYLE";
 
     pub(crate) fn label(self) -> String {
         let tr = crate::i18n::tr();
         match self {
-            Self::Classic => tr.msg_ui_appearance_style_classic(),
+            Self::Unset | Self::Classic => tr.msg_ui_appearance_style_classic(),
             Self::Modern => tr.msg_ui_appearance_style_mixer(),
         }
+    }
+
+    /// Parses a selectable layout by its settings name.
+    pub(crate) fn parse(name: &str) -> Option<Self> {
+        match name.trim() {
+            "classic" => Some(Self::Classic),
+            "modern" => Some(Self::Modern),
+            _ => None,
+        }
+    }
+}
+
+impl InterfaceSettings {
+    /// Chooses a layout for a profile without one: the packaged default, or
+    /// the classic layout for a managed profile, which cannot save a choice.
+    /// Returns whether the first start still has to ask.
+    pub(crate) fn resolve_style(&mut self, managed: bool, default: Option<&str>) -> bool {
+        if self.style != InterfaceStyle::Unset {
+            return false;
+        }
+        if let Some(style) = default.and_then(InterfaceStyle::parse) {
+            self.style = style;
+        } else if managed {
+            self.style = InterfaceStyle::Classic;
+        }
+        self.style == InterfaceStyle::Unset
     }
 }
 

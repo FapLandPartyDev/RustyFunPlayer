@@ -1,12 +1,13 @@
 //! Finds running games that ship an EDI gallery, so a hub can offer to play
-//! them. Reads `/proc`, so it works for native games and for Windows games
-//! under Wine or Proton, whose Windows paths map through the prefix's drives.
+//! them. Reads the running processes, so it works for native games and for
+//! Windows games under Wine or Proton, whose Windows paths map through the
+//! prefix's drives.
 
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
     ffi::OsStr,
     fs,
-    os::unix::{ffi::OsStrExt, fs::MetadataExt},
+    os::unix::ffi::OsStrExt,
     path::{Path, PathBuf},
 };
 
@@ -16,6 +17,7 @@ use super::{
     gallery::{CONFIG_FILE, DEFINITIONS_FILE, config_gallery, is_cubilink_gallery},
     game::is_helper,
     launch::is_shell_script,
+    processes::{ProcDir, Processes, native, parse_environment},
 };
 
 /// Folders above a program that may hold the game's `Edi` folder. Unreal
@@ -23,7 +25,8 @@ use super::{
 const ANCESTORS: usize = 3;
 
 /// Where shared programs live; their folders never hold a game.
-const SYSTEM: [&str; 9] = [
+#[cfg(not(target_os = "macos"))]
+const SYSTEM: &[&str] = &[
     "/nix/store",
     "/run/current-system",
     "/usr",
@@ -33,6 +36,23 @@ const SYSTEM: [&str; 9] = [
     "/etc",
     "/proc",
     "/sys",
+];
+
+/// Where shared programs live; their folders never hold a game. macOS keeps
+/// its own below `/System`, and Homebrew its packages below its prefix.
+#[cfg(target_os = "macos")]
+const SYSTEM: &[&str] = &[
+    "/nix/store",
+    "/run/current-system",
+    "/usr",
+    "/bin",
+    "/sbin",
+    "/etc",
+    "/private/etc",
+    "/System",
+    "/Library/Apple",
+    "/opt/homebrew/Cellar",
+    "/usr/local/Cellar",
 ];
 
 /// A running game with an EDI gallery beside its program.
@@ -54,7 +74,7 @@ pub struct RunningGame {
 
 #[derive(Debug)]
 pub struct Detector {
-    proc: PathBuf,
+    processes: Box<dyn Processes>,
     uid: Option<u32>,
     own_pid: u32,
     /// Program path to its EDI configuration or gallery folder, or `None`
@@ -65,16 +85,21 @@ pub struct Detector {
 
 impl Default for Detector {
     fn default() -> Self {
-        Self::with_proc(PathBuf::from("/proc"))
+        Self::with_processes(native())
     }
 }
 
 impl Detector {
     /// Scans processes below `proc`, owned by the user who owns `proc/self`.
     pub fn with_proc(proc: PathBuf) -> Self {
-        let uid = fs::metadata(proc.join("self")).ok().map(|meta| meta.uid());
+        Self::with_processes(Box::new(ProcDir::new(proc)))
+    }
+
+    /// Scans `processes` owned by the scanning user.
+    pub fn with_processes(processes: Box<dyn Processes>) -> Self {
+        let uid = processes.user();
         Self {
-            proc,
+            processes,
             uid,
             own_pid: std::process::id(),
             programs: HashMap::new(),
@@ -87,27 +112,18 @@ impl Detector {
     pub fn scan(&mut self) -> Vec<RunningGame> {
         let mut games: BTreeMap<PathBuf, RunningGame> = BTreeMap::new();
         let mut running = HashSet::new();
-        let Ok(entries) = fs::read_dir(&self.proc) else {
-            return Vec::new();
-        };
-        for entry in entries.flatten() {
-            let Some(pid) = entry
-                .file_name()
-                .to_str()
-                .and_then(|name| name.parse().ok())
-            else {
-                continue;
-            };
+        for pid in self.processes.pids() {
             if pid == self.own_pid {
                 continue;
             }
-            let directory = entry.path();
-            let owned = fs::metadata(&directory)
-                .is_ok_and(|meta| self.uid.is_none_or(|uid| meta.uid() == uid));
+            let owned = self
+                .processes
+                .owner(pid)
+                .is_some_and(|owner| self.uid.is_none_or(|uid| owner == uid));
             if !owned {
                 continue;
             }
-            for program in programs(&directory) {
+            for program in programs(&*self.processes, pid) {
                 // The gallery sits beside the program as launched, which may be a
                 // link into another folder, and paths stay as the library knows
                 // them. Only the grouping resolves links, so a program named
@@ -128,7 +144,7 @@ impl Detector {
                     game.pids.push(pid);
                 }
                 if !is_helper(&program) && !game.launch.iter().any(|known| known.pid == pid) {
-                    game.launch.push(LaunchProcess::read(&directory, pid));
+                    game.launch.push(self.processes.launch(pid));
                 }
                 // The program and its configuration come from one process, so
                 // both name the game folder through the same links.
@@ -185,25 +201,23 @@ impl Detector {
     /// A shell script beside the gallery counts only if it parents a process
     /// running the game.
     fn runs_game(&self, game: &RunningGame, pid: u32) -> bool {
-        programs(&self.proc.join(pid.to_string()))
-            .iter()
-            .any(|program| {
-                if is_shell_script(program)
-                    || is_helper(program)
-                    || program
-                        .file_name()
-                        .is_some_and(|name| is_shell(name) || name == "busybox")
-                {
-                    return false;
-                }
-                self.programs
-                    .get(program)
-                    .and_then(Option::as_ref)
-                    .is_some_and(|config| {
-                        config == &game.config
-                            || fs::canonicalize(config).ok().as_ref() == Some(&game.key)
-                    })
-            })
+        programs(&*self.processes, pid).iter().any(|program| {
+            if is_shell_script(program)
+                || is_helper(program)
+                || program
+                    .file_name()
+                    .is_some_and(|name| is_shell(name) || name == "busybox")
+            {
+                return false;
+            }
+            self.programs
+                .get(program)
+                .and_then(Option::as_ref)
+                .is_some_and(|config| {
+                    config == &game.config
+                        || fs::canonicalize(config).ok().as_ref() == Some(&game.key)
+                })
+        })
     }
 
     fn script_in_launch(&self, root: &Path, mut process: LaunchProcess) -> Option<PathBuf> {
@@ -212,15 +226,14 @@ impl Detector {
         let mut script = None;
         let mut visited = HashSet::new();
         while process.pid > 1 && process.start != 0 && visited.insert(process.pid) {
-            let directory = self.proc.join(process.pid.to_string());
-            if !fs::metadata(&directory).is_ok_and(|meta| meta.uid() == uid) {
+            if self.processes.owner(process.pid) != Some(uid) {
                 break;
             }
-            let current = LaunchProcess::read(&directory, process.pid);
+            let current = self.processes.launch(process.pid);
             if current.start != process.start {
                 break;
             }
-            if let Some(path) = running_shell_script(&directory) {
+            if let Some(path) = running_shell_script(&*self.processes, process.pid) {
                 let game_script = path
                     .parent()
                     .and_then(|folder| fs::canonicalize(folder).ok())
@@ -232,8 +245,7 @@ impl Detector {
                     script = Some(path);
                 }
             }
-            let parent =
-                LaunchProcess::read(&self.proc.join(current.parent.to_string()), current.parent);
+            let parent = self.processes.launch(current.parent);
             if parent.start > current.start {
                 break;
             }
@@ -414,16 +426,16 @@ fn child(folder: &Path, name: &str) -> Option<PathBuf> {
 
 /// The programs a process runs: Windows programs named on its command line,
 /// which covers Wine, Proton and Steam's launch wrappers, then its own file.
-fn programs(process: &Path) -> Vec<PathBuf> {
+fn programs(processes: &dyn Processes, pid: u32) -> Vec<PathBuf> {
     let mut found = Vec::new();
-    let command = fs::read(process.join("cmdline")).unwrap_or_default();
+    let command = processes.command_line(pid).unwrap_or_default();
     let arguments = command_arguments(&command);
     // A native program names itself first, as launched; the process's own
     // file below resolves links, which may lead away from the gallery. A
     // script run through its `#!` line names its shell first, any options of
     // that line, then itself.
     let script = script_argument(&arguments);
-    let executable = fs::read_link(process.join("exe")).ok();
+    let executable = processes.executable(pid);
     // A Windows program runs through Wine: the process is Wine, or a
     // launcher such as Proton that starts it, run itself or as the script of
     // an interpreter. A backup or a file manager naming one is neither, even
@@ -478,7 +490,7 @@ fn programs(process: &Path) -> Vec<PathBuf> {
         if script == Some(index) {
             // The shell may have changed folders since; it keeps its script
             // open.
-            if let Some(path) = script_path(process, argument)
+            if let Some(path) = script_path(processes, pid, argument)
                 && !found.contains(&path)
             {
                 found.push(path);
@@ -486,14 +498,12 @@ fn programs(process: &Path) -> Vec<PathBuf> {
             continue;
         }
         let path = if is_windows_path(argument) {
-            let environment = environment.get_or_insert_with(|| read_environment(process));
+            let environment = environment.get_or_insert_with(|| read_environment(processes, pid));
             windows_to_host(environment, argument)
         } else if argument.starts_with('/') {
             Some(by_name(PathBuf::from(argument)))
         } else {
-            fs::read_link(process.join("cwd"))
-                .ok()
-                .map(|cwd| by_name(cwd.join(argument)))
+            processes.cwd(pid).map(|cwd| by_name(cwd.join(argument)))
         };
         if let Some(path) = path.filter(|path| path.is_file())
             && !found.contains(&path)
@@ -521,16 +531,16 @@ fn is_shell(name: &OsStr) -> bool {
     matches!(name.to_str(), Some("sh" | "bash" | "dash" | "zsh" | "ksh"))
 }
 
-fn running_shell_script(process: &Path) -> Option<PathBuf> {
-    let executable = fs::read_link(process.join("exe")).ok()?;
+fn running_shell_script(processes: &dyn Processes, pid: u32) -> Option<PathBuf> {
+    let executable = processes.executable(pid)?;
     let name = executable.file_name()?;
     if !is_shell(name) && name != "busybox" {
         return None;
     }
-    let command = fs::read(process.join("cmdline")).ok()?;
+    let command = processes.command_line(pid)?;
     let arguments = command_arguments(&command);
     let argument = std::str::from_utf8(arguments[script_argument(&arguments)?]).ok()?;
-    let script = script_path(process, argument)?;
+    let script = script_path(processes, pid, argument)?;
     (is_shell_script(&script) && !is_system(&script)).then_some(script)
 }
 
@@ -580,14 +590,16 @@ fn script_argument(arguments: &[&[u8]]) -> Option<usize> {
 /// the file as launched through any links, from the folder the shell is in
 /// or else the one it started in, when the shell holds that file open; else
 /// the file of that name it holds open; else the file from either folder.
-fn script_path(process: &Path, argument: &str) -> Option<PathBuf> {
+fn script_path(processes: &dyn Processes, pid: u32, argument: &str) -> Option<PathBuf> {
     let candidates: Vec<PathBuf> = if argument.starts_with('/') {
         vec![PathBuf::from(argument)]
     } else {
         // The shell may have changed folders since; its environment names
         // the folder it was started in, unless its launcher left an older one.
-        let now = fs::read_link(process.join("cwd")).ok();
-        let started = read_environment(process).remove("PWD").map(PathBuf::from);
+        let now = processes.cwd(pid);
+        let started = read_environment(processes, pid)
+            .remove("PWD")
+            .map(PathBuf::from);
         now.into_iter()
             .chain(started)
             .filter(|folder| folder.is_absolute())
@@ -599,15 +611,11 @@ fn script_path(process: &Path, argument: &str) -> Option<PathBuf> {
         .map(by_name)
         .filter(|path| path.is_file())
         .collect();
-    let open: Vec<PathBuf> = fs::read_dir(process.join("fd"))
-        .map(|entries| {
-            entries
-                .flatten()
-                .filter_map(|entry| fs::read_link(entry.path()).ok())
-                .filter(|open| open.is_file())
-                .collect()
-        })
-        .unwrap_or_default();
+    let open: Vec<PathBuf> = processes
+        .open_files(pid)
+        .into_iter()
+        .filter(|open| open.is_file())
+        .collect();
     let held: Vec<&PathBuf> = candidates
         .iter()
         .filter(|launched| fs::canonicalize(launched).is_ok_and(|real| open.contains(&real)))
@@ -737,27 +745,17 @@ pub fn same_launch(
 
 /// Whether `process` still runs: its PID names a process with its start time.
 pub fn still_running(process: &LaunchProcess) -> bool {
-    let current = LaunchProcess::read(
-        &Path::new("/proc").join(process.pid.to_string()),
-        process.pid,
-    );
+    let current = native().launch(process.pid);
     current.start != 0 && current.start == process.start
 }
 
 /// Every process, read right after an exit. The PIDs are listed first, so a
 /// game relaunched after the exit is not among them.
 pub fn live_processes() -> HashMap<u32, LaunchProcess> {
-    let proc = Path::new("/proc");
-    let pids: Vec<u32> = fs::read_dir(proc)
-        .map(|entries| {
-            entries
-                .flatten()
-                .filter_map(|entry| entry.file_name().to_str()?.parse().ok())
-                .collect()
-        })
-        .unwrap_or_default();
+    let processes = native();
+    let pids = processes.pids();
     pids.into_iter()
-        .map(|pid| (pid, LaunchProcess::read(&proc.join(pid.to_string()), pid)))
+        .map(|pid| (pid, processes.launch(pid)))
         .collect()
 }
 
@@ -772,16 +770,8 @@ fn is_windows_path(text: &str) -> bool {
     (bytes.len() > 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':') || text.contains('\\')
 }
 
-fn read_environment(process: &Path) -> HashMap<String, String> {
-    fs::read(process.join("environ"))
-        .unwrap_or_default()
-        .split(|byte| *byte == 0)
-        .filter_map(|pair| {
-            let pair = String::from_utf8_lossy(pair);
-            let (key, value) = pair.split_once('=')?;
-            Some((key.to_owned(), value.to_owned()))
-        })
-        .collect()
+fn read_environment(processes: &dyn Processes, pid: u32) -> HashMap<String, String> {
+    parse_environment(&processes.environment(pid).unwrap_or_default())
 }
 
 /// The prefix a Wine process runs in: Wine's own variable, then Proton's.
@@ -1015,12 +1005,23 @@ mod tests {
                 vec![13],
             ),
         ];
-        expected.sort();
         let mut summary = summary;
         summary
             .iter_mut()
             .for_each(|(_, _, pids)| pids.sort_unstable());
-        summary.sort();
+        // A case-insensitive file system, as macOS uses, finds Wine's
+        // lowercase paths as written instead of correcting their case.
+        let fold = |paths: &mut Vec<(PathBuf, PathBuf, Vec<u32>)>| {
+            if case_insensitive(root.path()) {
+                for (executable, config, _) in paths.iter_mut() {
+                    *executable = executable.to_string_lossy().to_lowercase().into();
+                    *config = config.to_string_lossy().to_lowercase().into();
+                }
+            }
+            paths.sort();
+        };
+        fold(&mut expected);
+        fold(&mut summary);
         assert_eq!(summary, expected);
 
         // The game stops; the next scan no longer reports it.
@@ -1371,19 +1372,27 @@ mod tests {
         Ok(())
     }
 
+    /// Whether `directory`'s file system matches names regardless of case.
+    fn case_insensitive(directory: &Path) -> bool {
+        let probe = directory.join("CaseProbe");
+        fs::write(&probe, b"").is_ok() && directory.join("caseprobe").exists()
+    }
+
     #[test]
     fn a_game_in_its_own_windows_folder_is_found_and_paths_have_no_dots() -> TestResult {
-        let root = tempfile::tempdir()?;
-        let proc = root.path().join("proc");
+        let temporary = tempfile::tempdir()?;
+        // macOS reaches its temporary folder through the /var link.
+        let root = fs::canonicalize(temporary.path())?;
+        let proc = root.join("proc");
         fs::create_dir_all(&proc)?;
         symlink(&proc, proc.join("self"))?;
-        let windows = root.path().join("Castle/Windows");
+        let windows = root.join("Castle/Windows");
         touch(&windows.join("Castle.exe"))?;
         touch(&windows.join("Edi/EdiConfig.json"))?;
         let castle = windows.join("Castle.exe");
         process(&proc, 100, &[castle.to_str().ok_or("path")?], &[])?;
         // A native game started as `../Game` from a sibling folder.
-        let native = root.path().join("Native");
+        let native = root.join("Native");
         touch(&native.join("Game"))?;
         touch(&native.join("Edi/EdiConfig.json"))?;
         fs::create_dir_all(native.join("bin"))?;

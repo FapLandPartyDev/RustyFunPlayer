@@ -53,6 +53,9 @@ against those archives.
   A native RTS query preserves the Unix constructor's query-before-set order.
   Linux fallback discovery returns an empty list if `/sys/class/tty` is absent
   and reports other directory errors. Manual device paths remain available.
+  On macOS, a pseudo-terminal rejects the `IOSSIOSPEED` baud-rate ioctl with
+  `ENOTTY`; the port then stores the rate through termios instead, so other
+  apps' virtual serial ports open.
   These changes do not establish complete .NET serial API compatibility.
 - `cosmic-text` 0.19.0 backports the upstream fontdb 0.24 requirement.
   Fontconfig and the existing shaping and rasterization code are retained.

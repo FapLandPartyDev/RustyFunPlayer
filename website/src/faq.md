@@ -4,7 +4,7 @@
 
 ### Is there a macOS build?
 
-Not yet. The code is technically portable to macOS, but I do not own a Mac and cannot test or verify a build. If you have one and want to help, see [Contributing](contributing.md).
+Yes, but it is experimental and untested on real Macs. I do not own a Mac: the build has only been checked in a macOS virtual machine. Install it with Homebrew as described under [Install → macOS](getting-started/install.md#macos-experimental-untested). If you have a Mac and run into problems, please report them; see [Contributing](contributing.md).
 
 ### Is there a Windows build?
 
@@ -26,7 +26,7 @@ Both, natively. Wayland compositors decide window placement; see [Troubleshootin
 
 ### Is this the official MultiFunPlayer?
 
-No. RustyFunPlayer is an independent, unofficial Linux rewrite. Yoooi, the author of MultiFunPlayer, is not involved. Report RustyFunPlayer bugs [here](https://github.com/FapLandPartyDev/RustyFunPlayer/issues), never to the original project.
+No. RustyFunPlayer is an independent, unofficial rewrite for Linux, with experimental macOS support. Yoooi, the author of MultiFunPlayer, is not involved. Report RustyFunPlayer bugs [here](https://github.com/FapLandPartyDev/RustyFunPlayer/issues), never to the original project.
 
 ### Was it made with AI?
 

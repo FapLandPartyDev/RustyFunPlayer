@@ -30,6 +30,10 @@ pub(in crate::app) enum Step {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[cfg_attr(
+    not(target_os = "linux"),
+    allow(dead_code, reason = "polkit and AppImage menu entries are Linux-only")
+)]
 pub(in crate::app) enum Action {
     /// Ask polkit for access to this serial port until it is unplugged.
     GrantSerial(PathBuf),
@@ -90,6 +94,10 @@ impl Check {
 
 /// What the checks cannot find out from the system itself.
 #[derive(Clone, Debug, Default)]
+#[cfg_attr(
+    not(target_os = "linux"),
+    allow(dead_code, reason = "the Linux checks read the whole session")
+)]
 pub(in crate::app) struct Session {
     pub wayland: bool,
     /// The settings file the app writes.
@@ -116,6 +124,10 @@ pub(in crate::app) struct Session {
 
 /// How Funlink listens on the local network.
 #[derive(Clone, Debug)]
+#[cfg_attr(
+    not(target_os = "linux"),
+    allow(dead_code, reason = "the Linux checks report the local network")
+)]
 pub(in crate::app) struct Lan {
     /// The ports it bound, or why it could not listen.
     pub ports: Result<rfp_adapters::sources::funlink::LanPorts, String>,
@@ -126,6 +138,7 @@ pub(in crate::app) struct Lan {
 }
 
 /// Session bus names that own a service now, and those D-Bus can start.
+#[cfg(target_os = "linux")]
 #[derive(Clone, Debug, Default)]
 pub(in crate::app) struct BusNames {
     pub running: std::collections::BTreeSet<String>,
@@ -174,7 +187,25 @@ async fn bus_names() -> zbus::Result<BusNames> {
     })
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
+mod macos;
+
+/// Runs every check, grouped under section names.
+#[cfg(target_os = "macos")]
+pub(in crate::app) async fn probe(session: Session) -> Vec<(String, Vec<Check>)> {
+    tokio::task::spawn_blocking(move || {
+        let mut checks = macos::checks(&session);
+        checks.insert(
+            0,
+            (tr().msg_compat_section_session(), session.runtime_checks),
+        );
+        checks
+    })
+    .await
+    .unwrap_or_default()
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub(in crate::app) async fn probe(session: Session) -> Vec<(String, Vec<Check>)> {
     vec![(tr().msg_compat_section_session(), session.runtime_checks)]
 }

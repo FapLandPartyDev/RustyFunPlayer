@@ -42,7 +42,8 @@ impl SerialParity {
     }
 
     pub const fn supported(self) -> bool {
-        cfg!(target_os = "linux") || !matches!(self, Self::Mark | Self::Space)
+        cfg!(any(target_os = "linux", target_os = "macos"))
+            || !matches!(self, Self::Mark | Self::Space)
     }
 }
 
@@ -77,7 +78,8 @@ impl SerialStopBits {
     }
 
     pub const fn supported(self, data_bits: u8) -> bool {
-        !matches!(self, Self::OnePointFive) || (cfg!(target_os = "linux") && data_bits == 5)
+        !matches!(self, Self::OnePointFive)
+            || (cfg!(any(target_os = "linux", target_os = "macos")) && data_bits == 5)
     }
 }
 
@@ -120,7 +122,8 @@ impl SerialHandshake {
     }
 
     pub const fn supported(self) -> bool {
-        cfg!(target_os = "linux") || !matches!(self, Self::RequestToSendXonXoff)
+        cfg!(any(target_os = "linux", target_os = "macos"))
+            || !matches!(self, Self::RequestToSendXonXoff)
     }
 
     pub const fn automatic_rts(self) -> bool {

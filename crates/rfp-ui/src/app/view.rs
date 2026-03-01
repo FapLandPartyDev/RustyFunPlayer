@@ -263,7 +263,7 @@ impl Render for Player {
                 .as_ref()
                 .map(|mouse| mouse.listeners()),
         );
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         let root = root.on_mouse_up(
             gpui::MouseButton::Left,
             cx.listener(|player, event: &gpui::MouseUpEvent, _, cx| {
@@ -277,6 +277,7 @@ impl Render for Player {
         );
         match ui::Interface::get(cx).settings.style {
             ui::InterfaceStyle::Classic => self.classic(root, window, cx),
+            ui::InterfaceStyle::Unset => self.welcome(root, window, cx),
             // The page is a cached view of its own; playback redraws only
             // the live layer above it.
             ui::InterfaceStyle::Modern => root

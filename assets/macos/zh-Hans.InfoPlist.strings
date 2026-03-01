@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "RustyFunPlayer 通过 Funlink 在你的网络中查找视频播放器、游戏和设备，并连接网络输出。";
+"NSInputMonitoringUsageDescription" = "RustyFunPlayer 会在其他应用位于前台时读取键盘和鼠标快捷键。";

@@ -68,11 +68,11 @@ const LAUNCH_GRACE: Duration = Duration::from_secs(120);
 /// its port after the detector announced it.
 const GAME_ANNOUNCE_WAIT: Duration = Duration::from_secs(5);
 /// How long the detector may take to say goodbye when it stops.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 const DETECTOR_EXIT: Duration = Duration::from_secs(2);
 /// How often a missing detector is started again, for example after a
 /// user service it gave way to has stopped.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 const DETECTOR_RETRY: Duration = Duration::from_secs(30);
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -702,12 +702,12 @@ pub(super) struct FunlinkPanel {
     /// How listening on the local network last started: its ports, or why
     /// it failed. `None` while it is off.
     lan: Option<Result<funlink::LanPorts, String>>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     detector: Option<std::process::Child>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     detector_started: Option<std::time::Instant>,
     /// The detector relays IVE and outlives the app.
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     detector_relays: bool,
 }
 
@@ -758,11 +758,11 @@ impl FunlinkPanel {
             waiting: None,
             icons: HashMap::new(),
             lan: None,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             detector: None,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             detector_started: None,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             detector_relays: false,
         }
     }
@@ -847,10 +847,10 @@ impl FunlinkPanel {
 
     /// Whether the detector relays IVE: when it is on and IVE is installed.
     fn relays_ive(&self) -> bool {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         return self.ive.enabled
             && rfp_adapters::sources::ive::companion::Handoff::user().installed();
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         false
     }
 
@@ -920,11 +920,11 @@ impl FunlinkPanel {
     /// listens where only the bridge leads. The detector says goodbye on
     /// SIGTERM, so its game cards close at once.
     pub fn stop_detector(&mut self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if self.detector_relays {
             return;
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if let Some(mut detector) = self.detector.take() {
             let pid = rustix::process::Pid::from_child(&detector);
             let _ = rustix::process::kill_process(pid, rustix::process::Signal::TERM);
@@ -967,7 +967,7 @@ impl Player {
             || funlink.settings.detect_devices
             || funlink.settings.detect_players
             || funlink.settings.detect_intiface;
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             session.detector_child = funlink
                 .detector
@@ -1066,7 +1066,7 @@ impl Player {
     /// IVE Companion back and exits.
     pub(super) fn set_ive_bridge(&mut self, enabled: bool, cx: &mut Context<Self>) {
         self.funlink.ive.enabled = enabled;
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             use rfp_adapters::sources::ive::companion::{Choice, Handoff};
             let choice = Choice {
@@ -1304,7 +1304,7 @@ impl Player {
         .detach();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn start_game_detector(&mut self) {
         let relays = self.funlink.relays_ive();
         if let Some(detector) = &mut self.funlink.detector
@@ -1328,7 +1328,7 @@ impl Player {
 
     /// Starts the detector: tied to the app, or relaying IVE on its own,
     /// so the Companion stays reachable after the app closes.
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn spawn_detector(&mut self, relays: bool) {
         use std::os::unix::process::CommandExt;
         // Packages install it beside the app; development builds share a target folder.
@@ -1367,19 +1367,16 @@ impl Player {
         }
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     fn start_game_detector(&mut self) {}
 }
 
 /// Whether a detector runs for this user, such as the user service. Each
-/// one holds the same abstract socket name while it runs.
-#[cfg(target_os = "linux")]
+/// one holds the same per-user lock while it runs.
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(super) fn detector_running() -> bool {
-    use std::os::{linux::net::SocketAddrExt, unix::net};
-    let uid = rustix::process::getuid().as_raw();
-    net::SocketAddr::from_abstract_name(format!("rustyfunplayer-detect-{uid}"))
-        .and_then(|address| net::UnixListener::bind_addr(&address))
-        .is_err()
+    use rfp_adapters::detector_instance;
+    detector_instance::held(&detector_instance::detector_name())
 }
 
 impl Player {
@@ -1448,7 +1445,7 @@ impl Player {
     /// Tells each peer whether it is connected or declined, and reaps a
     /// detector that exited because another one already runs.
     fn sync_funlink_states(&mut self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             if let Some(detector) = &mut self.funlink.detector
                 && detector.try_wait().is_ok_and(|status| status.is_some())
@@ -1962,9 +1959,9 @@ impl Player {
                 self.set_vlc_endpoint(source.index, &endpoint, window, cx);
                 // Read now, from the running VLC, so the password never
                 // passes through an announcement.
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 let password = vlc::web_interface::running_password(pid, start);
-                #[cfg(not(target_os = "linux"))]
+                #[cfg(not(any(target_os = "linux", target_os = "macos")))]
                 let password: Option<String> = {
                     let _ = (pid, start);
                     None

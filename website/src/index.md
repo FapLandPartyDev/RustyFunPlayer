@@ -1,7 +1,7 @@
 <div class="hero">
 <img src="images/icon.svg" alt="" width="88" height="88">
 <h1>RustyFunPlayer</h1>
-<p class="tagline">Make your device move in sync with videos and games, on Linux.</p>
+<p class="tagline">Make your device move in sync with videos and games, on Linux, and experimentally on macOS.</p>
 <p class="cta">
 <a class="button primary" href="getting-started/install.html">Install</a>
 <a class="button" href="getting-started/first-playback.html">First playback</a>
@@ -41,6 +41,15 @@ Download the installer, then run it. The temporary file is removed automatically
 ```
 
 The commands download and execute [this installer](install/install.sh). See [requirements, install paths, and update behavior](getting-started/install.md#one-line-installers) before running.
+
+**macOS** (experimental, untested on real Macs; needs [Homebrew](https://brew.sh)):
+
+```sh
+brew tap faplandpartydev/rustyfunplayer https://github.com/FapLandPartyDev/RustyFunPlayer
+brew install --cask faplandpartydev/rustyfunplayer/rustyfunplayer
+```
+
+No Homebrew yet, or never used Terminal? Follow the [macOS steps](getting-started/install.md#macos-experimental-untested). macOS support has only been checked in a virtual machine, so expect bugs.
 
 <div class="ui-tabs">
 <div class="ui-tab" data-ui="mixer" data-label="Mixer">

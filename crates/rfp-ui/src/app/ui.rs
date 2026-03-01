@@ -18,8 +18,9 @@ pub(super) mod plugins;
 pub(super) mod settings;
 pub(crate) mod style;
 mod theme_file;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(super) mod tray;
+mod welcome;
 
 pub(super) use editor::InterfaceEditor;
 pub(crate) use style::{Interface, InterfaceSettings, InterfaceStyle};
@@ -242,6 +243,10 @@ impl super::Player {
         let style = Interface::get(cx).settings.style;
         if style != previous {
             self.modern.close();
+            #[cfg(target_os = "macos")]
+            window.set_traffic_light_position(super::macos::traffic_lights(
+                style == InterfaceStyle::Modern,
+            ));
             match style {
                 InterfaceStyle::Modern => {
                     if let Err(error) = self.window_resize.release(window) {
@@ -265,6 +270,8 @@ impl super::Player {
                 }
                 // The classic layout fits the window to its content again.
                 InterfaceStyle::Classic => self.fitted_size = None,
+                // Only a profile without a layout starts on the first start page.
+                InterfaceStyle::Unset => {}
             }
         }
         self.sync_tray(window, cx);
@@ -272,9 +279,9 @@ impl super::Player {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 impl super::Player {
-    /// The tray icon uses the freedesktop StatusNotifierItem protocol.
+    /// The tray icon needs a status notifier host or the macOS menu bar.
     pub(super) fn sync_tray(&mut self, _: &mut Window, _: &mut gpui::Context<Self>) {}
 }
 
@@ -313,7 +320,7 @@ mod tests {
     fn every_interface_presents_every_surface() {
         assert_complete::<classic::Classic>("Classic");
         assert_complete::<modern::Modern>("Modern");
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         assert_complete::<tray::TrayShell>("Tray");
     }
 
@@ -325,9 +332,10 @@ mod tests {
     }
 
     #[test]
-    fn interface_settings_default_to_classic() -> Result<(), serde_json::Error> {
+    fn interface_settings_default_to_no_layout() -> Result<(), serde_json::Error> {
         let settings: InterfaceSettings = serde_json::from_str("{}")?;
-        assert_eq!(settings.style, InterfaceStyle::Classic);
+        assert_eq!(settings.style, InterfaceStyle::Unset);
+        assert_eq!(serde_json::to_value(settings.style)?, "none");
         assert!(!settings.tray);
         assert!(settings.modern.dark);
         let settings: InterfaceSettings = serde_json::from_value(serde_json::json!({
@@ -338,6 +346,35 @@ mod tests {
         assert_eq!(settings.style, InterfaceStyle::Modern);
         assert_eq!(settings.modern.seed, style::Color(0x0061a4ff));
         Ok(())
+    }
+
+    #[test]
+    fn first_start_asks_only_without_a_layout() {
+        let unset = InterfaceSettings::default;
+        // A plain profile asks.
+        let mut settings = unset();
+        assert!(settings.resolve_style(false, None));
+        assert_eq!(settings.style, InterfaceStyle::Unset);
+        // The Nix package's default and a managed profile choose classic.
+        let mut settings = unset();
+        assert!(!settings.resolve_style(false, Some("classic")));
+        assert_eq!(settings.style, InterfaceStyle::Classic);
+        let mut settings = unset();
+        assert!(!settings.resolve_style(true, None));
+        assert_eq!(settings.style, InterfaceStyle::Classic);
+        let mut settings = unset();
+        assert!(!settings.resolve_style(true, Some("modern")));
+        assert_eq!(settings.style, InterfaceStyle::Modern);
+        // An unknown default still asks; a chosen layout is kept.
+        let mut settings = unset();
+        assert!(settings.resolve_style(false, Some("none")));
+        let mut settings = InterfaceSettings {
+            style: InterfaceStyle::Modern,
+            ..unset()
+        };
+        assert!(!settings.resolve_style(true, Some("classic")));
+        assert_eq!(settings.style, InterfaceStyle::Modern);
+        assert!(!InterfaceStyle::ALL.contains(&InterfaceStyle::Unset));
     }
 
     /// The JSON that `programs.rustyfunplayer.settings` generates in NixOS and

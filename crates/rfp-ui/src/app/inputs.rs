@@ -4,15 +4,16 @@
 
 use std::{path::PathBuf, sync::Arc};
 
+#[cfg(target_os = "linux")]
+use rfp_adapters::inputs::usb_gadget::{GadgetError, UsbGadget};
+#[cfg(target_os = "linux")]
+use rfp_adapters::inputs::virtual_serial;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use rfp_adapters::inputs::virtual_serial::VirtualSerial;
 use rfp_adapters::inputs::{
     MotionSink,
     intiface_relay::{self, IntifaceRelay},
     tcode_network::{self, TcpInput, UdpInput},
-};
-#[cfg(target_os = "linux")]
-use rfp_adapters::inputs::{
-    usb_gadget::{GadgetError, UsbGadget},
-    virtual_serial::{self, VirtualSerial},
 };
 use rfp_core::axis::AxisId;
 use serde::{Deserialize, Serialize};
@@ -100,7 +101,7 @@ impl Default for TcodeNetworkSettings {
 pub(super) struct Inputs {
     pub settings: InputSettings,
     pub web_pages: WebPages,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     serial: Option<VirtualSerial>,
     relay: Option<IntifaceRelay>,
     /// The programs connected to the relay.
@@ -133,7 +134,7 @@ impl Inputs {
     }
 
     pub(super) fn stop_serial(&mut self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             self.serial = None;
             self.serial_generation += 1;
@@ -150,7 +151,7 @@ impl Inputs {
         let settings = &self.settings.virtual_serial;
         let mut serial_ready = false;
         let mut actual = self.serial_status();
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if let Some(serial) = &self.serial {
             serial_ready = true;
             let device = serial.device().display().to_string();
@@ -225,7 +226,7 @@ impl Inputs {
 
     /// Closes the port, the relay and the network listeners.
     pub fn stop(&mut self) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         {
             self.serial = None;
         }
@@ -250,7 +251,7 @@ impl Inputs {
 
     /// The open port's path, for display.
     pub fn serial_status(&self) -> String {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if let Some(serial) = &self.serial {
             return tr().msg_input_serial_open(serial.path().display().to_string());
         }
@@ -310,7 +311,7 @@ impl Inputs {
 }
 
 /// `rustyfunplayer` in the runtime directory, where the port lives.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn runtime_directory() -> PathBuf {
     std::env::var_os("XDG_RUNTIME_DIR")
         .map(PathBuf::from)
@@ -334,7 +335,7 @@ pub(super) fn port_listing_directory() -> PathBuf {
 
 impl Player {
     pub(super) fn start_inputs(&mut self, cx: &mut Context<Self>) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if self.source_is_visible(SourceKind::VirtualSerial.into()) {
             self.open_virtual_serial(cx);
         }
@@ -352,13 +353,13 @@ impl Player {
 
     pub(super) fn set_virtual_serial(&mut self, enabled: bool, cx: &mut Context<Self>) {
         self.inputs.settings.virtual_serial.enabled = enabled;
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         self.reopen_virtual_serial(cx);
         cx.notify();
     }
 
     pub(super) fn set_virtual_serial_usb(&mut self, enabled: bool, cx: &mut Context<Self>) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if self.inputs.serial_pending {
             return;
         }
@@ -367,12 +368,12 @@ impl Player {
         } else {
             VirtualSerialMode::PseudoTerminal
         };
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         self.reopen_virtual_serial(cx);
         cx.notify();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn reopen_virtual_serial(&mut self, cx: &mut Context<Self>) {
         self.inputs.serial = None;
         self.inputs.serial_generation += 1;
@@ -382,11 +383,13 @@ impl Player {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn open_virtual_serial(&mut self, cx: &mut Context<Self>) {
         match self.inputs.settings.virtual_serial.mode {
-            VirtualSerialMode::PseudoTerminal => self.open_pseudo_terminal(cx),
+            #[cfg(target_os = "linux")]
             VirtualSerialMode::UsbGadget => self.open_usb_gadget(None, cx),
+            // macOS has no USB gadget, so a pseudo-terminal always serves.
+            _ => self.open_pseudo_terminal(cx),
         }
     }
 
@@ -467,7 +470,7 @@ impl Player {
         cx.notify();
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn open_pseudo_terminal(&mut self, cx: &mut Context<Self>) {
         let link = self
             .inputs
@@ -483,6 +486,7 @@ impl Player {
                     serial.path().display(),
                     serial.device().display()
                 );
+                #[cfg(target_os = "linux")]
                 if let Err(error) =
                     virtual_serial::write_port_listing(&port_listing_directory(), serial.path())
                 {
@@ -512,7 +516,7 @@ impl Player {
     }
 
     pub(super) fn can_apply_virtual_serial_name(&self) -> bool {
-        cfg!(target_os = "linux") && !self.inputs.serial_pending
+        cfg!(any(target_os = "linux", target_os = "macos")) && !self.inputs.serial_pending
     }
 
     pub(super) fn apply_virtual_serial_name(
@@ -563,29 +567,33 @@ impl Player {
                 panel.p(px(20.0))
             })
             .child(self.inputs.serial_status())
-            .child(
-                Button::new("virtual-serial-mode")
-                    .disabled(disabled)
-                    .ghost()
-                    .label(if usb {
-                        tr().msg_input_serial_mode_usb()
-                    } else {
-                        tr().msg_input_serial_mode_pseudo_terminal()
-                    })
-                    .on_click(
-                        cx.listener(move |this, _, _, cx| this.set_virtual_serial_usb(!usb, cx)),
-                    ),
-            )
-            .child(tr().msg_input_usb_name())
-            .child(Input::new(input).aria_label(tr().msg_input_usb_name()))
-            .child(
-                Button::new("virtual-serial-apply")
-                    .label(tr().msg_input_usb_apply())
-                    .disabled(disabled)
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        this.apply_virtual_serial_name(&apply_input, cx);
-                    })),
-            )
+            // Only Linux can create a USB serial device through a gadget.
+            .when(cfg!(target_os = "linux"), |panel| {
+                panel
+                    .child(
+                        Button::new("virtual-serial-mode")
+                            .disabled(disabled)
+                            .ghost()
+                            .label(if usb {
+                                tr().msg_input_serial_mode_usb()
+                            } else {
+                                tr().msg_input_serial_mode_pseudo_terminal()
+                            })
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                this.set_virtual_serial_usb(!usb, cx)
+                            })),
+                    )
+                    .child(tr().msg_input_usb_name())
+                    .child(Input::new(input).aria_label(tr().msg_input_usb_name()))
+                    .child(
+                        Button::new("virtual-serial-apply")
+                            .label(tr().msg_input_usb_apply())
+                            .disabled(disabled)
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                this.apply_virtual_serial_name(&apply_input, cx);
+                            })),
+                    )
+            })
     }
 
     pub(super) fn intiface_relay_controls(
@@ -925,7 +933,7 @@ mod doctor_tests {
         assert_eq!(checks[2].state, State::Idle);
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     #[test]
     fn removing_serial_source_invalidates_pending_creation() {
         let mut inputs = Inputs::new(InputSettings::default(), None);

@@ -40,20 +40,24 @@ pub(super) struct WindowResize {
     pub height: Option<f32>,
     #[cfg(target_os = "linux")]
     x11_id: Option<u32>,
-    #[cfg(target_os = "linux")]
+    #[cfg(target_os = "macos")]
+    ns_window: Option<objc2::rc::Retained<objc2_app_kit::NSWindow>>,
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     applied: Option<(i32, bool)>,
 }
 
 impl WindowResize {
     pub fn new(window: &Window, enabled: bool, height: Option<f32>) -> Self {
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let _ = window;
         Self {
             enabled,
             height,
             #[cfg(target_os = "linux")]
             x11_id: super::x11::window_id(window),
-            #[cfg(target_os = "linux")]
+            #[cfg(target_os = "macos")]
+            ns_window: super::macos::ns_window(window),
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             applied: None,
         }
     }
@@ -63,7 +67,11 @@ impl WindowResize {
         {
             self.x11_id.is_some()
         }
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
+        {
+            self.ns_window.is_some()
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         false
     }
 
@@ -83,6 +91,19 @@ impl WindowResize {
     }
 
     pub fn apply(&mut self, window: &Window, width: Pixels) -> Result<(), String> {
+        #[cfg(target_os = "macos")]
+        if let Some(ns_window) = &self.ns_window {
+            let policy = ((f32::from(width) * 64.0).round() as i32, self.enabled);
+            if self.applied != Some(policy) {
+                super::macos::resize_policy(
+                    ns_window,
+                    f64::from(f32::from(width)),
+                    f64::from(f32::from(MIN_SIZE.width)),
+                    self.enabled,
+                );
+                self.applied = Some(policy);
+            }
+        }
         #[cfg(target_os = "linux")]
         if let Some(id) = self.x11_id {
             let pixels = (f32::from(width) * window.scale_factor()).round() as i32;
@@ -95,7 +116,9 @@ impl WindowResize {
             }
         }
         #[cfg(not(target_os = "linux"))]
-        let _ = (window, width);
+        let _ = window;
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+        let _ = width;
         Ok(())
     }
 }

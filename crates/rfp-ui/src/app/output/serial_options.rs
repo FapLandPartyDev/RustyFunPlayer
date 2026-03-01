@@ -226,7 +226,7 @@ fn choice_arrow() -> impl IntoElement {
 }
 
 impl Player {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(in crate::app) fn close_serial_popup(&mut self, cx: &mut gpui::App) -> bool {
         self.serial_popup.take().is_some_and(|(popup, _)| {
             popup

@@ -65,6 +65,10 @@ let
       "${pluginHost}/lib/rfp-plugin-host/Rfp.PluginHost.dll"
     ]
     ++ [
+      # NixOS and Home Manager keep the classic layout and skip the first start page.
+      "--set-default"
+      "RFP_DEFAULT_INTERFACE_STYLE"
+      "classic"
       "--prefix"
       "LD_LIBRARY_PATH"
       ":"
@@ -124,7 +128,7 @@ let
   ];
   commonArgs = {
     pname = "rustyfunplayer-unwrapped";
-    version = "0.1.0";
+    version = "0.1.1";
     inherit src;
     strictDeps = true;
     nativeBuildInputs = [

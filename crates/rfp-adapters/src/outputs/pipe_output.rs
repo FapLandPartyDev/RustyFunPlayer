@@ -127,7 +127,9 @@ impl PipeOutputConnection {
 
             // The server can shut its write half as soon as it accepts the
             // client. Only hangup or a socket error ends this write-only session.
-            let mut fds = [PollFd::new(&self.stream, PollFlags::empty())];
+            // macOS reports hangup only for a requested filter; OUT matches
+            // Linux, where HUP needs no request. IN would flag a half close.
+            let mut fds = [PollFd::new(&self.stream, PollFlags::OUT)];
             let timeout = Timespec {
                 tv_sec: 0,
                 tv_nsec: 0,

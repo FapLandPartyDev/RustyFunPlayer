@@ -58,7 +58,18 @@ pub fn own_port(path: &Path) -> bool {
     let Ok(target) = path.canonicalize() else {
         return false;
     };
-    served().contains(&target) || super::usb_gadget::made_here(&target)
+    served().contains(&target) || made_by_gadget(&target)
+}
+
+#[cfg(target_os = "linux")]
+fn made_by_gadget(target: &Path) -> bool {
+    super::usb_gadget::made_here(target)
+}
+
+/// macOS has no USB gadget to make a device with.
+#[cfg(not(target_os = "linux"))]
+fn made_by_gadget(_: &Path) -> bool {
+    false
 }
 
 /// The open device. Dropping it closes the port and removes its path.
@@ -112,9 +123,6 @@ impl VirtualSerial {
                 .to_string_lossy()
                 .into_owned(),
         ));
-        // Terminal settings of the master apply to the terminal programs
-        // open, so no echo or line editing reaches them or comes back.
-        make_raw(&master)?;
         rustix::io::ioctl_fionbio(&master, true)?;
         // Holding the terminal open keeps its settings, and the master readable,
         // between the programs that use it.
@@ -123,6 +131,10 @@ impl VirtualSerial {
             OFlags::RDWR | OFlags::NOCTTY | OFlags::CLOEXEC,
             Mode::empty(),
         )?;
+        // The terminal's settings apply to the programs that open it, so no
+        // echo or line editing reaches them or comes back. Linux also takes
+        // them through the master, which macOS refuses.
+        make_raw(&terminal)?;
 
         match fs::symlink_metadata(path) {
             Ok(metadata) if metadata.file_type().is_symlink() => fs::remove_file(path)?,

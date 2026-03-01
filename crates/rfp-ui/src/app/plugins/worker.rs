@@ -29,9 +29,26 @@ struct LoadedPlugin {
     view_bindings: watch::Receiver<Arc<ViewBindings>>,
 }
 
+/// Where the plugin helper and its .NET runtime ship: beside the program,
+/// or in a macOS app bundle's resources, since `Contents/MacOS` may hold
+/// only code that macOS signs.
+fn helper_directory(executable: &Path) -> PathBuf {
+    let beside = executable.parent().unwrap_or(executable).to_owned();
+    if cfg!(target_os = "macos")
+        && beside.ends_with("Contents/MacOS")
+        && let Some(contents) = beside.parent()
+    {
+        let resources = contents.join("Resources/plugin-host");
+        if resources.is_dir() {
+            return resources;
+        }
+    }
+    beside
+}
+
 async fn load(path: &Path, services: &PluginServices) -> Result<LoadedPlugin, HostError> {
     let _permit = services.compiler.lock().await;
-    let executable = std::env::current_exe()?;
+    let helper = helper_directory(&std::env::current_exe()?);
     let dotnet = match std::env::var_os("RFP_DOTNET") {
         Some(path) => PathBuf::from(path),
         None => {
@@ -40,7 +57,7 @@ async fn load(path: &Path, services: &PluginServices) -> Result<LoadedPlugin, Ho
             } else {
                 "dotnet"
             };
-            let bundled = executable.with_file_name("dotnet").join(program);
+            let bundled = helper.join("dotnet").join(program);
             if bundled.is_file() {
                 bundled
             } else {
@@ -50,7 +67,7 @@ async fn load(path: &Path, services: &PluginServices) -> Result<LoadedPlugin, Ho
     };
     let assembly = match std::env::var_os("RFP_PLUGIN_HOST_DLL") {
         Some(path) => PathBuf::from(path),
-        None => executable.with_file_name("Rfp.PluginHost.dll"),
+        None => helper.join("Rfp.PluginHost.dll"),
     };
     let (bindings, view_bindings) = watch::channel(Arc::new(ViewBindings::new()));
     let mut host = PluginHost::start_with_view_in(

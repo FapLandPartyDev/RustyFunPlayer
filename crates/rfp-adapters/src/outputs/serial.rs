@@ -168,10 +168,26 @@ pub fn discover() -> Result<Vec<SerialDevice>, SerialError> {
                 kind: port.port_type,
             }
         })
-        .filter(|device| !own_port(&device.path))
+        .filter(|device| !own_port(&device.path) && listed(&device.path))
         .collect();
     devices.sort_by(|a, b| a.path.cmp(&b.path));
     Ok(devices)
+}
+
+/// macOS lists every port twice. Its `/dev/cu.*` callout node opens without
+/// waiting for carrier detect, as a device needs; the `/dev/tty.*` dial-in
+/// twin would block. The built-in Bluetooth and debug ports are no devices.
+#[cfg(target_os = "macos")]
+fn listed(path: &std::path::Path) -> bool {
+    path.file_name()
+        .and_then(|name| name.to_str())
+        .and_then(|name| name.strip_prefix("cu."))
+        .is_some_and(|name| !matches!(name, "Bluetooth-Incoming-Port" | "debug-console"))
+}
+
+#[cfg(not(target_os = "macos"))]
+fn listed(_: &std::path::Path) -> bool {
+    true
 }
 
 #[cfg(target_os = "linux")]
@@ -198,10 +214,10 @@ fn stable_aliases() -> Result<BTreeMap<PathBuf, PathBuf>, std::io::Error> {
     Ok(aliases)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 use crate::inputs::virtual_serial::own_port;
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 fn own_port(_: &std::path::Path) -> bool {
     false
 }

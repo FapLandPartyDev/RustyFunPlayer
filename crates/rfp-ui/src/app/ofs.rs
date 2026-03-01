@@ -20,7 +20,7 @@ use rfp_adapters::{
 use tokio::sync::{mpsc, watch};
 
 mod fapland;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(super) use fapland::output_key;
 
 use super::{

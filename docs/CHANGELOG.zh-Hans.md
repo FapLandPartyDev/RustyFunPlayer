@@ -1,5 +1,12 @@
 # 更新内容
 
+## v0.1.1
+
+### 新功能
+
+- **macOS（实验性，未经测试）** — 提供适用于 Apple 芯片和 Intel Mac 的磁盘映像，可将本仓库作为 tap 通过 Homebrew 安装。应用带有菜单栏图标，快捷键和局域网功能使用 macOS 权限，并可驱动 USB 串口设备。它仅在 macOS 虚拟机中检查过，从未在真实 Mac 上使用，因此可能存在错误。请参阅 [macOS 指南](https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/MACOS.md)。
+- **选择界面布局** — 首次启动时会询问你想使用“经典”还是“混合器”界面，并分别显示预览。之后可随时在设置中切换。NixOS 和 Home Manager 软件包仍默认以经典界面启动。
+
 ## v0.1.0
 
 RustyFunPlayer 首个公开版本：一款原生 Linux 桌面应用，可将多轴 funscript 与视频和游戏同步。它是 MultiFunPlayer 的独立重写版本，使用 Rust 和 GPUI 构建。

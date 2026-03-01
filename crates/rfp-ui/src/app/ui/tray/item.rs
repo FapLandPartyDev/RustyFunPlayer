@@ -11,20 +11,51 @@ use std::{collections::HashMap, path::PathBuf, sync::Arc};
 use tokio::sync::mpsc;
 use zbus::{OwnedObjectPath, OwnedVariant, Variant};
 
+use super::{ENTRIES, TrayEvent};
 use crate::i18n::tr;
 
 const ITEM_PATH: &str = "/StatusNotifierItem";
 const MENU_PATH: &str = "/MenuBar";
 const WATCHER: &str = "org.kde.StatusNotifierWatcher";
 
-/// What the panel asked for.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(super) enum TrayEvent {
-    /// Toggle the popover; the position is where the panel was clicked, when
-    /// the panel reports one.
-    Controls(Option<(i32, i32)>),
-    OpenWindow,
-    StopAll,
+/// The item served on the session bus until dropped.
+pub(super) struct Backend {
+    service: tokio::task::JoinHandle<()>,
+    icons: Option<Arc<Icons>>,
+}
+
+impl Backend {
+    pub(super) fn start(
+        events: mpsc::UnboundedSender<TrayEvent>,
+        runtime: &tokio::runtime::Handle,
+    ) -> Self {
+        let icons = match Icons::create() {
+            Ok(icons) => Some(Arc::new(icons)),
+            Err(error) => {
+                log::warn!("Cannot write the tray icon: {error}");
+                None
+            }
+        };
+        let served = icons.clone();
+        let service = runtime.spawn(async move {
+            let Some(icons) = served else {
+                return;
+            };
+            if let Err(error) = serve(events, icons).await {
+                log::warn!("Cannot show the tray icon: {error}");
+            }
+        });
+        Self { service, icons }
+    }
+}
+
+impl Drop for Backend {
+    fn drop(&mut self) {
+        self.service.abort();
+        if let Some(icons) = &self.icons {
+            icons.remove();
+        }
+    }
 }
 
 /// Icon files and pixmaps, created once per run.
@@ -199,25 +230,6 @@ impl Item {
     }
 }
 
-/// A menu entry: its ID, label in the current language, and event.
-type Entry = (i32, fn() -> String, Option<TrayEvent>);
-
-/// Entries of the item's menu.
-const ENTRIES: [Entry; 4] = [
-    (
-        1,
-        || tr().msg_ui_tray_show_mixer(),
-        Some(TrayEvent::Controls(None)),
-    ),
-    (
-        2,
-        || tr().msg_ui_tray_open_window(),
-        Some(TrayEvent::OpenWindow),
-    ),
-    (3, String::new, None),
-    (4, || tr().msg_ui_tray_stop_all(), Some(TrayEvent::StopAll)),
-];
-
 type Properties = HashMap<String, OwnedVariant>;
 type Layout = (i32, Properties, Vec<OwnedVariant>);
 
@@ -333,10 +345,7 @@ impl Menu {
 
 /// Serves the item until the task is aborted, registering again whenever a
 /// panel provides a new watcher.
-pub(super) async fn serve(
-    events: mpsc::UnboundedSender<TrayEvent>,
-    icons: Arc<Icons>,
-) -> zbus::Result<()> {
+async fn serve(events: mpsc::UnboundedSender<TrayEvent>, icons: Arc<Icons>) -> zbus::Result<()> {
     use futures_util::StreamExt;
 
     let name = format!("org.kde.StatusNotifierItem-{}-1", std::process::id());

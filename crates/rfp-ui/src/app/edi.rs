@@ -258,7 +258,11 @@ impl EdiPanel {
 
     /// Scripts written for the session, rebuilt on every connection.
     fn cache(&self, game: &str) -> PathBuf {
-        xdg_directory("XDG_CACHE_HOME", ".cache")
+        #[cfg(target_os = "macos")]
+        let cache = home_directory("Library/Caches/RustyFunPlayer");
+        #[cfg(not(target_os = "macos"))]
+        let cache = xdg_directory("XDG_CACHE_HOME", ".cache");
+        cache
             .unwrap_or_else(|| self.profile.join("Cache"))
             .join("edi")
             .join(game)
@@ -266,9 +270,12 @@ impl EdiPanel {
 
     /// Where the player keeps files it made, such as Wine prefixes.
     pub(super) fn data(&self) -> PathBuf {
-        xdg_directory("XDG_DATA_HOME", ".local/share")
-            .map(|data| data.join("rustyfunplayer"))
-            .unwrap_or_else(|| self.profile.clone())
+        #[cfg(target_os = "macos")]
+        let data = home_directory("Library/Application Support/RustyFunPlayer");
+        #[cfg(not(target_os = "macos"))]
+        let data =
+            xdg_directory("XDG_DATA_HOME", ".local/share").map(|data| data.join("rustyfunplayer"));
+        data.unwrap_or_else(|| self.profile.clone())
     }
 
     /// The Wine prefix of a game started through Proton or Wine.
@@ -279,6 +286,16 @@ impl EdiPanel {
     }
 }
 
+/// The folder `relative` below the user's home folder.
+#[cfg(target_os = "macos")]
+fn home_directory(relative: &str) -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .filter(|path| path.is_absolute())
+        .map(|home| home.join(relative))
+}
+
+#[cfg(not(target_os = "macos"))]
 fn xdg_directory(variable: &str, fallback: &str) -> Option<PathBuf> {
     std::env::var_os(variable)
         .map(PathBuf::from)
@@ -303,7 +320,7 @@ fn xdg_directory(variable: &str, fallback: &str) -> Option<PathBuf> {
 }
 
 /// Icons decode off the UI thread into small PNGs GPUI always renders.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(super) fn decode_icon(path: &Path) -> Option<Arc<gpui::Image>> {
     use rfp_adapters::sources::edi::{icon::executable_icon, launch::is_windows_program};
     let bytes = if is_windows_program(path) {
@@ -321,7 +338,7 @@ pub(super) fn decode_icon(path: &Path) -> Option<Arc<gpui::Image>> {
     )))
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub(super) fn decode_icon(_: &Path) -> Option<Arc<gpui::Image>> {
     None
 }
@@ -423,14 +440,14 @@ impl Player {
         let task = self.runtime.spawn(async move {
             let (gallery, script) = tokio::task::spawn_blocking(move || {
                 Gallery::load(&game.gallery).map(|gallery| {
-                    #[cfg(target_os = "linux")]
+                    #[cfg(any(target_os = "linux", target_os = "macos"))]
                     let script = if can_detect_edi_script(&game) {
                         rfp_adapters::sources::edi::detect::Detector::default()
                             .launch_script(&game.root, &game.gallery)
                     } else {
                         None
                     };
-                    #[cfg(not(target_os = "linux"))]
+                    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
                     let script: Option<PathBuf> = None;
                     (gallery, script)
                 })

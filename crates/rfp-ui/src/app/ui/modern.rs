@@ -696,7 +696,12 @@ impl Player {
         let tr = tr();
         TitleBar::new()
             .h(px(44.0))
-            .pl(px(12.0))
+            // On macOS the window's traffic lights sit at the start of the bar.
+            .pl(px(if cfg!(target_os = "macos") {
+                82.0
+            } else {
+                12.0
+            }))
             .border_b_1()
             .border_color(scheme.outline_variant.hsla().opacity(0.6))
             .bg(style.background())

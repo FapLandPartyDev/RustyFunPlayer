@@ -39,7 +39,7 @@ zbus-secret-service-keyring-store = { path = "vendor/zbus-secret-service-keyring
 edition = "2024"
 rust-version = "1.100"
 license = "AGPL-3.0-or-later"
-version = "0.1.0"
+version = "0.1.1"
 publish = false
 
 [workspace.dependencies]
@@ -53,7 +53,9 @@ futures-util = { version = "0.3", default-features = false, features = ["sink", 
 serialport = { version = "=4.10.1", default-features = false }
 tempfile = "3.23"
 gpui = { package = "gpui-pre", version = "=0.3.12" }
-gpui-platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit", "wayland", "x11"] }
+# runtime_shaders compiles the Metal shaders at startup on macOS, so builds need
+# no Xcode Metal toolchain; it changes nothing on Linux.
+gpui-platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit", "runtime_shaders", "wayland", "x11"] }
 gpui-component = "=0.10.0"
 gpui-base = "=0.10.0"
 gpui-component-assets = { package = "gpui-kit-assets", version = "=0.10.0" }

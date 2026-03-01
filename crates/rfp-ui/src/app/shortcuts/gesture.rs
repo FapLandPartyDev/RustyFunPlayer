@@ -19,13 +19,17 @@ use crate::app::settings::{OutputId, OutputKind};
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(in crate::app) enum InputOwner {
     Output(OutputId, u64),
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     Keyboard,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    #[cfg_attr(
+        target_os = "macos",
+        allow(dead_code, reason = "Wayland's desktop portal exists on Linux only")
+    )]
     WaylandGlobal,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     Mouse,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     Gamepad(u8),
 }
 
@@ -33,13 +37,13 @@ impl InputOwner {
     pub(super) fn kind(self) -> InputKind {
         match self {
             Self::Output(..) => InputKind::TCode,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             Self::Keyboard => InputKind::Keyboard,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             Self::WaylandGlobal => InputKind::WaylandGlobal,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             Self::Mouse => InputKind::Mouse,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             Self::Gamepad(_) => InputKind::Gamepad,
         }
     }
@@ -47,7 +51,7 @@ impl InputOwner {
     pub(super) fn continues(self, previous: Self) -> bool {
         match (previous, self) {
             (Self::Output(a, old), Self::Output(b, new)) => a != b || old == new,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             _ => self == previous,
         }
     }
@@ -55,7 +59,10 @@ impl InputOwner {
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
-#[cfg_attr(target_os = "linux", derive(schemars::JsonSchema))]
+#[cfg_attr(
+    any(target_os = "linux", target_os = "macos"),
+    derive(schemars::JsonSchema)
+)]
 pub(super) enum InputKind {
     #[default]
     TCode,
@@ -92,9 +99,9 @@ pub(super) enum GestureValue {
         delta: f64,
         elapsed: f64,
     },
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     SourceDisconnected,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     ButtonCanceled,
 }
 
@@ -222,15 +229,15 @@ pub(super) fn keyboard_caption(name: &str) -> String {
 pub(in crate::app) struct ShortcutInput {
     pub(super) events: mpsc::UnboundedSender<InputGesture>,
     pub(super) editor_generation: Arc<AtomicU64>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) keyboard_activity: tokio::sync::watch::Sender<Option<u64>>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) mouse_activity: tokio::sync::watch::Sender<Option<u64>>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) mouse_preferences: tokio::sync::watch::Sender<mouse::Preferences>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) gamepad_activity: tokio::sync::watch::Sender<Option<u64>>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) gamepad_preferences: tokio::sync::watch::Sender<gamepad::Preferences>,
 }
 
@@ -241,15 +248,15 @@ impl ShortcutInput {
             Self {
                 events,
                 editor_generation: Arc::new(AtomicU64::new(0)),
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 keyboard_activity: tokio::sync::watch::channel(None).0,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 mouse_activity: tokio::sync::watch::channel(None).0,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 mouse_preferences: tokio::sync::watch::channel(mouse::Preferences::default()).0,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 gamepad_activity: tokio::sync::watch::channel(None).0,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 gamepad_preferences: tokio::sync::watch::channel(gamepad::Preferences::default()).0,
             },
             receiver,

@@ -32,6 +32,10 @@ use serde::{Deserialize, Serialize};
     missing_debug_implementations,
     unreachable_pub
 )]
+#[allow(
+    dead_code,
+    reason = "some messages describe the desktop services of one system only"
+)]
 mod l10n {
     include!(concat!(env!("OUT_DIR"), "/l10n.rs"));
 }

@@ -207,7 +207,18 @@ pub fn tcsets2(fd: RawFd, options: &libc::termios2) -> Result<()> {
 
 #[cfg(any(target_os = "ios", target_os = "macos"))]
 pub fn iossiospeed(fd: RawFd, baud_rate: &libc::speed_t) -> Result<()> {
-    unsafe { raw::iossiospeed(fd, baud_rate) }
-        .map(|_| ())
-        .map_err(|e| e.into())
+    match unsafe { raw::iossiospeed(fd, baud_rate) } {
+        Ok(_) => Ok(()),
+        // RustyFunPlayer patch: pseudo-terminals reject IOSSIOSPEED with ENOTTY.
+        // Their termios speed field accepts any rate, so store it there instead.
+        Err(nix::errno::Errno::ENOTTY) => {
+            let mut termios = std::mem::MaybeUninit::uninit();
+            nix::errno::Errno::result(unsafe { libc::tcgetattr(fd, termios.as_mut_ptr()) })?;
+            let mut termios = unsafe { termios.assume_init() };
+            nix::errno::Errno::result(unsafe { libc::cfsetspeed(&mut termios, *baud_rate) })?;
+            nix::errno::Errno::result(unsafe { libc::tcsetattr(fd, libc::TCSANOW, &termios) })?;
+            Ok(())
+        }
+        Err(e) => Err(e.into()),
+    }
 }

@@ -498,9 +498,12 @@ async fn unterminated_udp_input_stops_the_worker_without_growing_unbounded()
     let mut status = worker.subscribe();
     let mut datagram = [0; 256];
     let (_, source) = timeout(DEADLINE, receiver.recv_from(&mut datagram)).await??;
-    let unterminated = vec![b'x'; 40_000];
-    receiver.send_to(&unterminated, source).await?;
-    receiver.send_to(&unterminated, source).await?;
+    // macOS refuses to send a datagram over 9216 bytes by default
+    // (net.inet.udp.maxdgram), so nine smaller ones exceed the 65535 limit.
+    let unterminated = vec![b'x'; 8_000];
+    for _ in 0..9 {
+        receiver.send_to(&unterminated, source).await?;
+    }
     let failed = timeout(
         DEADLINE,
         status.wait_for(|status| matches!(status, OutputWorkerStatus::Failed(_))),

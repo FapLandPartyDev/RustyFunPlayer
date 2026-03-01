@@ -16,6 +16,13 @@ const RELATIVE_PATH: &str = "rustyfunplayer/theme.json";
 /// Candidate files, the user's configuration first.
 fn candidates() -> Vec<PathBuf> {
     let mut paths = Vec::new();
+    // Home Manager writes the theme beside the settings on macOS.
+    #[cfg(target_os = "macos")]
+    if let Some(home) = std::env::var_os("HOME") {
+        paths.push(
+            PathBuf::from(home).join("Library/Application Support/RustyFunPlayer/theme.json"),
+        );
+    }
     let home = std::env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())

@@ -52,6 +52,7 @@ pub struct Steam {
 
 impl Steam {
     /// Finds native and Flatpak Steam installations of the current user.
+    #[cfg(not(target_os = "macos"))]
     pub fn discover() -> Self {
         let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else {
             return Self::default();
@@ -68,6 +69,16 @@ impl Steam {
             flatpak.join(".local/share/Steam"),
             flatpak.join("data/Steam"),
         ])
+    }
+
+    /// Finds the Steam installation of the current user, in its Application
+    /// Support folder.
+    #[cfg(target_os = "macos")]
+    pub fn discover() -> Self {
+        let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else {
+            return Self::default();
+        };
+        Self::from_candidates([home.join("Library/Application Support/Steam")])
     }
 
     pub fn from_candidates(candidates: impl IntoIterator<Item = PathBuf>) -> Self {

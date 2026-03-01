@@ -21,7 +21,7 @@ use crate::{
     sources::media::{MediaEvent, MediaEvents},
 };
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub mod web_interface;
 
 pub const DEFAULT_ENDPOINT: &str = "127.0.0.1:8080";

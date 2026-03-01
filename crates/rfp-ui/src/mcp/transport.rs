@@ -174,6 +174,23 @@ async fn client(stream: UnixStream, requests: mpsc::Sender<Request>, cancel: Can
     }
 }
 
+#[cfg(target_os = "linux")]
+fn peer_uid(stream: &StdStream) -> io::Result<u32> {
+    Ok(rustix::net::sockopt::socket_peercred(stream)?.uid.as_raw())
+}
+
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code, reason = "getpeereid is a C function")]
+fn peer_uid(stream: &StdStream) -> io::Result<u32> {
+    use std::os::fd::AsRawFd;
+    let (mut uid, mut gid) = (0, 0);
+    // SAFETY: the descriptor is the open socket; both out-pointers are valid.
+    if unsafe { libc::getpeereid(stream.as_raw_fd(), &raw mut uid, &raw mut gid) } != 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(uid)
+}
+
 pub(crate) fn bridge(profile: &SettingsFile) -> io::Result<()> {
     let socket = socket_path(profile);
     let mut stream = StdStream::connect(&socket).map_err(|error| {
@@ -182,7 +199,7 @@ pub(crate) fn bridge(profile: &SettingsFile) -> io::Result<()> {
             socket.display()
         ))
     })?;
-    if rustix::net::sockopt::socket_peercred(&stream)?.uid != rustix::process::geteuid() {
+    if peer_uid(&stream)? != rustix::process::geteuid().as_raw() {
         return Err(io::Error::other("MCP server is owned by another user"));
     }
     let mut input = stream.try_clone()?;

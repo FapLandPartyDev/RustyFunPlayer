@@ -2,6 +2,8 @@
 
 pub mod app_launch;
 pub mod catalog;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub mod detector_instance;
 mod http;
 pub mod inputs;
 pub mod library;

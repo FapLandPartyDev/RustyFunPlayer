@@ -432,17 +432,19 @@ impl InterfaceEditor {
                         false,
                         style_picker.into_any_element(),
                     ))
-                    .children(cfg!(target_os = "linux").then(|| {
-                        switch(
-                            "appearance-tray",
-                            tr.msg_ui_appearance_tray(),
-                            Some(tr.msg_ui_appearance_tray_detail()),
-                            settings.tray,
-                            false,
-                            |settings, enabled| settings.tray = enabled,
-                            cx,
-                        )
-                    })),
+                    .children(
+                        cfg!(any(target_os = "linux", target_os = "macos")).then(|| {
+                            switch(
+                                "appearance-tray",
+                                tr.msg_ui_appearance_tray(),
+                                Some(tr.msg_ui_appearance_tray_detail()),
+                                settings.tray,
+                                false,
+                                |settings, enabled| settings.tray = enabled,
+                                cx,
+                            )
+                        }),
+                    ),
             )
             .child(section(tr.msg_ui_appearance_color_and_type()))
             .children(managed.source.map(|text| {
@@ -600,21 +602,23 @@ impl Render for InterfaceEditor {
                         }),
                 ),
             )
-            .children(cfg!(target_os = "linux").then(|| {
-                row(tr.msg_ui_appearance_tray_label()).child(
-                    toggle_switch(
-                        cx,
-                        "interface-tray",
-                        tr.msg_ui_appearance_tray(),
-                        settings.tray,
+            .children(
+                cfg!(any(target_os = "linux", target_os = "macos")).then(|| {
+                    row(tr.msg_ui_appearance_tray_label()).child(
+                        toggle_switch(
+                            cx,
+                            "interface-tray",
+                            tr.msg_ui_appearance_tray(),
+                            settings.tray,
+                        )
+                        .on_change(move |enabled, _, _, cx| {
+                            let _ = tray_editor.update(cx, |editor, cx| {
+                                editor.update(cx, |settings| settings.tray = enabled);
+                            });
+                        }),
                     )
-                    .on_change(move |enabled, _, _, cx| {
-                        let _ = tray_editor.update(cx, |editor, cx| {
-                            editor.update(cx, |settings| settings.tray = enabled);
-                        });
-                    }),
-                )
-            }))
+                }),
+            )
             .child(note(tr.msg_ui_appearance_classic_note(), palette))
             .child(heading(tr.msg_ui_appearance_mixer_theme()))
             .children(managed.source.map(|text| {

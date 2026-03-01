@@ -675,6 +675,8 @@ async fn both_transports_make_one_entry_that_keeps_the_beacon_ext() -> TestResul
     Ok(())
 }
 
+// Needs 127.0.0.2, which macOS has only with an alias on lo0.
+#[cfg(target_os = "linux")]
 #[tokio::test]
 async fn records_closer_than_the_gap_and_beyond_the_caps_are_ignored() -> TestResult {
     let (hub, ports) = lan_hub().await?;
@@ -1095,6 +1097,8 @@ fn entered_hosts_are_addresses_with_an_optional_port() {
     assert_eq!(LanOptions::new(&["10.0.0.7", "nope"]).hosts.len(), 1);
 }
 
+// Needs 127.0.0.2, which macOS has only with an alias on lo0.
+#[cfg(target_os = "linux")]
 #[tokio::test]
 async fn a_loopback_announce_replaces_the_network_entry_of_its_launch() -> TestResult {
     let (hub, ports) = lan_hub().await?;

@@ -130,6 +130,7 @@ pub struct Host {
 }
 
 impl Host {
+    #[cfg(not(target_os = "macos"))]
     pub fn detect() -> Self {
         let nixos = std::fs::read_to_string("/etc/os-release")
             .is_ok_and(|release| release.lines().any(|line| line.trim() == "ID=nixos"));
@@ -142,6 +143,53 @@ impl Host {
             steam_run: nixos.then(|| find_program("steam-run")).flatten(),
         }
     }
+
+    /// Steam opens through its URL with `open`; Wine comes from `PATH`, or
+    /// from where Homebrew, CrossOver, Wine's own app or Whisky put it.
+    #[cfg(target_os = "macos")]
+    pub fn detect() -> Self {
+        let home = std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .filter(|home| home.is_absolute());
+        Self {
+            steam: find_program("steam"),
+            flatpak: None,
+            xdg_open: Some(PathBuf::from("/usr/bin/open")),
+            umu: None,
+            wine: find_program("wine")
+                .or_else(|| find_program("wine64"))
+                .or_else(|| mac_wine(home.as_deref(), Path::new("/"))),
+            steam_run: None,
+        }
+    }
+}
+
+/// Wine where macOS installs keep it, outside `PATH` of an app started
+/// from the Finder.
+#[cfg(any(target_os = "macos", test))]
+fn mac_wine(home: Option<&Path>, root: &Path) -> Option<PathBuf> {
+    let mut candidates: Vec<PathBuf> = [
+        "opt/homebrew/bin/wine",
+        "opt/homebrew/bin/wine64",
+        "usr/local/bin/wine",
+        "usr/local/bin/wine64",
+        "Applications/Wine Stable.app/Contents/Resources/wine/bin/wine",
+        "Applications/Wine Devel.app/Contents/Resources/wine/bin/wine",
+        "Applications/Wine Staging.app/Contents/Resources/wine/bin/wine",
+        "Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine",
+    ]
+    .iter()
+    .map(|path| root.join(path))
+    .collect();
+    if let Some(home) = home {
+        let whisky =
+            home.join("Library/Application Support/com.isaacmarovitz.Whisky/Libraries/Wine/bin");
+        candidates.extend([whisky.join("wine64"), whisky.join("wine")]);
+    }
+    candidates.into_iter().find(|path| {
+        path.metadata()
+            .is_ok_and(|metadata| is_executable(&metadata))
+    })
 }
 
 pub fn find_program(name: &str) -> Option<PathBuf> {
@@ -232,6 +280,8 @@ pub fn plan(
         Launcher::Automatic if request.executable.is_none() => {
             return Err(LaunchError::NoExecutable);
         }
+        // macOS has no Proton; Wine runs Windows games there.
+        Launcher::Automatic if windows && cfg!(target_os = "macos") => Launcher::Wine,
         Launcher::Automatic if windows => Launcher::Proton,
         Launcher::Automatic => Launcher::Native,
         launcher => launcher,
@@ -540,6 +590,7 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(not(target_os = "macos"))]
     #[test]
     fn windows_programs_prefer_umu_then_proton_in_steam_run()
     -> Result<(), Box<dyn std::error::Error>> {
@@ -659,6 +710,42 @@ mod tests {
             plan(&request, &Steam::default(), &Host::default()),
             Err(LaunchError::InvalidScript(script))
         );
+        Ok(())
+    }
+
+    #[test]
+    fn windows_programs_run_through_wine_on_macos() -> Result<(), Box<dyn std::error::Error>> {
+        let executable = PathBuf::from("/games/Game/Game.exe");
+        let wine = Host {
+            wine: Some("/opt/homebrew/bin/wine".into()),
+            ..Host::default()
+        };
+        let request = LaunchRequest {
+            launcher: if cfg!(target_os = "macos") {
+                Launcher::Automatic
+            } else {
+                Launcher::Wine
+            },
+            ..request(Some(&executable))
+        };
+        let plan = plan(&request, &Steam::default(), &wine)?;
+        assert_eq!(plan.program, PathBuf::from("/opt/homebrew/bin/wine"));
+        assert_eq!(plan.prefix.as_deref(), Some(Path::new("/data/prefix")));
+
+        // Wine outside `PATH`, as Whisky installs it.
+        let folder = tempfile::tempdir()?;
+        assert_eq!(mac_wine(Some(folder.path()), folder.path()), None);
+        let whisky = folder
+            .path()
+            .join("Library/Application Support/com.isaacmarovitz.Whisky/Libraries/Wine/bin/wine64");
+        std::fs::create_dir_all(whisky.parent().ok_or("parent")?)?;
+        std::fs::write(&whisky, b"")?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&whisky, std::fs::Permissions::from_mode(0o755))?;
+        }
+        assert_eq!(mac_wine(Some(folder.path()), folder.path()), Some(whisky));
         Ok(())
     }
 }

@@ -95,6 +95,28 @@ pub(in crate::app) fn settings_button(
     })
 }
 
+/// The title bar of the settings window where the platform draws one.
+#[cfg(target_os = "macos")]
+fn title_bar(cx: &App) -> gpui::TitlebarOptions {
+    // The settings header shares its row with the traffic lights.
+    gpui::TitlebarOptions {
+        title: Some(tr().msg_common_settings().into()),
+        appears_transparent: true,
+        traffic_light_position: Some(crate::app::macos::traffic_lights(
+            crate::app::ui::Interface::modern(cx),
+        )),
+    }
+}
+
+/// The title bar of the settings window where the platform draws one.
+#[cfg(not(target_os = "macos"))]
+fn title_bar(_: &App) -> gpui::TitlebarOptions {
+    gpui::TitlebarOptions {
+        title: Some(tr().msg_common_settings().into()),
+        ..Default::default()
+    }
+}
+
 /// Opens the settings window, or activates it when it is already open.
 pub(in crate::app) fn open_settings(
     shortcuts: Entity<Shortcuts>,
@@ -111,6 +133,8 @@ pub(in crate::app) fn open_settings(
     let devices = devices.clone();
     let player = player.clone();
     let wayland = crate::app::window_resize::is_wayland(window);
+    // AppKit, like Wayland, draws the dialog's title bar only when asked to.
+    let titled = wayland || cfg!(target_os = "macos");
     #[cfg(target_os = "linux")]
     let parent = crate::app::x11::window_id(window);
     let display = window.display(cx).or_else(|| cx.primary_display());
@@ -130,12 +154,15 @@ pub(in crate::app) fn open_settings(
     match cx.open_window(
         WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
-            kind: WindowKind::Dialog,
+            // AppKit attaches a dialog as a sheet, which blocks the main
+            // window and quitting; Settings stays open beside the player.
+            kind: if cfg!(target_os = "macos") {
+                WindowKind::Normal
+            } else {
+                WindowKind::Dialog
+            },
             app_id: wayland.then(|| crate::APP_ID.into()),
-            titlebar: wayland.then(|| gpui::TitlebarOptions {
-                title: Some(tr().msg_common_settings().into()),
-                ..Default::default()
-            }),
+            titlebar: titled.then(|| title_bar(cx)),
             is_resizable: true,
             is_minimizable: false,
             ..WindowOptions::default()
@@ -153,7 +180,7 @@ pub(in crate::app) fn open_settings(
             {
                 eprintln!("Cannot associate Settings with its main window: {error}");
             }
-            if !wayland {
+            if !titled {
                 window.set_window_title(&tr().msg_common_settings());
             }
             let editor = cx.new(|cx| ShortcutEditor::new(state, devices, player, window, cx));
@@ -709,6 +736,12 @@ impl ShortcutEditor {
 impl Render for ShortcutEditor {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let palette = Palette::get(cx);
+        // The header height follows the interface style, which can change
+        // while Settings is open.
+        #[cfg(target_os = "macos")]
+        window.set_traffic_light_position(crate::app::macos::traffic_lights(
+            crate::app::ui::Interface::modern(cx),
+        ));
         let root = div();
         #[cfg(target_os = "linux")]
         let root = root.children(
@@ -752,14 +785,18 @@ impl Render for ShortcutEditor {
             .flex_col()
             .text_size(px(13.0))
             .bg(palette.dialog())
-            .child(
+            .child(crate::app::window_header(
+                px(34.0),
+                palette.mid,
                 div()
                     .flex()
+                    .flex_1()
                     .h(px(34.0))
                     .flex_shrink_0()
                     .items_center()
                     .justify_between()
-                    .px(px(10.0))
+                    .pl(px(if cfg!(target_os = "macos") { 0.0 } else { 10.0 }))
+                    .pr(px(10.0))
                     .bg(palette.mid)
                     .text_color(foreground(palette.mid))
                     .child(
@@ -783,24 +820,29 @@ impl Render for ShortcutEditor {
                                 .child(div().truncate().child(tr().msg_settings_managed_notice())),
                         )
                     })
-                    .child(
-                        toolbar_button(
-                            "close-settings",
-                            Icon::default().path("rfp/close.svg"),
-                            19.0,
+                    // macOS closes the window with its own red button.
+                    .when(!cfg!(target_os = "macos"), |header| {
+                        header.child(
+                            toolbar_button(
+                                "close-settings",
+                                Icon::default().path("rfp/close.svg"),
+                                19.0,
+                            )
+                            .size(px(24.0))
+                            .flex_shrink_0()
+                            .tooltip(tr().msg_common_close())
+                            .accessibility_label(tr().msg_settings_close())
+                            .on_click(cx.listener(
+                                |this, _, window, cx| {
+                                    let id = window.window_handle().window_id();
+                                    this.shortcuts
+                                        .update(cx, |state, cx| state.close_editor(id, cx));
+                                    window.remove_window();
+                                },
+                            )),
                         )
-                        .size(px(24.0))
-                        .flex_shrink_0()
-                        .tooltip(tr().msg_common_close())
-                        .accessibility_label(tr().msg_settings_close())
-                        .on_click(cx.listener(|this, _, window, cx| {
-                            let id = window.window_handle().window_id();
-                            this.shortcuts
-                                .update(cx, |state, cx| state.close_editor(id, cx));
-                            window.remove_window();
-                        })),
-                    ),
-            )
+                    }),
+            ))
             .child(
                 div()
                     .flex()
@@ -899,7 +941,7 @@ impl ShortcutEditor {
                         .child(self.update_check_control(cx))
                         .child(self.update_channel_control(cx))
                     });
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 let body = body
                     .when(modern, |body| {
                         body.child(settings_section(

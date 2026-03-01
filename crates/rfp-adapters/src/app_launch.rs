@@ -60,6 +60,39 @@ fn find_appimage_in(
         .map(|(_, path)| path)
 }
 
+/// The first installed app bundle named one of `names`, such as `VLC` for
+/// `VLC.app`, in the system's or the user's Applications folder.
+#[cfg(target_os = "macos")]
+pub fn app_bundle(names: &[&str]) -> Option<PathBuf> {
+    let folders = [
+        Some(PathBuf::from("/Applications")),
+        home().map(|home| home.join("Applications")),
+    ];
+    app_bundle_in(folders.into_iter().flatten(), names)
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn app_bundle_in(folders: impl IntoIterator<Item = PathBuf>, names: &[&str]) -> Option<PathBuf> {
+    let folders: Vec<PathBuf> = folders.into_iter().collect();
+    names.iter().find_map(|name| {
+        folders
+            .iter()
+            .map(|folder| folder.join(format!("{name}.app")))
+            .find(|bundle| bundle.join("Contents").is_dir())
+    })
+}
+
+/// The shell command that opens the app bundle at `bundle` through Launch
+/// Services, with `arguments` already quoted for the shell.
+pub fn open_bundle_command(bundle: &Path, arguments: &str) -> String {
+    let open = format!("open -a {}", shell_word(&bundle.to_string_lossy()));
+    if arguments.trim().is_empty() {
+        open
+    } else {
+        format!("{open} --args {arguments}")
+    }
+}
+
 /// The command line of the installed desktop entry named `name`, with its
 /// field codes removed. An app integrated into the desktop, such as an
 /// AppImage added to the menu, starts the way its menu entry does.
@@ -194,6 +227,27 @@ fn executable(path: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn app_bundles_are_found_by_name_and_opened_with_their_arguments() -> std::io::Result<()> {
+        let folder = tempfile::tempdir()?;
+        std::fs::create_dir_all(folder.path().join("VLC.app/Contents"))?;
+        let found = app_bundle_in([folder.path().to_path_buf()], &["Missing", "VLC"]);
+        assert_eq!(found, Some(folder.path().join("VLC.app")));
+        assert_eq!(
+            app_bundle_in([folder.path().to_path_buf()], &["Other"]),
+            None
+        );
+        assert_eq!(
+            open_bundle_command(Path::new("/Applications/VLC.app"), "--extraintf=http"),
+            "open -a '/Applications/VLC.app' --args --extraintf=http"
+        );
+        assert_eq!(
+            open_bundle_command(Path::new("/Applications/VLC.app"), ""),
+            "open -a '/Applications/VLC.app'"
+        );
+        Ok(())
+    }
 
     #[test]
     fn desktop_entries_drop_field_codes_and_match_their_name() {

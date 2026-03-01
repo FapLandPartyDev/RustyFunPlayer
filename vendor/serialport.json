@@ -4,6 +4,6 @@
   "Archive": "reference/vendor/serialport-4.10.1.crate",
   "Sha256": "6ba5f8f29aa20853c4e3e85a33ec580eb66be1f057142e77a333834a318bacf2",
   "License": "MPL-2.0",
-  "Modification": "Accept requested readiness combined with HUP while retaining ERR/NVAL precedence; expose flag-preserving native nonblocking mode for whole-frame deadlines and a native RTS query for constructor pin initialization; return an empty Linux sysfs enumeration when the tty class is absent and propagate other directory-open errors",
-  "Scope": "Linux fallback enumeration, readiness, explicit nonblocking mode and RTS query only; complete .NET serial API, Windows deadlines and serial owner remain separately required"
+  "Modification": "Accept requested readiness combined with HUP while retaining ERR/NVAL precedence; expose flag-preserving native nonblocking mode for whole-frame deadlines and a native RTS query for constructor pin initialization; return an empty Linux sysfs enumeration when the tty class is absent and propagate other directory-open errors; on macOS, store the speed through termios when a pseudo-terminal rejects IOSSIOSPEED with ENOTTY",
+  "Scope": "Linux fallback enumeration, readiness, explicit nonblocking mode, RTS query and macOS pseudo-terminal speed only; complete .NET serial API, Windows deadlines and serial owner remain separately required"
 }

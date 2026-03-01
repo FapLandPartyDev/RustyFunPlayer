@@ -22,3 +22,6 @@ core
 .ruff_cache/
 /mutants.out*/
 /.claude/worktrees/
+
+# macOS signing identities exported by tools/macos/signing_identity.sh
+*.p12

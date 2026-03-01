@@ -4,7 +4,7 @@ mod app;
 mod assets;
 mod i18n;
 mod logging;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 mod mcp;
 mod serial_discovery;
 
@@ -38,6 +38,8 @@ struct ProfilePath(PathBuf);
 impl gpui::Global for ProfilePath {}
 
 fn main() -> ExitCode {
+    #[cfg(target_os = "macos")]
+    add_homebrew_to_path();
     let Arguments { portable, mcp } = match Arguments::parse() {
         Ok(arguments) => arguments,
         Err(code) => return code,
@@ -49,7 +51,7 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     if mcp {
         return match mcp::bridge(&storage) {
             Ok(()) => ExitCode::SUCCESS,
@@ -59,12 +61,20 @@ fn main() -> ExitCode {
             }
         };
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let _ = mcp;
-    let (managed_path, settings) = match load_settings(&storage, portable) {
+    let (managed_path, mut settings) = match load_settings(&storage, portable) {
         Ok(loaded) => loaded,
         Err(code) => return code,
     };
+    // A profile without a layout opens the first start page, unless the
+    // package or a managed profile already decides.
+    settings.interface.resolve_style(
+        managed_path.is_some(),
+        std::env::var(app::InterfaceStyle::DEFAULT_VARIABLE)
+            .ok()
+            .as_deref(),
+    );
     let _log = logging::start(storage.path(), portable, settings.logging);
     log::info!("RustyFunPlayer {} started", env!("CARGO_PKG_VERSION"));
     if let Some(path) = &managed_path {
@@ -108,36 +118,117 @@ fn main() -> ExitCode {
         runtime: runtime.handle().clone(),
         settings_are_managed: managed_path.is_some(),
         profile: storage.path().to_owned(),
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         mcp_profile: storage.clone(),
         settings,
         playback,
         saved_on_close,
         plugin_directory,
     };
+    let shutdown = Rc::new(std::cell::RefCell::new(Some(Shutdown {
+        runtime,
+        saved,
+        save: managed_path.is_none(),
+        storage,
+        status,
+        portable,
+    })));
+    #[cfg(target_os = "macos")]
+    let quit_shutdown = shutdown.clone();
     gpui_platform::application()
         .with_assets(assets::Assets)
-        .run(move |cx: &mut App| launch.run(cx));
-    let configuration = saved
-        .lock()
-        .unwrap_or_else(|error| error.into_inner())
-        .take();
-    let finished = configuration.map(|saved| saved.finish(&runtime));
-    // Motion, files, plugins and media are joined above. A native DNS lookup
-    // may still be blocked in the OS after its connection attempt is dropped.
-    runtime.shutdown_timeout(Duration::from_secs(1));
-    let saved = match finished {
-        Some(finished) => save_finished(finished, managed_path.is_none(), &storage, &status),
-        None => Ok(()),
-    };
-    if let Some(image) = app::take_relaunch() {
-        relaunch(&image, portable);
+        .run(move |cx: &mut App| {
+            #[cfg(target_os = "macos")]
+            cx.set_global(QuitShutdown(quit_shutdown));
+            launch.run(cx)
+        });
+    // macOS ends the process from its quit hook instead; see `finish_on_quit`.
+    let pending = shutdown.borrow_mut().take();
+    pending.map_or(ExitCode::SUCCESS, Shutdown::finish)
+}
+
+/// What runs once the main window has closed: the workers stop and the
+/// settings are saved.
+struct Shutdown {
+    runtime: tokio::runtime::Runtime,
+    saved: Arc<Mutex<Option<app::SavedDesktop>>>,
+    save: bool,
+    storage: SettingsFile,
+    status: Rc<Cell<ExitCode>>,
+    portable: bool,
+}
+
+impl Shutdown {
+    fn finish(self) -> ExitCode {
+        let Self {
+            runtime,
+            saved,
+            save,
+            storage,
+            status,
+            portable,
+        } = self;
+        let configuration = saved
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .take();
+        let finished = configuration.map(|saved| saved.finish(&runtime));
+        // Motion, files, plugins and media are joined above. A native DNS lookup
+        // may still be blocked in the OS after its connection attempt is dropped.
+        runtime.shutdown_timeout(Duration::from_secs(1));
+        let saved = match finished {
+            Some(finished) => save_finished(finished, save, &storage, &status),
+            None => Ok(()),
+        };
+        if let Some(image) = app::take_relaunch() {
+            relaunch(&image, portable);
+        }
+        if let Err(code) = saved {
+            return code;
+        }
+        log::info!("RustyFunPlayer stopped");
+        status.get()
     }
-    if let Err(code) = saved {
-        return code;
+}
+
+/// The shutdown, for the quit hook. AppKit ends the process right after
+/// the application's quit handlers ran, so `run` never returns there.
+#[cfg(target_os = "macos")]
+struct QuitShutdown(Rc<std::cell::RefCell<Option<Shutdown>>>);
+
+#[cfg(target_os = "macos")]
+impl gpui::Global for QuitShutdown {}
+
+/// Stops the workers and saves the settings from the quit hook, after the
+/// player handed over its state.
+#[cfg(target_os = "macos")]
+pub(crate) fn finish_on_quit(cx: &App) {
+    let pending = cx
+        .try_global::<QuitShutdown>()
+        .and_then(|shutdown| shutdown.0.borrow_mut().take());
+    if let Some(shutdown) = pending {
+        let _ = shutdown.finish();
     }
-    log::info!("RustyFunPlayer stopped");
-    status.get()
+}
+
+/// Apps opened from the Finder get launchd's minimal PATH, which misses the
+/// players and tools Homebrew installs, such as mpv and dotnet.
+#[cfg(target_os = "macos")]
+fn add_homebrew_to_path() {
+    let current = std::env::var_os("PATH").unwrap_or_default();
+    let mut paths: Vec<PathBuf> = std::env::split_paths(&current).collect();
+    for extra in ["/opt/homebrew/bin", "/usr/local/bin"] {
+        if !paths.iter().any(|path| path.as_os_str() == extra) {
+            paths.push(PathBuf::from(extra));
+        }
+    }
+    if let Ok(joined) = std::env::join_paths(paths) {
+        // SAFETY: this runs first in main, before any other thread exists.
+        #[allow(unsafe_code, reason = "no other thread runs yet")]
+        unsafe {
+            std::env::set_var("PATH", joined);
+        }
+    }
 }
 
 /// Starts the AppImage an update installed, detached from this process.
@@ -175,15 +266,16 @@ impl Arguments {
             });
         }
         let portable = arguments.iter().any(|value| value == "--portable");
-        let mcp = cfg!(target_os = "linux") && arguments.iter().any(|value| value == "--mcp");
+        let mcp = cfg!(any(target_os = "linux", target_os = "macos"))
+            && arguments.iter().any(|value| value == "--mcp");
         if arguments.len() != usize::from(portable) + usize::from(mcp)
             || arguments
                 .iter()
                 .any(|value| value != "--portable" && value != "--mcp")
         {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             eprintln!("Usage: rustyfunplayer [--portable] [--mcp]");
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(not(any(target_os = "linux", target_os = "macos")))]
             eprintln!("Usage: rustyfunplayer [--portable]");
             return Err(ExitCode::FAILURE);
         }
@@ -223,7 +315,7 @@ struct Launch {
     runtime: tokio::runtime::Handle,
     settings_are_managed: bool,
     profile: PathBuf,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     mcp_profile: SettingsFile,
     settings: app::DesktopSettings,
     playback: app::DesktopPlayback,
@@ -238,14 +330,14 @@ impl Launch {
             runtime: application_runtime,
             settings_are_managed,
             profile,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             mcp_profile,
             settings,
             playback,
             saved_on_close,
             plugin_directory,
         } = self;
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         mcp::install(
             settings.mcp_enabled,
             mcp_profile,
@@ -254,6 +346,8 @@ impl Launch {
         );
         // Names the app in its desktop notifications.
         cx.set_app_identity(APP_ID, "RustyFunPlayer");
+        #[cfg(target_os = "macos")]
+        app::macos::install_app_menu(cx);
         if settings_are_managed {
             cx.set_global(ManagedSettings);
         }
@@ -272,7 +366,14 @@ impl Launch {
         })
         .detach();
         let (bounds, saved_origin) = main_window_bounds(&settings, cx);
+        #[cfg(not(target_os = "linux"))]
+        let _ = saved_origin;
         let mut titlebar = TitleBar::title_bar_options();
+        #[cfg(target_os = "macos")]
+        {
+            titlebar.traffic_light_position =
+                Some(app::macos::traffic_lights(app::Interface::modern(cx)));
+        }
         titlebar.title = Some(if app::Interface::modern(cx) {
             APP_NAME.into()
         } else {
@@ -285,7 +386,7 @@ impl Launch {
                 app_id: Some(APP_ID.into()),
                 window_min_size: Some(app::window_resize::MIN_SIZE),
                 window_decorations: Some(WindowDecorations::Client),
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "macos"))]
                 icon: assets::app_icon(128).map(Arc::new),
                 ..TitleBar::window_options()
             },
@@ -294,6 +395,7 @@ impl Launch {
                 if outer != bounds.size {
                     window.resize(outer);
                 }
+                // AppKit opens the window at the saved origin by itself.
                 #[cfg(target_os = "linux")]
                 if let Some(origin) = saved_origin {
                     app::window_location::WindowLocation::request_x11_restore(window, origin);
@@ -360,13 +462,18 @@ fn main_window_bounds(
             .unwrap_or(px(4096.0));
         height = px(saved).min(available).max(px(300.0));
     }
-    let modern = app::Interface::modern(cx);
-    // The modern dashboard sizes itself freely; the classic layout fits its content.
-    let width = if modern {
-        height = height.max(px(820.0));
-        px(1240.0)
-    } else {
-        settings.orientation.width()
+    // The modern dashboard sizes itself freely; the classic layout fits its
+    // content. The first start page shows both layouts side by side.
+    let width = match app::Interface::get(cx).settings.style {
+        app::InterfaceStyle::Modern => {
+            height = height.max(px(820.0));
+            px(1240.0)
+        }
+        app::InterfaceStyle::Unset => {
+            height = height.max(px(720.0));
+            px(1040.0)
+        }
+        app::InterfaceStyle::Classic => settings.orientation.width(),
     };
     let mut bounds = Bounds::centered(None, size(width, height), cx);
     let saved_origin = settings.window_location.restore(

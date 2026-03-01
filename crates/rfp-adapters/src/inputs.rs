@@ -22,7 +22,7 @@ pub mod intiface_relay;
 pub mod tcode_network;
 #[cfg(target_os = "linux")]
 pub mod usb_gadget;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub mod virtual_serial;
 pub mod web_pages;
 

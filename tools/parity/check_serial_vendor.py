@@ -44,6 +44,31 @@ def patched(crate, path, data):
         }""",
         )
         data = b"// RustyFunPlayer patch: service ready I/O on hangup; keep ERR/NVAL precedence.\n" + data
+    elif path == "src/posix/ioctl.rs":
+        original = b"""    unsafe { raw::iossiospeed(fd, baud_rate) }
+        .map(|_| ())
+        .map_err(|e| e.into())
+"""
+        if data.count(original) != 1:
+            raise ValueError("Original macOS serial speed ioctl changed")
+        data = data.replace(
+            original,
+            b"""    match unsafe { raw::iossiospeed(fd, baud_rate) } {
+        Ok(_) => Ok(()),
+        // RustyFunPlayer patch: pseudo-terminals reject IOSSIOSPEED with ENOTTY.
+        // Their termios speed field accepts any rate, so store it there instead.
+        Err(nix::errno::Errno::ENOTTY) => {
+            let mut termios = std::mem::MaybeUninit::uninit();
+            nix::errno::Errno::result(unsafe { libc::tcgetattr(fd, termios.as_mut_ptr()) })?;
+            let mut termios = unsafe { termios.assume_init() };
+            nix::errno::Errno::result(unsafe { libc::cfsetspeed(&mut termios, *baud_rate) })?;
+            nix::errno::Errno::result(unsafe { libc::tcsetattr(fd, libc::TCSANOW, &termios) })?;
+            Ok(())
+        }
+        Err(e) => Err(e.into()),
+    }
+""",
+        )
     elif path == "src/posix/tty.rs":
         imports = b"use nix::fcntl::{fcntl, FcntlArg, OFlag};"
         marker = b"    /// Returns the exclusivity of the port\n"

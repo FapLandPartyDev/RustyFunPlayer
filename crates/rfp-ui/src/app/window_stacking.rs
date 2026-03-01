@@ -5,6 +5,8 @@ pub(super) struct WindowStacking {
     pub always_on_top: bool,
     #[cfg(target_os = "linux")]
     x11_window: Option<u32>,
+    #[cfg(target_os = "macos")]
+    ns_window: Option<objc2::rc::Retained<objc2_app_kit::NSWindow>>,
 }
 
 impl WindowStacking {
@@ -19,12 +21,20 @@ impl WindowStacking {
                 }
             });
         }
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
+        let ns_window = super::macos::ns_window(window);
+        #[cfg(target_os = "macos")]
+        if always_on_top && let Some(ns_window) = &ns_window {
+            super::macos::keep_above(ns_window, true);
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let _ = window;
         Self {
             always_on_top,
             #[cfg(target_os = "linux")]
             x11_window,
+            #[cfg(target_os = "macos")]
+            ns_window,
         }
     }
 
@@ -33,7 +43,11 @@ impl WindowStacking {
         {
             self.x11_window.is_some()
         }
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
+        {
+            self.ns_window.is_some()
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         false
     }
 
@@ -47,7 +61,17 @@ impl WindowStacking {
             self.always_on_top = enabled;
             Ok(())
         }
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "macos")]
+        {
+            let ns_window = self
+                .ns_window
+                .as_ref()
+                .ok_or_else(|| crate::i18n::tr().msg_app_window_stacking_desktop())?;
+            super::macos::keep_above(ns_window, enabled);
+            self.always_on_top = enabled;
+            Ok(())
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         {
             let _ = enabled;
             Err(crate::i18n::tr().msg_app_window_stacking_desktop())

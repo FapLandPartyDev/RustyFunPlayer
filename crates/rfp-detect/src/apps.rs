@@ -4,16 +4,19 @@
 //! itself: each is found by its program, natively or under Wine, and the
 //! port it listens on, so any port it was set to is found.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use rfp_adapters::sources::{
-    edi::detect::LaunchProcess,
+    edi::{
+        detect::LaunchProcess,
+        processes::{self, Processes},
+    },
     funlink::{Announcement, BUTTPLUG_PROTOCOL, MPC_PROTOCOL, Service, VLC_PROTOCOL},
     vlc::web_interface,
 };
 use serde_json::json;
 
-use crate::{offers, ofs, procfs};
+use crate::offers;
 
 /// The announcement extension that names a detected VLC's process, from
 /// which RustyFunPlayer reads its password. The password itself is never
@@ -32,17 +35,17 @@ enum App {
 impl App {
     /// The program `process` runs: its command name, its program, or the
     /// program Wine runs.
-    fn of(process: &Path) -> Option<Self> {
-        let exe = std::fs::read_link(process.join("exe")).ok();
-        let first = procfs::first_argument(process);
+    fn of(processes: &dyn Processes, pid: u32) -> Option<Self> {
+        let exe = processes.executable(pid);
+        let first = processes::first_argument(processes, pid);
         [
-            Some(procfs::command_name(process)),
+            Some(processes.command_name(pid)),
             exe.as_deref()
                 .and_then(Path::file_name)
                 .map(|name| name.to_string_lossy().into_owned()),
             first
                 .as_deref()
-                .map(|first| procfs::base_name(first).to_owned()),
+                .map(|first| processes::base_name(first).to_owned()),
         ]
         .into_iter()
         .flatten()
@@ -123,14 +126,14 @@ struct Running {
     address: String,
 }
 
-/// Finds the programs among the user's processes below `proc` that listen
-/// on a port loopback reaches.
-fn find(proc: &Path) -> Vec<(Running, PathBuf)> {
-    procfs::own_processes(proc)
+/// Finds the programs among the user's processes that listen on a port
+/// loopback reaches.
+fn find(processes: &dyn Processes) -> Vec<Running> {
+    processes::own_processes(processes)
         .into_iter()
-        .filter_map(|(pid, directory)| {
-            let app = App::of(&directory)?;
-            let ports = ofs::listening_ports(&directory);
+        .filter_map(|pid| {
+            let app = App::of(processes, pid)?;
+            let ports = processes::listening_ports(processes, pid);
             let (port, address) = ports
                 .iter()
                 .find(|(port, _)| *port == app.default_port())
@@ -138,11 +141,11 @@ fn find(proc: &Path) -> Vec<(Running, PathBuf)> {
                 .cloned()?;
             let running = Running {
                 app,
-                process: LaunchProcess::read(&directory, pid),
+                process: processes.launch(pid),
                 port,
                 address,
             };
-            Some((running, directory))
+            Some(running)
         })
         .collect()
 }
@@ -150,13 +153,13 @@ fn find(proc: &Path) -> Vec<(Running, PathBuf)> {
 /// Detected players and Intiface Central.
 #[derive(Debug)]
 pub struct Apps {
-    proc: PathBuf,
+    processes: Box<dyn Processes>,
 }
 
 impl Apps {
     pub fn new() -> Self {
         Self {
-            proc: PathBuf::from("/proc"),
+            processes: processes::native(),
         }
     }
 
@@ -165,8 +168,10 @@ impl Apps {
     /// request without one.
     pub fn scan(&self) -> Vec<Announcement> {
         let mut found: Vec<Announcement> = Vec::new();
-        for (running, directory) in find(&self.proc) {
-            if running.app == App::Vlc && web_interface::process_password(&directory).is_none() {
+        for running in find(&*self.processes) {
+            if running.app == App::Vlc
+                && web_interface::process_password(&*self.processes, running.process.pid).is_none()
+            {
                 continue;
             }
             let announcement = announcement(&running);
@@ -206,7 +211,13 @@ fn announcement(running: &Running) -> Announcement {
 
 #[cfg(test)]
 mod tests {
-    use std::{fs, os::unix::fs::symlink};
+    use std::{
+        fs,
+        os::unix::fs::symlink,
+        path::{Path, PathBuf},
+    };
+
+    use rfp_adapters::sources::edi::processes::ProcDir;
 
     use super::*;
 
@@ -291,7 +302,7 @@ mod tests {
             &[],
         )?;
         let apps = Apps {
-            proc: proc.path().into(),
+            processes: Box::new(ProcDir::new(proc.path())),
         };
         let found = apps.scan();
         let endpoints: Vec<(&str, &str, &str)> = found
@@ -329,7 +340,7 @@ mod tests {
             "/usr/bin/vlc\0--extraintf=http\0--http-password=secret\0",
         )?;
         let found = Apps {
-            proc: proc.path().into(),
+            processes: Box::new(ProcDir::new(proc.path())),
         }
         .scan();
         assert_eq!(found.len(), 1);

@@ -2,21 +2,17 @@
 //! on the command line or in `mpv.conf`, so RustyFunPlayer can offer to
 //! follow them. An mpv RustyFunPlayer started itself is its own.
 
-use std::{
-    collections::HashMap,
-    os::unix::net::UnixStream,
-    path::{Path, PathBuf},
-};
+use std::{collections::HashMap, os::unix::net::UnixStream, path::PathBuf};
 
 use rfp_adapters::sources::{
-    edi::detect::LaunchProcess,
+    edi::{
+        detect::LaunchProcess,
+        processes::{self, Processes},
+    },
     funlink::{self, Announcement, MPV_PROTOCOL, Service},
 };
 
-use crate::{offers, procfs};
-
-/// A Unix socket that accepts connections, in `/proc/net/unix`.
-const ACCEPTING: u32 = 0x0001_0000;
+use crate::offers;
 
 /// A running mpv and its IPC socket.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -25,61 +21,38 @@ pub struct Running {
     pub socket: PathBuf,
 }
 
-/// Finds mpv players among the user's processes below `proc`.
-fn find(proc: &Path) -> Vec<Running> {
-    procfs::own_processes(proc)
+/// Finds mpv players among the user's processes.
+fn find(processes: &dyn Processes) -> Vec<Running> {
+    processes::own_processes(processes)
         .into_iter()
-        .filter(|(_, directory)| is_mpv(directory) && !started_by_us(proc, directory))
-        .filter_map(|(pid, directory)| {
+        .filter(|pid| is_mpv(processes, *pid) && !started_by_us(processes, *pid))
+        .filter_map(|pid| {
             Some(Running {
-                socket: ipc_socket(&directory)?,
-                process: LaunchProcess::read(&directory, pid),
+                // The IPC socket the player listens on.
+                socket: processes.unix_listeners(pid).into_iter().next()?,
+                process: processes.launch(pid),
             })
         })
         .collect()
 }
 
-fn is_mpv(process: &Path) -> bool {
-    procfs::command_name(process) == "mpv"
-        || std::fs::read_link(process.join("exe"))
-            .ok()
+fn is_mpv(processes: &dyn Processes, pid: u32) -> bool {
+    processes.command_name(pid) == "mpv"
+        || processes
+            .executable(pid)
             .is_some_and(|exe| exe.file_name().is_some_and(|name| name == "mpv"))
 }
 
 /// Whether RustyFunPlayer started the player, as its mpv source does.
-fn started_by_us(proc: &Path, process: &Path) -> bool {
-    let parent = LaunchProcess::read(process, 0).parent;
-    parent != 0
-        && procfs::command_name(&proc.join(parent.to_string())).starts_with("rustyfunplayer")
-}
-
-/// The path of the IPC socket the player listens on.
-fn ipc_socket(process: &Path) -> Option<PathBuf> {
-    let sockets = procfs::socket_inodes(process);
-    let table = std::fs::read_to_string(process.join("net/unix")).ok()?;
-    table.lines().skip(1).find_map(|line| {
-        let fields: Vec<&str> = line.split_whitespace().collect();
-        let flags = u32::from_str_radix(fields.get(3)?, 16).ok()?;
-        let inode: u64 = fields.get(6)?.parse().ok()?;
-        // The path is last and may hold spaces.
-        let path = fields.get(7..).filter(|parts| !parts.is_empty())?.join(" ");
-        let path = Path::new(&path);
-        if flags & ACCEPTING == 0 || !sockets.contains(&inode) {
-            return None;
-        }
-        // A relative path is bound in the player's folder.
-        Some(if path.is_absolute() {
-            path.to_path_buf()
-        } else {
-            std::fs::read_link(process.join("cwd")).ok()?.join(path)
-        })
-    })
+fn started_by_us(processes: &dyn Processes, pid: u32) -> bool {
+    let parent = processes.launch(pid).parent;
+    parent != 0 && processes.command_name(parent).starts_with("rustyfunplayer")
 }
 
 /// Detected mpv players.
 #[derive(Debug)]
 pub struct Mpv {
-    proc: PathBuf,
+    processes: Box<dyn Processes>,
     /// Whether each socket accepted a connection, by launch and path. A
     /// player in a sandbox binds a path this side does not reach.
     reachable: HashMap<(u32, u64, PathBuf), bool>,
@@ -88,7 +61,7 @@ pub struct Mpv {
 impl Mpv {
     pub fn new() -> Self {
         Self {
-            proc: PathBuf::from("/proc"),
+            processes: processes::native(),
             reachable: HashMap::new(),
         }
     }
@@ -96,7 +69,7 @@ impl Mpv {
     /// The announcements of the running players whose socket this side
     /// reaches.
     pub fn scan(&mut self) -> Vec<Announcement> {
-        let running = find(&self.proc);
+        let running = find(&*self.processes);
         self.reachable.retain(|(pid, start, socket), _| {
             running.iter().any(|found| {
                 found.process.pid == *pid
@@ -138,7 +111,9 @@ fn announcement(running: &Running) -> Option<Announcement> {
 
 #[cfg(test)]
 mod tests {
-    use std::{fs, os::unix::fs::symlink};
+    use std::{fs, os::unix::fs::symlink, path::Path};
+
+    use rfp_adapters::sources::edi::processes::ProcDir;
 
     use super::*;
 
@@ -183,7 +158,7 @@ mod tests {
         process(proc.path(), 702, "mpv", 1, &row("00010000", 99, "/tmp/x"))?;
         process(proc.path(), 800, "rustyfunplayer", 1, "")?;
         process(proc.path(), 703, "mpv", 800, &unix)?;
-        let found = find(proc.path());
+        let found = find(&ProcDir::new(proc.path()));
         assert_eq!(
             found
                 .iter()

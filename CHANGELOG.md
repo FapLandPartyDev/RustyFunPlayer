@@ -1,5 +1,12 @@
 # What's New
 
+## v0.1.1
+
+### New
+
+- **macOS (experimental, untested)** — disk images for Apple silicon and Intel Macs, installable through Homebrew with this repository as a tap. The app has a menu bar item, uses macOS permissions for shortcuts and the local network, and drives USB serial devices. It has only been checked in a macOS virtual machine, never on a real Mac, so expect bugs. See the [macOS guide](https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/MACOS.md).
+- **Choose your layout** — the first start asks whether you want the Classic or the Mixer interface, with a preview of each. You can switch later in the settings. The NixOS and Home Manager package keeps starting in Classic.
+
 ## v0.1.0
 
 The first public release of RustyFunPlayer: a native Linux desktop app that syncs multi-axis funscripts with videos and games. It is an independent rewrite of MultiFunPlayer, built with Rust and GPUI.

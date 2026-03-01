@@ -18,7 +18,7 @@ DOTNET = "dotnet.exe" if os.name == "nt" else "dotnet"
 ASSETS = Path(__file__).with_name("runtime-assets.json")
 
 
-def stage(payload: Path, archive: Path | None) -> Path:
+def stage(payload: Path, archive: Path | None, machine: str | None = None) -> Path:
     payload = payload.resolve(strict=True)
     config = payload / "Rfp.PluginHost.runtimeconfig.json"
     framework = json.loads(config.read_text(encoding="utf-8"))["runtimeOptions"]["framework"]
@@ -33,13 +33,15 @@ def stage(payload: Path, archive: Path | None) -> Path:
     if runtime.exists():
         raise FileExistsError(runtime)
     system = {"linux": "linux", "win32": "win", "darwin": "osx"}.get(sys.platform)
+    # A cross build names the target's architecture; the default is this one.
+    machine = machine or platform.machine()
     architecture = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}.get(
-        platform.machine().lower()
+        machine.lower()
     )
     rid = f"{system}-{architecture}"
     sha512 = assets["sha512"].get(rid)
     if sha512 is None:
-        raise ValueError(f"No .NET runtime pin for {sys.platform} {platform.machine()}")
+        raise ValueError(f"No .NET runtime pin for {sys.platform} {machine}")
 
     extension = "zip" if os.name == "nt" else "tar.gz"
     with tempfile.TemporaryDirectory(prefix=".rfp-dotnet-", dir=payload) as temporary:
@@ -83,8 +85,11 @@ def main():
     parser.add_argument(
         "--runtime-archive", type=Path, help="use a local copy of the pinned Microsoft archive"
     )
+    parser.add_argument(
+        "--architecture", help="the runtime's architecture, such as aarch64, instead of this machine's"
+    )
     args = parser.parse_args()
-    print(stage(args.payload, args.runtime_archive))
+    print(stage(args.payload, args.runtime_archive, args.architecture))
 
 
 if __name__ == "__main__":

@@ -109,7 +109,26 @@ impl Player {
             WindowResize::new(window, settings.allow_window_resize, settings.window_height);
         window_location.observe(window);
         subscriptions.extend(observe_window(window, cx));
-        subscriptions.push(cx.on_release(move |this, cx| this.release(&saved, cx)));
+        // macOS quits from inside AppKit, which ends the process without
+        // releasing the player; its quit hook hands over the state instead.
+        let released = std::rc::Rc::new(std::cell::Cell::new(false));
+        #[cfg(target_os = "macos")]
+        subscriptions.push(cx.on_app_quit({
+            let saved = saved.clone();
+            let released = released.clone();
+            move |this, cx| {
+                if !released.replace(true) {
+                    this.release(&saved, cx);
+                }
+                crate::finish_on_quit(cx);
+                async {}
+            }
+        }));
+        subscriptions.push(cx.on_release(move |this, cx| {
+            if !released.replace(true) {
+                this.release(&saved, cx);
+            }
+        }));
         let (buttons, button_input) = shortcuts::ShortcutInput::channel();
         let output_order = settings.ordered_outputs();
         let selected_output = settings.selected_output(&output_order);
@@ -260,7 +279,7 @@ impl Player {
             serial_discovery: Some(crate::serial_discovery::Discovery::start(&runtime)),
             runtime,
             serial: outputs.serial,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             serial_popup: None,
             output_expanded,
             networks: outputs.networks,
@@ -412,9 +431,9 @@ impl Player {
     /// Saves the window's settings and hands its live workers to the
     /// process, which finishes them after the window has closed.
     fn release(&mut self, saved: &Mutex<Option<SavedDesktop>>, cx: &mut App) {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         self.close_serial_popup(cx);
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         ui::tray::Tray::stop(cx);
         for serial in self.serial.values_mut() {
             serial.cancel_refresh();
@@ -511,7 +530,7 @@ impl Player {
         }
         DesktopSettings {
             schema: SETTINGS_SCHEMA,
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             mcp_enabled: crate::mcp::enabled(cx),
             logging: self.logging,
             language: crate::i18n::tr().preferences().0.clone(),
@@ -653,7 +672,7 @@ impl Player {
     /// Accepts a shortcut gesture while its input is still live.
     fn receive_button(&mut self, event: shortcuts::InputGesture, cx: &mut Context<Self>) {
         let live = match event.owner {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "macos"))]
             shortcuts::InputOwner::Keyboard
             | shortcuts::InputOwner::WaylandGlobal
             | shortcuts::InputOwner::Mouse
@@ -799,7 +818,8 @@ fn observe_window(window: &mut Window, cx: &mut Context<Player>) -> [Subscriptio
         cx.observe_window_bounds(window, |this, window, cx| {
             this.window_location.observe(window);
             this.window_resize.observe(window);
-            let policy = if ui::Interface::modern(cx) {
+            // The first start page resizes freely, like the mixer.
+            let policy = if ui::Interface::get(cx).settings.style != ui::InterfaceStyle::Classic {
                 this.window_resize.release(window)
             } else {
                 this.window_resize.apply(window, this.orientation.width())
@@ -887,9 +907,9 @@ fn start_plugins(
             cx,
         )
     });
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     shortcuts::mcp::register(&shortcuts, cx);
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     mcp_state::register(cx.entity().downgrade(), cx);
     #[cfg(target_os = "linux")]
     if let Some(mouse) = &shortcuts.read(cx).focused_mouse {

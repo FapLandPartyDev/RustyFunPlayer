@@ -55,7 +55,7 @@ impl Default for ServerSettings {
 }
 
 impl ServerSettings {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     pub(super) fn valid_endpoint(&self) -> bool {
         normalize_endpoint(&self.endpoint).is_ok()
     }
@@ -495,7 +495,7 @@ impl Player {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     /// Applies saved settings to the server source `id`. The device ID is
     /// kept as given, as if read from the settings file. The key stays with
     /// the credential store.

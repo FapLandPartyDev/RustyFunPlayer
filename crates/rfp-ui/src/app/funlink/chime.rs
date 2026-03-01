@@ -5,10 +5,10 @@
 
 use std::{
     f32::consts::TAU,
-    io::Write,
     process::{Command, Stdio},
-    sync::OnceLock,
 };
+#[cfg(not(target_os = "macos"))]
+use std::{io::Write, sync::OnceLock};
 
 const RATE: u32 = 48_000;
 const LENGTH: f32 = 1.2;
@@ -28,6 +28,7 @@ const BELLS: [(f32, f32, f32, f32); 4] = [
     (0.150, 2637.02, 0.10, 0.22),
 ];
 
+#[cfg(not(target_os = "macos"))]
 const SAMPLE_FORMAT: &str = if cfg!(target_endian = "little") {
     "S16_LE"
 } else {
@@ -36,6 +37,7 @@ const SAMPLE_FORMAT: &str = if cfg!(target_endian = "little") {
 
 /// Commands that play raw mono 16-bit samples from standard input, in order
 /// of preference: PipeWire, PulseAudio, then plain ALSA.
+#[cfg(not(target_os = "macos"))]
 const PLAYERS: [(&str, &[&str]); 3] = [
     (
         "pw-play",
@@ -80,7 +82,58 @@ const PLAYERS: [(&str, &[&str]); 3] = [
     ),
 ];
 
+/// Plays the chime without waiting for it. macOS's `afplay` reads a sound
+/// file, so the chime is written once as WAV to the temporary folder.
+#[cfg(target_os = "macos")]
+pub(super) fn play() {
+    let spawned = std::thread::Builder::new()
+        .name("funlink-chime".into())
+        .spawn(|| {
+            let path = std::env::temp_dir().join("rustyfunplayer-funlink-chime.wav");
+            if let Err(error) = std::fs::write(&path, wav()) {
+                log::warn!("Cannot write the Funlink chime: {error}");
+                return;
+            }
+            match Command::new("/usr/bin/afplay")
+                .arg(&path)
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()
+            {
+                Ok(status) if status.success() => {}
+                Ok(status) => log::warn!("afplay did not play the Funlink chime: {status}"),
+                Err(error) => log::warn!("Cannot play the Funlink chime: {error}"),
+            }
+        });
+    if let Err(error) = spawned {
+        log::warn!("Cannot play the Funlink chime: {error}");
+    }
+}
+
+/// The chime as a 16-bit mono WAV file.
+#[cfg(any(target_os = "macos", test))]
+fn wav() -> Vec<u8> {
+    let data: Vec<u8> = samples().into_iter().flat_map(i16::to_le_bytes).collect();
+    let length = u32::try_from(data.len()).unwrap_or(u32::MAX);
+    let mut file = Vec::with_capacity(44 + data.len());
+    file.extend_from_slice(b"RIFF");
+    file.extend_from_slice(&(36 + length).to_le_bytes());
+    file.extend_from_slice(b"WAVEfmt ");
+    file.extend_from_slice(&16_u32.to_le_bytes());
+    file.extend_from_slice(&1_u16.to_le_bytes()); // PCM
+    file.extend_from_slice(&1_u16.to_le_bytes()); // mono
+    file.extend_from_slice(&RATE.to_le_bytes());
+    file.extend_from_slice(&(RATE * 2).to_le_bytes());
+    file.extend_from_slice(&2_u16.to_le_bytes());
+    file.extend_from_slice(&16_u16.to_le_bytes());
+    file.extend_from_slice(b"data");
+    file.extend_from_slice(&length.to_le_bytes());
+    file.extend_from_slice(&data);
+    file
+}
+
 /// Plays the chime without waiting for it.
+#[cfg(not(target_os = "macos"))]
 pub(super) fn play() {
     let spawned = std::thread::Builder::new()
         .name("funlink-chime".into())
@@ -185,5 +238,15 @@ mod tests {
             f32::from(loudest) <= peak && f32::from(loudest) > 0.9 * peak
         }));
         assert!(samples.last().is_some_and(|last| last.unsigned_abs() < 2));
+    }
+
+    #[test]
+    fn the_wav_header_describes_its_samples() {
+        let file = wav();
+        assert_eq!(&file[..4], b"RIFF");
+        assert_eq!(&file[8..16], b"WAVEfmt ");
+        let data = u32::from_le_bytes([file[40], file[41], file[42], file[43]]) as usize;
+        assert_eq!(file.len(), 44 + data);
+        assert_eq!(data, samples().len() * 2);
     }
 }

@@ -1,6 +1,6 @@
 [book]
 title = "RustyFunPlayer"
-description = "User guide for RustyFunPlayer, a native Linux player that syncs multi-axis funscripts with videos and games."
+description = "User guide for RustyFunPlayer, a native Linux player, with experimental macOS support, that syncs multi-axis funscripts with videos and games."
 language = "en"
 src = "src"
 

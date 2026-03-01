@@ -124,14 +124,17 @@ pub(in crate::app) fn frame(
         .text_color(scheme.on_surface.hsla())
         .font_family(super::style::Interface::get(cx).font.clone())
         .text_size(px(13.0))
-        .child(
+        .child(crate::app::window_header(
+            px(44.0),
+            style.background(),
             div()
                 .flex()
+                .flex_1()
                 .items_center()
                 .gap(px(12.0))
                 .h(px(44.0))
                 .flex_shrink_0()
-                .pl(px(16.0))
+                .pl(px(if cfg!(target_os = "macos") { 0.0 } else { 16.0 }))
                 .pr(px(8.0))
                 .child(
                     Type::TitleLarge
@@ -159,17 +162,20 @@ pub(in crate::app) fn frame(
                             ),
                     )
                 })
-                .child(
-                    material::icon_button(
-                        "settings-close",
-                        IconName::Close,
-                        tr().msg_ui_settings_close(),
-                        false,
-                        cx,
+                // macOS closes the window with its own red button.
+                .when(!cfg!(target_os = "macos"), |bar| {
+                    bar.child(
+                        material::icon_button(
+                            "settings-close",
+                            IconName::Close,
+                            tr().msg_ui_settings_close(),
+                            false,
+                            cx,
+                        )
+                        .on_click(move |_, window, cx| on_close(window, cx)),
                     )
-                    .on_click(move |_, window, cx| on_close(window, cx)),
-                ),
-        )
+                }),
+        ))
         .child(
             div()
                 .flex()

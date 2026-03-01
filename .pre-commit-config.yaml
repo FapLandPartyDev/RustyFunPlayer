@@ -70,6 +70,12 @@ repos:
         entry: zizmor --offline --config .github/zizmor.yml
         language: system
         files: ^\.github/.*\.ya?ml$
+      - id: homebrew-cask
+        name: Homebrew cask matches the version
+        entry: python3 tools/macos/cask.py --check
+        language: system
+        files: ^(Cargo\.toml|Casks/|tools/macos/cask\.py)
+        pass_filenames: false
       - id: committed
         name: commit message
         entry: committed --commit-file

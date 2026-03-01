@@ -243,6 +243,24 @@ fn number(input: &Value) -> Result<f64, Box<dyn Error>> {
     Ok(decode(input.as_str().ok_or("missing number bit string")?)?)
 }
 
+/// The traces come from .NET on Linux x86_64, whose `Math.Sin`, `Math.Cos`
+/// and `Math.Pow` call glibc, like `f64::sin`, `f64::cos` and `f64::powf`
+/// here. Pattern values pass through them. macOS's libm rounds some
+/// arguments one ULP away from glibc (in the case checked, glibc was the
+/// correctly rounded one), as .NET on macOS would too, and the bounce
+/// patterns' cancellation magnifies that.
+/// Only there may pattern values differ, by at most 1e-12 (the fixture's
+/// largest difference is 6.4e-16). Their time and every other provider stay
+/// bit-exact.
+fn system_libm_rounds_differently() -> bool {
+    cfg!(target_os = "macos")
+}
+
+fn nearly_equal(actual: f64, expected: f64) -> bool {
+    actual.to_bits() == expected.to_bits()
+        || (actual - expected).abs() <= 1e-12 * expected.abs().max(1.0)
+}
+
 #[test]
 fn motion_generators_match_original_state_and_configuration_transitions()
 -> Result<(), Box<dyn Error>> {
@@ -266,11 +284,20 @@ fn motion_generators_match_original_state_and_configuration_transitions()
             );
             let error = provider.apply(&step, &mut sync_values, &mut sync_throws)?;
             assert_eq!(error, step.error.as_deref(), "{context}: error");
-            assert_eq!(
-                provider.value().to_bits(),
-                decode(&step.value)?.to_bits(),
-                "{context}: value"
-            );
+            let expected = decode(&step.value)?;
+            if matches!(provider, Provider::Pattern(_)) && system_libm_rounds_differently() {
+                assert!(
+                    nearly_equal(provider.value(), expected),
+                    "{context}: value {} != {expected}",
+                    provider.value()
+                );
+            } else {
+                assert_eq!(
+                    provider.value().to_bits(),
+                    expected.to_bits(),
+                    "{context}: value"
+                );
+            }
             assert_eq!(
                 provider.time().to_bits(),
                 decode(&step.time)?.to_bits(),

@@ -55,11 +55,13 @@ mod internal;
 mod library_settings;
 mod licenses;
 mod lifecycle;
+#[cfg(target_os = "macos")]
+pub(crate) mod macos;
 mod manual_scripts;
 mod markers;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) mod mcp_settings;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) mod mcp_state;
 mod media_card;
 mod media_navigation;
@@ -75,7 +77,7 @@ mod repository;
 mod repository_settings;
 mod settings;
 mod shortcuts;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) use shortcuts::mcp as mcp_shortcuts;
 mod shutdown;
 mod source;
@@ -105,7 +107,7 @@ pub use settings::DesktopSettings;
 use settings::{AppOrientation, OutputKind, SETTINGS_SCHEMA, SourceId, SourceKind};
 use tcp_source::{TcpSource, TcpSourcePanel};
 pub(crate) use theme::apply_theme;
-pub(crate) use ui::{Interface, load_theme_file, watch_theme_file};
+pub(crate) use ui::{Interface, InterfaceStyle, load_theme_file, watch_theme_file};
 pub use updates::take_relaunch;
 use window_location::WindowLocation;
 use window_resize::WindowResize;
@@ -113,6 +115,27 @@ use window_stacking::WindowStacking;
 
 const TITLE_HEIGHT: Pixels = px(33.0);
 const NARROW_PANE_WIDTH: Pixels = px(440.0);
+
+/// The header row of a secondary window such as Settings. On macOS the
+/// window's title bar is transparent, so the header moves the window and
+/// leaves room for the traffic lights; elsewhere it is the row as given.
+pub(crate) fn window_header(
+    height: Pixels,
+    background: impl Into<gpui::Fill>,
+    header: gpui::Div,
+) -> gpui::AnyElement {
+    if cfg!(target_os = "macos") {
+        gpui_component::TitleBar::new()
+            .h(height)
+            .border_b_0()
+            .bg(background)
+            .child(header)
+            .into_any_element()
+    } else {
+        let _ = (height, background.into());
+        header.into_any_element()
+    }
+}
 
 fn same_resource<T: ?Sized>(previous: &Option<Arc<T>>, current: &Option<Arc<T>>) -> bool {
     match (previous, current) {
@@ -289,7 +312,7 @@ pub struct Player {
     runtime: Handle,
     serial_discovery: Option<crate::serial_discovery::Discovery>,
     serial: BTreeMap<usize, output::SerialOutput>,
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     serial_popup: Option<(gpui::AnyWindowHandle, gpui::Bounds<Pixels>)>,
     output_expanded: bool,
     networks: BTreeMap<settings::OutputId, output::NetworkOutput>,
