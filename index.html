@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player that syncs multi-axis funscripts with videos and games.">
+        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player, with experimental macOS support, that syncs multi-axis funscripts with videos and games.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "searchindex-9df38565.js";
+            window.path_to_searchindex_js = "searchindex-657943b2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6a66b04b.js"></script>
@@ -185,7 +185,7 @@
 <img src="images/icon.svg" alt="" width="88" height="88">
 <h1>RustyFunPlayer</h1>
 
-<p class="tagline">Make your device move in sync with videos and games, on Linux.</p>
+<p class="tagline">Make your device move in sync with videos and games, on Linux, and experimentally on macOS.</p>
 
 <p class="cta">
 <a class="button primary" href="getting-started/install.html">Install</a>
@@ -216,6 +216,11 @@
 <pre><code class="language-sh">bash -c 'set -eu; t=$(mktemp); trap "rm -f -- \"\$t\"" EXIT; curl -fLSs --retry 3 --connect-timeout 20 --max-time 120 --proto "=https" --proto-redir "=https" https://faplandpartydev.github.io/RustyFunPlayer/install/install.sh -o "$t"; bash "$t" nixos'
 </code></pre>
 <p>The commands download and execute <a href="install/install.sh">this installer</a>. See <a href="getting-started/install.html#one-line-installers">requirements, install paths, and update behavior</a> before running.</p>
+<p><strong>macOS</strong> (experimental, untested on real Macs; needs <a href="https://brew.sh">Homebrew</a>):</p>
+<pre><code class="language-sh">brew tap faplandpartydev/rustyfunplayer https://github.com/FapLandPartyDev/RustyFunPlayer
+brew install --cask faplandpartydev/rustyfunplayer/rustyfunplayer
+</code></pre>
+<p>No Homebrew yet, or never used Terminal? Follow the <a href="getting-started/install.html#macos-experimental-untested">macOS steps</a>. macOS support has only been checked in a virtual machine, so expect bugs.</p>
 <div class="ui-tabs">
 <div class="ui-tab" data-ui="mixer" data-label="Mixer">
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/mixer-overview.png" alt="The mixer interface with a script playing"><span class="img-wrapper"><img src="images/mixer-overview.png" alt="The mixer interface with a script playing"></span></label></p>

@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player that syncs multi-axis funscripts with videos and games.">
+        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player, with experimental macOS support, that syncs multi-axis funscripts with videos and games.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "../searchindex-9df38565.js";
+            window.path_to_searchindex_js = "../searchindex-657943b2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6a66b04b.js"></script>
@@ -182,7 +182,7 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="install"><a class="header" href="#install">Install</a></h1>
-<p>RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working <strong>Vulkan</strong> driver.</p>
+<p>RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working <strong>Vulkan</strong> driver, or macOS 11 or later. macOS support is experimental and untested on real Macs; on a Mac, skip to <a href="#macos-experimental-untested">macOS</a>.</p>
 <h2 id="minimum-requirements"><a class="header" href="#minimum-requirements">Minimum requirements</a></h2>
 <div class="table-wrapper">
 <table>
@@ -232,6 +232,32 @@ sed -e "s|^Exec=.*|Exec=\"$app\"|" -e "/^Exec=/a TryExec=$app" squashfs-root/$id
 cp squashfs-root/$id.svg "$icons/"
 cd - &amp;&amp; rm -r "$tmp"
 </code></pre>
+<h2 id="macos-experimental-untested"><a class="header" href="#macos-experimental-untested">macOS (experimental, untested)</a></h2>
+<blockquote>
+<p><strong>Untested on real Macs.</strong> I do not own a Mac. The macOS build has only been checked in a macOS virtual machine, so expect bugs, especially with real hardware, and please report them.</p>
+</blockquote>
+<p>The repository is a <a href="https://brew.sh">Homebrew</a> tap, so Homebrew installs RustyFunPlayer straight from it.</p>
+<ol>
+<li>
+<p>Install Homebrew if you do not have it yet. Open <strong>Terminal</strong> (Applications → Utilities), run this command and follow its instructions:</p>
+<pre><code class="language-sh">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+</code></pre>
+<p>It may ask for your password and install the Xcode command line tools. At the end it prints commands under <strong>Next steps</strong> that put <code>brew</code> on your PATH; run them, then check with <code>brew --version</code>.</p>
+</li>
+<li>
+<p>Add the tap and install the app:</p>
+<pre><code class="language-sh">brew tap faplandpartydev/rustyfunplayer https://github.com/FapLandPartyDev/RustyFunPlayer
+brew install --cask faplandpartydev/rustyfunplayer/rustyfunplayer
+</code></pre>
+<p>The tap clones the whole repository, a few hundred MB. Homebrew warns that the cask has no checksum; that is expected.</p>
+</li>
+<li>
+<p>Start <strong>RustyFunPlayer</strong> from Applications or Launchpad.</p>
+</li>
+</ol>
+<p>Update with <code>brew update &amp;&amp; brew upgrade --cask rustyfunplayer</code>; <code>brew uninstall --zap --cask rustyfunplayer</code> also removes the settings in <code>~/Library/Application Support/RustyFunPlayer</code>.</p>
+<p>Without Homebrew, download <code>RustyFunPlayer-aarch64.dmg</code> (Apple silicon) or <code>RustyFunPlayer-x86_64.dmg</code> (Intel) from the <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/releases">releases page</a>, drag the app into <strong>Applications</strong>, and on the first launch allow it under <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, because it has no Apple Developer ID.</p>
+<p>macOS asks for <strong>Input Monitoring</strong> when you first capture a keyboard or mouse shortcut, and for <strong>Local Network</strong> access when Funlink looks for apps and devices on your network. USB serial devices appear as <code>/dev/cu.*</code> and need no extra permission. The <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/MACOS.md">macOS guide</a> covers devices, the menu bar item and Home Manager on macOS.</p>
 <h2 id="nixos-flake"><a class="header" href="#nixos-flake">NixOS (flake)</a></h2>
 <p>Add the flake input and the module in <code>flake.nix</code>:</p>
 <pre><code class="language-nix">{

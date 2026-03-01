@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player that syncs multi-axis funscripts with videos and games.">
+        <meta name="description" content="User guide for RustyFunPlayer, a native Linux player, with experimental macOS support, that syncs multi-axis funscripts with videos and games.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "searchindex-9df38565.js";
+            window.path_to_searchindex_js = "searchindex-657943b2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6a66b04b.js"></script>
@@ -184,7 +184,7 @@
                         <h1 id="faq"><a class="header" href="#faq">FAQ</a></h1>
 <h2 id="platforms"><a class="header" href="#platforms">Platforms</a></h2>
 <h3 id="is-there-a-macos-build"><a class="header" href="#is-there-a-macos-build">Is there a macOS build?</a></h3>
-<p>Not yet. The code is technically portable to macOS, but I do not own a Mac and cannot test or verify a build. If you have one and want to help, see <a href="contributing.html">Contributing</a>.</p>
+<p>Yes, but it is experimental and untested on real Macs. I do not own a Mac: the build has only been checked in a macOS virtual machine. Install it with Homebrew as described under <a href="getting-started/install.html#macos-experimental-untested">Install → macOS</a>. If you have a Mac and run into problems, please report them; see <a href="contributing.html">Contributing</a>.</p>
 <h3 id="is-there-a-windows-build"><a class="header" href="#is-there-a-windows-build">Is there a Windows build?</a></h3>
 <p>No, and please do not publish one. On Windows, use the original <a href="https://github.com/Yoooi0/MultiFunPlayer">MultiFunPlayer</a> and consider <a href="https://patreon.com/Yoooi">supporting its author</a>. A Windows build would be possible code-wise, but it would only draw users away from the original.</p>
 <h3 id="android-or-ios"><a class="header" href="#android-or-ios">Android or iOS?</a></h3>
@@ -195,7 +195,7 @@
 <p>Both, natively. Wayland compositors decide window placement; see <a href="troubleshooting.html#window-placement-on-wayland">Troubleshooting</a>.</p>
 <h2 id="the-project"><a class="header" href="#the-project">The project</a></h2>
 <h3 id="is-this-the-official-multifunplayer"><a class="header" href="#is-this-the-official-multifunplayer">Is this the official MultiFunPlayer?</a></h3>
-<p>No. RustyFunPlayer is an independent, unofficial Linux rewrite. Yoooi, the author of MultiFunPlayer, is not involved. Report RustyFunPlayer bugs <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/issues">here</a>, never to the original project.</p>
+<p>No. RustyFunPlayer is an independent, unofficial rewrite for Linux, with experimental macOS support. Yoooi, the author of MultiFunPlayer, is not involved. Report RustyFunPlayer bugs <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/issues">here</a>, never to the original project.</p>
 <h3 id="was-it-made-with-ai"><a class="header" href="#was-it-made-with-ai">Was it made with AI?</a></h3>
 <p>Yes. AI tools were used extensively during development. For behavior inherited from MultiFunPlayer, the project uses tests that compare against the public 1.32.1 reference. See the <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/PROVENANCE.md">provenance notes</a>.</p>
 <p>The documentation was also generated with AI assistance and has been thoroughly proofread, but errors or omissions may remain.</p>
