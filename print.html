@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "searchindex-32d21bb9.js";
+            window.path_to_searchindex_js = "searchindex-9df38565.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6a66b04b.js"></script>
@@ -366,6 +366,21 @@
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="install-1"><a class="header" href="#install-1">Install</a></h1>
 <p>RustyFunPlayer needs a Linux desktop (Wayland or X11) with a working <strong>Vulkan</strong> driver.</p>
+<h2 id="minimum-requirements"><a class="header" href="#minimum-requirements">Minimum requirements</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>Needed</th></tr>
+</thead>
+<tbody>
+<tr><td>CPU</td><td>x86_64</td></tr>
+<tr><td>Desktop</td><td>Wayland or X11</td></tr>
+<tr><td>C library (AppImage)</td><td>glibc 2.35 or newer; check with <code>ldd --version</code></td></tr>
+<tr><td>Graphics</td><td>A Vulkan driver: <code>mesa-vulkan-drivers</code> on Ubuntu, Mint, Debian and Fedora, <code>vulkan-radeon</code> or <code>vulkan-intel</code> on Arch, or the NVIDIA driver</td></tr>
+</tbody>
+</table>
+</div>
+<p>The AppImage was tested on Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 41 and 43, openSUSE Tumbleweed and Arch Linux. Releases with an older glibc, such as Ubuntu 20.04 or Debian 11, are not supported.</p>
 <h2 id="recommended-step-by-step-installation"><a class="header" href="#recommended-step-by-step-installation">Recommended: step-by-step installation</a></h2>
 <p>Follow the steps below for an AppImage, or use the <a href="#nixos-flake">NixOS</a> / <a href="#home-manager-flake">Home Manager</a> modules for a declarative install. These are the recommended installation methods: they let you review each step and configure device access.</p>
 <p>For a quick alternative, see the <a href="#one-line-installers">one-line installers</a>.</p>
@@ -2547,6 +2562,7 @@ bind = CTRL, F9, global, io.github.faplandpartydev.RustyFunPlayer:key-CTRL-F9
 <li>Check that <code>vulkaninfo --summary</code> lists your GPU. Install your distribution’s Vulkan driver (<code>mesa-vulkan-drivers</code>, <code>vulkan-radeon</code>, <code>vulkan-intel</code>, or the NVIDIA driver).</li>
 <li>On non-NixOS systems running the Nix package, use <a href="https://github.com/nix-community/nixGL">nixGL</a> or the AppImage.</li>
 <li>Run from a terminal to see the error: <code>rustyfunplayer</code> or <code>~/Applications/RustyFunPlayer.AppImage</code>.</li>
+<li><code>version `GLIBC_2.35' not found</code>: your distribution is older than the <a href="#minimum-requirements">minimum requirements</a>. Upgrade to a newer release of your distribution.</li>
 </ul>
 <h2 id="the-device-does-not-move"><a class="header" href="#the-device-does-not-move">The device does not move</a></h2>
 <p>Check in this order:</p>
