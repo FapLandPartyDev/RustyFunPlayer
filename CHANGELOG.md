@@ -10,3 +10,4 @@
 - **TCode network offers** — devices that announce TCode over UDP, TCP or WebSocket get a one-click **Connect** card.
 - **Doctor** — shows whether Funlink listens on the local network, how many apps and devices it hears, and what to do when it cannot listen.
 - **TCode v0.4 example device** and an SR6 emulator that can announce itself with `--funlink`.
+- **Safety notice** — the Information dialog and the documentation home page explain how to set safe limits, how to stop at any time, and that you use the app at your own risk.

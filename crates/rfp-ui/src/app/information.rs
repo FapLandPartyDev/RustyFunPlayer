@@ -24,6 +24,31 @@ pub(super) fn notes() -> [String; 3] {
     ]
 }
 
+/// The safety notice: its title, an introduction and each point as a bold
+/// lead sentence followed by its explanation.
+pub(super) fn safety() -> (String, String, [(String, String); 4]) {
+    let tr = tr();
+    (
+        tr.msg_about_safety_title(),
+        tr.msg_about_safety_intro(),
+        [
+            (
+                tr.msg_about_safety_limits_lead(),
+                tr.msg_about_safety_limits(),
+            ),
+            (tr.msg_about_safety_stop_lead(), tr.msg_about_safety_stop()),
+            (
+                tr.msg_about_safety_liability_lead(),
+                tr.msg_about_safety_liability(),
+            ),
+            (
+                tr.msg_about_safety_warranty_lead(),
+                tr.msg_about_safety_warranty(),
+            ),
+        ],
+    )
+}
+
 /// Links of the original application, with their label, icon, address,
 /// classic button width and description. None of them belongs to this port.
 /// Its documentation and repository stay out so bugs of this port are not
@@ -97,19 +122,23 @@ pub(super) fn open(window: &mut gpui::Window, cx: &mut gpui::App) {
         });
         return;
     }
-    window.open_modal(cx, |dialog, _, _| {
+    window.open_modal(cx, |dialog, window, _| {
+        let max_height = super::ui::plugins::max_height(window);
         dialog
             .accessibility_label(tr().msg_about_information())
             .centered()
             .width(px(490.0))
             .p(px(0.0))
             .close_button(false)
-            .child(content())
+            .child(content(max_height))
     });
 }
 
-fn content() -> impl IntoElement {
+fn content(max_height: gpui::Pixels) -> impl IntoElement {
     let details = div()
+        .id("information-body")
+        .max_h(max_height)
+        .overflow_y_scroll()
         .p(px(20.0))
         .flex()
         .flex_col()
@@ -188,6 +217,8 @@ fn content() -> impl IntoElement {
                 .font_weight(FontWeight::MEDIUM)
                 .children(notes()),
         )
+        .child(separator())
+        .child(safety_section())
         .child(
             div()
                 .mt(px(16.0))
@@ -208,6 +239,31 @@ fn content() -> impl IntoElement {
         .accessibility_label(tr().msg_common_close())
         .on_click(|_, window, cx| window.close_dialog(cx)),
     )
+}
+
+fn safety_section() -> gpui::Div {
+    let (title, intro, points) = safety();
+    div()
+        .flex()
+        .flex_col()
+        .gap(px(8.0))
+        .text_center()
+        .text_size(px(13.0))
+        .line_height(px(17.0))
+        .child(
+            div()
+                .text_size(px(17.0))
+                .font_weight(FontWeight::BOLD)
+                .child(title),
+        )
+        .child(intro)
+        .children(points.map(|(lead, body)| {
+            div()
+                .flex()
+                .flex_col()
+                .child(div().font_weight(FontWeight::BOLD).child(lead))
+                .child(body)
+        }))
 }
 
 fn separator() -> gpui::Div {

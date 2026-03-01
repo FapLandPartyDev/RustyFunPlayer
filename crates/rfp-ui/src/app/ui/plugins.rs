@@ -53,7 +53,7 @@ fn content_below(scroll: &gpui::ScrollHandle) -> bool {
 /// The information dialog's content; the text is the classic dialog's.
 pub(in crate::app) fn about(window: &mut gpui::Window, cx: &mut App) -> Div {
     use crate::app::information::{
-        BUILD, docs_link, links, links_caption, notes, port_caption, port_link,
+        BUILD, docs_link, links, links_caption, notes, port_caption, port_link, safety,
     };
     let scheme = Style::get(cx).scheme;
     let scroll = window
@@ -189,7 +189,48 @@ pub(in crate::app) fn about(window: &mut gpui::Window, cx: &mut App) -> Div {
                         .text_color(scheme.on_surface_variant.hsla())
                         .child(note)
                 })),
-        );
+        )
+        .child({
+            let (title, intro, points) = safety();
+            material::card(3, cx)
+                .flex()
+                .flex_col()
+                .gap(px(10.0))
+                .p(px(16.0))
+                .mb(px(4.0))
+                .border_1()
+                .border_color(scheme.outline_variant.hsla())
+                .child(
+                    Type::LabelLarge
+                        .apply(div())
+                        .text_color(scheme.on_surface.hsla())
+                        .child(title),
+                )
+                .child(
+                    Type::BodyMedium
+                        .apply(div())
+                        .text_color(scheme.on_surface_variant.hsla())
+                        .child(intro),
+                )
+                .children(points.map(|(lead, body)| {
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(2.0))
+                        .child(
+                            Type::LabelMedium
+                                .apply(div())
+                                .text_color(scheme.on_surface.hsla())
+                                .child(lead),
+                        )
+                        .child(
+                            Type::BodyMedium
+                                .apply(div())
+                                .text_color(scheme.on_surface_variant.hsla())
+                                .child(body),
+                        )
+                }))
+        });
     div()
         .flex()
         .flex_col()

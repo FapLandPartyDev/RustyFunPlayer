@@ -157,3 +157,12 @@ One Linux laptop ran MultiFunPlayer 1.32.1 under Wine 11 and RustyFunPlayer on n
 Bugs may remain. I have mostly verified OSR device playback connected to FapLand, EDI, IVE and the web. These workflows are the most likely to work in practice. The rest has local tests, but has not had extensive real-world usage testing.
 
 The documentation was generated with AI assistance and has been thoroughly proofread, but errors or omissions may remain.
+
+## Safety and disclaimer
+
+RustyFunPlayer moves physical devices. Read this before you connect one.
+
+- **Set limits before you start.** Before your first session, set each axis's [output range, speed limit and auto-home position](axes.md) to values you are comfortable with, then begin with gentle scripts.
+- **Stop as soon as anything feels wrong.** You can pause playback, disconnect the output or close RustyFunPlayer at any moment. Do not count on a script, plugin or remote control to stop the device for you.
+- **Use it at your own risk.** By using RustyFunPlayer, you accept sole responsibility for your own safety and for how every connected device behaves. Its author is not liable for any injury, damage or other harm of any kind that results from using or misusing it.
+- **No warranty.** RustyFunPlayer is provided as is, without any warranty, as stated in its [AGPL-3.0 license](https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/LICENSE.md).

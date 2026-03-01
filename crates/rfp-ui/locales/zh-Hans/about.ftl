@@ -21,3 +21,16 @@ about-port-github-button = 本移植版的 GitHub 源码
 about-port-docs-button = 文档
 about-port-docs-label = 打开 RustyFunPlayer 文档
 about-port-docs-description = 本移植版的使用指南：安装、来源、输出、设置与故障排除。
+
+## “信息”对话框中的安全须知。
+
+about-safety-title = 安全须知与免责声明
+about-safety-intro = RustyFunPlayer 会驱动实体设备。连接设备前请先阅读以下内容。
+about-safety-limits-lead = 开始前先设定限制。
+about-safety-limits = 首次使用前，请把每个轴的输出范围、速度限制和自动归位位置设为你感到舒适的值，并从温和的脚本开始。
+about-safety-stop-lead = 一旦感到不适，立即停止。
+about-safety-stop = 你随时可以暂停播放、断开输出或关闭 RustyFunPlayer。不要依赖脚本、插件或远程控制来替你停止设备。
+about-safety-liability-lead = 风险自负。
+about-safety-liability = 使用 RustyFunPlayer 即表示你对自身安全以及每台已连接设备的行为承担全部责任。作者不对因使用或误用本软件而造成的任何伤害、损坏或其他任何形式的损失承担责任。
+about-safety-warranty-lead = 不提供任何担保。
+about-safety-warranty = RustyFunPlayer 按“原样”提供，不附带任何担保，详见其 AGPL-3.0 许可证。
