@@ -874,7 +874,7 @@ impl Render for Popover {
             return div().into_any_element();
         };
         let player = player.read(cx);
-        // A glyph still turning around needs frames after playback settles.
+        // A glyph still fading needs frames after playback settles.
         if self
             .headings
             .step(player.axes.iter().map(|axis| axis.state.speed))

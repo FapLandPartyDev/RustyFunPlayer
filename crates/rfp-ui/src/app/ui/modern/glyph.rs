@@ -54,25 +54,19 @@ impl Glyph {
     }
 }
 
-/// Which way a glyph points. Ring arrows ease between frames so a change of
-/// direction moves the head across instead of flipping it; straight arrows
-/// flip at once. A still axis keeps its last direction, so speed noise near
-/// a stroke's turning point cannot make either flicker.
+/// Which way a glyph points. Arrows flip at once when the direction changes,
+/// so fast strokes never show them spinning. A still axis keeps its last
+/// direction, so speed noise near a stroke's turning point cannot make it
+/// flicker.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(in crate::app::ui) struct Heading {
-    /// How far the arrow has turned from pointing toward 1 (0) to pointing
-    /// toward 0 (1).
-    turn: f32,
     /// 1 once the axis last moved toward 0.
-    target: f32,
+    backward: f32,
     /// How much the glyph shows motion, from 0 when still to 1 when moving.
     activity: f32,
 }
 
 impl Heading {
-    /// Seconds a full change of direction takes; short enough that the
-    /// arrow never trails the motion noticeably.
-    const TURN: f32 = 0.12;
     /// Seconds the glyph takes to brighten or dim most of the way.
     const FADE: f32 = 0.1;
 
@@ -83,22 +77,14 @@ impl Heading {
         // Only clear motion picks a direction; a still axis has none to
         // show, so the arrow keeps the last one, dimmed.
         if moving {
-            self.target = if velocity > 0.0 { 0.0 } else { 1.0 };
+            self.backward = if velocity > 0.0 { 0.0 } else { 1.0 };
         }
-        let reach = elapsed / Self::TURN;
-        self.turn += (self.target - self.turn).clamp(-reach, reach);
         let wanted = if moving { 1.0 } else { 0.0 };
         self.activity += (wanted - self.activity) * (1.0 - (-elapsed / Self::FADE).exp());
         if (wanted - self.activity).abs() < 0.01 {
             self.activity = wanted;
         }
-        self.turn != self.target || self.activity != wanted
-    }
-
-    /// The turn eased in and out, from 0 to 1.
-    fn eased(self) -> f32 {
-        let t = self.turn.clamp(0.0, 1.0);
-        t * t * (3.0 - 2.0 * t)
+        self.activity != wanted
     }
 }
 
@@ -276,8 +262,8 @@ fn arrow(camera: &Camera, center: Vec3, direction: Vec3, color: Hsla, faces: &mu
 }
 
 /// A ring arrow turning around `axis`, rotated to `angle`, with its head at
-/// the end that leads in the direction of travel. While `backward` goes from
-/// 0 to 1 the head shrinks at the forward end and grows at the other.
+/// the end that leads in the direction of travel: the forward end while
+/// `backward` is 0, the other end while it is 1.
 fn ring_arrow(
     camera: &Camera,
     axis: Vec3,
@@ -369,7 +355,7 @@ fn paint(frame: Frame, bounds: Bounds<Pixels>, window: &mut Window) {
     let color = frame
         .color
         .opacity(0.6 + 0.4 * frame.heading.activity.clamp(0.0, 1.0));
-    let backward = frame.heading.eased();
+    let backward = frame.heading.backward;
     let mut faces = Vec::new();
     match frame.glyph {
         Glyph::Linear(direction) => {
@@ -381,8 +367,7 @@ fn paint(frame: Frame, bounds: Bounds<Pixels>, window: &mut Window) {
                 Direction::Lateral => 0.9,
             };
             let center = scale(unit, (frame.value - 0.5) * travel);
-            // Straight arrows flip at once when the direction changes.
-            let pointing = scale(unit, 1.0 - 2.0 * frame.heading.target);
+            let pointing = scale(unit, 1.0 - 2.0 * backward);
             // A shadow line along the axis shows the whole travel.
             if direction != Direction::Vertical {
                 line(
@@ -483,14 +468,14 @@ mod tests {
     }
 
     #[test]
-    fn heading_turns_around_gradually() {
+    fn heading_flips_at_once() {
         let mut heading = Heading::default();
-        assert!(heading.step(1.0, 0.05));
-        assert_eq!(heading.turn, 0.0);
-        heading.step(-1.0, Heading::TURN / 2.0);
-        assert!((heading.turn - 0.5).abs() < 1e-5);
-        heading.step(-1.0, Heading::TURN);
-        assert_eq!(heading.turn, 1.0);
+        assert!(heading.step(1.0, 0.0));
+        assert_eq!(heading.backward, 0.0);
+        heading.step(-1.0, 0.0);
+        assert_eq!(heading.backward, 1.0);
+        heading.step(1.0, 0.0);
+        assert_eq!(heading.backward, 0.0);
     }
 
     #[test]
@@ -499,7 +484,7 @@ mod tests {
         heading.step(-1.0, 1.0);
         for velocity in [0.0, STILL / 2.0, -STILL / 2.0, STILL / 3.0] {
             heading.step(velocity, 1.0);
-            assert_eq!(heading.turn, 1.0);
+            assert_eq!(heading.backward, 1.0);
         }
         assert!(!heading.step(0.0, 1.0));
         assert_eq!(heading.activity, 0.0);
