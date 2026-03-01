@@ -1255,6 +1255,13 @@ impl Player {
                         ),
                 )
                 .child(div().flex_1().min_w(px(10.0)))
+                .children(self.ive_script_source(source).map(|site| {
+                    div()
+                        .id("ive-script-source")
+                        .truncate()
+                        .text_color(rgb(colors::SECONDARY_TEXT))
+                        .child(tr().msg_source_ive_script_from(&site))
+                }))
                 .children(peer.map(|peer| {
                     let linked = match peer.version.as_deref() {
                         Some(version) => {

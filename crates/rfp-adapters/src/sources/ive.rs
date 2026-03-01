@@ -574,7 +574,7 @@ impl Shared {
             .get(url)
             .map(|entry| entry.scripts.clone());
         if let Some(scripts) = found.or_else(|| self.store.load(url).map(|entry| entry.scripts)) {
-            self.feed.load(video, scripts);
+            self.feed.load(video, url, scripts);
             return;
         }
         // Until the page's other axes arrive, the loaded script alone.
@@ -590,7 +590,7 @@ impl Shared {
             "actions".into(),
             message.get("actions").cloned().unwrap_or(Value::Null),
         );
-        self.feed.load(video, split_axes(base, suffix, script));
+        self.feed.load(video, url, split_axes(base, suffix, script));
     }
 
     /// Finds the scripts that share the video of the script at `url`, reads
@@ -659,7 +659,7 @@ impl Shared {
         let _ = tokio::task::spawn_blocking(move || store.save(&saved)).await;
         let current = lock(&self.loaded).as_deref() == Some(url.as_str());
         if current && let Some(media) = self.feed.media() {
-            self.feed.load(&media, entry.scripts.clone());
+            self.feed.load(&media, &url, entry.scripts.clone());
         }
         let mut found = lock(&self.found);
         if found.len() >= REMEMBERED {

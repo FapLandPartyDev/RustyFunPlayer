@@ -24,6 +24,8 @@ const BACKLOG: usize = 256;
 #[derive(Debug)]
 struct State {
     media: Option<String>,
+    /// Where the Companion loaded the script from, such as its URL.
+    source: Option<String>,
     scripts: BTreeMap<String, Map<String, Value>>,
     playing: bool,
     /// Seconds at `at`.
@@ -59,6 +61,7 @@ impl Default for Feed {
         Self {
             state: Mutex::new(State {
                 media: None,
+                source: None,
                 scripts: BTreeMap::new(),
                 playing: false,
                 time: 0.0,
@@ -88,8 +91,9 @@ impl Feed {
         self.lock().media.clone()
     }
 
-    /// Loads `path` with `scripts`, replacing every script of the last video.
-    pub fn load(&self, path: &str, scripts: Vec<(String, Map<String, Value>)>) {
+    /// Loads `path` with `scripts` from `source`, replacing every script of
+    /// the last video.
+    pub fn load(&self, path: &str, source: &str, scripts: Vec<(String, Map<String, Value>)>) {
         let mut state = self.lock();
         let changed = state.media.as_deref() != Some(path);
         if changed {
@@ -98,6 +102,10 @@ impl Feed {
             state.time = 0.0;
             state.at = Instant::now();
             self.send(event("media_change", json!({ "path": path })));
+        }
+        if changed || state.source.as_deref() != Some(source) {
+            state.source = Some(source.to_owned());
+            self.send(event("script_source", json!({ "url": source })));
         }
         let names: Vec<&String> = scripts.iter().map(|(name, _)| name).collect();
         let removed: Vec<String> = state
@@ -137,6 +145,7 @@ impl Feed {
             return;
         }
         state.media = None;
+        state.source = None;
         state.scripts.clear();
         state.playing = false;
         self.send(event("project_change", json!({})));
@@ -185,6 +194,9 @@ impl Feed {
         let mut snapshot = Vec::new();
         if let Some(media) = &state.media {
             snapshot.push(event("media_change", json!({ "path": media })));
+            if let Some(source) = &state.source {
+                snapshot.push(event("script_source", json!({ "url": source })));
+            }
             for (name, script) in &state.scripts {
                 snapshot.push(event(
                     "funscript_change",

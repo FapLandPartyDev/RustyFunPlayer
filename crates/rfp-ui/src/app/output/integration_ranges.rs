@@ -1,6 +1,10 @@
 //! Output travel ranges remembered for each media integration.
 use super::*;
-use crate::app::settings::{IntegrationOutputRange, RangeProfile, SourceKind};
+use crate::app::settings::{
+    IntegrationMotionProviders, IntegrationOutputRange, RangeProfile, SourceKind,
+};
+use rfp_adapters::playback::PlaybackAction;
+use rfp_core::playback::{AxisControl, providers::ProviderBank};
 use std::collections::BTreeMap;
 
 impl Player {
@@ -47,6 +51,56 @@ impl Player {
         profiles
     }
 
+    fn capture_integration_motion_providers(&self) -> IntegrationMotionProviders {
+        self.axes
+            .iter()
+            .map(|axis| (axis.id, axis.settings.selected_motion_provider.clone()))
+            .collect()
+    }
+
+    pub(in crate::app) fn saved_integration_motion_providers(
+        &self,
+    ) -> BTreeMap<RangeProfile, IntegrationMotionProviders> {
+        let mut profiles = self.integration_motion_providers.clone();
+        if self.per_integration_device_range
+            && let Some(profile) = self.range_source.clone()
+        {
+            profiles.insert(profile, self.capture_integration_motion_providers());
+        }
+        profiles
+    }
+
+    /// Selects the motion providers `profile` last used. An axis it never
+    /// saw keeps its provider, and a provider this version does not know is
+    /// ignored.
+    fn restore_integration_motion_providers(
+        &mut self,
+        profile: &RangeProfile,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(providers) = self.integration_motion_providers.get(profile).cloned() else {
+            return;
+        };
+        for axis in self.axes.iter().map(|axis| axis.id).collect::<Vec<_>>() {
+            let Some(provider) = providers.get(&axis) else {
+                continue;
+            };
+            if provider
+                .as_deref()
+                .is_some_and(|name| ProviderBank::recognized_name(Some(name)).is_none())
+            {
+                continue;
+            }
+            self.playback_command(
+                PlaybackAction::AxisControl {
+                    axis,
+                    control: AxisControl::SelectMotionProvider(provider.clone()),
+                },
+                cx,
+            );
+        }
+    }
+
     pub(in crate::app) fn set_per_integration_device_range(
         &mut self,
         enabled: bool,
@@ -58,6 +112,7 @@ impl Player {
         }
         if !enabled {
             self.integration_device_ranges = self.saved_integration_device_ranges();
+            self.integration_motion_providers = self.saved_integration_motion_providers();
         }
         self.per_integration_device_range = enabled;
         self.range_source = None;
@@ -77,11 +132,13 @@ impl Player {
             return;
         }
         self.integration_device_ranges = self.saved_integration_device_ranges();
+        self.integration_motion_providers = self.saved_integration_motion_providers();
         let ranges = self
             .integration_device_ranges
             .entry(profile.clone())
             .or_default()
             .clone();
+        self.restore_integration_motion_providers(&profile, cx);
         self.range_source = Some(profile);
         for output in ranges {
             for (axis, range) in output.axes {

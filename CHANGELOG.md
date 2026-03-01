@@ -1,5 +1,16 @@
 # What's New
 
+## v0.1.2
+
+### New
+
+- **Motion without a script per source** — with **Per integration device range** on, each source and EDI game also remembers what every axis does without a script, such as **No motion** or **Random**, and restores it when it connects.
+- **IVE script source** — while IVE is connected, its source shows where the loaded script came from, for example **Script from discuss.eroscripts.com**.
+
+### Fixed
+
+- **FapTap scripts** — FapTap videos in the Web source load their script again. FapTap now hands scripts only to visitors of its watch pages.
+
 ## v0.1.1
 
 ### New

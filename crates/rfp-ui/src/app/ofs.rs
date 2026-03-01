@@ -39,6 +39,8 @@ pub(super) struct OfsPanel {
     pub path: SharedString,
     /// The FapLand peer that answered the native hello on this connection.
     pub peer: Option<NativePeer>,
+    /// Where the IVE bridge says the loaded script came from, such as its URL.
+    pub script_source: Option<SharedString>,
     /// The endpoint of the open connection; editing the settings does not
     /// change it.
     pub connected: Option<String>,
@@ -55,6 +57,7 @@ impl OfsPanel {
             port: cx.new(|cx| InputState::new(window, cx).default_value(port.to_owned())),
             path: path.to_owned().into(),
             peer: None,
+            script_source: None,
             connected: None,
             settings,
         }
@@ -301,6 +304,7 @@ impl Player {
                             // FapLand answers the hello below with its own;
                             // other peers ignore it and stay plain OFS.
                             panel.peer = None;
+                            panel.script_source = None;
                         }
                         this.invalidate_script_loads();
                         this.pending_media = None;
@@ -376,6 +380,20 @@ impl Player {
                         }
                         continue;
                     }
+                    Some(OfsEvent::ScriptSource(url)) => {
+                        let current = this.update(cx, |this, cx| {
+                            let current = this.generation == generation;
+                            if current && let Some(panel) = this.ofs.get_mut(&id) {
+                                panel.script_source = Some(url.into());
+                                cx.notify();
+                            }
+                            current
+                        });
+                        if current.ok() != Some(true) {
+                            return;
+                        }
+                        continue;
+                    }
                     Some(OfsEvent::SetRange(request)) => {
                         let current = Self::update_desktop(&this, cx, |this, window, cx| {
                             let current = this.generation == generation;
@@ -406,9 +424,15 @@ impl Player {
                         | OfsEvent::RemoveScript { .. }
                         | OfsEvent::AppendScript { .. }
                 );
-                let prepared = this.update(cx, |this, _| {
+                let prepared = this.update(cx, |this, cx| {
                     if this.generation != generation {
                         return None;
+                    }
+                    if (path_barrier.is_some() || matches!(event, OfsEvent::Reset))
+                        && let Some(panel) = this.ofs.get_mut(&id)
+                        && panel.script_source.take().is_some()
+                    {
+                        cx.notify();
                     }
                     if path_barrier.is_some() || matches!(event, OfsEvent::Reset) {
                         this.media_epoch = this.media_epoch.wrapping_add(1);
@@ -584,6 +608,78 @@ fn presentation_event(event: &OfsEvent, force_seek: bool) -> Option<MediaEvent> 
         | OfsEvent::RemoveScript { .. }
         | OfsEvent::AppendScript { .. }
         | OfsEvent::Peer(_)
-        | OfsEvent::SetRange(_) => return None,
+        | OfsEvent::SetRange(_)
+        | OfsEvent::ScriptSource(_) => return None,
     })
+}
+
+impl Player {
+    /// Where the script of the connected IVE source came from: the site that
+    /// served it, or its file name.
+    pub(in crate::app) fn ive_script_source(&self, source: SourceId) -> Option<SharedString> {
+        if source.kind != SourceKind::Ive
+            || self.current_source != Some(source)
+            || self.connection != Connection::Connected
+        {
+            return None;
+        }
+        let url = self.ofs.get(&source)?.script_source.as_ref()?;
+        Some(script_site(url).into())
+    }
+}
+
+/// The host of a web script without `www.`, or else the last part of its
+/// address.
+fn script_site(url: &str) -> String {
+    let web = ["https://", "http://"].into_iter().find_map(|scheme| {
+        url.get(..scheme.len())
+            .filter(|prefix| prefix.eq_ignore_ascii_case(scheme))
+            .map(|_| &url[scheme.len()..])
+    });
+    if let Some(rest) = web {
+        let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+        let host = authority.rsplit('@').next().unwrap_or_default();
+        let host = if host.starts_with('[') {
+            host.split_inclusive(']').next().unwrap_or(host)
+        } else {
+            host.split(':').next().unwrap_or(host)
+        };
+        let host = host.strip_prefix("www.").unwrap_or(host);
+        if !host.is_empty() {
+            return host.to_owned();
+        }
+    }
+    url.split(['?', '#'])
+        .next()
+        .unwrap_or(url)
+        .rsplit(['/', '\\'])
+        .find(|part| !part.is_empty())
+        .unwrap_or(url)
+        .to_owned()
+}
+
+#[cfg(test)]
+mod script_site_tests {
+    use super::script_site;
+
+    #[test]
+    fn script_sources_show_their_site_or_file() {
+        assert_eq!(
+            script_site("https://www.discuss.eroscripts.com/uploads/a.funscript"),
+            "discuss.eroscripts.com"
+        );
+        assert_eq!(
+            script_site("http://127.0.0.1:8080/a.funscript"),
+            "127.0.0.1"
+        );
+        assert_eq!(
+            script_site("file:///home/me/Video.funscript"),
+            "Video.funscript"
+        );
+        assert_eq!(
+            script_site("C:\\Scripts\\Video.funscript"),
+            "Video.funscript"
+        );
+        assert_eq!(script_site("HTTPS://user@[::1]:9/a"), "[::1]");
+    }
 }

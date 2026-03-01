@@ -18,8 +18,8 @@ workspace = true
 ignored = ["icu_provider"]
 
 [dependencies]
-rfp-core = { path = "../rfp-core", version = "=0.1.1" }
-rfp-adapters = { path = "../rfp-adapters", version = "=0.1.1" }
+rfp-core = { path = "../rfp-core", version = "=0.1.2" }
+rfp-adapters = { path = "../rfp-adapters", version = "=0.1.2" }
 gpui.workspace = true
 gpui-platform.workspace = true
 gpui-component.workspace = true

@@ -56,7 +56,7 @@ AppImage only; the Nix package never updates itself.
 
 | Setting | What it does | Nix key |
 | --- | --- | --- |
-| **Per integration device range** | Save output limits per source or game and restore them when it connects. | `per_integration_device_range` |
+| **Per integration device range** | Save output limits and the motion each axis plays without a script (such as **No motion** or **Random**) per source or game, and restore them when it connects. | `per_integration_device_range` |
 | **Enable MCP** | Let MCP clients control the app. See [MCP](#mcp). | `mcp_enabled` |
 
 ## MCP

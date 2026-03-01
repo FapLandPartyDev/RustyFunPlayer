@@ -310,6 +310,7 @@ impl Player {
             media_epoch: 0,
             per_integration_device_range: settings.per_integration_device_range,
             integration_device_ranges: settings.integration_device_ranges,
+            integration_motion_providers: settings.integration_motion_providers,
             range_source: None,
             selected_source,
             sources_arranged,
@@ -559,6 +560,7 @@ impl Player {
             mpv_auto_start: self.mpv_source.auto_start(),
             per_integration_device_range: self.per_integration_device_range,
             integration_device_ranges: self.saved_integration_device_ranges(),
+            integration_motion_providers: self.saved_integration_motion_providers(),
             selected_source: self.selected_source.kind,
             selected_source_index: self.selected_source.index,
             source_order: if self.sources_arranged {

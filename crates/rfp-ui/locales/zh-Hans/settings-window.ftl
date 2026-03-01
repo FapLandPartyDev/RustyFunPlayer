@@ -23,7 +23,7 @@ settings-section-updates = 更新
 settings-section-connections = 连接
 
 settings-integration-range = 按集成保存设备范围
-settings-integration-range-description = 为每个集成分别保存设备范围，并在连接时自动恢复
+settings-integration-range-description = 为每个集成分别保存设备范围以及各轴在没有脚本时的运动，并在连接时自动恢复
 settings-always-on-top = 窗口置顶
 settings-always-on-top-description = 让主窗口保持在其他窗口之上
 settings-stacking-compositor = 窗口层叠由合成器控制

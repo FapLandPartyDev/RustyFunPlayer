@@ -63,6 +63,8 @@ impl From<HttpError> for LibraryError {
 pub struct Library {
     base: Url,
     key: Option<header::HeaderValue>,
+    /// A session cookie the library gave, sent back with each request.
+    cookie: Option<header::HeaderValue>,
     client: HttpClient<Full<Bytes>>,
 }
 
@@ -83,6 +85,7 @@ impl Library {
         Ok(Self {
             base,
             key,
+            cookie: None,
             client: HttpClient::https().map_err(LibraryError::Certificates)?,
         })
     }
@@ -188,6 +191,9 @@ impl Library {
         );
         if let Some(key) = &self.key {
             request = request.header("apikey", key.clone());
+        }
+        if let Some(cookie) = &self.cookie {
+            request = request.header(header::COOKIE, cookie.clone());
         }
         if !body.is_empty() {
             request = request.header(header::CONTENT_TYPE, "application/json");

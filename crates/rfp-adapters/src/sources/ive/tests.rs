@@ -326,10 +326,12 @@ async fn bridge_relays_ive_and_offers_every_axis() -> Result<(), Box<dyn std::er
     .into();
     let mut scripts = BTreeSet::new();
     let mut path = None;
+    let mut source = None;
     let mut playing = false;
     while scripts != expected || !playing {
         match timeout(WAIT, events.recv()).await?.ok_or("feed closed")? {
             OfsEvent::Path(media) => path = Some(media),
+            OfsEvent::ScriptSource(url) => source = Some(url),
             OfsEvent::Script { name, contents } => {
                 if name == "Test Video.funscript" && contents["actions"][0]["pos"] == 20 {
                     // The Companion's copy until the page's file arrives.
@@ -345,6 +347,8 @@ async fn bridge_relays_ive_and_offers_every_axis() -> Result<(), Box<dyn std::er
         }
     }
     assert_eq!(path.as_deref(), Some(VIDEO));
+    // The script the Companion loaded names where the set came from.
+    assert_eq!(source, Some(format!("{UPLOADS}/twist.funscript")));
 
     // The Companion saw everything but the bridge's own requests.
     let mut kinds = Vec::new();

@@ -2,7 +2,7 @@
 cask "rustyfunplayer" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.1"
+  version "0.1.2"
   # The release workflow builds the disk images after this file is committed.
   sha256 :no_check
 

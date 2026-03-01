@@ -50,9 +50,19 @@ impl HttpRequest {
     }
 
     /// Writes a complete response with `Connection: close`.
-    pub(crate) async fn reply(mut self, status: &str, body: &str) -> io::Result<()> {
+    pub(crate) async fn reply(self, status: &str, body: &str) -> io::Result<()> {
+        self.reply_with(status, "", body).await
+    }
+
+    /// [`Self::reply`] with extra header lines, each ending in `\r\n`.
+    pub(crate) async fn reply_with(
+        mut self,
+        status: &str,
+        headers: &str,
+        body: &str,
+    ) -> io::Result<()> {
         let response = format!(
-            "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+            "HTTP/1.1 {status}\r\n{headers}Content-Length: {}\r\nConnection: close\r\n\r\n{body}",
             body.len(),
         );
         self.stream.get_mut().write_all(response.as_bytes()).await

@@ -471,7 +471,9 @@ impl Player {
                 };
                 let role = kind_role(source.kind);
                 // A renamed source still says what it is.
-                let detail = if self.source_names.contains_key(&source) {
+                let detail = if let Some(site) = self.ive_script_source(source) {
+                    tr().msg_source_ive_script_from(&site).into()
+                } else if self.source_names.contains_key(&source) {
                     format!("{} · {role}", source.kind.title()).into()
                 } else {
                     role.into()
@@ -1289,9 +1291,11 @@ impl Player {
                                 .child(status_dot(connection_color(summary.connection, &style)))
                                 .child(Type::LabelMedium.apply(div()).child(summary.status())),
                         )
-                        .child(
+                        .child({
+                            let detail = summary.detail.clone();
                             Type::BodySmall
                                 .apply(div())
+                                .id(tile.element_id("modern-tile-detail"))
                                 .min_w_0()
                                 .truncate()
                                 .text_color(if summary.error {
@@ -1299,8 +1303,13 @@ impl Player {
                                 } else {
                                     ink
                                 })
-                                .child(summary.detail.clone()),
-                        ),
+                                .child(summary.detail.clone())
+                                // A long detail, such as a script's site, is cut.
+                                .tooltip(move |window, cx| {
+                                    gpui_component::tooltip::Tooltip::new(detail.clone())
+                                        .build(window, cx)
+                                })
+                        }),
                 )
                 .child(div().flex_1())
                 .child(

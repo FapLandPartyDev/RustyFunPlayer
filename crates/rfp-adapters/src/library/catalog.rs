@@ -237,13 +237,14 @@ pub async fn faptap(
     if super::faptap::video_id(&media).is_none() {
         return Ok(Vec::new());
     }
-    let client = Library::new(super::faptap::ENDPOINT, None)?;
+    let mut client = Library::new(super::faptap::ENDPOINT, None)?;
     let Some(video) = client.faptap_video(&media, context.cancel).await? else {
         return Ok(Vec::new());
     };
     let Some(url) = video.script else {
         return Ok(Vec::new());
     };
+    client.faptap_visit(video.id, context.cancel).await?;
     let name = if video.name.trim().is_empty() {
         format!("{}.funscript", video.id)
     } else {

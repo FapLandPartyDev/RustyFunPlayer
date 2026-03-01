@@ -103,7 +103,9 @@ impl OfsPlayback {
             OfsEvent::RemoveScript { name } => return self.scripts(name, None),
             OfsEvent::AppendScript { name, actions } => return self.append(name, actions),
             // The desktop owner handles the native extension itself.
-            OfsEvent::Peer(_) | OfsEvent::SetRange(_) => return Ok(None),
+            OfsEvent::Peer(_) | OfsEvent::SetRange(_) | OfsEvent::ScriptSource(_) => {
+                return Ok(None);
+            }
         };
         Ok(Some(PlaybackAction::Media(update)))
     }

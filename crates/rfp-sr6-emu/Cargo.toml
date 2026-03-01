@@ -26,8 +26,8 @@ sha1_smol = "1.0"
 socket2 = { version = "0.6", features = ["all"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-rfp-adapters = { path = "../rfp-adapters", version = "=0.1.1" }
-rfp-core = { path = "../rfp-core", version = "=0.1.1" }
+rfp-adapters = { path = "../rfp-adapters", version = "=0.1.2" }
+rfp-core = { path = "../rfp-core", version = "=0.1.2" }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "time", "io-util"] }
 nix = { version = "0.31", default-features = false, features = ["signal"] }
 rustix = { workspace = true, features = ["termios"] }

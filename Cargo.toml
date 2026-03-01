@@ -39,7 +39,7 @@ zbus-secret-service-keyring-store = { path = "vendor/zbus-secret-service-keyring
 edition = "2024"
 rust-version = "1.100"
 license = "AGPL-3.0-or-later"
-version = "0.1.1"
+version = "0.1.2"
 publish = false
 
 [workspace.dependencies]

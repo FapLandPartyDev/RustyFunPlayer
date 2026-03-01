@@ -5719,7 +5719,7 @@ dependencies = [
 
 [[package]]
 name = "rfp-adapters"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
@@ -5760,7 +5760,7 @@ dependencies = [
 
 [[package]]
 name = "rfp-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "criterion",
  "fancy-regex",
@@ -5774,7 +5774,7 @@ dependencies = [
 
 [[package]]
 name = "rfp-detect"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "rfp-adapters",
  "rustix",
@@ -5785,7 +5785,7 @@ dependencies = [
 
 [[package]]
 name = "rfp-sr6-emu"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64 0.22.1",
  "nix 0.31.4",
@@ -5801,7 +5801,7 @@ dependencies = [
 
 [[package]]
 name = "rfp-ui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "accesskit",
  "async-io",

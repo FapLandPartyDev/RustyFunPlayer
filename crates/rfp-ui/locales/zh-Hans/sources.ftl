@@ -50,6 +50,7 @@ source-mpv-endpoint = IPC 端点
 
 source-ofs-linked = 已关联 { $application }
 source-ofs-linked-version = 已关联 { $application } { $version }
+source-ive-script-from = 脚本来自 { $site }
 source-ofs-force-seek-label = 强制跳转：
 source-ofs-force-seek = 强制跳转
 source-ofs-force-seek-help =

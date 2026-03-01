@@ -337,6 +337,8 @@ pub struct Player {
     per_integration_device_range: bool,
     integration_device_ranges:
         BTreeMap<settings::RangeProfile, Vec<settings::IntegrationOutputRange>>,
+    integration_motion_providers:
+        BTreeMap<settings::RangeProfile, settings::IntegrationMotionProviders>,
     range_source: Option<settings::RangeProfile>,
     selected_source: SourceId,
     source_tabs: Vec<SourceId>,

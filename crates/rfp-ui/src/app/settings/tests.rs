@@ -236,6 +236,32 @@ fn integration_device_ranges_round_trip_and_validate() -> Result<(), Box<dyn std
     Ok(())
 }
 
+/// `programs.rustyfunplayer.settings.integration_motion_providers` writes the
+/// same key for NixOS and Home Manager; `null` is no motion.
+#[test]
+fn integration_motion_providers_round_trip() -> Result<(), Box<dyn std::error::Error>> {
+    let settings: DesktopSettings = serde_json::from_value(serde_json::json!({
+        "per_integration_device_range": true,
+        "integration_motion_providers": {
+            "vlc": {"L0": "Random", "R0": null},
+            "edi:post-nut-calamity": {"L0": "Pattern"}
+        }
+    }))?;
+    settings.validate()?;
+    let vlc = &settings.integration_motion_providers[&SourceKind::Vlc.into()];
+    assert_eq!(vlc[&AxisId::STROKE].as_deref(), Some("Random"));
+    assert_eq!(vlc[&"R0".parse::<AxisId>()?], None);
+    let saved = serde_json::to_value(&settings)?;
+    assert!(saved["integration_motion_providers"]["vlc"]["R0"].is_null());
+    assert_eq!(
+        saved["integration_motion_providers"]["edi:post-nut-calamity"]["L0"],
+        "Pattern"
+    );
+    let saved = serde_json::to_value(DesktopSettings::default())?;
+    assert!(saved.get("integration_motion_providers").is_none());
+    Ok(())
+}
+
 #[test]
 fn edi_games_keep_their_own_device_ranges() -> Result<(), Box<dyn std::error::Error>> {
     let settings: DesktopSettings = serde_json::from_value(serde_json::json!({

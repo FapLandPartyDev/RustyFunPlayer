@@ -67,6 +67,10 @@ pub struct DesktopSettings {
     pub mpv_auto_start: bool,
     pub per_integration_device_range: bool,
     pub(super) integration_device_ranges: BTreeMap<RangeProfile, Vec<IntegrationOutputRange>>,
+    /// The motion provider each axis plays without a script, remembered with
+    /// the device ranges of each integration. `null` is no motion.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub(super) integration_motion_providers: BTreeMap<RangeProfile, IntegrationMotionProviders>,
     pub selected_source: SourceKind,
     pub(super) selected_source_index: usize,
     /// Names given to sources in place of their default label.
@@ -198,6 +202,7 @@ impl Default for DesktopSettings {
             mpv_auto_start: true,
             per_integration_device_range: false,
             integration_device_ranges: BTreeMap::new(),
+            integration_motion_providers: BTreeMap::new(),
             selected_source: SourceKind::Mpv,
             selected_source_index: 0,
             source_names: BTreeMap::new(),
@@ -444,6 +449,9 @@ impl SourceInstances {
         Ok(())
     }
 }
+
+/// The motion provider of each axis, or none for no motion.
+pub(super) type IntegrationMotionProviders = BTreeMap<AxisId, Option<String>>;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub(super) struct IntegrationOutputRange {

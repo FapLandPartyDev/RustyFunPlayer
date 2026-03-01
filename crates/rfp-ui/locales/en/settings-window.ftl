@@ -25,7 +25,7 @@ settings-section-updates = Updates
 settings-section-connections = Connections
 
 settings-integration-range = Per integration device range
-settings-integration-range-description = Save device ranges separately for each integration and restore them automatically when connecting
+settings-integration-range-description = Save device ranges and the motion each axis plays without a script separately for each integration, and restore them automatically when connecting
 settings-always-on-top = Always on top
 settings-always-on-top-description = Keep the main window above other windows
 settings-stacking-compositor = The compositor controls window stacking

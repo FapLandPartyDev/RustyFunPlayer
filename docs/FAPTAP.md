@@ -32,8 +32,14 @@ repository reads the video id from that address and asks the public API:
 
 1. `GET https://faptap.net/api/videos/<id>` returns the video with
    `data.script.url`, for example `scripts/<script id>.csv`.
-2. The script is fetched relative to `https://faptap.net/api/assets/`, as the
-   site does. No sign-in is needed.
+2. `HEAD https://faptap.net/v/<id>` visits the watch page, which hands out a
+   `track_token` cookie. FapTap answers script requests without it with HTTP
+   401.
+3. The script is fetched relative to `https://faptap.net/api/assets/`, as the
+   site does, with that cookie. No sign-in is needed.
+
+Some scripts fail on FapTap's own server with HTTP 500, also in a browser on
+faptap.net; their videos play without a script.
 
 The script is either CSV, one `at,pos` action per line in milliseconds and
 percent, or a funscript. Both pass the same reader as local scripts. The script

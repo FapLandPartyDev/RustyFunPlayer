@@ -157,6 +157,9 @@ pub enum OfsEvent {
     Peer(native::NativePeer),
     /// An `ofs-ws-extended` peer asked to move an output's travel range.
     SetRange(native::RangeRequest),
+    /// `script_source` from the IVE bridge: where the loaded script came
+    /// from, such as its URL.
+    ScriptSource(String),
 }
 
 #[derive(Deserialize)]
@@ -209,6 +212,7 @@ fn decode_event(text: &str) -> Option<OfsEvent> {
         "device_hello" => OfsEvent::Peer(native::decode_peer(data, native::Dialect::Current)?),
         "fapland_hello" => OfsEvent::Peer(native::decode_peer(data, native::Dialect::Legacy)?),
         "device_set_range" | "fapland_set_range" => OfsEvent::SetRange(native::decode_range(data)?),
+        "script_source" => OfsEvent::ScriptSource(take_name(data.remove("url"))?),
         _ => return None,
     };
     Some(event)

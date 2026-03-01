@@ -40,6 +40,9 @@ It sends the video's address as the media path and each script by name, for
 example `Video.twist.funscript`, which RustyFunPlayer's IVE source assigns to
 the twist axis. Controls sent to it, such as seeking from RustyFunPlayer, do
 not reach the browser.
+It also sends `script_source` with the URL the Companion loaded the script
+from, and while it is connected the IVE source shows where the script came
+from, such as **Script from discuss.eroscripts.com**.
 
 A browser lets any web page open a WebSocket to a loopback port, and both
 ports tell which video plays. So 47269 lets IVE's extension in without

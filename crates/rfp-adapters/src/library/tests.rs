@@ -219,21 +219,32 @@ fn faptap_watch_pages_name_their_video() -> Result<(), url::ParseError> {
 async fn faptap_resolves_the_script_on_its_asset_route() -> Result<(), Box<dyn std::error::Error>> {
     let listener = TcpListener::bind(("127.0.0.1", 0)).await?;
     let base = Url::parse(&format!("http://{}/", listener.local_addr()?))?;
-    let worker = tokio::spawn(serve(
-        listener,
-        vec![
-            Reply {
-                request: "GET /api/videos/77 HTTP/1.1",
-                body: r#"{"ci_environment":"production","data":{"id":"77","name":"Clip","script":{"url":"scripts/78.csv","total_actions":3}}}"#,
-            },
-            Reply {
-                request: "GET /api/assets/scripts/78.csv HTTP/1.1",
-                body: "0,0\n500,100\n\n1000,50\n",
-            },
-        ],
-        false,
-    ));
-    let library = Library::new(base.as_str(), None)?;
+    let worker = tokio::spawn(async move {
+        let request = HttpRequest::accept(&listener).await?;
+        assert_eq!(request.line(), "GET /api/videos/77 HTTP/1.1");
+        assert!(!request.head.contains("cookie:"));
+        request
+            .reply(
+                "200 OK",
+                r#"{"ci_environment":"production","data":{"id":"77","name":"Clip","script":{"url":"scripts/78.csv","total_actions":3}}}"#,
+            )
+            .await?;
+        // FapTap hands out its script cookie on a page visit.
+        let request = HttpRequest::accept(&listener).await?;
+        assert_eq!(request.line(), "HEAD /v/77 HTTP/1.1");
+        request
+            .reply_with(
+                "200 OK",
+                "Set-Cookie: theme=dark; Path=/\r\nSet-Cookie: track_token=abc=; Path=/; Max-Age=3600\r\n",
+                "",
+            )
+            .await?;
+        let request = HttpRequest::accept(&listener).await?;
+        assert_eq!(request.line(), "GET /api/assets/scripts/78.csv HTTP/1.1");
+        assert!(request.head.contains("cookie: track_token=abc=\r\n"));
+        request.reply("200 OK", "0,0\n500,100\n\n1000,50\n").await
+    });
+    let mut library = Library::new(base.as_str(), None)?;
     let cancel = CancellationToken::new();
     let video = library
         .faptap_video(&Url::parse("https://faptap.net/v/77")?, &cancel)
@@ -242,6 +253,7 @@ async fn faptap_resolves_the_script_on_its_asset_route() -> Result<(), Box<dyn s
     assert_eq!((video.id, video.name.as_str()), (77, "Clip"));
     let script = video.script.ok_or(LibraryError::Response)?;
     assert_eq!(script, base.join("api/assets/scripts/78.csv")?);
+    library.faptap_visit(video.id, &cancel).await?;
     let bytes = library.fetch_script(script, &cancel).await?;
     let text = faptap::csv_funscript(&rfp_core::script::decode_text(&bytes));
     let script = rfp_core::script::read_funscript(&text, &[rfp_core::axis::AxisId::STROKE])?;

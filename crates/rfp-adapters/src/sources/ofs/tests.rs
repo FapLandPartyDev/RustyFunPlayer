@@ -74,6 +74,11 @@ fn messages_preserve_times_and_script_edits() -> Result<(), Box<dyn std::error::
             },
         ),
         (
+            "script_source",
+            json!({"url": "https://discuss.eroscripts.com/uploads/a.funscript"}),
+            OfsEvent::ScriptSource("https://discuss.eroscripts.com/uploads/a.funscript".into()),
+        ),
+        (
             "funscript_remove",
             json!({"name": "áíéíóúì"}),
             OfsEvent::RemoveScript {
@@ -88,6 +93,9 @@ fn messages_preserve_times_and_script_edits() -> Result<(), Box<dyn std::error::
     }
     assert!(
         decode_event(r#"{"type":"event","name":"time_change","data":{"time":-1.0}}"#).is_none()
+    );
+    assert!(
+        decode_event(r#"{"type":"event","name":"script_source","data":{"url":" "}}"#).is_none()
     );
     assert!(
         decode_event(

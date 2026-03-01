@@ -57,6 +57,9 @@ source-ofs-linked = Linked to { $application }
 # $application (String) - The linked application, such as FapLand.
 # $version (String) - Its version.
 source-ofs-linked-version = Linked to { $application } { $version }
+# $site (String) - Where the script IVE loaded came from: a website such as
+# discuss.eroscripts.com, or a file name.
+source-ive-script-from = Script from { $site }
 source-ofs-force-seek-label = Force seek:
 source-ofs-force-seek = Force seek
 source-ofs-force-seek-help =
