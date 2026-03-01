@@ -157,6 +157,7 @@ impl Lists {
         let page = NeverAsk {
             id: origin.to_owned(),
             name: site(origin).to_owned(),
+            address: None,
         };
         let (add, add_supplied, remove, remove_supplied) = if allowed {
             (

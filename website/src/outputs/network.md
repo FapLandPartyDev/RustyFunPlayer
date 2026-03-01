@@ -2,6 +2,8 @@
 
 For TCode devices on Wi-Fi or Ethernet, and for programs that read TCode over the network.
 
+Devices that announce themselves with Funlink need no setup: turn on **Settings → Funlink → Find apps and devices on the local network**, and RustyFunPlayer offers **Connect** when the device appears, then adds the matching UDP, TCP or WebSocket output with its address. See [Funlink](../settings/funlink.md#local-network).
+
 ## UDP
 
 <div class="ui-tabs">

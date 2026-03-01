@@ -39,6 +39,10 @@ in
       programs that only offer detected ports find it. The user of the active
       desktop session may open it, so the app never asks for a password. Use
       it with settings.inputs.virtual_serial.mode = "usb_gadget"'';
+    funlinkLan.openFirewall = lib.mkEnableOption ''
+      the firewall ports that Funlink discovery on the local network listens
+      on: UDP 5353 for DNS-SD and UDP 37420 for the Funlink beacon. The app
+      listens there only while settings.funlink.lan is true'';
   };
 
   config = lib.mkIf cfg.enable {
@@ -49,6 +53,10 @@ in
     environment.etc."xdg/rustyfunplayer/theme.json" = lib.mkIf (cfg.stylix.theme != null) {
       source = cfg.stylix.themeFile;
     };
+    networking.firewall.allowedUDPPorts = lib.mkIf cfg.funlinkLan.openFirewall [
+      5353
+      37420
+    ];
     users.users = lib.genAttrs cfg.serialUsers (_: {
       extraGroups = [ "dialout" ];
     });

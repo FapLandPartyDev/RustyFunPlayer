@@ -9,6 +9,7 @@
 
 pub mod emulator;
 pub mod firmware;
+pub mod funlink;
 pub mod grammar;
 pub mod options;
 pub mod report;

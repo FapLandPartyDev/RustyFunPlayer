@@ -80,6 +80,15 @@ settings-funlink-detect-devices = Detect plugged-in USB serial devices
 settings-funlink-detect-players = Detect VLC and MPC with their web interface on
 settings-funlink-detect-intiface = Detect running Intiface Central
 settings-funlink-manual-services = Add new services manually
+settings-funlink-section-lan = Local network
+settings-funlink-lan = Find apps and devices on the local network
+settings-funlink-lan-note = Anyone on your network can announce an app or device. Check the address on the offer before you connect.
+settings-funlink-lan-hosts = Also ask these addresses
+settings-funlink-lan-hosts-placeholder = 192.168.2.40, 10.0.0.7
+settings-funlink-lan-search = Search again
+# $name (String) - The application or device.
+# $address (String) - The address it announced from on the local network.
+settings-funlink-entry-at = { $name } at { $address }
 settings-funlink-section-ive = IVE
 settings-funlink-ive = Relay IVE to play every axis
 settings-funlink-section-announcement = Announcement

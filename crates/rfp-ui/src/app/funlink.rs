@@ -21,7 +21,8 @@ use rfp_adapters::sources::{
     funlink::{
         self, BUTTPLUG_PROTOCOL, EDI_PROTOCOL, FAPLAND_FEATURE, Hub, HubInfo, MPC_PROTOCOL,
         MPV_PROTOCOL, NeverAskChanges, OFS_EXTENDED_PROTOCOL, OFS_FAPLAND_PROTOCOL, OFS_PROTOCOL,
-        Peer, PeerState, TCODE_SERIAL_PROTOCOL, VLC_PROTOCOL,
+        Peer, PeerState, TCODE_SERIAL_PROTOCOL, TCODE_TCP_PROTOCOL, TCODE_UDP_PROTOCOL,
+        TCODE_WS_PROTOCOL, VLC_PROTOCOL,
     },
     mpc,
     ofs::normalize_endpoint,
@@ -35,7 +36,8 @@ mod chime;
 
 use super::{
     Connection, Player,
-    settings::{SourceId, SourceKind},
+    output::Transport,
+    settings::{NetworkAddress, SourceId, SourceKind},
     theme::colors,
     ui::material::{self, ButtonKind},
 };
@@ -110,6 +112,13 @@ pub struct FunlinkSettings {
     /// Lets the user add further sources of a kind, like the entries that
     /// offers on another address create.
     pub manual_services: bool,
+    /// Also offers apps and devices that announce themselves on the local
+    /// network, through DNS-SD and the Funlink beacon. Anyone on the
+    /// network can announce, so it is off by default.
+    pub lan: bool,
+    /// Addresses on the local network, such as `192.168.2.40`, that are
+    /// also asked directly, which reaches devices on other subnets.
+    pub lan_hosts: Vec<String>,
 }
 
 impl Default for FunlinkSettings {
@@ -129,6 +138,8 @@ impl Default for FunlinkSettings {
             animate: true,
             notify: false,
             manual_services: false,
+            lan: false,
+            lan_hosts: Vec::new(),
         }
     }
 }
@@ -192,6 +203,12 @@ enum Offer {
     Mpc { endpoint: String },
     /// A Buttplug server, played on by a Buttplug output.
     Intiface { endpoint: String },
+    /// A TCode device on the network, played on by a network output of
+    /// `transport` set to `address`.
+    Network {
+        transport: Transport,
+        address: NetworkAddress,
+    },
 }
 
 /// What an offer is, for its card.
@@ -219,7 +236,7 @@ impl Offer {
                 OfferKind::App
             }
             Self::Edi { .. } => OfferKind::Game,
-            Self::Serial { .. } => OfferKind::Device,
+            Self::Serial { .. } | Self::Network { .. } => OfferKind::Device,
             Self::Intiface { .. } => OfferKind::DeviceServer,
         }
     }
@@ -230,6 +247,7 @@ impl Offer {
 /// library.
 fn offer(peer: &Peer, games: bool) -> Option<Offer> {
     let announcement = &peer.announcement;
+    let lan = peer.address.is_some();
     if let Some(service) = ofs_service(announcement) {
         // An announced URL is absolute: no path means the root, not the
         // `/ofs` a typed host gets.
@@ -250,7 +268,7 @@ fn offer(peer: &Peer, games: bool) -> Option<Offer> {
         let feature = |name: &str| service.features.iter().any(|feature| feature == name);
         let kind = if fapland(announcement) {
             SourceKind::FapLand
-        } else if feature(IVE_FEATURE) {
+        } else if !lan && feature(IVE_FEATURE) {
             SourceKind::Ive
         } else {
             SourceKind::Ofs
@@ -258,6 +276,11 @@ fn offer(peer: &Peer, games: bool) -> Option<Offer> {
         return normalize_endpoint(&rooted)
             .ok()
             .map(|endpoint| Offer::Ofs { endpoint, kind });
+    }
+    if lan {
+        // A peer on the local network describes another machine: only its
+        // network services count, never its paths, processes or games.
+        return buttplug_offer(announcement).or_else(|| tcode_offer(announcement));
     }
     if let Some(service) = announcement.service(MPV_PROTOCOL) {
         return funlink::endpoint_path(&service.endpoint).map(|socket| Offer::Mpv { socket });
@@ -287,12 +310,11 @@ fn offer(peer: &Peer, games: bool) -> Option<Offer> {
             .ok()
             .map(|endpoint| Offer::Mpc { endpoint });
     }
-    if let Some(service) = announcement.service(BUTTPLUG_PROTOCOL) {
-        return rfp_adapters::outputs::websocket_output::endpoint_uri(&service.endpoint)
-            .ok()
-            .map(|endpoint| Offer::Intiface {
-                endpoint: endpoint.as_str().trim_end_matches('/').to_owned(),
-            });
+    if announcement.service(BUTTPLUG_PROTOCOL).is_some() {
+        return buttplug_offer(announcement);
+    }
+    if let Some(offer) = tcode_offer(announcement) {
+        return Some(offer);
     }
     if !games {
         return None;
@@ -342,6 +364,38 @@ fn ofs_service(announcement: &funlink::Announcement) -> Option<&funlink::Service
         .or_else(|| announcement.service(OFS_PROTOCOL))
 }
 
+/// The Buttplug server an announcement offers.
+fn buttplug_offer(announcement: &funlink::Announcement) -> Option<Offer> {
+    let service = announcement.service(BUTTPLUG_PROTOCOL)?;
+    rfp_adapters::outputs::websocket_output::endpoint_uri(&service.endpoint)
+        .ok()
+        .map(|endpoint| Offer::Intiface {
+            endpoint: endpoint.as_str().trim_end_matches('/').to_owned(),
+        })
+}
+
+/// The first TCode service on the network an announcement offers, in the
+/// order the peer lists them.
+fn tcode_offer(announcement: &funlink::Announcement) -> Option<Offer> {
+    announcement.services.iter().find_map(|service| {
+        let transport = match service.protocol.as_str() {
+            TCODE_UDP_PROTOCOL => Transport::Udp,
+            TCODE_TCP_PROTOCOL => Transport::Tcp,
+            TCODE_WS_PROTOCOL => Transport::WebSocket,
+            _ => return None,
+        };
+        let address = if transport == Transport::WebSocket {
+            let uri =
+                rfp_adapters::outputs::websocket_output::endpoint_uri(&service.endpoint).ok()?;
+            NetworkAddress::WebSocket { uri: uri.into() }
+        } else {
+            let (host, port) = funlink::endpoint_socket(&service.endpoint)?;
+            NetworkAddress::Socket { host, port }
+        };
+        Some(Offer::Network { transport, address })
+    })
+}
+
 /// Whether an announcement is FapLand's, played by the FapLand source: by
 /// its `ofs-ws-fapland` service, or the `fapland-native` feature older
 /// FapLand releases put on their `ofs-ws` service.
@@ -384,7 +438,35 @@ fn offer_key(peer: &Peer, offer: &Offer) -> String {
         | Offer::Serial { .. }
         | Offer::Vlc { .. }
         | Offer::Mpc { .. }
-        | Offer::Intiface { .. } => peer.announcement.id.clone(),
+        | Offer::Intiface { .. }
+        | Offer::Network { .. } => funlink::answer_key(&peer.announcement.id, peer.address),
+    }
+}
+
+/// The addresses typed into the settings, separated by commas or spaces.
+pub(super) fn parse_lan_hosts(text: &str) -> Vec<String> {
+    text.split([',', ' ', '\n', '\t', ';'])
+        .map(str::trim)
+        .filter(|host| !host.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+/// The entry that remembers an answer to `offer`: under its offer key, and
+/// for a peer on the local network under its ID and address.
+fn answer_entry(peer: &Peer, offer: &Offer) -> NeverAsk {
+    let name = peer.announcement.name.clone();
+    match peer.address {
+        Some(address) => NeverAsk {
+            id: peer.announcement.id.clone(),
+            name,
+            address: Some(address),
+        },
+        None => NeverAsk {
+            id: offer_key(peer, offer),
+            name,
+            address: None,
+        },
     }
 }
 
@@ -617,6 +699,9 @@ pub(super) struct FunlinkPanel {
     /// game's own announcement. Its card stays hidden meanwhile.
     waiting: Option<String>,
     icons: HashMap<String, Option<Arc<gpui::Image>>>,
+    /// How listening on the local network last started: its ports, or why
+    /// it failed. `None` while it is off.
+    lan: Option<Result<funlink::LanPorts, String>>,
     #[cfg(target_os = "linux")]
     detector: Option<std::process::Child>,
     #[cfg(target_os = "linux")]
@@ -672,6 +757,7 @@ impl FunlinkPanel {
             auto_accepted: HashSet::new(),
             waiting: None,
             icons: HashMap::new(),
+            lan: None,
             #[cfg(target_os = "linux")]
             detector: None,
             #[cfg(target_os = "linux")]
@@ -697,6 +783,8 @@ impl FunlinkPanel {
     /// Takes the hub's live announcements and offers those the settings allow.
     fn hear(&mut self, peers: Vec<Peer>) {
         self.heard = peers;
+        // The hub already keeps one entry for a launch heard from several
+        // addresses.
         self.peers = self
             .heard
             .iter()
@@ -710,6 +798,11 @@ impl FunlinkPanel {
     fn detection_allows(&self, peer: &Peer) -> bool {
         let announcement = &peer.announcement;
         let settings = &self.settings;
+        // The detection settings are about this machine; the local network
+        // has its own.
+        if peer.address.is_some() {
+            return settings.lan;
+        }
         (settings.detect_ofs || announcement.id != OFS_DETECTOR_ID)
             && (settings.detect_mpv || announcement.service(MPV_PROTOCOL).is_none())
             && (settings.detect_devices || announcement.service(TCODE_SERIAL_PROTOCOL).is_none())
@@ -717,6 +810,39 @@ impl FunlinkPanel {
                 || (announcement.service(VLC_PROTOCOL).is_none()
                     && announcement.service(MPC_PROTOCOL).is_none()))
             && (settings.detect_intiface || announcement.service(BUTTPLUG_PROTOCOL).is_none())
+    }
+
+    /// Starts or stops listening on the local network as the settings say,
+    /// once the hub runs.
+    fn apply_lan(&mut self) {
+        let Some(hub) = &self.hub else {
+            return;
+        };
+        let wanted = self.settings.enabled && self.settings.lan;
+        if !wanted {
+            hub.stop_lan();
+            self.lan = None;
+            return;
+        }
+        if hub.lan_running() {
+            return;
+        }
+        let hosts = &self.settings.lan_hosts;
+        for host in hosts {
+            if funlink::lan_host(host, funlink::LAN_PORT).is_none() {
+                log::warn!("Funlink skips the address {host:?}, which is not an IP address");
+            }
+        }
+        let started = hub.start_lan(funlink::LanOptions::new(hosts));
+        match &started {
+            Ok(ports) => log::info!(
+                "Funlink listens on the local network on ports {} and {}",
+                ports.beacon,
+                ports.mdns
+            ),
+            Err(error) => log::warn!("Funlink cannot listen on the local network: {error}"),
+        }
+        self.lan = Some(started.map_err(|error| error.to_string()));
     }
 
     /// Whether the detector relays IVE: when it is on and IVE is installed.
@@ -728,16 +854,21 @@ impl FunlinkPanel {
         false
     }
 
-    fn never(&self, id: &str) -> bool {
-        self.settings.never_ask.iter().any(|never| never.id == id)
+    /// Whether the app or game of the offer key `key` is never offered.
+    fn never(&self, key: &str) -> bool {
+        self.settings
+            .never_ask
+            .iter()
+            .any(|never| never.key() == key)
     }
 
-    /// Whether the app or game `id` connects without asking.
-    fn always(&self, id: &str) -> bool {
+    /// Whether the app or game of the offer key `key` connects without
+    /// asking.
+    fn always(&self, key: &str) -> bool {
         self.settings
             .always_connect
             .iter()
-            .any(|always| always.id == id)
+            .any(|always| always.key() == key)
     }
 
     /// The settings to save: the lists the profile supplied, since the
@@ -821,6 +952,15 @@ impl Player {
             .settings
             .enabled
             .then(|| funlink.hub.as_ref().map(Hub::port));
+        session.funlink_lan = funlink.lan.clone().map(|ports| super::compatibility::Lan {
+            ports,
+            hosts: funlink.settings.lan_hosts.len(),
+            peers: funlink
+                .heard
+                .iter()
+                .filter(|peer| peer.address.is_some())
+                .count(),
+        });
         session.detect_games = funlink.settings.detect_games;
         session.detect_apps = funlink.settings.detect_ofs
             || funlink.settings.detect_mpv
@@ -985,14 +1125,15 @@ impl Player {
         &self.funlink.settings.always_connect
     }
 
-    /// Asks again before connecting the app or game `id`.
-    pub(super) fn forget_always_connect(&mut self, id: &str, cx: &mut Context<Self>) {
+    /// Asks again before connecting the app or game whose answer has the key
+    /// `key`, see [`NeverAsk::key`].
+    pub(super) fn forget_always_connect(&mut self, key: &str, cx: &mut Context<Self>) {
         self.funlink
             .settings
             .always_connect
-            .retain(|always| always.id != id);
+            .retain(|always| always.key() != key);
         self.funlink
-            .change_always_connect(|changes, supplied| changes.remove(id, supplied));
+            .change_always_connect(|changes, supplied| changes.remove(key, supplied));
         cx.notify();
     }
 
@@ -1003,28 +1144,57 @@ impl Player {
         if !self.funlink.settings.remember || self.funlink.always(&key) {
             return;
         }
-        let always = NeverAsk {
-            id: key,
-            name: peer.announcement.name.clone(),
-        };
+        let always = answer_entry(peer, offer);
         self.funlink.settings.always_connect.push(always.clone());
         self.funlink
             .change_always_connect(|changes, supplied| changes.add(always, supplied));
     }
 
-    pub(super) fn forget_never_ask(&mut self, id: &str, cx: &mut Context<Self>) {
+    /// Offers again the app or game whose answer has the key `key`, see
+    /// [`NeverAsk::key`].
+    pub(super) fn forget_never_ask(&mut self, key: &str, cx: &mut Context<Self>) {
         self.funlink
             .settings
             .never_ask
-            .retain(|never| never.id != id);
+            .retain(|never| never.key() != key);
         self.funlink
-            .change_never_ask(|changes, supplied| changes.remove(id, supplied));
+            .change_never_ask(|changes, supplied| changes.remove(key, supplied));
         // Asks again while the app or game still runs.
         self.funlink
             .dismissed
-            .retain(|(dismissed, _)| dismissed != id);
-        self.funlink.played.retain(|(played, _)| played != id);
+            .retain(|(dismissed, _)| dismissed != key);
+        self.funlink.played.retain(|(played, _)| played != key);
         cx.notify();
+    }
+
+    /// Turns listening on the local network on or off.
+    pub(super) fn set_funlink_lan(&mut self, enabled: bool, cx: &mut Context<Self>) {
+        self.funlink.settings.lan = enabled;
+        self.funlink.apply_lan();
+        self.funlink.hear(self.funlink.heard.clone());
+        self.sync_funlink_states();
+        cx.notify();
+    }
+
+    /// Sets the addresses on the local network that are also asked
+    /// directly, restarting the listener with them.
+    pub(super) fn set_funlink_lan_hosts(&mut self, hosts: Vec<String>, cx: &mut Context<Self>) {
+        if self.funlink.settings.lan_hosts == hosts {
+            return;
+        }
+        self.funlink.settings.lan_hosts = hosts;
+        if let Some(hub) = &self.funlink.hub {
+            hub.stop_lan();
+        }
+        self.funlink.apply_lan();
+        cx.notify();
+    }
+
+    /// Asks the local network for its apps and devices now.
+    pub(super) fn search_funlink_lan(&mut self) {
+        if let Some(hub) = &self.funlink.hub {
+            hub.search();
+        }
     }
 
     fn start_funlink_hub(&mut self, cx: &mut Context<Self>) {
@@ -1045,6 +1215,9 @@ impl Player {
                 EDI_PROTOCOL,
                 MPV_PROTOCOL,
                 TCODE_SERIAL_PROTOCOL,
+                TCODE_UDP_PROTOCOL,
+                TCODE_TCP_PROTOCOL,
+                TCODE_WS_PROTOCOL,
                 VLC_PROTOCOL,
                 MPC_PROTOCOL,
                 BUTTPLUG_PROTOCOL,
@@ -1070,6 +1243,7 @@ impl Player {
                     return false;
                 }
                 this.funlink.hub = Some(hub);
+                this.funlink.apply_lan();
                 true
             });
             if !matches!(started, Ok(true)) {
@@ -1219,6 +1393,9 @@ impl Player {
             Offer::Intiface { endpoint } => {
                 return self.buttplug_connection(endpoint) == Some(Connection::Connected);
             }
+            Offer::Network { transport, address } => {
+                return self.network_connection(*transport, address) == Some(Connection::Connected);
+            }
             _ => {}
         }
         if self.connection != Connection::Connected {
@@ -1234,7 +1411,7 @@ impl Player {
                 })
         };
         match offer {
-            Offer::Serial { .. } | Offer::Intiface { .. } => false,
+            Offer::Serial { .. } | Offer::Intiface { .. } | Offer::Network { .. } => false,
             Offer::Vlc { endpoint, .. } => web_connected(SourceKind::Vlc, endpoint),
             Offer::Mpc { endpoint } => web_connected(SourceKind::Mpc, endpoint),
             Offer::Mpv { socket } => {
@@ -1312,6 +1489,9 @@ impl Player {
                 Offer::Intiface { endpoint } => !self
                     .buttplug_connection(endpoint)
                     .is_some_and(Connection::busy),
+                Offer::Network { transport, address } => !self
+                    .network_connection(*transport, address)
+                    .is_some_and(Connection::busy),
                 _ => matches!(
                     self.connection,
                     Connection::Disconnected | Connection::Connected
@@ -1339,13 +1519,13 @@ impl Player {
         );
         for peer in &self.funlink.heard {
             if !self.funlink.peers.contains(peer) {
-                hub.set_state(&peer.announcement.id, None);
+                hub.set_state(peer.address, &peer.announcement.id, None);
             }
         }
         for peer in &self.funlink.peers {
             let announcement = &peer.announcement;
             let Some(key) = offer(peer, games).map(|offer| offer_key(peer, &offer)) else {
-                hub.set_state(&announcement.id, None);
+                hub.set_state(peer.address, &announcement.id, None);
                 continue;
             };
             let answered = (key.clone(), announcement.session.clone());
@@ -1356,7 +1536,7 @@ impl Player {
             } else {
                 None
             };
-            hub.set_state(&announcement.id, state);
+            hub.set_state(peer.address, &announcement.id, state);
         }
         // Connected by hand counts as answered too: disconnecting does not
         // bring the card back for this announcement.
@@ -1430,6 +1610,12 @@ impl Player {
                         }
                         true
                     }
+                    Offer::Network { transport, address } => {
+                        if self.network_auto_connects(*transport, address) {
+                            return None;
+                        }
+                        true
+                    }
                     _ => false,
                 };
                 (!self.funlink.never(&key)
@@ -1498,7 +1684,10 @@ impl Player {
             Offer::Ofs { kind, .. } => self.launched_source(*kind).is_some(),
             Offer::Vlc { .. } => self.launched_source(SourceKind::Vlc).is_some(),
             Offer::Mpc { .. } => self.launched_source(SourceKind::Mpc).is_some(),
-            Offer::Mpv { .. } | Offer::Serial { .. } | Offer::Intiface { .. } => false,
+            Offer::Mpv { .. }
+            | Offer::Serial { .. }
+            | Offer::Intiface { .. }
+            | Offer::Network { .. } => false,
         }
     }
 
@@ -1599,7 +1788,7 @@ impl Player {
                 tag: format!("{NOTIFICATION_TAG}{key}").into(),
                 title: tr().msg_funlink_available(name).into(),
                 body: tr()
-                    .msg_funlink_notification_body(name, self.offer_detail(&peer, kind))
+                    .msg_funlink_notification_body(name, self.offer_detail(&peer, &offer))
                     .into(),
                 actions: vec![
                     gpui::SystemNotificationAction {
@@ -1714,15 +1903,12 @@ impl Player {
             self.funlink
                 .settings
                 .always_connect
-                .retain(|always| always.id != key);
+                .retain(|always| always.key() != key);
             self.funlink
                 .change_always_connect(|changes, supplied| changes.remove(&key, supplied));
         }
         if never && !self.funlink.never(&key) {
-            let never = NeverAsk {
-                id: key,
-                name: peer.announcement.name.clone(),
-            };
+            let never = answer_entry(peer, declined);
             self.funlink.settings.never_ask.push(never.clone());
             self.funlink
                 .change_never_ask(|changes, supplied| changes.add(never, supplied));
@@ -1763,6 +1949,9 @@ impl Player {
             }
             Offer::Serial { device_id } => self.connect_serial_device(&device_id, window, cx),
             Offer::Intiface { endpoint } => self.connect_buttplug_endpoint(&endpoint, window, cx),
+            Offer::Network { transport, address } => {
+                self.connect_network_address(transport, address, window, cx);
+            }
             Offer::Vlc {
                 endpoint,
                 pid,
@@ -2051,7 +2240,8 @@ impl Player {
             | Offer::Serial { .. }
             | Offer::Vlc { .. }
             | Offer::Mpc { .. }
-            | Offer::Intiface { .. } => None,
+            | Offer::Intiface { .. }
+            | Offer::Network { .. } => None,
         };
         let icon = icon.unwrap_or_else(|| match self.funlink.icon(&peer) {
             Some(image) => img(image)
@@ -2069,15 +2259,19 @@ impl Player {
                     Icon::default()
                         .path(match kind {
                             OfferKind::Game => "rfp/microsoft-xbox-controller.svg",
-                            OfferKind::Device => "rfp/usb.svg",
-                            OfferKind::App | OfferKind::DeviceServer => "rfp/link-variant.svg",
+                            OfferKind::Device if !matches!(offer, Offer::Network { .. }) => {
+                                "rfp/usb.svg"
+                            }
+                            OfferKind::App | OfferKind::Device | OfferKind::DeviceServer => {
+                                "rfp/link-variant.svg"
+                            }
                         })
                         .size(px(28.0)),
                 )
                 .into_any_element(),
         });
         let title = announcement.name.clone();
-        let detail = self.offer_detail(&peer, kind);
+        let detail = self.offer_detail(&peer, &offer);
         let switching = self.session.is_some() && !kind.plays_beside_source();
         let id = announcement.id.clone();
         let entrance = gpui::ElementId::Name(
@@ -2227,15 +2421,19 @@ impl Player {
     /// What the card and the notification say after the offered name. While
     /// another source plays, an app or game asks to switch from that one; a
     /// device plays along with it.
-    fn offer_detail(&self, peer: &Peer, kind: OfferKind) -> String {
+    fn offer_detail(&self, peer: &Peer, offer: &Offer) -> String {
         let tr = tr();
-        let running = match (kind, &peer.announcement.version) {
-            (OfferKind::Game, _) => tr.msg_funlink_running_edi(),
-            (OfferKind::Device, _) => tr.msg_funlink_plugged_in(),
-            (OfferKind::App | OfferKind::DeviceServer, Some(version)) => {
-                tr.msg_funlink_running_version(version)
+        let kind = offer.kind();
+        let version = &peer.announcement.version;
+        // A peer on the local network names its address, since anyone there
+        // can announce any name.
+        let running = match (kind, version, peer.address) {
+            (OfferKind::Device, _, Some(address)) => tr.msg_funlink_device_at(address.to_string()),
+            (_, Some(version), Some(address)) => {
+                tr.msg_funlink_running_version_at(version, address.to_string())
             }
-            (OfferKind::App | OfferKind::DeviceServer, None) => tr.msg_funlink_running(),
+            (_, None, Some(address)) => tr.msg_funlink_running_at(address.to_string()),
+            _ => Self::local_running(kind, offer, version.as_deref()),
         };
         let question = match self.current_source.filter(|_| self.session.is_some()) {
             _ if kind == OfferKind::Device => tr.msg_funlink_ask_device(),
@@ -2245,6 +2443,22 @@ impl Player {
             None => tr.msg_funlink_ask_connect(),
         };
         tr.msg_funlink_offer_detail(running, question)
+    }
+
+    /// What runs on this machine, for the card.
+    fn local_running(kind: OfferKind, offer: &Offer, version: Option<&str>) -> String {
+        let tr = tr();
+        match (kind, version) {
+            (OfferKind::Game, _) => tr.msg_funlink_running_edi(),
+            (OfferKind::Device, _) if matches!(offer, Offer::Network { .. }) => {
+                tr.msg_funlink_running()
+            }
+            (OfferKind::Device, _) => tr.msg_funlink_plugged_in(),
+            (OfferKind::App | OfferKind::DeviceServer, Some(version)) => {
+                tr.msg_funlink_running_version(version)
+            }
+            (OfferKind::App | OfferKind::DeviceServer, None) => tr.msg_funlink_running(),
+        }
     }
 }
 
@@ -2340,6 +2554,7 @@ mod tests {
                 ext,
             },
             seen: Instant::now(),
+            address: None,
         }
     }
 
@@ -3123,6 +3338,7 @@ mod tests {
         let never = |id: &str| NeverAsk {
             id: id.into(),
             name: id.into(),
+            address: None,
         };
         let settings = FunlinkSettings {
             never_ask: vec![never("nix")],
@@ -3164,6 +3380,7 @@ mod tests {
         let app = |id: &str| NeverAsk {
             id: id.into(),
             name: id.into(),
+            address: None,
         };
         let settings = FunlinkSettings {
             always_connect: vec![app("nix")],
@@ -3211,5 +3428,276 @@ mod tests {
         launches.note(&handed, &key);
         assert!(launches.latest(&key, &handed.announcement.session));
         Ok(())
+    }
+
+    /// A peer with `services`, on the local network at `address` or, with
+    /// none, on this machine.
+    fn peer_with(services: Vec<Service>, address: Option<&str>) -> Peer {
+        let mut peer = game("/", "/a", "/EdiConfig.json", "http://127.0.0.1:5000/");
+        peer.announcement.id = "device".into();
+        peer.announcement.services = services;
+        peer.address = address.and_then(|address| address.parse().ok());
+        peer
+    }
+
+    /// TCode services on the network add a network output of their
+    /// transport, on this machine and on the local network alike, in the
+    /// order the peer lists them.
+    #[test]
+    fn tcode_services_offer_a_network_output() {
+        let cases = [
+            (
+                announced(TCODE_UDP_PROTOCOL, "udp://192.168.1.20:8000", &[]),
+                Transport::Udp,
+                NetworkAddress::Socket {
+                    host: "192.168.1.20".into(),
+                    port: 8000,
+                },
+            ),
+            (
+                announced(TCODE_TCP_PROTOCOL, "tcp://[fd00::5]:8001", &[]),
+                Transport::Tcp,
+                NetworkAddress::Socket {
+                    host: "fd00::5".into(),
+                    port: 8001,
+                },
+            ),
+            (
+                announced(TCODE_WS_PROTOCOL, "ws://192.168.1.20:81/tcode", &[]),
+                Transport::WebSocket,
+                NetworkAddress::WebSocket {
+                    uri: "ws://192.168.1.20:81/tcode".into(),
+                },
+            ),
+        ];
+        for (service, transport, address) in cases {
+            for from in [None, Some("192.168.1.20")] {
+                let peer = peer_with(vec![service.clone()], from);
+                let offered = offer(&peer, true);
+                assert_eq!(
+                    offered,
+                    Some(Offer::Network {
+                        transport,
+                        address: address.clone(),
+                    }),
+                    "{service:?} from {from:?}"
+                );
+                assert_eq!(offered.map(|offer| offer.kind()), Some(OfferKind::Device));
+            }
+        }
+        let local = peer_with(
+            vec![
+                announced(TCODE_TCP_PROTOCOL, "tcp://127.0.0.1:8001", &[]),
+                announced(TCODE_UDP_PROTOCOL, "udp://127.0.0.1:8000", &[]),
+            ],
+            None,
+        );
+        assert!(matches!(
+            offer(&local, false),
+            Some(Offer::Network {
+                transport: Transport::Tcp,
+                ..
+            })
+        ));
+        // A TCP endpoint without a port names no socket.
+        let portless = peer_with(
+            vec![announced(TCODE_TCP_PROTOCOL, "tcp://127.0.0.1", &[])],
+            None,
+        );
+        assert_eq!(offer(&portless, false), None);
+    }
+
+    /// A peer on the local network describes another machine: only its OFS,
+    /// Buttplug and TCode network services are offered, never what names a
+    /// path, a process or a game there, and never the IVE bridge.
+    #[test]
+    fn peers_on_the_local_network_offer_only_network_services() {
+        let lan = Some("192.168.1.20");
+        let ofs = peer_with(
+            vec![announced(
+                OFS_PROTOCOL,
+                "ws://192.168.1.20:8080/ofs",
+                &[IVE_FEATURE],
+            )],
+            lan,
+        );
+        assert_eq!(
+            offer(&ofs, true),
+            Some(Offer::Ofs {
+                endpoint: "ws://192.168.1.20:8080/ofs".into(),
+                kind: SourceKind::Ofs,
+            })
+        );
+        let fapland = peer_with(
+            vec![announced(
+                OFS_FAPLAND_PROTOCOL,
+                "ws://192.168.1.20:8080/ofs",
+                &[],
+            )],
+            lan,
+        );
+        assert!(matches!(
+            offer(&fapland, true),
+            Some(Offer::Ofs {
+                kind: SourceKind::FapLand,
+                ..
+            })
+        ));
+        let intiface = peer_with(
+            vec![announced(BUTTPLUG_PROTOCOL, "ws://192.168.1.20:12345", &[])],
+            lan,
+        );
+        assert_eq!(
+            offer(&intiface, true),
+            Some(Offer::Intiface {
+                endpoint: "ws://192.168.1.20:12345".into(),
+            })
+        );
+        let mut vlc = peer_with(
+            vec![announced(VLC_PROTOCOL, "http://192.168.1.20:8080/", &[])],
+            lan,
+        );
+        vlc.announcement
+            .ext
+            .insert(VLC_EXTENSION.into(), json!({"pid": 1, "start": 2}));
+        let mut game = game(
+            "/games/Castle",
+            "/games/Castle/game",
+            "/games/Castle/EdiConfig.json",
+            "http://192.168.1.20:5000/",
+        );
+        game.address = lan.and_then(|address| address.parse().ok());
+        let mut serial = peer_with(
+            vec![announced(
+                TCODE_SERIAL_PROTOCOL,
+                "serial://127.0.0.1/dev/ttyUSB0",
+                &[],
+            )],
+            lan,
+        );
+        serial
+            .announcement
+            .ext
+            .insert(SERIAL_EXTENSION.into(), json!({"device_id": "usb-1"}));
+        let refused = [
+            vlc,
+            game,
+            serial,
+            peer_with(
+                vec![announced(MPC_PROTOCOL, "http://192.168.1.20:13579/", &[])],
+                lan,
+            ),
+            peer_with(
+                vec![announced(
+                    MPV_PROTOCOL,
+                    "unix://127.0.0.1/run/mpv.sock",
+                    &[],
+                )],
+                lan,
+            ),
+        ];
+        for peer in refused {
+            assert_eq!(offer(&peer, true), None, "{:?}", peer.announcement.services);
+        }
+        // The same peer on this machine is offered as before.
+        let local = peer_with(
+            vec![announced(
+                OFS_PROTOCOL,
+                "ws://127.0.0.1:8080/ofs",
+                &[IVE_FEATURE],
+            )],
+            None,
+        );
+        assert!(matches!(
+            offer(&local, true),
+            Some(Offer::Ofs {
+                kind: SourceKind::Ive,
+                ..
+            })
+        ));
+    }
+
+    /// Answers about a peer on the local network are kept by its ID and
+    /// address, so another machine announcing the same ID still asks, and
+    /// the detection settings, which are about this machine, do not hide it.
+    #[test]
+    fn answers_about_the_local_network_are_kept_per_address() -> Result<(), &'static str> {
+        let service = announced(TCODE_UDP_PROTOCOL, "udp://192.168.1.20:8000", &[]);
+        let first = peer_with(vec![service.clone()], Some("192.168.1.20"));
+        let mut second = peer_with(vec![service.clone()], Some("192.168.1.21"));
+        second.announcement.session = "ijklmnop".into();
+        let local = peer_with(
+            vec![announced(TCODE_UDP_PROTOCOL, "udp://127.0.0.1:8000", &[])],
+            None,
+        );
+        let key = |peer: &Peer| offer(peer, false).map(|offer| offer_key(peer, &offer));
+        assert_eq!(key(&first).as_deref(), Some("device@192.168.1.20"));
+        assert_eq!(key(&local).as_deref(), Some("device"));
+        let offered = offer(&first, false).ok_or("no offer")?;
+        let entry = answer_entry(&first, &offered);
+        assert_eq!(entry.id, "device");
+        assert_eq!(entry.address, first.address);
+        let mut panel = FunlinkPanel::new(
+            FunlinkSettings {
+                never_ask: vec![entry],
+                detect_devices: false,
+                ..FunlinkSettings::default()
+            },
+            IveSettings::default(),
+            None,
+        );
+        assert!(panel.never("device@192.168.1.20"));
+        assert!(!panel.never("device@192.168.1.21"));
+        assert!(!panel.never("device"));
+        // Off, the local network is not offered; on, it is, whatever the
+        // detection settings of this machine say.
+        panel.hear(vec![first.clone(), second.clone()]);
+        assert!(panel.peers.is_empty());
+        panel.settings.lan = true;
+        panel.hear(vec![first.clone(), second]);
+        assert_eq!(panel.peers.len(), 2);
+        Ok(())
+    }
+
+    /// "Always connect" for a device on the local network holds for its ID
+    /// at that address only, and survives a restart of the app.
+    #[test]
+    fn always_connecting_a_funlink_peer_on_the_local_network_is_kept_per_address()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let service = announced(TCODE_TCP_PROTOCOL, "tcp://192.168.1.20:8001", &[]);
+        let first = peer_with(vec![service.clone()], Some("192.168.1.20"));
+        let moved = peer_with(vec![service], Some("192.168.1.21"));
+        let offered = offer(&first, false).ok_or("no offer")?;
+        let entry = answer_entry(&first, &offered);
+        let folder = tempfile::tempdir()?;
+        let profile = folder.path().join("settings.json");
+        let mut panel = FunlinkPanel::new(
+            FunlinkSettings::default(),
+            IveSettings::default(),
+            Some(&profile),
+        );
+        panel.settings.always_connect.push(entry.clone());
+        panel.change_always_connect(|changes, supplied| changes.add(entry.clone(), supplied));
+        let key = |peer: &Peer| offer(peer, false).map(|offer| offer_key(peer, &offer));
+        assert!(panel.always(&key(&first).ok_or("no key")?));
+        assert!(!panel.always(&key(&moved).ok_or("no key")?));
+        assert!(!panel.always("device"));
+        assert!(!panel.never(&entry.key()));
+        let restarted = FunlinkPanel::new(
+            panel.saved_settings(),
+            IveSettings::default(),
+            Some(&profile),
+        );
+        assert_eq!(restarted.settings.always_connect, [entry]);
+        assert!(restarted.always("device@192.168.1.20"));
+        Ok(())
+    }
+
+    #[test]
+    fn typed_addresses_are_split() {
+        assert_eq!(
+            parse_lan_hosts(" 192.168.2.40,10.0.0.7 ; fd00::1\n"),
+            ["192.168.2.40", "10.0.0.7", "fd00::1"]
+        );
     }
 }

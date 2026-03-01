@@ -250,6 +250,8 @@ struct ShortcutEditor {
     binding_name: Entity<InputState>,
     axis_percentage: Entity<InputState>,
     timing_fields: [Entity<InputState>; TimingField::ALL.len()],
+    /// The addresses Funlink also asks on the local network.
+    funlink_lan_hosts: Entity<InputState>,
     selected_gesture: Option<CapturedGesture>,
     selected_trigger: Option<Trigger>,
     selected: Option<usize>,
@@ -301,6 +303,7 @@ impl ShortcutEditor {
         let binding_name = cx.new(|cx| InputState::new(window, cx));
         let axis_percentage = cx.new(|cx| InputState::new(window, cx));
         let timing_fields = TimingField::ALL.map(|field| field.bind(window, cx));
+        let funlink_lan_hosts = Self::bind_funlink_lan_hosts(&player, window, cx);
         let mut observed = axis_percentage.read(cx).value();
         cx.observe(&axis_percentage, move |editor, field, cx| {
             let value = field.read(cx).value();
@@ -442,6 +445,7 @@ impl ShortcutEditor {
             binding_name,
             axis_percentage,
             timing_fields,
+            funlink_lan_hosts,
             selected_gesture: None,
             selected_trigger: None,
             selected: None,

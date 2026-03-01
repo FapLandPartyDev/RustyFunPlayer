@@ -63,6 +63,41 @@ paces PTY input as an N-baud 8N1 UART would, which reproduces the timing
 races of real serial input. The boot banner is never sent to a peer. It
 appears only in the `ready` line and in the report.
 
+## Funlink on the local network
+
+`--funlink NAME` announces the TCP, UDP and WebSocket transports as a TCode
+device with Wi-Fi would, through the [Funlink](../../docs/FUNLINK.md#local-network)
+beacon and DNS-SD, as `tcode-tcp`, `tcode-udp` and `tcode-ws` services with
+the host `0.0.0.0`. RustyFunPlayer, with **Settings > Funlink > Find apps and
+devices on the local network** on, then offers to connect it. Bind the
+transports to `0.0.0.0` so other machines reach them:
+
+```sh
+cargo run -p rfp-sr6-emu -- --udp 0.0.0.0:8000 --tcp 0.0.0.0:8001 --funlink "SR6 emulator" \
+  --wire /tmp/rfp-sr6/wire.jsonl --report /tmp/rfp-sr6/report.json
+```
+
+- It sends a beacon `announce` every 5 seconds to `239.255.37.20` and the
+  broadcast address, and answers a `query` directly to its source.
+- It announces its DNS-SD records (PTR, SRV, TXT and A) at start and a second
+  later, and answers queries for `_funlink._udp.local`; a query from another
+  port than the DNS-SD port gets its answer directly.
+- On SIGINT, SIGTERM or the end of `--duration` it says goodbye on both
+  transports, and also directly to the hubs that queried in the last 15
+  seconds.
+- `--funlink-id ID` sets the announced ID (default `rfp-sr6-emu`).
+  `--funlink-port PORT` sets the beacon port (default `$FUNLINK_LAN_PORT`,
+  else 37420), and `--funlink-mdns-port PORT` the DNS-SD port (default 5353),
+  for tests.
+
+On the same machine, the app hears the emulator from `127.0.0.1` when
+multicast reaches loopback; otherwise enter `127.0.0.1` under **Also ask
+these addresses**. `tests/funlink.rs` runs the emulator on free ports, has
+RustyFunPlayer's hub ask its beacon port at `127.0.0.1`, checks the replaced
+hosts and ports, plays on it through the real UDP and TCP outputs, and checks
+the wire log, the report and the goodbye. It also reads the emulator's DNS-SD
+records with the hub.
+
 ## Instrumentation
 
 `--wire` writes one JSON object per received line:

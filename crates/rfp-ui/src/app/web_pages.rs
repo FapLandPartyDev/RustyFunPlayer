@@ -167,6 +167,7 @@ impl WebPages {
         let page = NeverAsk {
             id: origin.to_owned(),
             name: site(origin).to_owned(),
+            address: None,
         };
         let mut answers = lock(&self.questions.answers);
         let answers = &mut *answers;
@@ -443,6 +444,7 @@ mod tests {
         NeverAsk {
             id: origin.into(),
             name: site(origin).into(),
+            address: None,
         }
     }
 

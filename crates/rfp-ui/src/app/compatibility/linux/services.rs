@@ -9,7 +9,9 @@ use std::{
     path::Path,
 };
 
-use rfp_adapters::sources::funlink::{FIRST_PORT, PORT_COUNT, PORT_VARIABLE};
+use rfp_adapters::sources::funlink::{
+    FIRST_PORT, LAN_PORT, LAN_PORT_VARIABLE, MDNS_PORT, PORT_COUNT, PORT_VARIABLE,
+};
 
 use super::{BusNames, Check, Host, Session, State, Step, System};
 use crate::i18n::tr;
@@ -223,6 +225,47 @@ pub(super) fn funlink_check(system: &System, session: &Session) -> Check {
         .steps([Step::Text(reason)])
 }
 
+pub(super) fn funlink_lan_check(session: &Session) -> Check {
+    let tr = tr();
+    let title = tr.msg_compat_funlink_lan_title();
+    let Some(lan) = &session.funlink_lan else {
+        return Check::new(title, tr.msg_compat_funlink_lan_off(), State::Idle)
+            .status(tr.msg_common_off())
+            .steps([Step::Text(tr.msg_compat_funlink_lan_enable_step())]);
+    };
+    let firewall = Step::Text(
+        tr.msg_compat_funlink_lan_firewall_step(LAN_PORT.to_string(), MDNS_PORT.to_string()),
+    );
+    match &lan.ports {
+        Ok(ports) => {
+            let count = |n: usize| tr.integer(i64::try_from(n).unwrap_or(i64::MAX));
+            Check::new(
+                title,
+                tr.msg_compat_funlink_lan_listening(
+                    ports.beacon.to_string(),
+                    ports.mdns.to_string(),
+                    count(lan.peers),
+                    count(lan.hosts),
+                ),
+                State::Ready,
+            )
+            .steps([firewall])
+        }
+        Err(error) => Check::new(
+            title,
+            tr.msg_compat_funlink_lan_failed(error.clone()),
+            State::Blocked,
+        )
+        .impact(tr.msg_compat_funlink_lan_impact())
+        .steps([
+            Step::Text(
+                tr.msg_compat_funlink_lan_port_step(LAN_PORT.to_string(), LAN_PORT_VARIABLE),
+            ),
+            firewall,
+        ]),
+    }
+}
+
 /// Whether this process may listen on ports below the unprivileged start.
 fn binds_privileged_ports(status: &str) -> bool {
     status
@@ -422,5 +465,40 @@ mod tests {
             tray_check(&session, &Err("no bus".into())).state,
             State::Blocked
         );
+    }
+
+    #[test]
+    fn funlink_lan_reports_off_listening_and_failure() {
+        use crate::app::compatibility::Lan;
+        use rfp_adapters::sources::funlink::LanPorts;
+        let off = Session::default();
+        assert_eq!(funlink_lan_check(&off).state, State::Idle);
+        let listening = Session {
+            funlink_lan: Some(Lan {
+                ports: Ok(LanPorts {
+                    beacon: LAN_PORT,
+                    mdns: MDNS_PORT,
+                    sender: 40000,
+                }),
+                hosts: 1,
+                peers: 2,
+            }),
+            ..Session::default()
+        };
+        let check = funlink_lan_check(&listening);
+        assert_eq!(check.state, State::Ready);
+        assert!(check.detail.contains(&LAN_PORT.to_string()));
+        let failed = Session {
+            funlink_lan: Some(Lan {
+                ports: Err("Address in use".into()),
+                hosts: 0,
+                peers: 0,
+            }),
+            ..Session::default()
+        };
+        let check = funlink_lan_check(&failed);
+        assert_eq!(check.state, State::Blocked);
+        assert!(check.detail.contains("Address in use"));
+        assert!(check.impact.is_some());
     }
 }

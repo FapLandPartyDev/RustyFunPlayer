@@ -12,6 +12,15 @@ funlink-running-version = { $version } is running.
 funlink-running = is running.
 # Follows a USB device's name on the card.
 funlink-plugged-in = is plugged in.
+# Follows the name of an app on the local network on the card.
+# $address (String) - The address it announced from.
+funlink-running-at = is running at { $address }.
+# $version (String) - The version the app announced.
+# $address (String) - The address it announced from.
+funlink-running-version-at = { $version } is running at { $address }.
+# Follows the name of a device on the local network on the card.
+# $address (String) - The address it announced from.
+funlink-device-at = is on the network at { $address }.
 # $source (String) - The source that plays now.
 funlink-ask-switch = Switch from { $source }?
 funlink-ask-play = Play it with RustyFunPlayer?

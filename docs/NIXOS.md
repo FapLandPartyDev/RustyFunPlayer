@@ -34,7 +34,7 @@ Without either option, opening a port the user cannot access asks for an adminis
 
 [`serial_polkit_access.py`](../tools/gui/serial_polkit_access.py) tests this prompt against an emulated USB serial port. `dummy_hcd` and `g_serial` provide `/dev/ttyACM0`, and `socat` connects it to the SR6 emulator. It covers a wrong password, a cancelled prompt, a granted ACL, reuse of that ACL and its removal on replug. A test-only `pkttyagent` answers each prompt, so no dialog reaches the desktop. The script needs sudo and must run outside any no-new-privileges sandbox.
 
-No other feature needs elevated rights. Every listener binds loopback only, so the firewall needs no opening, and the default EDI port 5000 is unprivileged; ports below 1024 are refused with a message instead of elevating the application. Gamepads use the uaccess ACLs that logind already grants for joysticks. Bluetooth devices are reached through Intiface, which handles its own access.
+No other feature needs elevated rights. Every listener binds loopback only, except Funlink discovery on the local network while `settings.funlink.lan` is on (see [Connection offers and game detection](#connection-offers-and-game-detection)), so the firewall needs no opening otherwise, and the default EDI port 5000 is unprivileged; ports below 1024 are refused with a message instead of elevating the application. Gamepads use the uaccess ACLs that logind already grants for joysticks. Bluetooth devices are reached through Intiface, which handles its own access.
 
 ## Declarative settings
 
@@ -176,11 +176,21 @@ programs.rustyfunplayer = {
     sound = true; # chime when an app or game is offered (default false)
     notify = true; # also offer it in a desktop notification (default false)
     animate = false; # show the card without its entrance animation (default true)
+    lan = true; # also offer apps and devices that announce themselves on the local network (default false)
+    lan_hosts = [ "192.168.2.40" "10.0.0.7:37421" ]; # also ask these addresses, an IP or IP:port, every 5 seconds
   };
   # Detects EDI games and OpenFunscripter while the app is closed and offers to open it.
   gameDetection.service.enable = true;
 };
 ```
+
+With `lan = true`, the app also listens for peers on other machines of the local network, such as a TCode device with Wi-Fi, over DNS-SD on UDP port 5353 and the Funlink beacon on UDP port 37420, IPv4 only. Anyone on the network can announce, so it is off by default, and the card shows the peer's address. The NixOS firewall drops these packets unless you open the ports:
+
+```nix
+programs.rustyfunplayer.funlinkLan.openFirewall = true; # opens UDP 5353 and 37420
+```
+
+Home Manager cannot open firewall ports, since the firewall is system configuration. On a Home Manager-only setup, open UDP 5353 and 37420 in the system configuration, for example with `networking.firewall.allowedUDPPorts = [ 5353 37420 ];`, or enter the devices in `lan_hosts`: the app queries those addresses directly, and the firewall lets their answers back in as replies.
 
 While the [IVE](IVE.md) Companion is installed, the detector also relays IVE's browser extension to it, so RustyFunPlayer plays every axis of the scripts IVE loads. It moves the Companion to `companion_port` by itself. With the service, the service relays; without it, the detector starts at login through an XDG autostart entry. To keep IVE as it is:
 

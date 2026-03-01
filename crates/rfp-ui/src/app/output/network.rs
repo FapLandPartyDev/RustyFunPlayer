@@ -581,15 +581,13 @@ impl Player {
         transport: Transport,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) {
+    ) -> Option<OutputId> {
         let kind = transport.kind();
-        let Some(id) = (0..).map(|index| OutputId { kind, index }).find(|id| {
+        let id = (0..).map(|index| OutputId { kind, index }).find(|id| {
             self.networks
                 .get(id)
                 .is_none_or(|output| !output.visible && !output.live.connection.busy())
-        }) else {
-            return;
-        };
+        })?;
         if self
             .networks
             .get(&id)
@@ -616,6 +614,7 @@ impl Player {
         }
         self.activate_added_output(id, cx);
         cx.notify();
+        Some(id)
     }
 
     #[cfg(target_os = "linux")]
@@ -802,6 +801,150 @@ impl Player {
     }
 }
 
+impl Player {
+    /// The listed network output of `transport` set to `address`, a
+    /// connected one first.
+    fn network_for(&self, transport: Transport, address: &NetworkAddress) -> Option<OutputId> {
+        let candidates = self
+            .networks
+            .iter()
+            .filter(|(_, output)| output.visible && !output.live.removed)
+            .map(|(id, output)| NetworkCandidate {
+                id: *id,
+                address: output
+                    .state
+                    .with_settings(|settings| settings.address.clone()),
+                connection: output.live.connection,
+            });
+        match network_accept(candidates, transport, address) {
+            NetworkAccept::Reuse { id, .. } => Some(id),
+            NetworkAccept::Add => None,
+        }
+    }
+
+    /// The state of the network output of `transport` set to `address`.
+    pub(in crate::app) fn network_connection(
+        &self,
+        transport: Transport,
+        address: &NetworkAddress,
+    ) -> Option<Connection> {
+        let id = self.network_for(transport, address)?;
+        Some(self.networks.get(&id)?.live.connection)
+    }
+
+    /// Whether the network output of `transport` set to `address` connects
+    /// it by itself.
+    pub(in crate::app) fn network_auto_connects(
+        &self,
+        transport: Transport,
+        address: &NetworkAddress,
+    ) -> bool {
+        self.network_for(transport, address).is_some_and(|id| {
+            self.networks
+                .get(&id)
+                .is_some_and(|output| output.state.with_settings(|settings| settings.auto_connect))
+                && !self.auto_connect_suspended(id)
+        })
+    }
+
+    /// Connects a network output of `transport` to `address`, adding one
+    /// set to it when none is.
+    pub(in crate::app) fn connect_network_address(
+        &mut self,
+        transport: Transport,
+        address: NetworkAddress,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let id = match self.network_for(transport, &address) {
+            Some(id) => id,
+            None => {
+                let Some(id) = self.add_network(transport, window, cx) else {
+                    return;
+                };
+                if let Some(output) = self.networks.get_mut(&id) {
+                    output.set_address(address, window, cx);
+                }
+                id
+            }
+        };
+        if self
+            .networks
+            .get(&id)
+            .is_some_and(|output| output.live.connection == Connection::Disconnected)
+        {
+            self.connect_network(id, false, cx);
+        }
+    }
+}
+
+/// A shown network output an accepted offer may reuse.
+#[derive(Clone, Debug)]
+struct NetworkCandidate {
+    id: OutputId,
+    address: NetworkAddress,
+    connection: Connection,
+}
+
+/// What accepting an offer of a network device does.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum NetworkAccept {
+    /// Reuses the output already set to the device, connecting it unless it
+    /// is connected or on the way.
+    Reuse { id: OutputId, connect: bool },
+    /// Adds an output set to the device and connects it.
+    Add,
+}
+
+/// Picks the output of `transport` already set to `address`, the connected
+/// one first, then the lowest index; else adds one.
+fn network_accept(
+    candidates: impl IntoIterator<Item = NetworkCandidate>,
+    transport: Transport,
+    address: &NetworkAddress,
+) -> NetworkAccept {
+    candidates
+        .into_iter()
+        .filter(|candidate| {
+            candidate.id.kind == transport.kind() && same_address(&candidate.address, address)
+        })
+        .min_by_key(|candidate| {
+            (
+                candidate.connection != Connection::Connected,
+                candidate.id.index,
+            )
+        })
+        .map_or(NetworkAccept::Add, |candidate| NetworkAccept::Reuse {
+            id: candidate.id,
+            connect: candidate.connection == Connection::Disconnected,
+        })
+}
+
+/// Whether two network addresses reach the same device.
+fn same_address(first: &NetworkAddress, second: &NetworkAddress) -> bool {
+    match (first, second) {
+        (
+            NetworkAddress::Socket { host, port },
+            NetworkAddress::Socket {
+                host: other_host,
+                port: other_port,
+            },
+        ) => {
+            let bare = |host: &str| {
+                host.trim()
+                    .trim_start_matches('[')
+                    .trim_end_matches(']')
+                    .to_ascii_lowercase()
+            };
+            port == other_port && bare(host) == bare(other_host)
+        }
+        (NetworkAddress::WebSocket { uri }, NetworkAddress::WebSocket { uri: other }) => {
+            rfp_adapters::sources::funlink::same_endpoint(uri.trim(), other.trim())
+        }
+        _ => false,
+    }
+}
+
 impl super::OutputDetail for NetworkOutput {
     output_detail_fields!(tcode);
 
@@ -829,5 +972,130 @@ fn connect_timeout(automatic: bool) -> Duration {
         Duration::from_millis(500)
     } else {
         Duration::from_secs(10)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn socket(host: &str, port: u16) -> NetworkAddress {
+        NetworkAddress::Socket {
+            host: host.into(),
+            port,
+        }
+    }
+
+    fn candidate(
+        kind: OutputKind,
+        index: usize,
+        address: NetworkAddress,
+        connection: Connection,
+    ) -> NetworkCandidate {
+        NetworkCandidate {
+            id: OutputId { kind, index },
+            address,
+            connection,
+        }
+    }
+
+    /// Accepting a Funlink offer of a network device reuses the output
+    /// already set to its transport and address, the connected one first,
+    /// and adds one otherwise.
+    #[test]
+    fn accepting_a_funlink_network_offer_reuses_or_adds_an_output() {
+        let device = socket("192.168.1.20", 8000);
+        // None yet: one is added.
+        assert_eq!(
+            network_accept(Vec::new(), Transport::Udp, &device),
+            NetworkAccept::Add
+        );
+        // Another transport, port or host does not count.
+        let others = vec![
+            candidate(OutputKind::Tcp, 0, device.clone(), Connection::Disconnected),
+            candidate(
+                OutputKind::Udp,
+                1,
+                socket("192.168.1.20", 8001),
+                Connection::Disconnected,
+            ),
+            candidate(
+                OutputKind::Udp,
+                2,
+                socket("192.168.1.21", 8000),
+                Connection::Disconnected,
+            ),
+        ];
+        assert_eq!(
+            network_accept(others.clone(), Transport::Udp, &device),
+            NetworkAccept::Add
+        );
+        // A disconnected output set to the device is reused and connected;
+        // brackets and case in the host do not matter.
+        let mut reusable = others.clone();
+        reusable.push(candidate(
+            OutputKind::Udp,
+            3,
+            socket(" 192.168.1.20 ", 8000),
+            Connection::Disconnected,
+        ));
+        assert_eq!(
+            network_accept(reusable.clone(), Transport::Udp, &device),
+            NetworkAccept::Reuse {
+                id: OutputId {
+                    kind: OutputKind::Udp,
+                    index: 3
+                },
+                connect: true,
+            }
+        );
+        // A connected one wins over a lower index and is left as it is.
+        reusable.push(candidate(
+            OutputKind::Udp,
+            4,
+            device.clone(),
+            Connection::Connected,
+        ));
+        assert_eq!(
+            network_accept(reusable, Transport::Udp, &device),
+            NetworkAccept::Reuse {
+                id: OutputId {
+                    kind: OutputKind::Udp,
+                    index: 4
+                },
+                connect: false,
+            }
+        );
+        // One still connecting is not connected again.
+        let connecting = vec![candidate(
+            OutputKind::Tcp,
+            0,
+            socket("[FD00::5]", 8001),
+            Connection::Connecting,
+        )];
+        assert_eq!(
+            network_accept(connecting, Transport::Tcp, &socket("fd00::5", 8001)),
+            NetworkAccept::Reuse {
+                id: OutputId {
+                    kind: OutputKind::Tcp,
+                    index: 0
+                },
+                connect: false,
+            }
+        );
+        // WebSocket outputs match by endpoint.
+        let ws = NetworkAddress::WebSocket {
+            uri: "ws://192.168.1.20:81/tcode".into(),
+        };
+        let websockets = vec![candidate(
+            OutputKind::WebSocket,
+            0,
+            ws.clone(),
+            Connection::Disconnected,
+        )];
+        assert!(matches!(
+            network_accept(websockets, Transport::WebSocket, &ws),
+            NetworkAccept::Reuse { connect: true, .. }
+        ));
     }
 }

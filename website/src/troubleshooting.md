@@ -87,6 +87,13 @@ Your user may not open `/dev/ttyACM0` / `/dev/ttyUSB0`.
 - Check you did not answer **Never for this app**; remove it under **Never ask again**.
 - Flatpak or container installs cannot see programs outside the sandbox. Run the detector outside, or install natively. Doctor shows the command.
 
+## Devices on the network are not offered
+
+- **Settings → Funlink → Find apps and devices on the local network** must be on. **Settings → Doctor → Funlink on the local network** shows whether RustyFunPlayer listens and how many apps and devices it hears.
+- The firewall must accept UDP ports 37420 and 5353. On NixOS, set `programs.rustyfunplayer.funlinkLan.openFirewall = true`.
+- Guest networks and access points with client isolation drop multicast. Enter the device's address under **Also ask these addresses**.
+- The device must announce itself with Funlink, for example with the [Funlink C library](https://github.com/FapLandPartyDev/funlink/tree/main/c). Otherwise add a [network output](outputs/network.md) by hand.
+
 ## Window placement on Wayland
 
 Wayland compositors decide placement, stacking and resizing, so **Always on top** and **Remember window location** have no effect there. Use a window rule. Hyprland example:

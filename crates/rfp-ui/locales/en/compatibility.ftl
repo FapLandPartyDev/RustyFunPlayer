@@ -190,6 +190,23 @@ compat-funlink-hidden-tcp = A sandbox or security policy hides /proc/net/tcp. Le
 # $port (String) - The port Funlink listens on.
 compat-funlink-listening = Listening on localhost:{ $port }
 compat-funlink-others-impact = RustyFunPlayer cannot tell who connects, so programs of other users on this computer can announce themselves too.
+compat-funlink-lan-title = Funlink on the local network
+compat-funlink-lan-off = Apps and devices on other computers are not looked for
+compat-funlink-lan-enable-step = To find them, turn on Find apps and devices on the local network in the Funlink settings.
+# $beacon (String) - The beacon port.
+# $mdns (String) - The DNS-SD port.
+# $peers (String) - How many apps and devices on the network are heard now.
+# $hosts (String) - How many addresses the settings ask directly.
+compat-funlink-lan-listening = Listening on UDP ports { $beacon } and { $mdns }. Apps and devices heard: { $peers }. Addresses asked directly: { $hosts }.
+# $error (String) - Why listening failed.
+compat-funlink-lan-failed = Cannot listen on the local network: { $error }
+compat-funlink-lan-impact = Apps and devices on other computers cannot be found.
+# $port (String) - The beacon port.
+# $variable (String) - The environment variable that names another port.
+compat-funlink-lan-port-step = Another program may use UDP port { $port }. Close it, or name another port in the { $variable } environment variable, then turn the setting off and on.
+# $beacon (String) - The beacon port.
+# $mdns (String) - The DNS-SD port.
+compat-funlink-lan-firewall-step = If nothing is found, let your firewall accept UDP ports { $beacon } and { $mdns }. On NixOS, set programs.rustyfunplayer.funlinkLan.openFirewall.
 compat-edi-title = EDI game port
 compat-edi-impact = EDI cannot start on this port, so games cannot reach RustyFunPlayer.
 # $port (String) - The EDI port.

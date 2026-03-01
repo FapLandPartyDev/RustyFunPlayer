@@ -19,6 +19,15 @@ Instrumentation:
   --report FILE.json    summary, written on SIGINT/SIGTERM or after --duration
   --duration SECONDS    stop after this long
 
+Funlink (announce on the local network, see docs/FUNLINK.md):
+  --funlink NAME        announce the TCP, UDP and WebSocket transports as a
+                        TCode device named NAME, through the beacon and DNS-SD;
+                        bind them to 0.0.0.0 so other machines reach them
+  --funlink-id ID       the announced ID (default rfp-sr6-emu)
+  --funlink-port PORT   beacon port (default $FUNLINK_LAN_PORT, else 37420)
+  --funlink-mdns-port PORT
+                        DNS-SD port, for tests (default 5353)
+
 Options:
   --initial P,P,P,P,P,P start positions for L0,L1,L2,R0,R1,R2 (0-10000)
   --minimum [AXIS=]V    lower position limit (repeatable; no AXIS = all six)
@@ -51,6 +60,11 @@ pub struct Options {
     pub flush_boot_line: bool,
     pub loop_period_us: i64,
     pub verbose: bool,
+    /// The name to announce through Funlink on the local network.
+    pub funlink: Option<String>,
+    pub funlink_id: Option<String>,
+    pub funlink_port: Option<u16>,
+    pub funlink_mdns_port: Option<u16>,
 }
 
 impl Default for Options {
@@ -74,6 +88,10 @@ impl Default for Options {
             flush_boot_line: false,
             loop_period_us: 250,
             verbose: false,
+            funlink: None,
+            funlink_id: None,
+            funlink_port: None,
+            funlink_mdns_port: None,
         }
     }
 }
@@ -140,6 +158,12 @@ pub fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Parsed, Stri
             "--loop-period-us" => options.loop_period_us = parse_number(&flag, &value()?)?,
             "--flush-boot-line" => options.flush_boot_line = true,
             "--verbose" => options.verbose = true,
+            "--funlink" => options.funlink = Some(value()?),
+            "--funlink-id" => options.funlink_id = Some(value()?),
+            "--funlink-port" => options.funlink_port = Some(parse_number(&flag, &value()?)?),
+            "--funlink-mdns-port" => {
+                options.funlink_mdns_port = Some(parse_number(&flag, &value()?)?);
+            }
             "--initial" => {
                 let text = value()?;
                 let positions: Vec<u16> = text
@@ -164,6 +188,21 @@ pub fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Parsed, Stri
         && options.unix.is_none()
     {
         return Err("choose at least one transport".to_owned());
+    }
+    if let Some(id) = &options.funlink_id
+        && (!(1..=64).contains(&id.len())
+            || !id
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'-')))
+    {
+        return Err("--funlink-id must be 1 to 64 characters from A-Z a-z 0-9 . _ -".to_owned());
+    }
+    if options
+        .funlink
+        .as_ref()
+        .is_some_and(|name| name.trim().is_empty() || name.chars().count() > 64)
+    {
+        return Err("--funlink needs a name of 1 to 64 characters".to_owned());
     }
     if !(10..=1000).contains(&options.loop_period_us) {
         return Err("--loop-period-us must be 10-1000".to_owned());

@@ -190,3 +190,44 @@ pub fn presets() -> [DeviceDefinition; 2] {
         }
     })
 }
+
+/// The built-in name of [`tcode_v04_preset`].
+pub const TCODE_V04: &str = "TCode-0.4";
+
+/// A built-in example for TCode v0.4 firmware such as the Tempest SR6 sketch.
+/// Not one of the original presets. v0.4 keeps the v0.3 axis map and 4-digit
+/// magnitudes; an output negotiates v0.4 itself through its `cubic_moves` setting.
+pub fn tcode_v04_preset() -> DeviceDefinition {
+    let [_, v03] = presets();
+    DeviceDefinition {
+        name: Some(TCODE_V04.to_owned()),
+        ..v03
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tcode_v04_preset_is_a_default_v03_axis_map() -> Result<(), SelectionError> {
+        let [_, v03] = presets();
+        let v04 = tcode_v04_preset();
+        assert_eq!(v04.name.as_deref(), Some("TCode-0.4"));
+        assert!(v04.is_default);
+        assert_eq!(v04.output_precision, 4);
+        let ids = |device: &DeviceDefinition| -> Result<Vec<AxisId>, SelectionError> {
+            Ok(device
+                .active_axes()?
+                .into_iter()
+                .map(|(id, _)| id)
+                .collect())
+        };
+        assert_eq!(ids(&v04)?, ids(&v03)?);
+        assert_eq!(
+            v04.axes.as_ref().map(Vec::len),
+            v03.axes.as_ref().map(Vec::len)
+        );
+        Ok(())
+    }
+}

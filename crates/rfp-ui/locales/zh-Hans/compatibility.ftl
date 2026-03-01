@@ -151,6 +151,14 @@ compat-funlink-subset-pid = /proc 以 subset=pid 挂载，这会隐藏 /proc/net
 compat-funlink-hidden-tcp = 沙盒或安全策略隐藏了 /proc/net/tcp。请允许 RustyFunPlayer 读取它。
 compat-funlink-listening = 正在 localhost:{ $port } 上监听
 compat-funlink-others-impact = RustyFunPlayer 无法判断连接者是谁，因此这台计算机上其他用户的程序也能通告自己。
+compat-funlink-lan-title = 局域网上的 Funlink
+compat-funlink-lan-off = 不查找其他计算机上的应用和设备
+compat-funlink-lan-enable-step = 要查找它们，请在 Funlink 设置中打开“在局域网中查找应用和设备”。
+compat-funlink-lan-listening = 正在监听 UDP 端口 { $beacon } 和 { $mdns }。已发现的应用和设备：{ $peers }。直接询问的地址：{ $hosts }。
+compat-funlink-lan-failed = 无法在局域网上监听：{ $error }
+compat-funlink-lan-impact = 无法发现其他计算机上的应用和设备。
+compat-funlink-lan-port-step = 可能有其他程序占用了 UDP 端口 { $port }。请关闭它，或在环境变量 { $variable } 中指定其他端口，然后将该设置关闭再打开。
+compat-funlink-lan-firewall-step = 如果找不到任何内容，请让防火墙接受 UDP 端口 { $beacon } 和 { $mdns }。在 NixOS 上，请设置 programs.rustyfunplayer.funlinkLan.openFirewall。
 compat-edi-title = EDI 游戏端口
 compat-edi-impact = EDI 无法在此端口上启动，因此游戏无法连接到 RustyFunPlayer。
 compat-edi-listening = 游戏可通过 localhost:{ $port } 连接到 RustyFunPlayer

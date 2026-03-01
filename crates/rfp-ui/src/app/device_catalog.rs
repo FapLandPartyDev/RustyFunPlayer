@@ -22,7 +22,7 @@ pub(super) struct DeviceCatalog {
 
 #[derive(Debug)]
 pub(super) struct Devices {
-    built_in: [DeviceDefinition; 2],
+    built_in: [DeviceDefinition; 3],
     catalog: DeviceCatalog,
 }
 
@@ -73,7 +73,7 @@ impl DeviceCatalog {
     }
 
     pub fn devices(self) -> Devices {
-        let mut built_in = device::presets();
+        let mut built_in = built_in();
         for device in &mut built_in {
             if let Some(overrides) = device.name.as_ref().and_then(|name| self.enabled.get(name)) {
                 for axis in device.axes.iter_mut().flatten().flatten() {
@@ -100,6 +100,7 @@ impl DeviceCatalog {
         for mut custom in self.custom {
             let is_default = custom.is_default;
             custom.is_default = false;
+            devices.rename_shadowed(&mut custom);
             if devices.check(&custom, None).is_ok() {
                 devices.catalog.custom.push(custom);
             } else {
@@ -137,6 +138,32 @@ impl Devices {
 
     pub fn has_unavailable_profiles(&self) -> bool {
         !self.catalog.unavailable.is_empty()
+    }
+
+    /// Profiles saved before the `TCode-0.4` example existed may use its name.
+    /// Rename such a profile like a clone, and keep it selected if it was.
+    fn rename_shadowed(&mut self, custom: &mut DeviceDefinition) {
+        let Some(name) = custom
+            .name
+            .clone()
+            .filter(|name| named(&self.built_in[2], name))
+        else {
+            return;
+        };
+        let base = tr().msg_device_clone_name(name.as_str());
+        let renamed = std::iter::once(base.clone())
+            .chain((2..).map(|number| format!("{base} {number}")))
+            .find(|candidate| self.all().all(|device| !named(device, candidate)))
+            .unwrap_or(base);
+        if self
+            .catalog
+            .selected
+            .as_deref()
+            .is_some_and(|selected| named(custom, selected))
+        {
+            self.catalog.selected = Some(renamed.clone());
+        }
+        custom.name = Some(renamed);
     }
 
     pub fn all(&self) -> impl Iterator<Item = &DeviceDefinition> {
@@ -324,6 +351,12 @@ pub(super) fn no_axis_list() -> String {
     tr().msg_device_error_no_axis_list()
 }
 
+/// The original presets, then the `TCode-0.4` example. `TCode-0.3` stays the default.
+fn built_in() -> [DeviceDefinition; 3] {
+    let [v02, v03] = device::presets();
+    [v02, v03, device::tcode_v04_preset()]
+}
+
 fn named(definition: &DeviceDefinition, name: &str) -> bool {
     definition.name.as_deref().is_some_and(|candidate| {
         ordinal::equals_utf16(candidate.encode_utf16(), name.encode_utf16())
@@ -390,6 +423,52 @@ mod tests {
         );
         Ok(())
     }
+    /// `programs.rustyfunplayer.settings.devices.selected` can pick the v0.4
+    /// example; without a selection `TCode-0.3` stays the default.
+    #[test]
+    fn tcode_v04_example_is_built_in_and_selectable() -> Result<(), serde_json::Error> {
+        let devices = DeviceCatalog::default().devices();
+        let names: Vec<_> = devices
+            .all()
+            .filter_map(|device| device.name.as_deref())
+            .collect();
+        assert_eq!(names, ["TCode-0.2", "TCode-0.3", "TCode-0.4"]);
+        assert_eq!(devices.selected().name.as_deref(), Some("TCode-0.3"));
+        let catalog: DeviceCatalog =
+            serde_json::from_value(serde_json::json!({"selected": "TCode-0.4"}))?;
+        let (active, recovery) = catalog.active();
+        assert!(!recovery);
+        assert_eq!(active.name.as_deref(), Some("TCode-0.4"));
+        assert!(active.is_default);
+        Ok(())
+    }
+
+    #[test]
+    fn custom_profile_named_like_the_v04_example_is_renamed_and_stays_selected() {
+        let custom = |name: &str| DeviceDefinition {
+            name: Some(name.into()),
+            is_default: false,
+            ..device::tcode_v04_preset()
+        };
+        let catalog = DeviceCatalog {
+            selected: Some("TCode-0.4".into()),
+            custom: vec![custom("TCode-0.4 (custom)"), custom("TCode-0.4")],
+            ..DeviceCatalog::default()
+        };
+        let devices = catalog.devices();
+        assert!(!devices.has_unavailable_profiles());
+        let names: Vec<_> = devices
+            .all()
+            .filter_map(|device| device.name.as_deref())
+            .collect();
+        assert_eq!(names[3..], ["TCode-0.4 (custom)", "TCode-0.4 (custom) 2"]);
+        assert_eq!(
+            devices.selected().name.as_deref(),
+            Some("TCode-0.4 (custom) 2")
+        );
+        assert!(!devices.selected().is_default);
+    }
+
     #[test]
     fn preserves_unavailable_selected_profile_without_activating_it() {
         let catalog = DeviceCatalog {
@@ -403,7 +482,7 @@ mod tests {
         };
         let devices = catalog.devices();
         assert!(devices.has_unavailable_profiles());
-        assert_eq!(devices.all().count(), 2);
+        assert_eq!(devices.all().count(), 3);
         let saved = devices.catalog();
         assert_eq!(saved.selected.as_deref(), Some("Broken"));
         assert_eq!(saved.unavailable[0].output_precision, 0);

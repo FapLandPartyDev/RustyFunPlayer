@@ -209,6 +209,11 @@ impl Emulator {
         )
     }
 
+    /// The kind and bound port of each network transport.
+    pub fn ports(&self) -> Vec<(crate::transport::Kind, u16)> {
+        self.hub.ports()
+    }
+
     /// Run until `stop` returns true or the duration ends, then write the report.
     pub fn run(&mut self, stop: &mut dyn FnMut() -> bool) -> io::Result<()> {
         while !stop() {

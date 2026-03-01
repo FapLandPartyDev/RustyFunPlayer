@@ -30,7 +30,7 @@ Each item shows a state:
 | --- | --- |
 | Current session | Source, output connections, scripts, playback, device configuration, recent errors, debug logging. |
 | Devices | Serial port access (with **Allow access now**), gamepads. |
-| Games and apps | Game/app/device detection, Funlink ports, EDI game port, virtual serial and Intiface inputs. |
+| Games and apps | Game/app/device detection, Funlink ports, Funlink on the local network (ports, apps and devices heard, firewall hint), EDI game port, virtual serial and Intiface inputs. |
 | Desktop | Application menu entry (AppImage only, with **Add to menu**), global shortcuts portal, window placement, tray, notifications, D-Bus. |
 | Storage | Password storage (Secret Service), settings folder permissions. |
 

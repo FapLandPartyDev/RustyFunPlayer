@@ -61,9 +61,23 @@ All detection is on by default.
 | **Play a sound** (**Test** plays it) | `sound` |
 | **Show a desktop notification** | `notify` |
 
+## Local network
+
+Finds apps and devices on other machines of your network, such as a TCode device with Wi-Fi or a player on a Steam Deck, that announce themselves over Funlink. Anyone on your network can announce, so it is off by default. Offers from the network show the address they came from; RustyFunPlayer remembers **Always connect** and **Never** answers for that address only.
+
+From the network it offers only OFS-compatible players, Intiface and TCode devices over UDP, TCP or WebSocket. **Connect** on a TCode device uses the network output already set to it, or adds one.
+
+| Setting | Nix key (`funlink.`) |
+| --- | --- |
+| **Find apps and devices on the local network** (default off) | `lan` |
+| **Also ask these addresses**: IP addresses, or `address:port`, asked directly every 5 seconds. Reaches devices on other subnets. Applies on Enter or when you leave the field. | `lan_hosts` |
+| **Search again** asks the network at once. | — |
+
+The detection settings above apply only to this machine. Discovery uses UDP ports 5353 (DNS-SD) and 37420 (Funlink beacon) over IPv4. On NixOS, `programs.rustyfunplayer.funlinkLan.openFirewall = true;` opens them; Home Manager cannot open firewall ports, see [NixOS](https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/NIXOS.md).
+
 ## Always connect / Never ask again
 
-Lists the apps and games you answered. Remove an entry to be asked again. In Nix: `funlink.always_connect` and `funlink.never_ask`, lists of `{ id = "…"; name = "…"; }`.
+Lists the apps, games and devices you answered; those on the local network show their address. Remove an entry to be asked again. In Nix: `funlink.always_connect` and `funlink.never_ask`, lists of `{ id = "…"; name = "…"; }`, with `address = "192.168.1.20";` for a peer on the local network.
 
 ## Detect while the app is closed
 
@@ -75,4 +89,4 @@ programs.rustyfunplayer.gameDetection.service.enable = true;
 
 ## For app developers
 
-Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java. See the [Funlink developer guide](https://faplandpartydev.github.io/funlink/).
+Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java; Godot games use the Funlink add-on, and Wi-Fi devices its C library for Arduino boards. See the [Funlink developer guide](https://faplandpartydev.github.io/funlink/).

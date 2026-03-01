@@ -362,6 +362,7 @@ fn managed_profiles_configure_funlink() -> Result<(), Box<dyn std::error::Error>
     assert!(defaults.detect_players && defaults.detect_intiface);
     assert!(defaults.animate && !defaults.sound && !defaults.notify);
     assert!(!defaults.manual_services);
+    assert!(!defaults.lan && defaults.lan_hosts.is_empty());
     let settings: DesktopSettings = serde_json::from_value(serde_json::json!({
         "funlink": {
             "enabled": false,
@@ -372,7 +373,12 @@ fn managed_profiles_configure_funlink() -> Result<(), Box<dyn std::error::Error>
             "detect_players": false,
             "detect_intiface": false,
             "manual_services": true,
-            "never_ask": [{"id": "edi-0123456789abcdef", "name": "Castle of Temptation"}],
+            "lan": true,
+            "lan_hosts": ["192.168.2.40", "fd00::7"],
+            "never_ask": [
+                {"id": "edi-0123456789abcdef", "name": "Castle of Temptation"},
+                {"id": "sr6", "name": "SR6", "address": "192.168.2.40"}
+            ],
             "sound": true,
             "animate": false,
             "notify": true
@@ -387,6 +393,13 @@ fn managed_profiles_configure_funlink() -> Result<(), Box<dyn std::error::Error>
     assert!(settings.funlink.manual_services);
     assert_eq!(settings.funlink.never_ask[0].id, "edi-0123456789abcdef");
     assert_eq!(settings.funlink.never_ask[0].name, "Castle of Temptation");
+    assert_eq!(settings.funlink.never_ask[0].address, None);
+    assert!(settings.funlink.lan);
+    assert_eq!(settings.funlink.lan_hosts, ["192.168.2.40", "fd00::7"]);
+    assert_eq!(
+        settings.funlink.never_ask[1].address,
+        Some(std::net::IpAddr::from([192, 168, 2, 40]))
+    );
     let partial: DesktopSettings =
         serde_json::from_value(serde_json::json!({"funlink": {"detect_games": false}}))?;
     assert!(partial.funlink.enabled && !partial.funlink.detect_games);
@@ -395,6 +408,7 @@ fn managed_profiles_configure_funlink() -> Result<(), Box<dyn std::error::Error>
     );
     assert!(partial.funlink.detect_players && partial.funlink.detect_intiface);
     assert!(partial.funlink.animate && !partial.funlink.sound && !partial.funlink.notify);
+    assert!(!partial.funlink.lan);
     let saved = serde_json::to_value(&settings)?;
     assert_eq!(
         saved["funlink"]["never_ask"][0]["name"],
@@ -402,6 +416,11 @@ fn managed_profiles_configure_funlink() -> Result<(), Box<dyn std::error::Error>
     );
     assert_eq!(saved["funlink"]["sound"], true);
     assert_eq!(saved["funlink"]["notify"], true);
+    assert_eq!(saved["funlink"]["lan"], true);
+    assert_eq!(saved["funlink"]["lan_hosts"][1], "fd00::7");
+    assert_eq!(saved["funlink"]["never_ask"][1]["address"], "192.168.2.40");
+    // Entries on this machine keep their saved form, without an address.
+    assert!(saved["funlink"]["never_ask"][0].get("address").is_none());
     Ok(())
 }
 

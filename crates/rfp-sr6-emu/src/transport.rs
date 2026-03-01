@@ -351,6 +351,17 @@ impl Hub {
     }
 
     /// Bound endpoints as JSON object members, e.g. `"tcp":"127.0.0.1:5000"`.
+    /// The kind and bound port of each network listener.
+    pub fn ports(&self) -> Vec<(Kind, u16)> {
+        self.listeners
+            .iter()
+            .filter_map(|listener| {
+                let address: std::net::SocketAddr = listener.bound.parse().ok()?;
+                Some((listener.kind, address.port()))
+            })
+            .collect()
+    }
+
     pub fn describe(&self) -> String {
         self.listeners
             .iter()

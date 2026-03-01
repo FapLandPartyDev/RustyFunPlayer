@@ -20,17 +20,41 @@ use serde_json::{Map, Value};
 use crate::http::{HttpClient, HttpError};
 
 mod hub;
+mod lan;
 #[cfg(test)]
 mod tests;
 
 pub use hub::{Hub, HubInfo, Peer};
+pub use lan::{LAN_PORT, LAN_PORT_VARIABLE, LanOptions, LanPorts, MDNS_PORT, lan_host};
 
 /// An app or game the user answered for good, by its offer key: never to
-/// offer it, or, for an app, always to connect it.
+/// offer it, or, for an app, always to connect it. An app on the local
+/// network is answered per address, since anyone there can announce its ID.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NeverAsk {
     pub id: String,
     pub name: String,
+    /// The address of an app on the local network; `None` for one on this
+    /// machine.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub address: Option<IpAddr>,
+}
+
+impl NeverAsk {
+    /// What the entry is matched by: see [`answer_key`].
+    pub fn key(&self) -> String {
+        answer_key(&self.id, self.address)
+    }
+}
+
+/// The key an answer about `id` heard from `address` is matched by: the ID,
+/// followed for an app on the local network by an `@` and its address. IDs
+/// never contain an `@`.
+pub fn answer_key(id: &str, address: Option<IpAddr>) -> String {
+    match address {
+        Some(address) => format!("{id}@{address}"),
+        None => id.to_owned(),
+    }
 }
 
 /// The never-ask answers given in the app while a managed profile supplies
@@ -42,7 +66,7 @@ pub struct NeverAskChanges {
     /// Entries added in the app.
     #[serde(default)]
     pub added: Vec<NeverAsk>,
-    /// Managed entries removed in the app.
+    /// Managed entries removed in the app, by [`NeverAsk::key`].
     #[serde(default)]
     pub removed: Vec<String>,
 }
@@ -63,11 +87,11 @@ impl NeverAskChanges {
     pub fn apply(&self, managed: &[NeverAsk]) -> Vec<NeverAsk> {
         let mut list: Vec<NeverAsk> = managed
             .iter()
-            .filter(|never| !self.removed.contains(&never.id))
+            .filter(|never| !self.removed.contains(&never.key()))
             .cloned()
             .collect();
         for added in &self.added {
-            if !list.iter().any(|never| never.id == added.id) {
+            if !list.iter().any(|never| never.key() == added.key()) {
                 list.push(added.clone());
             }
         }
@@ -97,20 +121,22 @@ impl NeverAskChanges {
     /// Never asks about `never` again; `managed` is the list the profile
     /// supplies.
     pub fn add(&mut self, never: NeverAsk, managed: &[NeverAsk]) {
-        self.removed.retain(|id| *id != never.id);
-        let supplied = managed.iter().any(|entry| entry.id == never.id);
-        if !supplied && !self.added.iter().any(|added| added.id == never.id) {
+        let key = never.key();
+        self.removed.retain(|removed| *removed != key);
+        let supplied = managed.iter().any(|entry| entry.key() == key);
+        if !supplied && !self.added.iter().any(|added| added.key() == key) {
             self.added.push(never);
         }
     }
 
     /// Removing an entry the profile supplies keeps it removed; one added
     /// in the app is forgotten, so the profile may still supply it later.
-    pub fn remove(&mut self, id: &str, managed: &[NeverAsk]) {
-        self.added.retain(|never| never.id != id);
-        let supplied = managed.iter().any(|entry| entry.id == id);
-        if supplied && !self.removed.iter().any(|removed| removed == id) {
-            self.removed.push(id.to_owned());
+    /// `key` is the entry's [`NeverAsk::key`].
+    pub fn remove(&mut self, key: &str, managed: &[NeverAsk]) {
+        self.added.retain(|never| never.key() != key);
+        let supplied = managed.iter().any(|entry| entry.key() == key);
+        if supplied && !self.removed.iter().any(|removed| removed == key) {
+            self.removed.push(key.to_owned());
         }
     }
 }
@@ -154,6 +180,12 @@ pub const BUTTPLUG_PROTOCOL: &str = "buttplug-ws";
 pub const VLC_PROTOCOL: &str = "vlc-http";
 /// MPC-HC's or MPC-BE's web interface.
 pub const MPC_PROTOCOL: &str = "mpc-http";
+/// A TCode device over UDP.
+pub const TCODE_UDP_PROTOCOL: &str = "tcode-udp";
+/// A TCode device over TCP.
+pub const TCODE_TCP_PROTOCOL: &str = "tcode-tcp";
+/// A TCode device over WebSocket.
+pub const TCODE_WS_PROTOCOL: &str = "tcode-ws";
 
 /// The ports a hub may listen on, or only the override when it is valid.
 pub fn ports() -> Vec<u16> {
@@ -193,6 +225,13 @@ pub struct Service {
 impl Announcement {
     /// Checks every rule of the record, naming the first field that breaks one.
     pub fn validate(&self) -> Result<(), String> {
+        self.validate_hosts(true)
+    }
+
+    /// Checks the record like [`Self::validate`]; with `loopback` off, any
+    /// endpoint host passes, as for a local network record whose hosts the
+    /// hub replaced.
+    pub(crate) fn validate_hosts(&self, loopback: bool) -> Result<(), String> {
         let identifier =
             |byte: u8| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'-');
         if !(1..=64).contains(&self.id.len()) || !self.id.bytes().all(identifier) {
@@ -233,7 +272,7 @@ impl Announcement {
         }
         for (index, service) in self.services.iter().enumerate() {
             service
-                .validate()
+                .validate(loopback)
                 .map_err(|error| format!("services[{index}].{error}"))?;
         }
         Ok(())
@@ -261,7 +300,7 @@ impl Service {
             .port_or_known_default()
     }
 
-    fn validate(&self) -> Result<(), String> {
+    fn validate(&self, loopback_only: bool) -> Result<(), String> {
         if !(1..=64).contains(&self.protocol.len())
             || !self
                 .protocol
@@ -293,7 +332,7 @@ impl Service {
                 .is_ok_and(|address| address.is_loopback()),
             None => false,
         };
-        if !loopback {
+        if loopback_only && !loopback {
             return Err("endpoint must use a loopback host such as 127.0.0.1".into());
         }
         if self.features.len() > 16 {
@@ -322,10 +361,10 @@ fn schemes(protocol: &str) -> Option<&'static [&'static str]> {
         | OFS_EXTENDED_PROTOCOL
         | OFS_FAPLAND_PROTOCOL
         | BUTTPLUG_PROTOCOL
-        | "tcode-ws" => &["ws", "wss"],
+        | TCODE_WS_PROTOCOL => &["ws", "wss"],
         EDI_PROTOCOL | VLC_PROTOCOL | MPC_PROTOCOL => &["http"],
-        "whirligig-tcp" | "tcode-tcp" => &["tcp"],
-        "tcode-udp" => &["udp"],
+        "whirligig-tcp" | TCODE_TCP_PROTOCOL => &["tcp"],
+        TCODE_UDP_PROTOCOL => &["udp"],
         MPV_PROTOCOL => &["unix"],
         TCODE_SERIAL_PROTOCOL => &["serial"],
         _ => return None,
@@ -454,6 +493,21 @@ pub fn same_endpoint(first: &str, second: &str) -> bool {
         && first.query() == second.query()
         && (first.host() == second.host()
             || (local(&first) && local(&second) && (named(&first) || named(&second))))
+}
+
+/// The host, without brackets, and the port of an endpoint that names a
+/// network socket, such as `udp://192.168.1.20:8000`.
+pub fn endpoint_socket(endpoint: &str) -> Option<(String, u16)> {
+    let url = url::Url::parse(endpoint).ok()?;
+    let host = match url.host()? {
+        url::Host::Ipv4(address) => address.to_string(),
+        url::Host::Ipv6(address) => address.to_string(),
+        url::Host::Domain(name) => name
+            .trim_start_matches('[')
+            .trim_end_matches(']')
+            .to_owned(),
+    };
+    Some((host, url.port_or_known_default()?)).filter(|(host, _)| !host.is_empty())
 }
 
 /// An endpoint of `scheme` that names a file of this machine, such as a

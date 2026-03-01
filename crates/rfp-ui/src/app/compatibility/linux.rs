@@ -60,6 +60,7 @@ pub(super) fn checks(
             vec![
                 services::detection_check(&system, session, &host),
                 services::funlink_check(&system, session),
+                services::funlink_lan_check(session),
                 services::edi_check(&system, session),
             ],
         ),

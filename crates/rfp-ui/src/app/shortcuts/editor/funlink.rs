@@ -88,6 +88,20 @@ impl ShortcutEditor {
             ))
             .when(modern, |page| {
                 page.child(settings_section(
+                    tr().msg_settings_funlink_section_lan(),
+                    cx,
+                ))
+            })
+            .child(self.funlink_toggle(
+                "funlink-lan",
+                tr().msg_settings_funlink_lan(),
+                settings.lan,
+                Player::set_funlink_lan,
+                cx,
+            ))
+            .child(self.funlink_lan_controls(settings.lan, cx))
+            .when(modern, |page| {
+                page.child(settings_section(
                     tr().msg_settings_funlink_section_ive(),
                     cx,
                 ))
@@ -169,6 +183,85 @@ impl ShortcutEditor {
             ))
     }
 
+    /// The input of the addresses Funlink also asks on the local network.
+    /// The player may be busy while the window opens, so its addresses are
+    /// filled in right after.
+    pub(super) fn bind_funlink_lan_hosts(
+        player: &WeakEntity<Player>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Entity<InputState> {
+        let field = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder(tr().msg_settings_funlink_lan_hosts_placeholder())
+        });
+        let source = player.clone();
+        cx.defer_in(window, move |editor, window, cx| {
+            let Some(hosts) = source
+                .upgrade()
+                .map(|player| player.read(cx).funlink.settings.lan_hosts.join(", "))
+            else {
+                return;
+            };
+            editor
+                .funlink_lan_hosts
+                .update(cx, |field, cx| field.set_value(hosts, window, cx));
+        });
+        let player = player.clone();
+        cx.subscribe(&field, move |_, field, event: &InputEvent, cx| {
+            if !matches!(event, InputEvent::Blur | InputEvent::PressEnter { .. }) {
+                return;
+            }
+            let hosts = crate::app::funlink::parse_lan_hosts(&field.read(cx).value());
+            let _ = player.update(cx, |player, cx| player.set_funlink_lan_hosts(hosts, cx));
+        })
+        .detach();
+        field
+    }
+
+    /// What finding apps and devices on the local network brings along: a
+    /// warning, the addresses also asked, and a search.
+    fn funlink_lan_controls(&self, enabled: bool, cx: &Context<Self>) -> gpui::Div {
+        let muted = Palette::get(cx).tone(0x666666, 0xb0b0b0);
+        let label = tr().msg_settings_funlink_lan_hosts();
+        let player = self.player.clone();
+        let search = tr().msg_settings_funlink_lan_search();
+        div()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .px(px(5.0))
+                    .pb(px(4.0))
+                    .text_size(px(12.0))
+                    .text_color(muted)
+                    .child(tr().msg_settings_funlink_lan_note()),
+            )
+            .child(
+                general_row(cx, &label, px(35.0)).child(
+                    div().w(px(240.0)).child(
+                        Input::new(&self.funlink_lan_hosts)
+                            .small()
+                            .aria_label(label.clone()),
+                    ),
+                ),
+            )
+            .when(enabled, |controls| {
+                controls.child(
+                    div().px(px(5.0)).py(px(4.0)).child(
+                        Button::new("funlink-lan-search")
+                            .ghost()
+                            .small()
+                            .label(search.clone())
+                            .accessibility_label(search)
+                            .on_click(move |_, _, cx| {
+                                let _ = player.update(cx, |player, _| player.search_funlink_lan());
+                            }),
+                    ),
+                )
+            })
+    }
+
     fn funlink_toggle(
         &self,
         id: &'static str,
@@ -219,15 +312,22 @@ impl ShortcutEditor {
             .children(entries.into_iter().map(|entry| {
                 let player = self.player.clone();
                 let editor = cx.entity().downgrade();
-                let app = entry.id.clone();
-                general_row(cx, &list.entry(&entry.name), px(24.0)).child(
+                let app = entry.key();
+                // An app on the local network is answered per address.
+                let name = match entry.address {
+                    Some(address) => {
+                        tr().msg_settings_funlink_entry_at(&entry.name, address.to_string())
+                    }
+                    None => entry.name.clone(),
+                };
+                general_row(cx, &list.entry(&name), px(24.0)).child(
                     Button::new(gpui::ElementId::Name(
-                        format!("funlink-{}-{}", list.id(), entry.id).into(),
+                        format!("funlink-{}-{app}", list.id()).into(),
                     ))
                     .ghost()
                     .small()
                     .label(tr().msg_common_remove())
-                    .accessibility_label(list.remove(&entry.name))
+                    .accessibility_label(list.remove(&name))
                     .on_click(move |_, _, cx| {
                         let _ = player.update(cx, |player, cx| forget(player, &app, cx));
                         let _ = editor.update(cx, |_, cx| cx.notify());

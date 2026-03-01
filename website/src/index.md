@@ -109,7 +109,7 @@ One Linux laptop ran MultiFunPlayer 1.32.1 under Wine 11 and RustyFunPlayer on n
 </a>
 <a class="feature" href="settings/funlink.html">
 <h3>Connection offers</h3>
-<p>Detects running players, editors, games, Intiface and USB devices and offers to connect in one click.</p>
+<p>Detects running players, editors, games, Intiface and USB devices, and optionally apps and Wi-Fi TCode devices on the local network, and offers to connect in one click.</p>
 </a>
 <a class="feature" href="sources/ive.html">
 <h3>IVE on every axis</h3>

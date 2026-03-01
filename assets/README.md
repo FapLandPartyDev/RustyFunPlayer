@@ -9,6 +9,10 @@ recolored in rust orange and set in a toothed cog with five riveted bosses.
 `icon-symbolic.svg` is a single-color variant for panels and notification
 areas that recolor symbolic icons.
 
+The website uses copies of `icon.svg` as `website/src/images/icon.svg` and
+`website/theme/favicon.svg`, and a 64 pixel render as `website/theme/favicon.png`.
+Update them together.
+
 The desktop entry, AppStream metadata and icons use the application ID
 `io.github.faplandpartydev.RustyFunPlayer`, which the app also reports as its Wayland
 app ID and X11 window class.

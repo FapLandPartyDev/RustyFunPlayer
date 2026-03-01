@@ -99,6 +99,8 @@ pub(in crate::app) struct Session {
     /// The Funlink hub's port: `None` while Funlink is off, `Some(None)` when
     /// it does not listen.
     pub funlink: Option<Option<u16>>,
+    /// Funlink on the local network: `None` while it is off.
+    pub funlink_lan: Option<Lan>,
     pub detect_games: bool,
     /// The detector looks for OpenFunscripter, mpv or USB devices.
     pub detect_apps: bool,
@@ -110,6 +112,17 @@ pub(in crate::app) struct Session {
     /// The tray icon is turned on.
     pub tray: bool,
     pub runtime_checks: Vec<Check>,
+}
+
+/// How Funlink listens on the local network.
+#[derive(Clone, Debug)]
+pub(in crate::app) struct Lan {
+    /// The ports it bound, or why it could not listen.
+    pub ports: Result<rfp_adapters::sources::funlink::LanPorts, String>,
+    /// How many addresses the settings ask directly.
+    pub hosts: usize,
+    /// How many apps and devices on the network it hears now.
+    pub peers: usize,
 }
 
 /// Session bus names that own a service now, and those D-Bus can start.

@@ -18,11 +18,17 @@ workspace = true
 # workspace builds it as an empty crate.
 [target.'cfg(target_os = "linux")'.dependencies]
 base64 = "0.22"
-nix = { version = "0.31", default-features = false, features = ["signal"] }
+nix = { version = "0.31", default-features = false, features = ["net", "signal"] }
 rustix = { workspace = true, features = ["event", "pty", "termios"] }
+serde_json.workspace = true
 sha1_smol = "1.0"
+# Shares the Funlink beacon and mDNS ports with other programs.
+socket2 = { version = "0.6", features = ["all"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
+rfp-adapters = { path = "../rfp-adapters", version = "=0.1.0" }
+rfp-core = { path = "../rfp-core", version = "=0.1.0" }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "time", "io-util"] }
 nix = { version = "0.31", default-features = false, features = ["signal"] }
 rustix = { workspace = true, features = ["termios"] }
 serde_json.workspace = true

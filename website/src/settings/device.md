@@ -8,6 +8,7 @@ A device profile lists the axes your hardware has and which script file feeds ea
 | --- | --- | --- |
 | `TCode-0.3` | 4 digits | L0–L2, R0–R2, V0 Vibrate, V1 Pump, A0 Valve, A1 Suction, A2 Lube |
 | `TCode-0.2` | 3 digits | L0–L2, R0–R2, V0 Vibrate, V1 Pump, L3 Suction |
+| `TCode-0.4` | 4 digits | As `TCode-0.3`; an example for TCode v0.4 firmware such as the Tempest SR6 sketch. Serial outputs switch to v0.4 with **Cubic moves (TCode 0.4)**. |
 
 Use the profile matching your firmware's TCode version. Built-in profiles cannot be changed; **Clone selected** to customize.
 

@@ -22,7 +22,7 @@ The documentation was generated with AI assistance and has been thoroughly proof
 - [Inputs for other programs](docs/INPUTS.md): a virtual TCode serial port, TCode over UDP, TCP and WebSocket, and an Intiface relay route their motion through RustyFunPlayer.
 - Local script libraries and online repositories, including [FapTap](docs/FAPTAP.md).
 - [EDI game integration](docs/EDI.md), including Wine and Proton games, and [IVE multi-axis playback](docs/IVE.md).
-- [Funlink connection offers](docs/FUNLINK.md) from running apps, including detected VLC, MPC-HC, MPC-BE and Intiface Central, and [MCP control](docs/MCP.md) for automation.
+- [Funlink connection offers](docs/FUNLINK.md) from running apps, including detected VLC, MPC-HC, MPC-BE and Intiface Central, and, when turned on, from apps and Wi-Fi TCode devices on the local network; [MCP control](docs/MCP.md) for automation.
 
 ## Get started
 
@@ -92,6 +92,7 @@ RustyFunPlayer covers most Linux-capable sources, outputs and motion features fr
 | [EDI games](docs/EDI.md), including CubiLink, under Wine and Proton | — | ✓ |
 | [IVE](docs/IVE.md) scripts on every axis | — | ✓ |
 | [Funlink](docs/FUNLINK.md) connection offers for running players, editors, games, Intiface Central and USB devices | — | ✓ |
+| Funlink offers from apps and TCode devices on the local network (DNS-SD and beacon) | — | ✓ |
 | Funlink detection while the app is closed, and an open protocol for other apps | — | ✓ |
 | The Handy | HDSP; HSSP and HSP from 1.34 | HSSP, HSP and HDSP |
 | Stop all and Resume for every device | — | ✓ |

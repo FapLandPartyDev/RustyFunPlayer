@@ -25,7 +25,7 @@ pub struct NetworkSettings {
     pub fixed: FixedTargetSettings,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(untagged)]
 pub(in crate::app) enum NetworkAddress {
     Socket { host: String, port: u16 },

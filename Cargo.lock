@@ -4313,6 +4313,7 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "libc",
+ "memoffset",
 ]
 
 [[package]]
@@ -5733,6 +5734,7 @@ dependencies = [
  "md4",
  "minisign",
  "minisign-verify",
+ "nix 0.31.4",
  "percent-encoding",
  "rfp-core",
  "rustix",
@@ -5744,6 +5746,7 @@ dependencies = [
  "serde_json",
  "serialport",
  "sha1",
+ "socket2",
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
@@ -5785,10 +5788,14 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "nix 0.31.4",
+ "rfp-adapters",
+ "rfp-core",
  "rustix",
  "serde_json",
  "sha1_smol",
+ "socket2",
  "tempfile",
+ "tokio",
 ]
 
 [[package]]

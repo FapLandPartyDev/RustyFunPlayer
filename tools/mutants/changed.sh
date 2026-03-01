@@ -17,7 +17,7 @@ fi
 
 diff=$(mktemp)
 trap 'rm -f "$diff"' EXIT
-git diff "$base...$head" -- 'crates/rfp-core/*.rs' 'crates/rfp-adapters/*.rs' 'crates/rfp-detect/*.rs' 'crates/rfp-sr6-emu/*.rs' >"$diff"
+git diff "$base...$head" -- 'crates/rfp-core/*.rs' 'crates/rfp-adapters/*.rs' 'crates/rfp-detect/*.rs' >"$diff"
 if [ "$(git rev-parse "$base^{commit}")" = "$(git rev-parse "$head^{commit}")" ]; then
   # Before the first release tag the merge base is usually HEAD itself,
   # which would pass without testing anything.
@@ -30,9 +30,10 @@ if [ ! -s "$diff" ]; then
 fi
 
 # rfp-ui is left out: each mutant would rebuild GPUI and the whole interface.
+# rfp-sr6-emu is left out too: it is a test tool, not shipped to users.
 status=0
 cargo mutants --in-diff "$diff" --jobs "${MUTANTS_JOBS:-4}" "${@:3}" \
-  -p rfp-core -p rfp-adapters -p rfp-detect -p rfp-sr6-emu || status=$?
+  -p rfp-core -p rfp-adapters -p rfp-detect || status=$?
 # 2 means missed mutants; 3 means timeouts only, which the tests caught by hanging.
 if [ "$status" -eq 3 ]; then
   status=0
