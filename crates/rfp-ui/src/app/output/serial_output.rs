@@ -501,7 +501,7 @@ impl Player {
         let pending = connect.map(|(device_id, automatic)| {
             output.live.automatic_open = automatic;
             output.state.clear_halt();
-            (output.live.begin_connect(), device_id, automatic)
+            (output.live.begin_connect(automatic), device_id, automatic)
         });
         cx.spawn(async move |this, cx| {
             let result = completed
@@ -639,7 +639,7 @@ impl Player {
             return;
         }
         output.state.clear_halt();
-        let generation = output.live.begin_connect();
+        let generation = output.live.begin_connect(automatic);
         output.live.automatic_open = automatic;
         self.start_serial_worker(index, generation, path, cx);
     }

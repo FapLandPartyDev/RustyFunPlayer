@@ -693,7 +693,7 @@ impl Player {
         let Some(output) = self.networks.get_mut(&id) else {
             return;
         };
-        let generation = output.live.begin_connect();
+        let generation = output.live.begin_connect(automatic);
         output.state.clear_halt();
         output.state.set_settings(settings);
         let connector = output.connector.clone();

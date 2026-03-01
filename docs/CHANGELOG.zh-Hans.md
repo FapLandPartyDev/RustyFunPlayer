@@ -2,12 +2,26 @@
 
 ## v0.1.0
 
-- **Linux 桌面播放器** — 将多轴 funscript 与视频和游戏同步，为每个轴单独调整运动，并使用快捷键控制播放。
-- **设备连接** — 通过串口 TCode、网络输出、Intiface/Buttplug 或 The Handy 控制设备。其他应用可通过虚拟 TCode 串口、基于 UDP、TCP 或 WebSocket 的 TCode，或 Intiface 中继发送运动数据。**全部停止**会暂停播放，并向所有可连接的设备发送停止命令。
-- **媒体与游戏集成** — 连接媒体播放器、VR 播放器和媒体服务器，启动 EDI 游戏，并通过 Funlink 接受兼容应用的连接邀请；Funlink 还会提供正在运行的 VLC、MPC-HC、MPC-BE 和 Intiface Central。
-- **Linux 安装与配置** — 通过 NixOS 或 Home Manager 配置应用，也可使用支持自更新的 AppImage。界面支持英语和简体中文。
-- **局域网上的 Funlink** — 打开 **在局域网中查找应用和设备** 后，可通过 DNS-SD 和 Funlink 信标发现其他计算机或 Wi-Fi 开发板上的 TCode 设备、OFS 和 Intiface，并收到连接邀请。可添加其他子网上的地址、重新搜索，并按设备和地址记住你的选择。在 NixOS 上，`programs.rustyfunplayer.funlinkLan.openFirewall` 会打开所需端口。
-- **TCode 网络邀请** — 通过 UDP、TCP 或 WebSocket 通告 TCode 的设备会显示一键 **连接** 卡片。
-- **诊断** — 显示 Funlink 是否在局域网上监听、发现了多少应用和设备，以及无法监听时该如何处理。
-- **TCode v0.4 示例设备**，SR6 模拟器也可通过 `--funlink` 通告自己。
-- **安全须知** — “信息”对话框和文档首页说明了如何设置安全限制、如何随时停止，以及使用本应用的风险由你自行承担。
+RustyFunPlayer 首个公开版本：一款原生 Linux 桌面应用，可将多轴 funscript 与视频和游戏同步。它是 MultiFunPlayer 的独立重写版本，使用 Rust 和 GPUI 构建。
+
+### 支持的功能
+
+- **播放** — 多轴 funscript，支持按轴调整、运动生成器、设备范围、智能限制和快捷键，包括 Wayland 全局快捷键。
+- **来源** — mpv、VLC、MPC-HC、MPC-BE、OpenFunscripter、DeoVR、HereSphere、Whirligig、Plex、Jellyfin、Emby、在独立 Chromium 窗口中播放的网页视频、FapLand、EDI 游戏（也支持 Wine 和 Proton）以及 IVE。
+- **脚本** — 本地脚本库和在线脚本库，包括 FapTap。
+- **输出** — 串口 TCode、基于 UDP、TCP 和 WebSocket 的 TCode、Intiface/Buttplug、The Handy（HSSP、HSP 和 HDSP）以及录制到文件。
+- **供其他应用使用的输入** — 虚拟 TCode 串口（也可作为 USB 设备）、基于 UDP、TCP 和 WebSocket 的 TCode，以及 Intiface 中继。
+- **Funlink** — 正在运行的应用（包括 VLC、MPC-HC、MPC-BE 和 Intiface Central）会显示一键连接邀请；开启后，局域网上的应用和 Wi-Fi TCode 设备也会显示。
+- **全部停止与恢复** — 暂停播放，并向所有可连接的设备发送停止命令，可在窗口、托盘或快捷键中使用。
+- **界面** — 带实时限制推子和 3D 设备视图的混音器界面、托盘图标、桌面通知、用于排查设置问题的诊断、MCP 控制，以及英语和简体中文界面。
+- **安装** — 支持声明式设置的 NixOS 和 Home Manager 模块，以及可自更新的 x86_64 AppImage。
+
+### 已测试
+
+- 通过串口 TCode 播放 OSR 设备，配合 FapLand、EDI 游戏、IVE 和网页视频。这些流程的实际使用最多。
+- 以 OpenFunscripter 3.2.0 和 mpv 作为来源，包括在已启动的 NixOS 系统中安装后测试。
+- FunSync Player 0.11.0 通过虚拟串口、USB 串口设备和 Intiface 中继连接。
+- Intiface Engine 5.0.4 配合模拟设备。
+- AppImage 已在 Ubuntu 24.04、Linux Mint 22、Debian 13、Fedora 41 和 43、openSUSE Tumbleweed 以及 Arch Linux 上测试。
+
+其他功能均有自动化测试覆盖，但实际使用较少，仍可能存在错误。播放前请先设置设备的行程限制，并确保随时可以使用 **全部停止**；使用本应用的风险由你自行承担。

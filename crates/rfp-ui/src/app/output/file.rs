@@ -284,7 +284,7 @@ impl Player {
             return;
         };
         let settings = file.state.settings();
-        let generation = file.live.begin_connect();
+        let generation = file.live.begin_connect(false);
         let worker = OutputWorker::start_recording(
             settings.directory,
             settings.format.encoder(),

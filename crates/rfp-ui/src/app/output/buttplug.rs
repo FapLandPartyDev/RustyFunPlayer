@@ -528,7 +528,7 @@ impl Player {
                 return;
             }
         };
-        let generation = output.live.begin_connect();
+        let generation = output.live.begin_connect(automatic);
         let mut feedback = session.feedback();
         output.session = Some(session);
         let executor = cx.background_executor().clone();
@@ -559,7 +559,7 @@ impl Player {
                         output.session = None;
                         output.live.disconnected();
                     } else if state.connected {
-                        output.live.connection = Connection::Connected;
+                        output.live.connected();
                     }
                     if output
                         .draft

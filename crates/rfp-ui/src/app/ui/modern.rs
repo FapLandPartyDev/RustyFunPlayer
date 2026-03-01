@@ -388,11 +388,11 @@ impl Player {
         !self.media.paused || self.outputs_live()
     }
 
-    /// Whether any output is connected, connecting or disconnecting.
+    /// Whether any output is connected, connecting or disconnecting. An
+    /// automatic connect attempt that has not connected yet does not count,
+    /// so a failing auto-connect does not flash Stop every scan interval.
     fn outputs_live(&self) -> bool {
-        self.output_order
-            .iter()
-            .any(|&id| self.output_connection(id) != Connection::Disconnected)
+        self.output_order.iter().any(|&id| self.output_engaged(id))
     }
 
     /// Whether an output the last Stop ended still exists.

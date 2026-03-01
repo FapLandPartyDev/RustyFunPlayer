@@ -204,6 +204,9 @@ pub(super) struct LiveOutput {
     shutdown: Option<watch::Receiver<Option<io::Result<()>>>>,
     removed: bool,
     automatic_open: bool,
+    /// The running connect attempt was started by the output scan, not by
+    /// the user. Cleared once the output connects.
+    automatic_attempt: bool,
     connection: Connection,
     generation: u64,
     status: OutputWorkerStatus,
@@ -219,6 +222,7 @@ impl Default for LiveOutput {
             shutdown: None,
             removed: false,
             automatic_open: false,
+            automatic_attempt: false,
             connection: Connection::Disconnected,
             generation: 0,
             status: OutputWorkerStatus::Disconnected,
@@ -255,15 +259,34 @@ impl LiveOutput {
         self.worker.is_some() && generation == self.generation
     }
 
-    fn begin_connect(&mut self) -> u64 {
+    fn begin_connect(&mut self, automatic: bool) -> u64 {
         self.generation = self.generation.wrapping_add(1);
+        self.automatic_attempt = automatic;
         self.connection = Connection::Connecting;
         self.status = OutputWorkerStatus::Connecting;
         self.generation
     }
 
+    fn connected(&mut self) {
+        self.automatic_attempt = false;
+        self.connection = Connection::Connected;
+    }
+
+    /// Whether the output is connected, or connecting or disconnecting
+    /// for a reason other than an automatic attempt that has not connected
+    /// yet. Such an attempt runs unattended, often every scan interval, so
+    /// it does not count as activity the user could stop.
+    fn engaged(&self) -> bool {
+        match self.connection {
+            Connection::Disconnected => false,
+            Connection::Connected => true,
+            Connection::Connecting | Connection::Disconnecting => !self.automatic_attempt,
+        }
+    }
+
     fn disconnected(&mut self) {
         self.automatic_open = false;
+        self.automatic_attempt = false;
         self.connection = Connection::Disconnected;
         self.status = OutputWorkerStatus::Disconnected;
     }
@@ -637,6 +660,12 @@ impl Player {
             .map_or(Connection::Disconnected, |output| output.live().connection)
     }
 
+    /// Whether `id` is engaged, see [`LiveOutput::engaged`].
+    pub(in crate::app) fn output_engaged(&self, id: OutputId) -> bool {
+        self.output_entry(id)
+            .is_some_and(|output| output.live().engaged())
+    }
+
     /// The worker's last failure while the output is not connected.
     pub(in crate::app) fn output_failure(&self, id: OutputId) -> Option<Arc<str>> {
         match &self.output_entry(id)?.live().status {
@@ -807,6 +836,7 @@ impl Player {
                         OutputWorkerStatus::Connecting => Connection::Connecting,
                         OutputWorkerStatus::Connected { .. } => {
                             live.automatic_open = false;
+                            live.automatic_attempt = false;
                             Connection::Connected
                         }
                         OutputWorkerStatus::Disconnected | OutputWorkerStatus::Failed(_) => {
@@ -1010,5 +1040,40 @@ impl RestoredOutputs {
             buttplugs,
             handy,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn automatic_attempt_is_not_engaged_until_it_connects() {
+        let mut live = LiveOutput::default();
+        assert!(!live.engaged());
+
+        live.begin_connect(true);
+        assert!(!live.engaged());
+        live.connection = Connection::Disconnecting;
+        assert!(!live.engaged());
+
+        live.begin_connect(true);
+        live.connected();
+        assert!(live.engaged());
+        // A connected output that reconnects or closes stays stoppable.
+        live.connection = Connection::Disconnecting;
+        assert!(live.engaged());
+
+        live.disconnected();
+        assert!(!live.engaged());
+    }
+
+    #[test]
+    fn manual_attempt_is_engaged() {
+        let mut live = LiveOutput::default();
+        live.begin_connect(false);
+        assert!(live.engaged());
+        live.connection = Connection::Disconnecting;
+        assert!(live.engaged());
     }
 }

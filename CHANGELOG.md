@@ -2,12 +2,26 @@
 
 ## v0.1.0
 
-- **Linux desktop player** — sync multi-axis funscripts with videos and games, adjust motion per axis, and control playback with shortcuts.
-- **Device connections** — send motion over serial TCode, network outputs, Intiface/Buttplug, or The Handy. Route motion from other apps through a virtual TCode serial port, TCode over UDP, TCP, or WebSocket, or an Intiface relay. **Stop all** pauses playback and sends every reachable device its stop command.
-- **Media and game integrations** — connect to media players, VR players, and media servers. Launch EDI games and accept connection offers from compatible apps through Funlink, which also offers running VLC, MPC-HC, MPC-BE, and Intiface Central.
-- **Linux setup** — configure the app through NixOS or Home Manager, or use the self-updating AppImage. The interface supports English and Simplified Chinese.
-- **Funlink on the local network** — turn on **Find apps and devices on the local network** to be offered TCode devices, OFS and Intiface on other computers or Wi-Fi boards, found through DNS-SD and the Funlink beacon. Add addresses on other subnets, search again, and remember answers per device and address. On NixOS, `programs.rustyfunplayer.funlinkLan.openFirewall` opens the ports.
-- **TCode network offers** — devices that announce TCode over UDP, TCP or WebSocket get a one-click **Connect** card.
-- **Doctor** — shows whether Funlink listens on the local network, how many apps and devices it hears, and what to do when it cannot listen.
-- **TCode v0.4 example device** and an SR6 emulator that can announce itself with `--funlink`.
-- **Safety notice** — the Information dialog and the documentation home page explain how to set safe limits, how to stop at any time, and that you use the app at your own risk.
+The first public release of RustyFunPlayer: a native Linux desktop app that syncs multi-axis funscripts with videos and games. It is an independent rewrite of MultiFunPlayer, built with Rust and GPUI.
+
+### Supported
+
+- **Playback** — multi-axis funscripts with per-axis adjustments, motion providers, device ranges, smart limits and shortcuts, including Wayland global shortcuts.
+- **Sources** — mpv, VLC, MPC-HC, MPC-BE, OpenFunscripter, DeoVR, HereSphere, Whirligig, Plex, Jellyfin, Emby, web videos in a dedicated Chromium window, FapLand, EDI games (also under Wine and Proton) and IVE.
+- **Scripts** — local script libraries and online repositories, including FapTap.
+- **Outputs** — serial TCode, TCode over UDP, TCP and WebSocket, Intiface/Buttplug, The Handy (HSSP, HSP and HDSP) and recording to file.
+- **Inputs for other apps** — a virtual TCode serial port (also as a USB device), TCode over UDP, TCP and WebSocket, and an Intiface relay.
+- **Funlink** — one-click connection offers from running apps, including VLC, MPC-HC, MPC-BE and Intiface Central, and, when turned on, from apps and Wi-Fi TCode devices on the local network.
+- **Stop all and Resume** — pause playback and send every reachable device its stop command, from the window, the tray or a shortcut.
+- **Interface** — mixer view with live limit faders and a 3D device view, tray icon, desktop notifications, Doctor for setup problems, MCP control, and English and Simplified Chinese.
+- **Install** — NixOS and Home Manager modules with declarative settings, and a self-updating AppImage for x86_64.
+
+### Tested
+
+- OSR devices played over serial TCode with FapLand, EDI games, IVE and web videos. These workflows have had the most real-world use.
+- OpenFunscripter 3.2.0 and mpv as sources, including a booted NixOS install.
+- FunSync Player 0.11.0 through the virtual serial port, the USB serial device and the Intiface relay.
+- Intiface Engine 5.0.4 with emulated devices.
+- The AppImage on Ubuntu 24.04, Linux Mint 22, Debian 13, Fedora 41 and 43, openSUSE Tumbleweed and Arch Linux.
+
+Everything else is covered by automated tests but has had little real-world use, so bugs may remain. Set your device's travel limits before playback and keep **Stop all** within reach; you use the app at your own risk.
