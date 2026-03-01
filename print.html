@@ -13,8 +13,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="icon" href="favicon-1b678301.svg">
+        <link rel="shortcut icon" href="favicon-5b7aa704.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
         <link rel="stylesheet" href="css/general-e96d0476.css">
         <link rel="stylesheet" href="css/chrome-d279d366.css">
@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "searchindex-a1b13d13.js";
+            window.path_to_searchindex_js = "searchindex-b5b2443a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6a66b04b.js"></script>
@@ -289,7 +289,7 @@
 <a class="feature" href="#funlink-1">
 <h3>Connection offers</h3>
 
-<p>Detects running players, editors, games, Intiface and USB devices and offers to connect in one click.</p>
+<p>Detects running players, editors, games, Intiface and USB devices, and optionally apps and Wi-Fi TCode devices on the local network, and offers to connect in one click.</p>
 
 </a>
 <a class="feature" href="#ive">
@@ -1552,6 +1552,7 @@ nix run .#bench-wine -- results
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="network"><a class="header" href="#network">Network</a></h1>
 <p>For TCode devices on Wi-Fi or Ethernet, and for programs that read TCode over the network.</p>
+<p>Devices that announce themselves with Funlink need no setup: turn on <strong>Settings → Funlink → Find apps and devices on the local network</strong>, and RustyFunPlayer offers <strong>Connect</strong> when the device appears, then adds the matching UDP, TCP or WebSocket output with its address. See <a href="#local-network">Funlink</a>.</p>
 <h2 id="udp"><a class="header" href="#udp">UDP</a></h2>
 <div class="ui-tabs">
 <div class="ui-tab" data-ui="mixer" data-label="Mixer">
@@ -2140,6 +2141,7 @@ nix run .#bench-wine -- results
 <tbody>
 <tr><td><code>TCode-0.3</code></td><td>4 digits</td><td>L0–L2, R0–R2, V0 Vibrate, V1 Pump, A0 Valve, A1 Suction, A2 Lube</td></tr>
 <tr><td><code>TCode-0.2</code></td><td>3 digits</td><td>L0–L2, R0–R2, V0 Vibrate, V1 Pump, L3 Suction</td></tr>
+<tr><td><code>TCode-0.4</code></td><td>4 digits</td><td>As <code>TCode-0.3</code>; an example for TCode v0.4 firmware such as the Tempest SR6 sketch. Serial outputs switch to v0.4 with <strong>Cubic moves (TCode 0.4)</strong>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -2335,14 +2337,30 @@ bind = CTRL, F9, global, io.github.faplandpartydev.RustyFunPlayer:key-CTRL-F9
 </tbody>
 </table>
 </div>
+<h2 id="local-network"><a class="header" href="#local-network">Local network</a></h2>
+<p>Finds apps and devices on other machines of your network, such as a TCode device with Wi-Fi or a player on a Steam Deck, that announce themselves over Funlink. Anyone on your network can announce, so it is off by default. Offers from the network show the address they came from; RustyFunPlayer remembers <strong>Always connect</strong> and <strong>Never</strong> answers for that address only.</p>
+<p>From the network it offers only OFS-compatible players, Intiface and TCode devices over UDP, TCP or WebSocket. <strong>Connect</strong> on a TCode device uses the network output already set to it, or adds one.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Nix key (<code>funlink.</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Find apps and devices on the local network</strong> (default off)</td><td><code>lan</code></td></tr>
+<tr><td><strong>Also ask these addresses</strong>: IP addresses, or <code>address:port</code>, asked directly every 5 seconds. Reaches devices on other subnets. Applies on Enter or when you leave the field.</td><td><code>lan_hosts</code></td></tr>
+<tr><td><strong>Search again</strong> asks the network at once.</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>The detection settings above apply only to this machine. Discovery uses UDP ports 5353 (DNS-SD) and 37420 (Funlink beacon) over IPv4. On NixOS, <code>programs.rustyfunplayer.funlinkLan.openFirewall = true;</code> opens them; Home Manager cannot open firewall ports, see <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/NIXOS.md">NixOS</a>.</p>
 <h2 id="always-connect--never-ask-again"><a class="header" href="#always-connect--never-ask-again">Always connect / Never ask again</a></h2>
-<p>Lists the apps and games you answered. Remove an entry to be asked again. In Nix: <code>funlink.always_connect</code> and <code>funlink.never_ask</code>, lists of <code>{ id = "…"; name = "…"; }</code>.</p>
+<p>Lists the apps, games and devices you answered; those on the local network show their address. Remove an entry to be asked again. In Nix: <code>funlink.always_connect</code> and <code>funlink.never_ask</code>, lists of <code>{ id = "…"; name = "…"; }</code>, with <code>address = "192.168.1.20";</code> for a peer on the local network.</p>
 <h2 id="detect-while-the-app-is-closed"><a class="header" href="#detect-while-the-app-is-closed">Detect while the app is closed</a></h2>
 <p>On NixOS or Home Manager, a background service detects EDI games and OFS while RustyFunPlayer is closed and offers to open it:</p>
 <pre><code class="language-nix">programs.rustyfunplayer.gameDetection.service.enable = true;
 </code></pre>
 <h2 id="for-app-developers"><a class="header" href="#for-app-developers">For app developers</a></h2>
-<p>Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java. See the <a href="https://faplandpartydev.github.io/funlink/">Funlink developer guide</a>.</p>
+<p>Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java; Godot games use the Funlink add-on, and Wi-Fi devices its C library for Arduino boards. See the <a href="https://faplandpartydev.github.io/funlink/">Funlink developer guide</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="doctor"><a class="header" href="#doctor">Doctor</a></h1>
 <p><strong>Settings → Doctor</strong> checks what your system lets RustyFunPlayer do and tells you how to fix what it blocks. Start here when something does not work.</p>
@@ -2380,7 +2398,7 @@ bind = CTRL, F9, global, io.github.faplandpartydev.RustyFunPlayer:key-CTRL-F9
 <tbody>
 <tr><td>Current session</td><td>Source, output connections, scripts, playback, device configuration, recent errors, debug logging.</td></tr>
 <tr><td>Devices</td><td>Serial port access (with <strong>Allow access now</strong>), gamepads.</td></tr>
-<tr><td>Games and apps</td><td>Game/app/device detection, Funlink ports, EDI game port, virtual serial and Intiface inputs.</td></tr>
+<tr><td>Games and apps</td><td>Game/app/device detection, Funlink ports, Funlink on the local network (ports, apps and devices heard, firewall hint), EDI game port, virtual serial and Intiface inputs.</td></tr>
 <tr><td>Desktop</td><td>Application menu entry (AppImage only, with <strong>Add to menu</strong>), global shortcuts portal, window placement, tray, notifications, D-Bus.</td></tr>
 <tr><td>Storage</td><td>Password storage (Secret Service), settings folder permissions.</td></tr>
 </tbody>
@@ -2598,6 +2616,13 @@ bind = CTRL, F9, global, io.github.faplandpartydev.RustyFunPlayer:key-CTRL-F9
 <li><strong>Settings → Funlink → Offer to connect running apps</strong> and the matching <strong>Detect …</strong> option must be on.</li>
 <li>Check you did not answer <strong>Never for this app</strong>; remove it under <strong>Never ask again</strong>.</li>
 <li>Flatpak or container installs cannot see programs outside the sandbox. Run the detector outside, or install natively. Doctor shows the command.</li>
+</ul>
+<h2 id="devices-on-the-network-are-not-offered"><a class="header" href="#devices-on-the-network-are-not-offered">Devices on the network are not offered</a></h2>
+<ul>
+<li><strong>Settings → Funlink → Find apps and devices on the local network</strong> must be on. <strong>Settings → Doctor → Funlink on the local network</strong> shows whether RustyFunPlayer listens and how many apps and devices it hears.</li>
+<li>The firewall must accept UDP ports 37420 and 5353. On NixOS, set <code>programs.rustyfunplayer.funlinkLan.openFirewall = true</code>.</li>
+<li>Guest networks and access points with client isolation drop multicast. Enter the device’s address under <strong>Also ask these addresses</strong>.</li>
+<li>The device must announce itself with Funlink, for example with the <a href="https://github.com/FapLandPartyDev/funlink/tree/main/c">Funlink C library</a>. Otherwise add a <a href="#network">network output</a> by hand.</li>
 </ul>
 <h2 id="window-placement-on-wayland"><a class="header" href="#window-placement-on-wayland">Window placement on Wayland</a></h2>
 <p>Wayland compositors decide placement, stacking and resizing, so <strong>Always on top</strong> and <strong>Remember window location</strong> have no effect there. Use a window rule. Hyprland example:</p>

@@ -12,8 +12,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="icon" href="favicon-1b678301.svg">
+        <link rel="shortcut icon" href="favicon-5b7aa704.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
         <link rel="stylesheet" href="css/general-e96d0476.css">
         <link rel="stylesheet" href="css/chrome-d279d366.css">
@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "searchindex-a1b13d13.js";
+            window.path_to_searchindex_js = "searchindex-b5b2443a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6a66b04b.js"></script>
@@ -266,6 +266,13 @@
 <li><strong>Settings → Funlink → Offer to connect running apps</strong> and the matching <strong>Detect …</strong> option must be on.</li>
 <li>Check you did not answer <strong>Never for this app</strong>; remove it under <strong>Never ask again</strong>.</li>
 <li>Flatpak or container installs cannot see programs outside the sandbox. Run the detector outside, or install natively. Doctor shows the command.</li>
+</ul>
+<h2 id="devices-on-the-network-are-not-offered"><a class="header" href="#devices-on-the-network-are-not-offered">Devices on the network are not offered</a></h2>
+<ul>
+<li><strong>Settings → Funlink → Find apps and devices on the local network</strong> must be on. <strong>Settings → Doctor → Funlink on the local network</strong> shows whether RustyFunPlayer listens and how many apps and devices it hears.</li>
+<li>The firewall must accept UDP ports 37420 and 5353. On NixOS, set <code>programs.rustyfunplayer.funlinkLan.openFirewall = true</code>.</li>
+<li>Guest networks and access points with client isolation drop multicast. Enter the device’s address under <strong>Also ask these addresses</strong>.</li>
+<li>The device must announce itself with Funlink, for example with the <a href="https://github.com/FapLandPartyDev/funlink/tree/main/c">Funlink C library</a>. Otherwise add a <a href="outputs/network.html">network output</a> by hand.</li>
 </ul>
 <h2 id="window-placement-on-wayland"><a class="header" href="#window-placement-on-wayland">Window placement on Wayland</a></h2>
 <p>Wayland compositors decide placement, stacking and resizing, so <strong>Always on top</strong> and <strong>Remember window location</strong> have no effect there. Use a window rule. Hyprland example:</p>

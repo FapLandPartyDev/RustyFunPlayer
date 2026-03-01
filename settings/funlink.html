@@ -12,8 +12,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="../favicon-de23e50b.svg">
-        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="icon" href="../favicon-1b678301.svg">
+        <link rel="shortcut icon" href="../favicon-5b7aa704.png">
         <link rel="stylesheet" href="../css/variables-8adf115d.css">
         <link rel="stylesheet" href="../css/general-e96d0476.css">
         <link rel="stylesheet" href="../css/chrome-d279d366.css">
@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "rust";
             const default_dark_theme = "rust";
-            window.path_to_searchindex_js = "../searchindex-a1b13d13.js";
+            window.path_to_searchindex_js = "../searchindex-b5b2443a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6a66b04b.js"></script>
@@ -250,14 +250,30 @@
 </tbody>
 </table>
 </div>
+<h2 id="local-network"><a class="header" href="#local-network">Local network</a></h2>
+<p>Finds apps and devices on other machines of your network, such as a TCode device with Wi-Fi or a player on a Steam Deck, that announce themselves over Funlink. Anyone on your network can announce, so it is off by default. Offers from the network show the address they came from; RustyFunPlayer remembers <strong>Always connect</strong> and <strong>Never</strong> answers for that address only.</p>
+<p>From the network it offers only OFS-compatible players, Intiface and TCode devices over UDP, TCP or WebSocket. <strong>Connect</strong> on a TCode device uses the network output already set to it, or adds one.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Nix key (<code>funlink.</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Find apps and devices on the local network</strong> (default off)</td><td><code>lan</code></td></tr>
+<tr><td><strong>Also ask these addresses</strong>: IP addresses, or <code>address:port</code>, asked directly every 5 seconds. Reaches devices on other subnets. Applies on Enter or when you leave the field.</td><td><code>lan_hosts</code></td></tr>
+<tr><td><strong>Search again</strong> asks the network at once.</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>The detection settings above apply only to this machine. Discovery uses UDP ports 5353 (DNS-SD) and 37420 (Funlink beacon) over IPv4. On NixOS, <code>programs.rustyfunplayer.funlinkLan.openFirewall = true;</code> opens them; Home Manager cannot open firewall ports, see <a href="https://github.com/FapLandPartyDev/RustyFunPlayer/blob/main/docs/NIXOS.md">NixOS</a>.</p>
 <h2 id="always-connect--never-ask-again"><a class="header" href="#always-connect--never-ask-again">Always connect / Never ask again</a></h2>
-<p>Lists the apps and games you answered. Remove an entry to be asked again. In Nix: <code>funlink.always_connect</code> and <code>funlink.never_ask</code>, lists of <code>{ id = "…"; name = "…"; }</code>.</p>
+<p>Lists the apps, games and devices you answered; those on the local network show their address. Remove an entry to be asked again. In Nix: <code>funlink.always_connect</code> and <code>funlink.never_ask</code>, lists of <code>{ id = "…"; name = "…"; }</code>, with <code>address = "192.168.1.20";</code> for a peer on the local network.</p>
 <h2 id="detect-while-the-app-is-closed"><a class="header" href="#detect-while-the-app-is-closed">Detect while the app is closed</a></h2>
 <p>On NixOS or Home Manager, a background service detects EDI games and OFS while RustyFunPlayer is closed and offers to open it:</p>
 <pre><code class="language-nix">programs.rustyfunplayer.gameDetection.service.enable = true;
 </code></pre>
 <h2 id="for-app-developers"><a class="header" href="#for-app-developers">For app developers</a></h2>
-<p>Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java. See the <a href="https://faplandpartydev.github.io/funlink/">Funlink developer guide</a>.</p>
+<p>Any app can announce itself to RustyFunPlayer with a small HTTP request, or one call of the Funlink library for TypeScript, Rust, C# or Java; Godot games use the Funlink add-on, and Wi-Fi devices its C library for Arduino boards. See the <a href="https://faplandpartydev.github.io/funlink/">Funlink developer guide</a>.</p>
 
                     </main>
 
